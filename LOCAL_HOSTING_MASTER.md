@@ -287,7 +287,6 @@ netstat -ano | findstr :8799             # API
 ✅ **Complete Independence**
 - No GitHub dependence
 - No cloud provider dependence
-- No billing issues
 - You control everything
 
 ✅ **Always Available**
@@ -368,7 +367,7 @@ Your 12sgi-king system is now:
 - ✅ **Automatically deployed** (webhook-based)
 - ✅ **Self-healing** (auto-recovery)
 - ✅ **Fully monitored** (dashboards + logs)
-- ✅ **Completely independent** (no billing issues)
+- ✅ **Completely independent**
 
 **Everything you built is now running on YOUR server, owned by YOU, controlled by YOU.**
 

@@ -1,9 +1,9 @@
 name: Publish Website
 
 # Runs ONLY on manual dispatch. Previously triggered on every push to main,
-# burning ubuntu-hosted minutes on every commit and causing billing lockout.
+# spending hosted-runner minutes on every commit.
 # The self-hosted deploy (deploy-v2-king-server.yml) is the real deployment
-# path — it costs zero minutes and can never be billing-gated.
+# path.
 on:
   workflow_dispatch:
 

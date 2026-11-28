@@ -2,7 +2,7 @@
 
 ## Your New Self-Hosted CI/CD (Independent of GitHub)
 
-You now have a **completely self-hosted** CI/CD system running on king-server. This is **independent of GitHub's billing** and gives you full control over your deployment pipeline.
+You now have a **completely self-hosted** CI/CD system running on king-server. This is **independent of GitHub** and gives you full control over your deployment pipeline.
 
 ---
 
@@ -208,7 +208,6 @@ Each deployment is logged as JSON:
 ## 🔐 Security Notes
 
 This system runs on your local king-server:
-- ✅ No GitHub billing issues
 - ✅ Full control over deployments
 - ✅ All data stays local
 - ⚠️ Change WEBHOOK_SECRET to something secure
