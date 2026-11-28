@@ -37,6 +37,27 @@
 - NEXT: complete the real Owner-authenticated Gateway review/status test, then perform phone/mobile
   and reboot verification. Do not re-enable automatic publishing or deploy the explainer change until
   existing release gates pass and the Owner approves.
+
+## Local AI system coordination — 2026-11-28
+
+- BRANCH: `codex/local-ai-system-coordination`, isolated from the modified Documents checkout
+  and from the issue #403 review branch.
+- OWNER REQUEST: make the main local AI work better with the owner's other systems.
+- CHANGED: the AI Gateway now treats only four explicit adapters as built-ins:
+  `ops.status`, `ops.list_services`, `claude_code.review`, and `claude_code.status`.
+  These tools no longer depend on the absent generic executor URL. The two ops tools read the
+  existing local health aggregator; the Claude adapter keeps its loopback token and Owner approval
+  boundaries. All other registered tools still fail closed without a trusted generic executor.
+- PRESERVED: no public deployment, connector credential, generic internal proxy, synthetic Owner
+  session, model prompt, publishing route, or social queue was added or changed.
+- VERIFY: 29 Gateway policy, execution, single-model, and Claude bridge tests pass. Python
+  compilation, Compose configuration, and `git diff --check` pass. Only the local `ai-gateway`
+  container was rebuilt; it is healthy, aggregate readiness reports all 10 services ready, and the
+  in-container `ops.status` adapter reports 10/10 ready. An unauthenticated API invocation returns
+  401, preserving the claim boundary.
+- NEXT: use a real Owner JWT to verify the complete authenticated `ops.status` invocation. Do not
+  bypass authentication or mint a synthetic Owner session to manufacture that final proof.
+
 ## Education and local AI coordination review — 2026-11-27
 
 - OWNER REQUEST: create an education system review and verify that the AI participants coordinate through the owner's local system.
