@@ -1,5 +1,35 @@
 # Active Agent Handoff
 
+## Local-first education publishing gate — Copilot, 2026-11-28
+
+- INSPECTED: `watchers/education_pathways.py`, `watchers/education_to_graph.py`,
+  the manual-share module/tests, and `watchers/agenda_explainer.py`. The
+  tracked agenda generator writes a different page; `/status/explainers.html`
+  and its canonical generator are absent from this checkout.
+- CHANGED: handoff only. The existing public-safe share component and offline
+  education map were tested; no runtime, public page, graph, or publishing code
+  was changed.
+- PRESERVED: the engineering-first release gate; no Docker recovery/restart,
+  Claude bridge or QUAD OS shortcut startup, Neo4j writes, student data,
+  deployment, or social posts. The issue's later owner boundary keeps the
+  Claude bridge/startup shortcuts disabled; earlier runtime notes are not
+  authorization to restart them.
+- VERIFY: `node --test tests/test_sgi_share.cjs` passed 2 tests;
+  `python -m unittest tests.test_education_pathways
+  tests.test_education_integration -v` passed 6 tests. These are source-level
+  checks only. This GitHub checkout cannot verify the owner's Docker daemon,
+  trusted executor, Ollama inference, authenticated bridge, or Neo4j isolation.
+- BLOCKERS: phase 1 runtime evidence and the canonical status-explainer source
+  are unavailable here. The existing education map has simulation-labeled
+  game activities, no approved film assets, and `not_staged` publishing. Do
+  not invent educator/film approvals or wire owner controls into a public page.
+- NEXT: owner/operator supplies the canonical status-explainer source and
+  performs the authorized local runtime checks without restarting the disabled
+  bridge. After phase 1 passes and source/URL ownership is confirmed, integrate
+  manual share controls at the correct public generator and consider
+  educator-approved graph/film mappings. No deployment or publication is
+  authorized by this handoff.
+
 ## Education and local AI coordination review — 2026-11-27
 
 - OWNER REQUEST: create an education system review and verify that the AI participants coordinate through the owner's local system.
