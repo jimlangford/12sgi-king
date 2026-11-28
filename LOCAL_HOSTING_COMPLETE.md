@@ -5,7 +5,6 @@
 ```
 NO GITHUB DEPENDENCE
 NO CLOUD PROVIDERS
-NO EXTERNAL BILLING
 EVERYTHING ON YOUR SERVER
 ```
 
@@ -415,7 +414,7 @@ Where `192.168.X.X` is your king-server's local IP.
 ✅ **Complete local system**
 ✅ **Zero external dependencies**
 ✅ **Full control**
-✅ **Always available** (not blocked by billing)
+✅ **Always available**
 ✅ **Automatic deployments** (webhook-based)
 ✅ **Self-healing** (auto-recovery)
 ✅ **Locally monitored** (dashboards + logs)

@@ -2,7 +2,7 @@
 
 ## What You Now Have
 
-Your 12sgi-king project now has a **complete self-hosted CI/CD system** running on king-server. This is **fully independent of GitHub**, so billing issues never affect your deployments.
+Your 12sgi-king project now has a **complete self-hosted CI/CD system** running on king-server. This is **fully independent of GitHub**.
 
 ---
 
@@ -346,8 +346,7 @@ WEBHOOK_SECRET = "your-super-secret-key-here-32-chars-min"
 
 | Feature | GitHub Actions | Local CI/CD |
 |---------|---|---|
-| **Cost** | Subject to billing | Free (local) |
-| **Billing Lock Risk** | ❌ Can be blocked | ✅ Never blocked |
+| **Cost** | Hosted service | Free (local) |
 | **Execution Time** | 5-15 minutes | 5-10 minutes |
 | **Network** | Cloud-based | Local |
 | **Logs** | GitHub UI | Local files |
@@ -426,7 +425,7 @@ Get-Content logs/ci-cd/ci-cd-*.log -Wait
 - [x] All 11 services running
 - [x] Neo4j 14,300 nodes intact
 - [x] Web server accessible
-- [x] Zero GitHub billing dependence
+- [x] Zero GitHub dependence
 
 ---
 

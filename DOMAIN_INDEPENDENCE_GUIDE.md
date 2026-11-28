@@ -2,7 +2,7 @@
 
 ## Your Domain is Now Completely Independent
 
-You now have a setup where **12sgi.com is 100% independent** from any cloud provider billing. The domain is yours on Wix, and it points directly to your king-server via Tailscale.
+You now have a setup where **12sgi.com is independent** of other cloud providers. The domain is yours on Wix, and it points directly to your king-server via Tailscale.
 
 ---
 
@@ -18,7 +18,6 @@ You now have a setup where **12sgi.com is 100% independent** from any cloud prov
 - ✅ 12sgi.com points to king-server via Tailscale
 - ✅ No forwarding to other services
 - ✅ Complete control
-- ✅ Zero billing dependencies
 
 ---
 
@@ -97,7 +96,7 @@ curl http://100.124.152.3:9000/webhook
 │ tail760750.ts.net                    │
 │                                       │
 │ ✅ Encrypted (WireGuard)             │
-│ ✅ Free tier (no billing)            │
+│ ✅ Free tier                          │
 │ ✅ Only tailnet devices              │
 └──────────────┬───────────────────────┘
                │
@@ -138,7 +137,6 @@ curl http://100.124.152.3:9000/webhook
 - You own the network (Tailscale account)
 - You own the data (Neo4j on your server)
 
-✅ **Zero billing issues**
 - Tailscale free tier (unlimited devices)
 - Domain on Wix (separate from services)
 - Server runs locally (one-time cost)
@@ -183,7 +181,6 @@ https://king--tail760750.ts.net/site/
 |--------|---|---|
 | **Domain Owner** | ❓ Unclear | ✅ You (Wix) |
 | **Data Location** | ❓ Forwarded | ✅ Local (king-server) |
-| **Billing Risk** | ⚠️ High | ✅ Zero |
 | **Control** | ❓ Limited | ✅ Complete |
 | **Privacy** | ❓ Unknown | ✅ Private network |
 | **Encryption** | ❓ Unknown | ✅ WireGuard (Tailscale) |
@@ -296,8 +293,8 @@ You Own Everything:
 ├─ Data (Neo4j, 14,300 nodes)
 └─ CI/CD (local webhook system)
 
-No Billing Dependencies:
-├─ ❌ Not dependent on GitHub billing
+No hosted dependencies:
+├─ ❌ Not dependent on GitHub
 ├─ ❌ Not dependent on cloud providers
 ├─ ❌ Not dependent on CDN services
 ├─ ✅ Only Wix for domain (already paid)
@@ -334,7 +331,7 @@ Your 12sgi.com hosting is:
 - ✅ Controlled by you (DNS settings)
 - ✅ Running on your hardware (king-server)
 - ✅ Protected by your network (Tailscale)
-- ✅ Free from billing issues (Tailscale free tier)
+- ✅ Tailscale free tier
 
-**No more elementlotus.com forward. No more billing surprises. Complete independence!**
+**No more elementlotus.com forward. Complete independence!**
 

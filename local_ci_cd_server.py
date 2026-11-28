@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 12sgi-king Local CI/CD System
-Self-hosted deployment automation independent of GitHub billing.
+Self-hosted deployment automation independent of GitHub.
 
 Provides:
 - Git webhook receiver (watches repo for pushes)

@@ -165,7 +165,6 @@ After you make these changes:
 ✅ All traffic goes through Tailscale (encrypted, private)
 ✅ Services accessible from Tailscale devices
 ✅ No forwarding to elementlotus.com
-✅ No external billing dependencies
 ✅ 100% under your control
 
 ---
