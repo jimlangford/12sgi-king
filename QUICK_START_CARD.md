@@ -1,6 +1,6 @@
 # ⚡ QUICK START CARD - Local CI/CD System
 
-## Your GitHub Billing Issue is SOLVED ✅
+## Your local CI/CD quick start
 
 ---
 
@@ -42,7 +42,7 @@ Watch Terminal 1 automatically deploy!
 | `LOCAL_CICD_READY.md` | Quick start guide |
 | `LOCAL_CICD_SETUP.md` | Configuration |
 | `LOCAL_CICD_REFERENCE.md` | Complete manual |
-| `BILLING_ISSUE_RESOLVED.md` | Summary |
+| `LOCAL_CICD_NOTES.md` | Local CI/CD notes |
 
 ---
 
@@ -81,7 +81,6 @@ Get-Content logs/ci-cd/ci-cd-*.log
 ## ✅ You're Independent
 
 - ✅ No GitHub Actions
-- ✅ No billing issues
 - ✅ Full control
 - ✅ Self-hosted
 - ✅ Auto-recovery
@@ -93,7 +92,7 @@ Get-Content logs/ci-cd/ci-cd-*.log
 
 - `LOCAL_CICD_READY.md` - Quick guide
 - `LOCAL_CICD_REFERENCE.md` - Full manual
-- `BILLING_ISSUE_RESOLVED.md` - What changed
+- `LOCAL_CICD_NOTES.md` - Local CI/CD notes
 
 ---
 

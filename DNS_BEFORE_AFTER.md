@@ -44,7 +44,6 @@ YOUR COMPLETE CONTROL
 | **site subdomain** | Not set | Points to 100.124.152.3 |
 | **Where it points** | ❌ elementlotus.com | ✅ king-server |
 | **Who controls it** | ❌ Not you | ✅ You (Tailscale) |
-| **Billing risk** | ❌ HIGH | ✅ ZERO |
 | **Your control** | ❌ LIMITED | ✅ COMPLETE |
 
 ---
@@ -141,7 +140,6 @@ User → 12sgi.com
 | Item | Old | New | Impact |
 |------|-----|-----|--------|
 | **Control** | elementlotus.com | Your king-server | ✅ Ownership |
-| **Billing** | Unknown 3rd party | None (Tailscale free) | ✅ Cost |
 | **Access** | Forwarded | Tailscale encrypted | ✅ Security |
 | **Uptime** | Depends on forward | Your control | ✅ Reliability |
 | **Performance** | Redirect lag | Direct access | ✅ Speed |
@@ -156,7 +154,6 @@ After you update DNS in Wix:
 ✅ 12sgi.com is completely yours
 ✅ Points directly to king-server
 ✅ No forwarding service
-✅ No external billing
 ✅ Complete control
 ✅ Secure (Tailscale encrypted)
 ✅ Private (no internet exposure)
