@@ -171,14 +171,13 @@ than resetting Neo4j. Use `docker compose --env-file .env.v2 -f docker-compose.v
 - ✅ **Network**: Tailscale (free, encrypted)
 - ✅ **CI/CD**: Local webhook system (self-hosted)
 - ✅ **Services**: 11 Docker containers + Neo4j
-- ✅ **Billing**: ZERO risk (completely independent)
 
 ---
 
 ## 📋 What Was Fixed
 
-### Problem 1: GitHub Billing Lock
-**Before:** GitHub Actions blocked due to billing issue
+### Problem 1: Deployments depended on GitHub
+**Before:** Deployments ran only through GitHub Actions
 **After:** Local CI/CD system (no GitHub dependency)
 
 ### Problem 2: 12sgi.com Forwarding
@@ -235,7 +234,7 @@ than resetting Neo4j. Use `docker compose --env-file .env.v2 -f docker-compose.v
 10. **`QUICK_START_CARD.md`** - 60-second guide
 
 ### General Documentation
-11. **`BILLING_ISSUE_RESOLVED.md`** - Summary of fixes
+11. **`LOCAL_CICD_NOTES.md`** - Local CI/CD notes
 12. **`FULL_DIRECTORY_STRUCTURE.md`** - Project map
 13. **`DOCUMENTATION_INDEX.md`** - Master index
 
@@ -303,10 +302,9 @@ Watch services auto-deploy!
 | Aspect | Before | After |
 |--------|--------|-------|
 | **Domain Control** | ❌ Forwarded to elementlotus | ✅ Points to king-server |
-| **CI/CD Dependence** | ⚠️ GitHub (billing blocked) | ✅ Local (always available) |
-| **Billing Risk** | ❌ HIGH | ✅ ZERO |
+| **CI/CD Dependence** | GitHub | ✅ Local |
 | **Data Ownership** | ❓ Forwarded | ✅ On king-server |
-| **Auto-Deployment** | ❌ Blocked | ✅ Working |
+| **Auto-Deployment** | GitHub | ✅ Local |
 | **Auto-Recovery** | ❌ No | ✅ Yes (30s checks) |
 | **Network Security** | ❓ Unknown | ✅ Tailscale encrypted |
 | **Control** | ❌ Limited | ✅ Complete |
@@ -342,9 +340,9 @@ Watch services auto-deploy!
    - No cloud provider dependency
    - No forwarding service dependency
 
-2. **Zero Billing Risk**
+2. **No hosted dependency**
    - Tailscale free tier
-   - No GitHub billing
+   - No GitHub dependency
    - No cloud hosting bills
    - One-time hardware cost only
 
@@ -398,7 +396,6 @@ Watch services auto-deploy!
 ### Medium Term (Ongoing)
 1. ✅ Push code normally
 2. ✅ Services deploy automatically
-3. ✅ No billing interruptions
 4. ✅ Complete independence
 
 ---
@@ -425,7 +422,6 @@ Watch services auto-deploy!
 
 ✅ **Completely Independent**
 - No external dependencies
-- No billing vulnerabilities
 - Complete control
 - Secure and encrypted
 
@@ -441,7 +437,7 @@ Watch services auto-deploy!
 - Auto-recovery
 - Comprehensive logging
 
-**12sgi-king is now a completely independent, self-hosted civic transparency platform with zero billing risk!** 🎉
+**12sgi-king can run as an independent, self-hosted civic transparency platform.** 🎉
 
 ---
 

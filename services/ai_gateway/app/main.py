@@ -35,6 +35,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib import error, request
+from urllib.parse import quote
 from uuid import uuid4
 
 try:
@@ -43,7 +44,7 @@ try:
 except ImportError:
     _HAS_JSONSCHEMA = False
 
-from fastapi import FastAPI, Header, HTTPException, Request, Response
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from services.authz import (
@@ -62,6 +63,8 @@ DB_PATH = os.environ.get("AI_GATEWAY_DB_PATH", "/tmp/govos_v2_ai_gateway.db")
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TOOL_REGISTRY_PATH = REPO_ROOT / "config" / "ai_tool_registry.v2.json"
+DEFAULT_LOCAL_MODEL = os.environ.get("LOCAL_LLM_MODEL", "king-quad-os-unified")
+TOOL_EXECUTOR_URL = os.environ.get("AI_GATEWAY_TOOL_EXECUTOR_URL", "").rstrip("/")
 PROFILES_DIR = REPO_ROOT / "config" / "ai_profiles"
 PROFILES_PATH = REPO_ROOT / "config" / "ai_gateway_profiles.json"  # legacy fallback
 
@@ -80,6 +83,11 @@ REQUEST_TIMEOUT = float(os.environ.get("DEPENDENCY_TIMEOUT_SECONDS", "3"))
 GPU_ROUTER_URL = os.environ.get("GPU_ROUTER_URL", "http://gpu-router:8107")
 GPU_ROUTER_READY_URL = os.environ.get("GPU_ROUTER_READY_URL", f"{GPU_ROUTER_URL}/api/v2/ready")
 GPU_INFER_TIMEOUT = float(os.environ.get("GPU_INFER_TIMEOUT", "120"))
+CLAUDE_BRIDGE_URL = os.environ.get("CLAUDE_CODE_BRIDGE_URL", "http://host.docker.internal:8127").rstrip("/")
+CLAUDE_BRIDGE_TOKEN = os.environ.get("CLAUDE_CODE_BRIDGE_TOKEN", "").strip()
+SYSTEM_HEALTH_URL = os.environ.get(
+    "SYSTEM_HEALTH_URL", "http://health:8000/api/v1/ready"
+).rstrip("/")
 
 # Risk classes that create a pending action rather than executing immediately.
 APPROVAL_REQUIRED_CLASSES = {
@@ -98,7 +106,7 @@ _LEGACY_MUTATION_CLASS = "mutation"
 _DEFAULT_PROFILES: list[dict] = [
     {
         "profile_id": "12sgi-owner",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "owner-v1",
         # Explicit domain list — forces new admin domains to be deliberately
         # admitted rather than becoming immediately available via wildcard.
@@ -110,89 +118,89 @@ _DEFAULT_PROFILES: list[dict] = [
             "fcp.*", "logic.*", "game.*",
         ],
         "knowledge_scopes": ["all"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-high",
         "forbidden_actions": [],
     },
     {
         "profile_id": "12sgi-records",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "records-v1",
         "allowed_tools": ["records.*", "assets.*", "graph.*", "documents.*"],
         "knowledge_scopes": ["active-tenant"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-low",
         "forbidden_actions": ["publish.release", "ops.propose_repair"],
     },
     {
         "profile_id": "12sgi-studio-director",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "director-v2",
         "allowed_tools": [
             "studio.*", "writing.*", "director.*", "storyboard.*",
             "records.search", "records.get", "assets.get",
         ],
         "knowledge_scopes": ["media", "active-project"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-low",
         "forbidden_actions": ["publish.release", "storyboard.approve-own-output"],
     },
     {
         "profile_id": "12sgi-writing-room",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "writing-v1",
         "allowed_tools": ["writing.*", "records.search", "records.get"],
         "knowledge_scopes": ["media", "active-project"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-low",
         "forbidden_actions": ["writing.lock_script"],
     },
     {
         "profile_id": "12sgi-editor",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "editor-v1",
         "allowed_tools": [
             "animation.*", "editor.*", "storyboard.list", "storyboard.get",
             "fcp.*", "logic.*",
         ],
         "knowledge_scopes": ["media", "active-project"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-low",
         "forbidden_actions": ["publish.release"],
     },
     {
         "profile_id": "12sgi-civic",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "civic-v1",
         "allowed_tools": ["civic.*", "records.search", "records.get"],
         "knowledge_scopes": ["civic", "active-tenant"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-low",
         "forbidden_actions": ["civic.stage_public_report"],
     },
     {
         "profile_id": "12sgi-game",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "game-v1",
         "allowed_tools": ["game.*", "records.search", "assets.*"],
         "knowledge_scopes": ["game", "active-project"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-low",
         "forbidden_actions": ["publish.release"],
     },
     {
         "profile_id": "12sgi-operations",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "ops-v1",
         "allowed_tools": ["ops.*", "workboard.*", "records.search"],
         "knowledge_scopes": ["all"],
-        "max_context_tokens": 8192,
+        "max_context_tokens": 4096,
         "gpu_priority": "interactive-low",
         "forbidden_actions": ["ops.propose_repair"],
     },
     {
         "profile_id": "12sgi-public-civic",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "public-civic-v1",
         "allowed_tools": ["public.*"],
         "knowledge_scopes": ["civic-public"],
@@ -205,7 +213,7 @@ _DEFAULT_PROFILES: list[dict] = [
     },
     {
         "profile_id": "12sgi-public-programs",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "public-programs-v1",
         "allowed_tools": ["public.*"],
         "knowledge_scopes": ["programs-public"],
@@ -215,7 +223,7 @@ _DEFAULT_PROFILES: list[dict] = [
     },
     {
         "profile_id": "12sgi-public-studio",
-        "base_model": "local-reasoning-model",
+        "base_model": DEFAULT_LOCAL_MODEL,
         "system_policy": "public-studio-v1",
         "allowed_tools": ["public.*"],
         "knowledge_scopes": ["studio-public"],
@@ -304,6 +312,129 @@ def _load_profiles() -> list[dict]:
 def _get_tool(tool_id: str) -> dict | None:
     registry = _load_tool_registry()
     return next((t for t in registry if t.get("tool_id") == tool_id), None)
+
+
+_CLAUDE_TOOLS = {"claude_code.review", "claude_code.status"}
+_OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
+_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS
+
+
+def _call_claude_bridge(tool_id: str, parameters: dict) -> dict:
+    """Narrow host-side adapter to the read-only Claude review bridge. claude_code.review is an approval-required risk class:
+    it reaches this function only after the Owner confirms the pending action. The owner_instruction argument is filled in by
+    the model, so it is an intent marker and never the authorization."""
+    if tool_id == "claude_code.review" and parameters.get("owner_instruction") is not True:
+        raise HTTPException(status_code=403, detail="Explicit Owner instruction is required")
+    if len(CLAUDE_BRIDGE_TOKEN) < 64:
+        raise HTTPException(status_code=503, detail="Claude Code bridge token is not configured")
+    headers = {"X-Service-Token": CLAUDE_BRIDGE_TOKEN}
+    if tool_id == "claude_code.review":
+        payload = json.dumps({"task": parameters.get("task", ""), "owner_instruction": True}).encode("utf-8")
+        target, method = f"{CLAUDE_BRIDGE_URL}/jobs", "POST"
+        headers["Content-Type"] = "application/json"
+    else:
+        payload, method = None, "GET"
+        target = f"{CLAUDE_BRIDGE_URL}/jobs/{quote(str(parameters.get('job_id', '')), safe='')}"
+    call = request.Request(target, data=payload, method=method, headers=headers)
+    try:
+        with request.urlopen(call, timeout=10) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("bridge response must be a JSON object")
+        return result
+    except error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:500]
+        raise HTTPException(status_code=exc.code, detail=detail) from exc
+    except Exception as exc:
+        _log.exception("Claude Code bridge unavailable")
+        raise HTTPException(status_code=503, detail="Claude Code host bridge is unavailable") from exc
+
+
+def _call_system_health(tool_id: str) -> dict:
+    """Read the existing local health aggregator without opening a generic proxy."""
+    call = request.Request(SYSTEM_HEALTH_URL, method="GET")
+    try:
+        with request.urlopen(call, timeout=REQUEST_TIMEOUT) as response:
+            health = json.loads(response.read().decode("utf-8"))
+        if not isinstance(health, dict):
+            raise ValueError("health response must be a JSON object")
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="System health service rejected the request") from exc
+    except Exception as exc:
+        _log.exception("Local system health aggregator unavailable")
+        raise HTTPException(status_code=503, detail="Local system health is unavailable") from exc
+
+    raw_services = health.get("services") or {}
+    if not isinstance(raw_services, dict):
+        raise HTTPException(status_code=502, detail="Local system health returned invalid services")
+
+    services = []
+    for name, raw in sorted(raw_services.items()):
+        item = raw if isinstance(raw, dict) else {}
+        services.append(
+            {
+                "name": name,
+                "ok": item.get("ok") is True,
+                "status": item.get("reported_status") or ("ready" if item.get("ok") is True else "unavailable"),
+                "dependencies": item.get("dependencies") or {},
+                "detail": item.get("detail", ""),
+                "provenance": item.get("provenance") or {},
+            }
+        )
+
+    if tool_id == "ops.list_services":
+        return {
+            "status": health.get("status", "unknown"),
+            "timestamp": health.get("timestamp"),
+            "services": services,
+        }
+
+    unavailable = [item["name"] for item in services if not item["ok"]]
+    return {
+        "status": health.get("status", "unknown"),
+        "timestamp": health.get("timestamp"),
+        "service_count": len(services),
+        "ready_count": len(services) - len(unavailable),
+        "unavailable_services": unavailable,
+        "platform": health.get("platform") or {},
+    }
+
+
+def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
+    """Call the configured trusted executor; fail closed when unavailable."""
+    if tool["tool_id"] in _CLAUDE_TOOLS:
+        return _call_claude_bridge(tool["tool_id"], parameters)
+    if tool["tool_id"] in _OPS_HEALTH_TOOLS:
+        return _call_system_health(tool["tool_id"])
+    if not TOOL_EXECUTOR_URL:
+        raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
+    payload = {
+        "tool_id": tool["tool_id"],
+        "http_method": tool.get("http_method", "GET"),
+        "endpoint": tool.get("endpoint", ""),
+        "parameters": parameters,
+        **context,
+    }
+    headers = {"Content-Type": "application/json"}
+    if authorization:
+        headers["Authorization"] = authorization
+    req = request.Request(
+        TOOL_EXECUTOR_URL + "/api/v1/execute",
+        data=json.dumps(payload).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    try:
+        with request.urlopen(req, timeout=int(tool.get("timeout_seconds", REQUEST_TIMEOUT))) as response:
+            result = json.loads(response.read().decode("utf-8"))
+            if not isinstance(result, dict):
+                raise ValueError("executor response must be a JSON object")
+            return result
+    except HTTPException:
+        raise
+    except Exception as exc:
+        _log.exception("Trusted tool executor failed for %s", tool.get("tool_id"))
+        raise HTTPException(status_code=502, detail="Trusted tool execution failed.") from exc
 
 
 def _profile_allows_tool(profile: dict, tool_id: str) -> bool:
@@ -626,7 +757,7 @@ class ActionDecisionRequest(BaseModel):
 @app.get("/api/v1/models")
 def list_models(authorization: str | None = Header(default=None)):
     """Return departmental profiles as OpenAI-compatible model objects."""
-    claims = require_claims(
+    require_claims(
         service_name=SERVICE_NAME,
         authorization=authorization,
         introspection_url=AUTH_INTROSPECTION_URL,
@@ -673,7 +804,7 @@ async def chat_completions(
     if not profile:
         raise HTTPException(status_code=400, detail=f"Unknown profile: {profile_id}")
 
-    tenant_id = enforce_tenant_scope(
+    enforce_tenant_scope(
         service_name=SERVICE_NAME,
         claims=claims,
         requested_tenant_id=None,
@@ -686,7 +817,7 @@ async def chat_completions(
     render_active = any(
         e.get("status") == "busy"
         for k, e in engines.items()
-        if k in ("comfyui", "kandinsky", "ltx", "wan")
+        if k in ("comfyui", "kandinsky", "kandinsky5")
     )
     if render_active:
         gpu_note = "render-active"
@@ -746,7 +877,7 @@ def list_tools(
     authorization: str | None = Header(default=None),
 ):
     """List tools from the canonical registry, optionally filtered."""
-    claims = require_claims(
+    require_claims(
         service_name=SERVICE_NAME,
         authorization=authorization,
         introspection_url=AUTH_INTROSPECTION_URL,
@@ -786,6 +917,11 @@ async def invoke_tool(
     tool = _get_tool(tool_id)
     if not tool:
         raise HTTPException(status_code=404, detail=f"Tool not found: {tool_id}")
+    if not TOOL_EXECUTOR_URL and tool_id not in _BUILTIN_TOOLS:
+        raise HTTPException(
+            status_code=503,
+            detail="Tool execution is unavailable: no trusted executor is configured.",
+        )
 
     # Authorization is always derived from the authenticated session — never
     # from model-supplied arguments.
@@ -931,33 +1067,22 @@ async def invoke_tool(
             ),
         }
 
-    # Immediate execution (read / analysis / draft / mutation_low).
+    result = _dispatch_tool(
+        tool, clean_params, authorization, actor=actor, tenant_id=tenant_id,
+        project_id=project_id, correlation_id=correlation_id,
+    )
     _emit_audit_event(
-        actor=actor,
-        profile="gateway",
-        tool_id=tool_id,
-        event_type="ai.tool.invoked",
-        tenant_id=tenant_id,
-        project_id=project_id,
-        correlation_id=correlation_id,
+        actor=actor, profile="gateway", tool_id=tool_id,
+        event_type="ai.tool.invoked", tenant_id=tenant_id,
+        project_id=project_id, correlation_id=correlation_id,
         request_hash=request_hash,
     )
-
     return {
-        "status": "ok",
-        "tool_id": tool_id,
-        "risk_class": risk_class,
-        "parameters": clean_params,
-        "result": {
-            "message": f"Tool {tool_id} invoked successfully.",
-            "correlation_id": correlation_id,
-        },
+        "status": "ok", "tool_id": tool_id, "risk_class": risk_class,
+        "result": result,
         "audit": {
-            "actor": actor,
-            "tenant_id": tenant_id,
-            "project_id": project_id,
-            "request_hash": request_hash,
-            "timestamp": _now_utc(),
+            "actor": actor, "tenant_id": tenant_id, "project_id": project_id,
+            "request_hash": request_hash, "timestamp": _now_utc(),
         },
     }
 
@@ -1092,13 +1217,21 @@ def approve_action(
     actor = claims.get("sub", "unknown")
     now = _now_utc()
 
-    # Atomically mark as approved and record executed_at to prevent replay.
+    tool = _get_tool(action["tool_id"])
+    if not tool:
+        raise HTTPException(status_code=503, detail="Registered tool is no longer available.")
+    try:
+        action_parameters = json.loads(action.get("parameters_json") or "{}")
+    except (TypeError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=500, detail="Stored action arguments are invalid.") from exc
+    # Claim the action atomically before dispatch so concurrent approvals cannot
+    # execute the same request twice.
     with _db() as conn:
         conn.execute(
             "UPDATE pending_actions "
-            "SET status='approved', resolved_at=?, resolved_by=?, outcome=?, executed_at=? "
+            "SET status='executing', resolved_by=?, outcome=? "
             "WHERE id=? AND status='pending'",
-            (now, actor, body.reason or "approved", now, action_id),
+            (actor, body.reason or "approved", action_id),
         )
         updated = conn.execute(
             "SELECT changes()"
@@ -1110,6 +1243,41 @@ def approve_action(
             status_code=409,
             detail=f"Action {action_id} was concurrently modified; approval rejected.",
         )
+
+    try:
+        execution_result = _dispatch_tool(
+            tool, action_parameters, authorization, actor=actor,
+            tenant_id=action["tenant_id"], project_id=action["project_id"],
+            approval_id=action_id,
+        )
+    except HTTPException:
+        failed_at = _now_utc()
+        with _db() as conn:
+            conn.execute(
+                "UPDATE pending_actions SET status='execution_failed', resolved_at=?, "
+                "outcome='executor_failed' WHERE id=? AND status='executing'",
+                (failed_at, action_id),
+            )
+            conn.commit()
+        raise
+    except Exception as exc:
+        failed_at = _now_utc()
+        with _db() as conn:
+            conn.execute(
+                "UPDATE pending_actions SET status='execution_failed', resolved_at=?, "
+                "outcome='executor_failed' WHERE id=? AND status='executing'",
+                (failed_at, action_id),
+            )
+            conn.commit()
+        raise HTTPException(status_code=502, detail="Trusted tool execution failed.") from exc
+
+    with _db() as conn:
+        conn.execute(
+            "UPDATE pending_actions SET status='approved', resolved_at=?, executed_at=? "
+            "WHERE id=? AND status='executing'",
+            (_now_utc(), _now_utc(), action_id),
+        )
+        conn.commit()
 
     # Audit approval and execution as separate events.
     correlation_id = str(uuid4())
@@ -1142,6 +1310,7 @@ def approve_action(
         "arguments_hash": action.get("arguments_hash", ""),
         "resolved_by": actor,
         "resolved_at": now,
+        "result": execution_result,
     }
 
 
@@ -1220,7 +1389,7 @@ def get_conversation_audit(
     authorization: str | None = Header(default=None),
 ):
     """Return the audit trail for a specific conversation."""
-    claims = require_claims(
+    require_claims(
         service_name=SERVICE_NAME,
         authorization=authorization,
         introspection_url=AUTH_INTROSPECTION_URL,

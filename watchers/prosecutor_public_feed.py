@@ -11,7 +11,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -55,6 +55,8 @@ FORBIDDEN = re.compile(
     r"prosecutor_daily|prosecutor\.py|prosecutorial back end|recusal_evidence)",
     re.I,
 )
+NOTES = re.compile(r"\boperator(:| alleges)|TO BE IDENTIFIED|cross testifier|real-estate-affiliated"
+                   r"|recused \S+ \{|homeowners\s*\(|name also appears among County contract winners", re.I)
 EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 PHONE = re.compile(r"(?:\+?1[-.\s])?(?:\(\d{3}\)|\d{3})[-.\s]\d{3}[-.\s]\d{4}")
 SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
@@ -88,7 +90,7 @@ def list_items(block):
 def leak_gate(value, where):
     text = json.dumps(value, ensure_ascii=False) if not isinstance(value, str) else value
     hits = []
-    for label, rx in (("forbidden", FORBIDDEN), ("email", EMAIL), ("phone", PHONE), ("ssn", SSN)):
+    for label, rx in (("forbidden", FORBIDDEN), ("working note", NOTES), ("email", EMAIL), ("phone", PHONE), ("ssn", SSN)):
         if rx.search(text):
             hits.append(label)
     if hits:
@@ -285,7 +287,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 h1{font-size:1.9rem;margin:.25rem 0}.sub{color:var(--dim);line-height:1.55;max-width:76ch}
 .gate{border:1px solid var(--line);border-left:4px solid #1f9d55;background:var(--panel);padding:.85rem 1rem;margin:1rem 0}
-.finding{border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:.9rem 0;background:#081420}
+.finding{border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:.9rem 0;background:#fff}
 .finding h2{font-size:1.05rem;line-height:1.45;margin:.35rem 0;color:var(--ink);font-style:italic}
 .meta,.label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 li,p{color:var(--dim);line-height:1.5}.json{font-weight:650}
