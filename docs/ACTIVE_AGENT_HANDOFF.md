@@ -1,5 +1,12 @@
 # Active Agent Handoff
 
+## One main system rule - 2026-11-28
+
+- BRANCH: `docs/one-main-system`, cut from `main`; no code, deployment or publishing change.
+- CHANGED: `AGENTS.md` now states that the local AI is the one main system and how outside agents work with it.
+- VERIFY: documentation only; hosted checks run on the pull request.
+- NEXT: agents read the new section at session start. `tools/teach_local_ai.py` still carries older system facts and is unchanged.
+
 ## Issue #403 recovery and explainer-sharing integration — 2026-11-27
 
 - BRANCH: `codex/issue-403-recovery-sharing`, merged with current `main`; PR #410 is review-only,
