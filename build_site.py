@@ -1956,7 +1956,7 @@ Sources are linked on every page.</div>
         # inline pages intact (never links to a css that isn't there). Runs before the king-local
         # mirror so the private superset inherits the stamped pages too (private-first).
         _here = os.path.dirname(os.path.abspath(__file__))
-        for _an in ("govos.css", "govos-shell.js", "legibility_fix.css"):
+        for _an in ("govos.css", "govos-shell.js", "legibility_fix.css", "legibility_guard.js"):
             _asrc = os.path.join(_here, _an)
             if not os.path.exists(_asrc):
                 raise RuntimeError("canonical %s missing at repo root - stamp skipped, pages keep inline blobs" % _an)
