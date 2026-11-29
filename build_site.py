@@ -41,14 +41,58 @@ HST     = timezone(timedelta(hours=-10))
 # inject_legibility) carries its own BUILD_V, so every page in site/ ends up stamped.
 BUILD_V = datetime.now(HST).date().isoformat()
 
+SEED_LEAD_S = 24 * 3600  # local reports are rewritten daily
+_SEED_TIMES = False      # not read yet
+
+
+def _seed_times():
+    """{stored copy: when its content dates from}: its last commit, or the file date for one edited here.
+    None when git cannot say."""
+    global _SEED_TIMES
+    if _SEED_TIMES is False:
+        def git(*args):
+            return subprocess.run(["git", "-C", SEED_MAUIOS] + list(args), capture_output=True, text=True,
+                                  encoding="utf-8", check=True,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.splitlines()
+        try:
+            times, stamp = {}, 0
+            for line in git("log", "--format=@%ct", "--name-only", "--relative", "--", "."):
+                if line.startswith("@"):
+                    stamp = int(line[1:])
+                elif line:
+                    times.setdefault(line, stamp)
+            for rel in git("ls-files", "--modified", "--others", "--", "."):
+                full = os.path.join(SEED_MAUIOS, rel)
+                if os.path.exists(full):
+                    times[rel] = os.path.getmtime(full)
+            _SEED_TIMES = times
+        except (OSError, subprocess.SubprocessError, ValueError):
+            _SEED_TIMES = None
+    return _SEED_TIMES
+
+
+def source_time(path):
+    """When a source's content dates from. Updating the code rewrites stored copies, so their file date says
+    nothing about their age."""
+    full = os.path.abspath(path)
+    if full.startswith(os.path.abspath(SEED_MAUIOS) + os.sep):
+        times = _seed_times() or {}
+        rel = os.path.relpath(full, SEED_MAUIOS).replace(os.sep, "/")
+        if rel in times:
+            return times[rel]
+    return os.path.getmtime(path)
+
+
 def mauios_src(rel):
     """Prefer the live local reports tree, but fall back to repo seed artifacts."""
     src = os.path.join(MAUIOS, rel)
     seed = os.path.join(SEED_MAUIOS, rel)
-    # NEWEST WINS (2026-11-20): the live tree was always preferred, so a stale live file hid a newer committed seed
-    # (e.g. money_honolulu: live 07-09 vs seed 07-18). A missing file on either side falls back to the other.
+    # A stored copy replaces the local report only when it was committed more than a day after that report was
+    # written (the local writer has missed a day). When git cannot say, the local report stays.
     if os.path.exists(src) and os.path.exists(seed):
-        return seed if os.path.getmtime(seed) > os.path.getmtime(src) else src
+        if _seed_times() is None:
+            return src
+        return seed if source_time(seed) - os.path.getmtime(src) > SEED_LEAD_S else src
     if os.path.exists(src):
         return src
     return seed if os.path.exists(seed) else src
@@ -1278,7 +1322,7 @@ def main():
                 _meta = DATASET_META.get(_base, (_base.replace(".json", "").replace("_", " ").title(),
                                                  "Public civic dataset behind the govOS dashboards.", ["civic"], "govOS"))
                 _title, _desc, _kw, _source = _meta
-                _mod = _t.strftime("%Y-%m-%d", _t.localtime(os.path.getmtime(_src)))
+                _mod = _t.strftime("%Y-%m-%d", _t.localtime(source_time(_src)))
                 _dcat["dataset"].append({
                     "@type": "dcat:Dataset", "title": _title, "description": _desc,
                     "identifier": "govos/" + _base, "modified": _mod, "accessLevel": "public",
