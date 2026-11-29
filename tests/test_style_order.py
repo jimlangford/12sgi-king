@@ -56,6 +56,16 @@ class StyleOrder(unittest.TestCase):
         self.assertIn('href="../legibility_fix.css?v=', html)
         self.assertIn('src="../legibility_guard.js?v=', html)
 
+    def test_a_changed_style_file_gets_a_new_address_the_same_day(self):
+        """A phone that saw this morning's file must fetch this afternoon's: the date alone does not change."""
+        before = rs.asset_version("legibility_fix.css", content=b"body{}")
+        after = rs.asset_version("legibility_fix.css", content=b"body{color:#000}")
+        self.assertNotEqual(before, after)
+        self.assertTrue(before.startswith(rs.BUILD_V))
+        html, _ = self.build(PAGE)
+        self.assertIn("legibility_fix.css?v=" + rs.asset_version("legibility_fix.css") + '"', html)
+        self.assertIn("legibility_guard.js?v=" + rs.asset_version("legibility_guard.js") + '"', html)
+
     def test_the_guard_file_is_copied_into_the_built_site(self):
         source = (ROOT / "build_site.py").read_text(encoding="utf-8")
         self.assertTrue('"legibility_fix.css", "legibility_guard.js"' in source, "build_site.py must copy it")
