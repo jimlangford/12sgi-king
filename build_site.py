@@ -2061,7 +2061,7 @@ Sources are linked on every page.</div>
                     print("  + king-local blog: re-rendered PRIVATE nav (static=False) over the public mirror copy")
                 except Exception as _kbe:
                     print("  ! king-local blog re-render skipped: %s" % str(_kbe)[:120])
-            for sub in ("data", "donors", "king"):   # +king: civic/templates tree so go.html resolves on the private server (true superset)
+            for sub in ("data", "donors", "king", "lege"):   # +king: civic/templates tree so go.html resolves on the private server (true superset)
                 s = os.path.join(SITE, sub)
                 if os.path.isdir(s):
                     shutil.copytree(s, os.path.join(KLOCAL, sub), dirs_exist_ok=True)
