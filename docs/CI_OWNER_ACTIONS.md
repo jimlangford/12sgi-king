@@ -144,7 +144,7 @@ and reads the private Studio project under `~/Documents/Claude/Projects/`. On Wi
   (Test 3.11 and 3.12, Lint, Secret Scan, Label pass; Accessibility shard 2 FAIL, shards 1, 3 and 4 pass).
 - Lint failed on `75028e0` with 7 ruff errors in test files that had been touched (6 unsorted imports, 1 unused
   variable); the strict changed-file gate applies to any file you touch. Fixed in `06b744f`.
-- Billing is no longer a blocker: recent `main` runs in the CI workflows succeeded.
+- Recent `main` runs in the CI workflows succeeded.
 
 ### 5a. Why accessibility still fails: the baseline is font-metric sensitive
 

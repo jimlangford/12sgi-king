@@ -202,7 +202,6 @@ git push origin main
 - No public exposure by default
 
 ✅ **Always Available**
-- Not blocked by billing
 - Not dependent on any cloud
 - Your infrastructure, your rules
 
@@ -210,7 +209,7 @@ git push origin main
 
 ## 🔄 LATER: GitHub Integration
 
-When your GitHub billing is fixed, you can optionally use GitHub Actions alongside local hosting:
+You can optionally use GitHub Actions alongside local hosting:
 - Local CI/CD always runs immediately
 - GitHub Actions provide redundancy
 - See `HYBRID_CICD_INTEGRATION.md` for details

@@ -6,7 +6,7 @@ You now have a **hybrid deployment system**:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│ GitHub Actions (When Billing Fixed)                 │
+│ GitHub Actions                                      │
 ├─────────────────────────────────────────────────────┤
 │ • publish.yml - Public dashboards                   │
 │ • deploy-v2-king-server.yml - Private V2 services  │
@@ -43,7 +43,7 @@ You now have a **hybrid deployment system**:
 
 ## 🎯 How They Work Together
 
-### During GitHub Billing Issue (NOW)
+### Local path
 ```
 Git Push
   ↓
@@ -56,7 +56,7 @@ Services Running
 GitHub Actions: SKIPPED (disabled)
 ```
 
-### After GitHub Billing Fixed (LATER)
+### With GitHub Actions
 ```
 Git Push
   ↓
@@ -114,7 +114,7 @@ When you push:
 7. **Done in 5-10 minutes** (always works)
 
 ### 2. GitHub Actions Queues
-When GitHub billing is fixed:
+When GitHub Actions is used:
 1. GitHub receives push
 2. Actions scheduled
 3. Workflows trigger
@@ -232,13 +232,13 @@ Both paths are independent — either one can fail without blocking the other.
 
 ## ✨ WHAT THIS MEANS FOR YOU
 
-### RIGHT NOW (Billing Issue)
+### Local path
 ✅ Push code → Local CI/CD deploys immediately
 ✅ GitHub Actions disabled but workflows saved
 ✅ Services always deploy (never blocked)
 ✅ No manual deployments needed
 
-### WHEN BILLING FIXED
+### GitHub path
 ✅ GitHub Actions resume automatically
 ✅ Workflows unchanged (nothing to update)
 ✅ Both systems work together
@@ -264,9 +264,8 @@ Both paths are independent — either one can fail without blocking the other.
 2. ✅ Wait for DNS propagation
 3. ✅ Verify 12sgi.com resolves
 
-### When Billing Fixed
+### With GitHub Actions
 1. ⏳ Contact GitHub support
-2. ⏳ Resolve billing issue
 3. ⏳ GitHub Actions automatically resume
 4. ⏳ No configuration changes needed
 
@@ -279,7 +278,7 @@ Both paths are independent — either one can fail without blocking the other.
 - ✅ deploy-v2-king-server.yml - Ready
 - ✅ yale-daily.yml - Ready
 - ✅ wp-publish.yml - Ready
-- ❌ ci-test.yml - Disabled (can re-enable when billing fixed)
+- ❌ ci-test.yml - Disabled at the time (can be re-enabled)
 
 ### Local CI/CD (NEW - RUNNING)
 - ✅ local_ci_cd_server.py - Ready
@@ -296,9 +295,9 @@ Both paths are independent — either one can fail without blocking the other.
 
 ## 🎯 KEY POINTS
 
-✅ **All workflows survive GitHub billing issue**
+✅ **Local workflows run without GitHub**
 ✅ **Local CI/CD runs immediately (no GitHub needed)**
-✅ **GitHub Actions resume when billing fixed**
+✅ **GitHub Actions can run alongside**
 ✅ **No manual updates required (systems work together)**
 ✅ **Public + private both deployed correctly**
 ✅ **Zero configuration changes needed**
@@ -308,8 +307,8 @@ Both paths are independent — either one can fail without blocking the other.
 ## 📞 TROUBLESHOOTING
 
 ### GitHub Actions Not Firing
-- Check: Is billing fixed?
-- If no: Expected (disabled during billing issue)
+- Check: Is the workflow enabled?
+- If no: Expected
 - If yes: Check Settings → Actions → Enable workflows
 
 ### Local CI/CD Not Deploying
@@ -331,7 +330,7 @@ Both paths are independent — either one can fail without blocking the other.
 ✅ **Public hosting** (GitHub Pages)
 ✅ **Private hosting** (Tailscale/king-server)
 ✅ **Auto-recovery** (health monitoring)
-✅ **Zero billing dependence** (always available)
+✅ **Local path always available**
 
 **Your system is now production-ready with dual deployment paths!**
 

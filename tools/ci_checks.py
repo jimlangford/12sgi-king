@@ -181,7 +181,7 @@ def lint_python(args):
         raise CheckError(f"Ruff correctness failed (exit {result.returncode})")
     baseline = Counter(CORRECTNESS_BASELINE)
     unexpected = False
-    for finding in json.loads(result.stdout):
+    for finding in json.loads(result.stdout or "[]"):
         path = Path(finding["filename"]).relative_to(ROOT).as_posix()
         code, message = finding["code"], finding["message"]
         key = (path, code, message)
@@ -260,7 +260,7 @@ def scan_secrets(args):
             sys.executable, "-m", "unittest", "discover",
             "-s", "tests", "-p", "test_secret_scanner.py", "-v",
         ], capture=True, env=env, cwd=work)
-        require_success(regression, "Five real-scanner enforcement tests (output suppressed)")
+        require_success(regression, "Real-scanner enforcement tests (output suppressed)")
         tree = work / "tree"
         tree.mkdir()
         for name in sorted(set(names)):

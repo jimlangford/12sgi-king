@@ -107,7 +107,6 @@ curl http://100.124.152.3:8799/api/
 ✅ 12sgi.com is 100% yours
 ✅ Points to king-server
 ✅ Zero external dependencies
-✅ Zero billing risk
 ✅ Complete control
 
 ---

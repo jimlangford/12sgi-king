@@ -3,7 +3,7 @@
 ## Your Starting Point (Right Now)
 
 ```
-GitHub Actions: BLOCKED (billing issue) ❌
+GitHub Actions: optional
 12sgi.com: FORWARDING to elementlotus.com ❌
 Services: Running but no deployment pipeline ⚠️
 ```
@@ -14,7 +14,7 @@ Services: Running but no deployment pipeline ⚠️
 Deployments: AUTOMATIC via local CI/CD ✅
 12sgi.com: POINTS to king-server ✅
 Services: SELF-HEALING via auto-recovery ✅
-Billing: ZERO external dependencies ✅
+Local deployment: no external dependency ✅
 ```
 
 ---
@@ -151,7 +151,7 @@ Everything working together:
 ✅ Local hosting remains under your control
 ✅ Tailscale gives private access without public exposure
 ✅ Data stays local
-✅ ZERO external billing
+✅ No external dependency
 ```
 
 ---
@@ -180,7 +180,7 @@ Everything working together:
 ✅ **Domain points to your real host** (not a stale or forwarded target)
 ✅ **Tailscale provides private access** (secure, encrypted, not public)
 ✅ **Auto-recovery monitors** (services stay up 24/7)
-✅ **Zero billing risk** (Tailscale free tier)
+✅ **Tailscale free tier**
 
 ---
 
@@ -204,7 +204,7 @@ After completing these 3 actions:
 ✅ Domain points to the correct host
 ✅ Local hosting stays in your control
 ✅ Tailscale offers safe private access
-✅ Zero external billing
+✅ No external dependency
 ✅ Complete independence
 ```
 
@@ -242,6 +242,6 @@ Your 12sgi-king civic transparency platform is now:
 - Completely self-hosted
 - Completely self-deployed
 - Completely your own
-- Completely free from billing issues
+- Runs without GitHub
 
 **Let's go!** 🚀

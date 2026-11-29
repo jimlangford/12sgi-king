@@ -1,5 +1,152 @@
 # Active Agent Handoff
 
+## One main system rule - 2026-11-28
+
+- BRANCH: `docs/one-main-system`, cut from `main`; no code, deployment or publishing change.
+- CHANGED: `AGENTS.md` now states that the local AI is the one main system and how outside agents work with it.
+- VERIFY: documentation only; hosted checks run on the pull request.
+- NEXT: agents read the new section at session start. `tools/teach_local_ai.py` still carries older system facts and is unchanged.
+
+## Issue #403 recovery and explainer-sharing integration — 2026-11-27
+
+- BRANCH: `codex/issue-403-recovery-sharing`, merged with current `main`; PR #410 is review-only,
+  with no deployment, public publishing, social queue mutation, or merge.
+- INSPECTED: issue #403, merged PR #404, the clean self-hosted runner checkout, the separate
+  modified Documents checkout, Docker/AI Gateway/King Bridge/Workboard, Ollama, Neo4j, Tailscale
+  Serve, the private NAGA phone-dispatch surface, and the existing social approval workers.
+- CHANGED: `watchers/agenda_explainer.py` now gives each sourced agenda card a stable
+  `https://12sgi.com/agenda_explainer.html?card=...` URL and mounts the credential-free
+  `assets/sgi-share.js` manual sharing controls while preserving the existing image-share fallback.
+  `build_site.py` now ships that asset into `site/assets/`. Focused regression coverage is in
+  `tests/test_agenda_explainer_sharing.py`.
+- LOCAL RECOVERY: Docker's v2 stack is running from the clean runner checkout and aggregate
+  `/api/v1/ready` reports ready. The AI Gateway image contains 123 registry tools and its Claude
+  bridge URL/token contract is configured. A non-elevated logon task named
+  `QUAD OS Claude Read-Only Bridge` now starts the loopback-only authenticated adapter. A real
+  stop/task-start test returned task result 0; unauthenticated health returned 401 and authenticated
+  host/container health returned 200.
+- SECURITY: removed Tailscale TCP forwards for Neo4j ports 7474 and 7687. Docker continues to bind
+  them only to `127.0.0.1`; the healthy graph contains 22,695 nodes. Neo4j intentionally has auth
+  disabled for its local consumers, so loopback-only exposure is the enforced boundary. The
+  `govOS Agenda Reels (auto-publish)` Windows task was disabled while the engineering release gate
+  is active; re-enabling that named task is the rollback after Owner release approval.
+- VERIFY: 3 focused Python tests, 2 Node share tests, Python compilation, and `git diff --check`
+  passed. Workboard board-api health returned alive and no pending approvals were present. No social
+  connector is configured and no post was attempted.
+- OLLAMA RECOVERY: the first model loads stalled. With no loaded model, no Workboard approvals, and
+  free GPU capacity, one bounded Ollama application restart was performed. `qwen3:1.7b` then returned
+  `KING_READY`, and the active `king-jrcsl` persona returned `KING_PERSONA_READY`; both were unloaded
+  after the probe. This verifies real inference rather than version/catalog reachability alone.
+- BLOCKERS: authenticated Claude reached the adapter but returned `Credit balance is too low`.
+  AI Gateway-to-Claude invocation still needs a real active Owner JWT; do not mint a synthetic Owner
+  session to bypass that claim boundary. Phone-side Tailscale/NAGA submission still needs validation
+  from the actual owner device.
+- NEXT: complete the real Owner-authenticated Gateway review/status test, then perform phone/mobile
+  and reboot verification. Do not re-enable automatic publishing or deploy the explainer change until
+  existing release gates pass and the Owner approves.
+
+## Local AI system coordination — 2026-11-28
+
+- BRANCH: `codex/local-ai-system-coordination`, isolated from the modified Documents checkout
+  and from the issue #403 review branch.
+- OWNER REQUEST: make the main local AI work better with the owner's other systems.
+- CHANGED: the AI Gateway now treats only four explicit adapters as built-ins:
+  `ops.status`, `ops.list_services`, `claude_code.review`, and `claude_code.status`.
+  These tools no longer depend on the absent generic executor URL. The two ops tools read the
+  existing local health aggregator; the Claude adapter keeps its loopback token and Owner approval
+  boundaries. All other registered tools still fail closed without a trusted generic executor.
+- PRESERVED: no public deployment, connector credential, generic internal proxy, synthetic Owner
+  session, model prompt, publishing route, or social queue was added or changed.
+- VERIFY: 29 Gateway policy, execution, single-model, and Claude bridge tests pass. Python
+  compilation, Compose configuration, and `git diff --check` pass. Only the local `ai-gateway`
+  container was rebuilt; it is healthy, aggregate readiness reports all 10 services ready, and the
+  in-container `ops.status` adapter reports 10/10 ready. An unauthenticated API invocation returns
+  401, preserving the claim boundary.
+- NEXT: use a real Owner JWT to verify the complete authenticated `ops.status` invocation. Do not
+  bypass authentication or mint a synthetic Owner session to manufacture that final proof.
+
+## Education and local AI coordination review — 2026-11-27
+
+- OWNER REQUEST: create an education system review and verify that the AI participants coordinate through the owner's local system.
+- REVIEW: `docs/EDUCATION_AI_SYSTEM_REVIEW.md` records the education manifest, local runtime, agent coordination paths, safety boundaries, and remaining gates.
+- RUNTIME: live source fast-forwarded to GitHub `main` at `4142a4fd`; PR #405 education tests pass there. Docker aggregate health is green. The authenticated read-only Claude bridge is running loopback-only and is reachable from AI Gateway.
+- LOCAL AI: Ollama completed a small-model response, but `king-civic` did not finish loading within 180 seconds during active GPU work. Treat education persona inference as degraded until a later bounded response succeeds.
+- PRESERVED: no Claude review job, graph write, film approval, student account, deployment, or publication occurred. The current owner instruction supersedes the earlier request to keep the bridge stopped only for this authenticated, read-only local coordination use; startup persistence was not changed.
+- NEXT: retest `king-civic` when render capacity is free, add a post-reboot coordination check, and obtain educator/film approvals before curriculum assignments.
+
+## GitHub-only manual explainer sharing — 2026-11-27
+
+- OWNER REQUEST: Integrate civic explainer sharing using GitHub while preserving local-first authority and the existing engineering-first release gate.
+- CHANGED ON FEATURE BRANCH ONLY: `assets/sgi-share.js`, `tests/test_sgi_share.cjs`, `docs/EXPLAINER_SHARE_INTEGRATION.md`. Safe public URL allowlist, native share, clipboard and manual platform share intents. Does not auto-post or interact with private routes.
+- SOURCE BOUNDARY: `/status/explainers.html` was not found in the tracked repository; the local canonical generator must be identified before any live dashboard integration. No runtime, Docker, WordPress, server or social account access was exercised.
+- OWNER CLAUDE BOUNDARY: 2026-11-27 Claude change-feed record explicitly says the owner requested the Claude bridge and QUAD OS startup shortcuts stay disabled. Do not recreate or restart them without renewed explicit owner direction.
+- VERIFY: source-only review; `node --test tests/test_sgi_share.cjs` and live mobile acceptance still required. No deployment, auto-post, or merge performed.
+- NEXT: review draft PR, run focused tests, identify local dashboard generator, integrate manually with public canonical URLs, then validate staged publishing with existing approval workflows.
+
+## Windows startup and Docker recovery — 2026-11-25
+
+- CHANGED: corrected `startup_system.py` to launch the installed Docker Desktop
+  executable, avoid `wsl --shutdown`, use the current checkout and `.env.v2`,
+  and start the v2 Compose stack. Added a hidden log-writing launcher at
+  `tools/startup_system_start.ps1`.
+- STARTUP: added user startup entries for Claude, Codex/ChatGPT, GitHub Desktop,
+  GitHub Copilot, QUAD OS services, and the Local AI Claude bridge. The QUAD OS
+  startup file launches Docker Desktop and waits for its daemon before Compose.
+- VERIFY: launcher syntax and `startup_system.py` compilation passed. Docker
+  Desktop was launched but its daemon remained unavailable after 60 seconds;
+  the Docker service was stopped. An elevated launch was canceled, so the stack
+  is not yet running. The system restart is being used to activate the login
+  startup entries; verify Docker and Gateway after Windows returns.
+
+## Local AI to Claude Code bridge — 2026-11-25
+
+- OWNER AUTHORIZATION: James approved building a bridge for Local AI to trigger
+  Claude Code.
+- CHANGED: added the authenticated host-side `tools/claude_code_bridge.py`,
+  Windows start/stop helper, AI Gateway invocation for `claude_code.review`
+  and `claude_code.status`, canonical tool entries, Owner profile access, and
+  Local AI teaching instructions.
+- BOUNDARY: the bridge accepts an explicit Owner instruction and uses the
+  existing internal service token. Claude Code runs only in read-only plan
+  mode with `Read`, `Grep`, and `Glob`; there is no shell, editing, commit,
+  push, deployment, or publish access.
+- RUNTIME: verify the service startup and AI Gateway-to-host connectivity
+  before claiming Local AI can trigger Claude end to end. Host bridge is
+  running and authenticated health returned ready; a request without the Owner
+  instruction flag was rejected. Docker Desktop service is stopped and could
+  not be opened by this session, so AI Gateway integration is not running.
+  Four Ollama personas were rebuilt with the tool instructions; all four
+  inference checks timed out. No Claude review job was launched.
+- VERIFY: Python compilation, registry/profile JSON parsing, PowerShell parser,
+  and Docker Compose config parsing passed. Installed Ollama model templates
+  contain the new review workflow. Docker service state prevented runtime
+  verification from Local AI through AI Gateway.
+- NEXT: start Docker Desktop with an authorized user session, then recreate
+  `ai-gateway` using `docker compose --env-file .env.v2 -f docker-compose.v2.yml
+  up -d --build ai-gateway`; verify `claude_code.review` queues a job and
+  `claude_code.status` returns it. Do not claim end-to-end Local AI dispatch
+  until that succeeds. Never echo or log `.env.v2` credentials.
+
+## Local AI WordPress publisher and self-heal — 2026-11-25
+
+- CHANGED: added `services/elementlotus_publisher.py` and Owner-authenticated
+  preview, health, publish, and recover routes in `v2/app/main.py`. Added the
+  operating contract to `docs/WORDPRESS_PUBLIC_LAYER.md`.
+- SCOPE: only the eight existing ElementLOTUS pages in the curated manifest;
+  strict `elementlotus.com` host allowlist; no 12sgi.com route writes. Each
+  page receives a local backup and journal record before modification.
+- SELF-HEAL: transient responses use bounded retries. Failed runs attempt
+  compare-before-restore recovery; pages changed remotely after publishing are
+  skipped and surfaced for owner review. Navigation and global CSS are not yet
+  part of the publisher.
+- VERIFY: Python compilation passed and the local preview enumerated all eight
+  expected pages. Health currently reports no WordPress connector credential,
+  so no live publish has occurred. Changes remain local and uncommitted.
+- NEXT: configure the WordPress Application Password for ElementLOTUS.com,
+  review the eight-page preview, then publish and verify live pages. Claude and
+  other external agents must read this handoff/feed after it is pushed; direct
+  Claude chat delivery is not configured in this environment.
+
 ## QUAD OS product experience contract — 2026-11-25
 
 - CHANGED: added `docs/QUAD_OS_PRODUCT_EXPERIENCE_CONTRACT.md` and linked it
@@ -18,6 +165,23 @@
 - NEXT: external agents can read the contract after the scoped change feed and
   documentation are pushed. A later product implementation should use the
   contract while preserving the separate 12sgi.com civic routes.
+## Engineering first release gate — 2026-11-25
+
+- OWNER DIRECTION: pause production publishing and deployment until engineering is complete.
+- CHANGED: the AI Gateway now supports a trusted executor URL contract and returns successful results only from that executor. Calls fail closed if it is not configured. Owner approval dispatches the stored, validated arguments before recording execution.
+- WORDPRESS: added Studio to primary navigation, split Games and SAGE destinations, and generated the Contact page with editable Jetpack contact fields. The builder package was regenerated.
+- VERIFY: `tests/v2/test_ai_gateway_execution_boundary.py` and `tests/v2/test_ai_gateway_policy.py` pass (21 tests); AI Gateway compiles. WordPress builder tests pass (8 tests, 21 subtests).
+- BLOCKED FOR PRODUCTION: no trusted executor implementation or URL is configured; dashboard still presents a curated surface launcher rather than all 121 tools and approval/job history; seven of eight WordPress pages still use source HTML inside a single Group rather than reusable native blocks; WordPress credentials/live visual and form-submission verification are unavailable; no private deployment or offline-independence test was performed.
+- DELIVERY: no deployment, WordPress publishing, push, or external provider notification. The AI change feed is the shared handoff; active Claude/GitHub AI sessions are not directly notified by it.
+
+## Local AI primary dashboard — 2026-11-25
+
+- Branch: `codex/local-ai-dashboard`, based on the published AI change-broadcast commit `c3027d0`; local implementation only, no deployment or push.
+- OWNER DIRECTION: the Local AI is the main QUAD OS authority and needs one dashboard with all functions. Paid/cloud systems remain optional bridges rather than runtime owners.
+- CHANGED: added `go/local-ai.html` and the machine-readable `go/local-ai-functions.json`. The registry exposes 33 functions under Local AI, Work, Civic, Studio, Corporate, Knowledge, and System, with `PUBLIC`/`PRIVATE`/`BRIDGE` boundaries and `local-primary`/`owner-gated`/`optional-bridge` authority labels. `/go/` now opens the Local AI dashboard, while `go.html` keeps the consolidated launcher and adds a primary dashboard door.
+- SAFETY: the dashboard performs read-only health probes and routes actions to their existing authenticated or owner-gated surfaces. It embeds no service token, paid-AI API, Stripe checkout, or external AI dependency. The private page is `noindex,nofollow`; public build purge behavior remains the governing boundary.
+- VERIFY: four dashboard contract tests pass; HTML and JSON parse; `git diff --check` passes. Browser QA verified the responsive page, 33 function cards, search (`docker` narrowed to one function), and optional-bridge filter. Live probes correctly fail closed as `Not confirmed` under the source-only preview. An existing `tests.test_public_frontdoor` workflow expectation fails independently because the current local-first publish workflow no longer contains the older quoted `education.html` path. Two redirected full-site builds were stopped after they continued in the background without reaching final output; no production or checked-in site tree was touched.
+- NEXT: review the registry names/routes with the owner, then integrate it into the private deployment. Before enabling direct dashboard mutations, require verified Owner claims rather than a browser-held internal service token.
 
 ## Cross-agent change broadcast — 2026-11-25
 
@@ -96,6 +260,31 @@
 - PRESERVED: existing bridge routes, local-first services, public build exclusion for `owner_jobs.html`, and internal service authentication for other bridge mutation/inference endpoints. No publishing, deployment, DNS, or merge.
 - VERIFY: `python -m unittest tests.test_king_bridge_owner_auth -v` passed (3 tests); `git diff --check` passed. `python tools/local_validation.py --stage test` ran 548 tests and failed 6 unrelated Windows/environment tests: two scanner setup/exit checks (including missing npm), coverage reporting, Windows newline filename handling, and two `PermissionError` failures in public release pointer tests. The focused auth tests passed in that full run. Live auth-service integration remains unverified.
 - NEXT: review this focused diff; then continue the full interface and API-routing inventory. Before production use, confirm King Bridge can reach the configured auth introspection endpoint and align auth-service service credentials in deployment configuration.
+## Education and creative connections — 2026-11-24
+
+- Branch: `copilot/enable-registered-users-access-backend`.
+- PUBLIC: connect education, games, films, music, and civic source pages with
+  descriptive links; regenerate the existing WordPress fragments.
+- PRIVATE: align the existing Neo education activities with the current page.
+  The loader marks current `USES` edges with a revision; its reader filters by
+  revision and falls back to the current static map until the loader runs.
+  Older edges remain intact, and other graph readers may still see them.
+- VERIFY: isolated public build, built-link checks at root and project mounts,
+  12 focused education/graph/bundle tests, Python compilation, and secret scan
+  passed. No live graph, public route, publishing, or deployment was exercised.
+- NEXT: owner review the links and mapping, reconcile other graph consumers, and
+  arrange an owner-machine graph load and verification before claiming live status.
+
+## Registered-user branch merge coordination — 2026-11-24
+
+- Branch: `copilot/enable-registered-users-access-backend`; merge current `main`.
+- Scope: retain both handoffs and dispatch entries, plus both game and AI-gateway
+  health dependencies and container ports. No deployment or owner-machine action.
+- VERIFY: Compose configuration, YAML lint, private-defaults test, and secret scan
+  passed. CodeQL found zero Python or JavaScript alerts. Focused auth/game tests
+  could not run here because FastAPI is unavailable.
+- NEXT: run the auth/game tests with dependencies available; verify the public game
+  route before claiming production availability.
 
 ## CI YAML lint repair — 2026-11-23
 
@@ -112,6 +301,28 @@
   `tests.test_private_hosting.ConfigTests.test_private_defaults` passed.
 - NEXT: review the change and confirm GitHub lint on the resulting head;
   no post-fix GitHub run is claimed.
+
+## Active implementation — game-player magic links and multiplayer — 2026-11-20
+
+- INSPECTED: PR #380 (auth/Studio release) and PR #385 (local deployment hardening)
+  are merged. Work is isolated on `copilot/enable-registered-users-access-backend`.
+- CHANGED: public verified-email magic-link onboarding now issues a game-only
+  `RegisteredUser` session; a separate Compose-only service serves Konane/Weiqi
+  shared circles through the narrow `/games/api/` route. Owner allowlisting and
+  private backend routes remain unchanged.
+- PRESERVED: no general backend/Tailscale access, direct host publish for the game
+  API, production cutover, or owner-machine operation was performed.
+- VERIFY: 33 focused auth/game tests and the repository test stage pass. The isolated
+  public build, YAML lint, Compose config, targeted Ruff, Python compilation,
+  JavaScript syntax, whitespace, explicit-base Python lint, and secret checks pass.
+  Final read-only review found no significant remaining issues. Initial CodeQL
+  flagged polynomial backtracking in email validation; this was replaced with
+  bounded linear validation and covered by a regression test. The post-fix CodeQL
+  request timed out, so a clean CodeQL result is not established.
+- NEXT: obtain a successful CodeQL verification when available and confirm the static
+  host forwards `/games/api/` to the Compose web-server. GitHub Pages static backup
+  alone cannot run multiplayer; do not claim production availability until the host
+  route and live service are verified.
 
 ## Deployment branch merge coordination — 2026-11-20
 
@@ -499,3 +710,31 @@ the environment-gated paired-aspect episode canary before declaring the complete
   History scanning cannot prove that inaccessible/deleted remote refs are clean;
   rotate/revoke any exposed credential before considering history remediation.
   Never rewrite shared history or redeploy private services as part of this CI PR.
+
+## Backend HTML navigation — 2026-11-25
+
+- Branch: `codex/simplify-backend-html-navigation`, based on `main` at `84ef6ef`.
+- Scope: PRIVATE `/king/go.html` launcher and `/king/go/` owner routes.
+- CHANGED: add concise section navigation; point owner-tool cards at their working `.html` routes; return owner pages and the `/king/go/` index to `/king/go.html`.
+- PRESERVED: public WordPress, civic routes, Tailscale boundaries, and deployment configuration.
+- VERIFY: live route inventory returned HTTP 200 for all eight `.html` pages; old extensionless owner links returned 404. Source diff passes `git diff --check`. Live post-deploy verification is pending.
+- NEXT: merge the reviewed change to `main`; the existing path-filtered private deployment workflow should deploy it. Confirm launcher navigation and owner-page back links on `king.tail760750.ts.net`.
+## Local AI guarded self-heal teaching — 2026-11-25
+
+- Codex updated `tools/teach_local_ai.py` so every generated persona inherits a
+  self-heal covenant: continuous diagnosis and bounded safe actions, with
+  ownership, active-job, approval, and post-repair verification checks.
+- Removed the old blanket permission for free engineering self-heal, Docker
+  restart/prune, service restarts, and package installs. ComfyUI remains solely
+  owned by `app/server/studio_supervisor.py`; cleanup, installs, restarts,
+  deployments, publishing, credential changes, and destructive edits require
+  the documented owner gate.
+- Ollama `0.40.18` accepted updates for `king-jrcsl`, `king-civic`,
+  `king-workboard`, and `king-server`. `/api/show` confirmed the covenant and
+  ComfyUI ownership instruction in all four active model templates.
+- The teaching script's four inference checks timed out. Prompt installation is
+  confirmed; responsive inference is not. Do not report end-to-end self-heal or
+  service recovery as runtime-proven until a model response and approved repair
+  path are verified. No service was restarted and no jobs were interrupted.
+- Shared AI change feed entry added for Local AI, Claude Code, Codex, and GitHub
+  Copilot. It is shared-file visibility, not a direct external chat notification.

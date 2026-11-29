@@ -7,7 +7,7 @@ from urllib import error, request
 from fastapi import HTTPException
 
 OWNER_ROLE = "Owner"
-VALID_ROLES = {"Owner", "Municipality", "Partner", "Resident", "Service"}
+VALID_ROLES = {"Owner", "Municipality", "Partner", "Resident", "RegisteredUser", "Service"}
 KNOWN_SCOPES = {
     "tenant:read",
     "tenant:write",
@@ -19,6 +19,8 @@ KNOWN_SCOPES = {
     "gpu:infer",
     "gpu:read",
     "ops:owner",
+    # Delegating a review to the Claude bridge. Declared so the registry is valid; granted to NO role by default.
+    "claude:invoke",
     "auth:introspect",
     # AI Gateway domain scopes
     "gateway:chat",
@@ -87,6 +89,10 @@ DEFAULT_SCOPES_BY_ROLE = {
         "storage:read",
         "ai:assist",
         "gpu:infer",
+    },
+    "RegisteredUser": {
+        "game:read",
+        "game:write",
     },
     "Service": set(),
 }

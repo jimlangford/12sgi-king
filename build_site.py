@@ -5,8 +5,14 @@
 #
 #   python build_site.py            # -> ./site
 #   KA_SITE=/path python build_site.py
-import os, re, shutil, json, sys, time, subprocess
-from datetime import datetime, timezone, timedelta
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
 
 HOME    = os.path.expanduser("~")
 PROJECT = os.path.join(HOME, "Documents", "Claude", "Projects", "Video System elementLOTUS")
@@ -18,7 +24,7 @@ SEED_MAUIOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed_rep
 # falls back to None if the project tree isn't present, so the build never breaks on a runner.
 sys.path.insert(0, os.path.join(PROJECT, "tools", "kilo-aupuni"))
 try:
-    import civic_shell as _civic_shell   # vendored at repo root for CI (build-mirror; source = project tools/kilo-aupuni)
+    import civic_shell as _civic_shell  # vendored at repo root for CI (build-mirror; source = project tools/kilo-aupuni)
 except Exception:
     _civic_shell = None
 sys.path.insert(0, os.path.join(PROJECT, "tools", "ops"))
@@ -35,14 +41,58 @@ HST     = timezone(timedelta(hours=-10))
 # inject_legibility) carries its own BUILD_V, so every page in site/ ends up stamped.
 BUILD_V = datetime.now(HST).date().isoformat()
 
+SEED_LEAD_S = 24 * 3600  # local reports are rewritten daily
+_SEED_TIMES = False      # not read yet
+
+
+def _seed_times():
+    """{stored copy: when its content dates from}: its last commit, or the file date for one edited here.
+    None when git cannot say."""
+    global _SEED_TIMES
+    if _SEED_TIMES is False:
+        def git(*args):
+            return subprocess.run(["git", "-C", SEED_MAUIOS] + list(args), capture_output=True, text=True,
+                                  encoding="utf-8", check=True,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.splitlines()
+        try:
+            times, stamp = {}, 0
+            for line in git("log", "--format=@%ct", "--name-only", "--relative", "--", "."):
+                if line.startswith("@"):
+                    stamp = int(line[1:])
+                elif line:
+                    times.setdefault(line, stamp)
+            for rel in git("ls-files", "--modified", "--others", "--", "."):
+                full = os.path.join(SEED_MAUIOS, rel)
+                if os.path.exists(full):
+                    times[rel] = os.path.getmtime(full)
+            _SEED_TIMES = times
+        except (OSError, subprocess.SubprocessError, ValueError):
+            _SEED_TIMES = None
+    return _SEED_TIMES
+
+
+def source_time(path):
+    """When a source's content dates from. Updating the code rewrites stored copies, so their file date says
+    nothing about their age."""
+    full = os.path.abspath(path)
+    if full.startswith(os.path.abspath(SEED_MAUIOS) + os.sep):
+        times = _seed_times() or {}
+        rel = os.path.relpath(full, SEED_MAUIOS).replace(os.sep, "/")
+        if rel in times:
+            return times[rel]
+    return os.path.getmtime(path)
+
+
 def mauios_src(rel):
     """Prefer the live local reports tree, but fall back to repo seed artifacts."""
     src = os.path.join(MAUIOS, rel)
     seed = os.path.join(SEED_MAUIOS, rel)
-    # NEWEST WINS (2026-11-20): the live tree was always preferred, so a stale live file hid a newer committed seed
-    # (e.g. money_honolulu: live 07-09 vs seed 07-18). A missing file on either side falls back to the other.
+    # A stored copy replaces the local report only when it was committed more than a day after that report was
+    # written (the local writer has missed a day). When git cannot say, the local report stays.
     if os.path.exists(src) and os.path.exists(seed):
-        return seed if os.path.getmtime(seed) > os.path.getmtime(src) else src
+        if _seed_times() is None:
+            return src
+        return seed if source_time(seed) - os.path.getmtime(src) > SEED_LEAD_S else src
     if os.path.exists(src):
         return src
     return seed if os.path.exists(seed) else src
@@ -93,6 +143,8 @@ PAGES = [
     ("who_funds_elections_maui.html",    "Who Funds Our Elections",      "Every reported contribution sorted by the giver's own stated INDUSTRY — which sectors spend most to shape who governs. Real estate & development leads the identifiable industries ($10M+ / 3,127 givers). Public records (HICSC campaign finance), classified from self-reported employer/occupation, framed as questions."),
     ("officials_scorecard.html",         "Maui Officials Scorecard",     "Council votes + recusals from the minutes."),
     ("bill_audit_trail.html",            "Bill Audit Trail",             "Every measure from the committee vote to the floor vote, with the campaign money on file for each member who voted and County vendors who also gave to them."),
+    ("meeting_money.html",               "Money by Meeting",             "Upcoming Maui meetings bill by bill: votes so far, campaign money on file, related County contracts and federal subcontracts, with every contract and subaward on file. Public records, framed as questions."),
+    ("maui_explainers.html",             "Maui: Coming Up",              "Short videos on each upcoming County meeting in plain words, from the official public record, with how to testify and the money behind each meeting."),
     ("committee_votes_maui.html",        "Maui Committee Votes",         "How each Council member voted in committee, read from the Committee Reports in the County's agenda packets."),
     ("candidates_2026_maui.html",        "2026 Candidates & Their Money", "Everyone who filed for Mayor + all 9 Council seats by the June 2 2026 deadline, set beside the campaign money on file for each (real-estate slice flagged). Sourced to the County Clerk filing list + HICSC; 'no money on file' usually means the report isn't posted yet, not that none was raised."),
     ("council_votes_maui.html",          "Council Votes - Nay Narratives","Every Maui Council split vote + the dissenter's own recorded words, beside the campaign money behind each seat. Public records, framed as questions."),
@@ -292,6 +344,8 @@ NAV_LABEL = {
     "testimony_effect_map.html": "Testimony Effect Map",
     "great_mahele_overlay.html": "The Great Mahele on the Map",
     "maui_contract_awards.html": "Contract Awards",
+    "meeting_money.html": "Money by Meeting",
+    "maui_explainers.html": "Maui: Coming Up",
     "lobby_money_watch.html": "Lobby + Money",
     "officials_scorecard.html": "Officials Scorecard",
     "lege_legislator_scorecard.html": "Legislator Scorecard",
@@ -533,11 +587,14 @@ def _tenant_of(current):
     home tenant otherwise."""
     rev, byclass, treg, order = _switcher_maps()
     cf = (current or "").replace("/", "_")
-    if cf in rev: return rev[cf][2]
+    if cf in rev:
+        return rev[cf][2]
     m = re.match(r"tenant_(.+)\.html$", cf)
-    if m and treg and m.group(1) in treg: return m.group(1)
+    if m and treg and m.group(1) in treg:
+        return m.group(1)
     ft = _tenant_from_filename(cf, treg)
-    if ft: return ft
+    if ft:
+        return ft
     return _HOME_TENANT
 
 _NAVMAP_JSON = None
@@ -545,18 +602,22 @@ def _navmap_json():
     """{tid:{name, groups:[[glabel,[[linklabel,file],...]],...]}} — drives the client-side nav re-resolve so the
     bar follows the tenant the visitor PICKED (localStorage govos.tenant), on EVERY page, not just Maui."""
     global _NAVMAP_JSON
-    if _NAVMAP_JSON is not None: return _NAVMAP_JSON
+    if _NAVMAP_JSON is not None:
+        return _NAVMAP_JSON
     rev, byclass, treg, order = _switcher_maps()
     m = {}
     for tid in treg:
         gs = []
         for glabel, classes in NAV_GROUP_CLASSES:
-            seen = set(); links = []
+            seen = set()
+            links = []
             for ck in classes:
                 for (t, _n, f) in byclass.get(ck, []):
                     if t == tid and f and f not in seen:
-                        seen.add(f); links.append([_CLABELS.get(ck, ck), f])
-            if links: gs.append([glabel, links])
+                        seen.add(f)
+                        links.append([_CLABELS.get(ck, ck), f])
+            if links:
+                gs.append([glabel, links])
         m[tid] = {"name": treg[tid]["name"], "groups": gs}
     _NAVMAP_JSON = json.dumps(m, ensure_ascii=False)
     return _NAVMAP_JSON
@@ -591,7 +652,8 @@ def nav_bar(current):
         groups += '<div class="gn-group"><button class="gn-top">Governments<span class="ar">&#9662;</span></button><div class="gn-panel">%s</div></div>' % gv
         # tenant-aware groups, resolved from the registry for THIS tenant
         for glabel, classes in NAV_GROUP_CLASSES:
-            seen = set(); links = ""
+            seen = set()
+            links = ""
             for ck in classes:
                 for (t, _name, f) in byclass.get(ck, []):
                     if t == tid and f and f not in seen:
@@ -608,7 +670,6 @@ def nav_bar(current):
                        '<div class="gn-panel">%s</div></div>') % (glabel.replace("&", "&amp;"), links)
     here = '<span class="gn-here">viewing: <b>%s</b></span>' % _esc(tname)
     jc = " cur" if current == "jurisdictions.html" else ""
-    ac = " cur" if current == "agendas.html" else ""
     return (NAV_CSS +
             '<nav class="govos-nav" data-tenant="%s">' % tid +
             '<a class="gn-brand" href="reports.html"><span class="mk">&#10022;</span>'
@@ -638,6 +699,40 @@ def nav_bar(current):
 COPYRIGHT = ('<div class="sgi-copyright" style="text-align:center;font:11px/1.6 Consolas,monospace;'
              'color:#9a957f;padding:20px 12px;border-top:1px solid rgba(255,255,255,.08);margin-top:34px">'
              '&copy; 2026 James RCS Langford &middot; 12 Stones Global &middot; all rights reserved</div>')
+
+# Pages written by the data generators with no <main>: every card they add would fail the accessibility gate.
+MAIN_PAGES = {"county_dashboard.html", "officials_scorecard.html"}
+
+
+def ensure_main(html):
+    """Turn the generators' single outer <div class="wrap"> into the page's <main class="wrap">. A page that already has
+    a <main>, or is not shaped exactly like that (the wrapper's </div> is the last thing before </body>, apart from
+    empty script tags), is returned unchanged."""
+    if re.search(r"<main[\s>]", html, re.I):
+        return html
+    opening = re.search(r'(<body[^>]*>\s*)<div class="wrap">', html, re.I)
+    closing = re.search(r"</div>(?=\s*(?:<script[^>]*></script>\s*)*</body>)", html, re.I)
+    if not opening or not closing or closing.start() < opening.end():
+        return html
+    return (html[:opening.start()] + opening.group(1) + '<main class="wrap">' + html[opening.end():closing.start()]
+            + "</main>" + html[closing.end():])
+
+
+COMING_UP = (
+    '<section style="padding-top:0" aria-labelledby="coming-up"><h2 id="coming-up">Coming up in Maui</h2><div class="grid3">'
+    '<div class="card watch"><h3>Watch before you testify</h3><div class="m">A short video for each upcoming County meeting, in '
+    'plain words, from the official public record.</div><a class="go" href="maui_explainers.html">Watch the meetings -&gt;</a></div>'
+    '<div class="card watch"><h3>The money, bill by bill</h3><div class="m">Campaign money on file, related County contracts and '
+    'subcontracts, and votes so far for each bill coming up.</div><a class="go" href="meeting_money.html">Follow the money -&gt;</a>'
+    '</div></div></section>\n  ')
+
+
+def add_coming_up(front, site):
+    """Put the upcoming-meetings entry first on the front page, only when both pages were built (never a dead link)."""
+    if all(os.path.exists(os.path.join(site, p)) for p in ("maui_explainers.html", "meeting_money.html")):
+        return front.replace("<section", COMING_UP + "<section", 1)
+    return front
+
 
 def inject_nav(html, current):
     """Insert the nav right after <body>; if there's no body tag, prepend it. Also append the
@@ -705,7 +800,8 @@ def _switcher_maps():
     """(rev {file->(class_key,class_label,tid)}, byclass {class_key->[(tid,name,file|None)]},
         treg {tid->{name, reports:[[label,file],...]}}, order [class_key,...]) — all from the ONE registry."""
     global _SWITCHER, _CLABELS
-    if _SWITCHER is not None: return _SWITCHER
+    if _SWITCHER is not None:
+        return _SWITCHER
     rev, byclass, treg, order = {}, {}, {}, []
     try:
         reg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tenant_registry.json"), encoding="utf-8"))
@@ -713,14 +809,16 @@ def _switcher_maps():
         _CLABELS = clabels
         order = [c["key"] for c in reg.get("report_classes", [])]
         for c in reg.get("report_classes", []):
-            k = c["key"]; byclass[k] = []
+            k = c["key"]
+            byclass[k] = []
             for t in reg.get("civic_tenants", []):
                 files = t["reports"].get(k) or []
                 # build_site flattens published subdir paths ("lege/x.html" -> "lege_x.html"); match that
                 # so the switcher chips never 404 (the seed-drift/flatten gotcha).
                 f = files[0].replace("/", "_") if files else None
                 byclass[k].append((t["id"], t["name"], f))
-                if f: rev.setdefault(f, (k, clabels.get(k, k), t["id"]))
+                if f:
+                    rev.setdefault(f, (k, clabels.get(k, k), t["id"]))
         for t in reg.get("civic_tenants", []):
             reports = []
             for k in order:
@@ -823,11 +921,13 @@ def _ftm_script(prefix=""):
     _rev, byclass, treg, _order = _switcher_maps()
     tenants, torder = {}, []
     for tid in treg:
-        torder.append(tid); trail = []
+        torder.append(tid)
+        trail = []
         for ck, lbl, blurb in _FTM_CLASSES:
             for (t, _n, f) in byclass.get(ck, []):
                 if t == tid and f:
-                    trail.append([lbl, prefix + f, blurb]); break
+                    trail.append([lbl, prefix + f, blurb])
+                    break
         tenants[tid] = {"name": treg[tid]["name"], "trail": trail}
     return '<script id="ftm-data">window.__FTM__=%s;</script>' % json.dumps({"order": torder, "tenants": tenants}, ensure_ascii=False)
 
@@ -1069,7 +1169,8 @@ _REC_MAUI = {"county_dashboard.html","money_behind_officials.html","officials_sc
              "rebuild_first.html","testimony_record.html","testimony_money.html","bill9_bill9_testimony_scan.html"}
 def _records_anchor(current):
     m = re.search(r"_(" + "|".join(_REC_TIDS) + r")\.html$", current or "")
-    if m: return "#" + m.group(1)
+    if m:
+        return "#" + m.group(1)
     return "#maui" if current in _REC_MAUI else ""
 def add_records_cta(html, current=""):
     # skip the target page itself, or pages that already carry the banner / an anchored gap-link
@@ -1100,7 +1201,7 @@ def now_hst(): return datetime.now(HST)
 # and recorded into buildinfo.json's "lanes" array so the heal system (selfheal.py / any
 # future CI check) can see EXACTLY which lane failed on a given build, instead of scanning
 # raw scrollback for a stray "skipped: ..." line buried in 500+ lines of output.
-import contextlib
+import contextlib  # noqa: E402  (placed beside the code that needs it)
 
 _LANE_REPORT = []
 
@@ -1146,6 +1247,8 @@ def main():
             if os.path.exists(src):
                 flat = rel.replace("/", "_")
                 html = open(src, encoding="utf-8", errors="replace").read()
+                if flat in MAIN_PAGES:
+                    html = ensure_main(html)
                 html = inject_nav(html, flat)          # govOS top nav on every civic page
                 html = inject_switcher(html, flat)     # per-tenant report: choose a government (same report, any tenant)
                 html = add_narrative(html, flat)       # plain-words door-in for the everyday person
@@ -1219,7 +1322,7 @@ def main():
                 _meta = DATASET_META.get(_base, (_base.replace(".json", "").replace("_", " ").title(),
                                                  "Public civic dataset behind the govOS dashboards.", ["civic"], "govOS"))
                 _title, _desc, _kw, _source = _meta
-                _mod = _t.strftime("%Y-%m-%d", _t.localtime(os.path.getmtime(_src)))
+                _mod = _t.strftime("%Y-%m-%d", _t.localtime(source_time(_src)))
                 _dcat["dataset"].append({
                     "@type": "dcat:Dataset", "title": _title, "description": _desc,
                     "identifier": "govos/" + _base, "modified": _mod, "accessLevel": "public",
@@ -1314,6 +1417,14 @@ def main():
                 s = os.path.join(SEED_MAUIOS, sub)
             if os.path.isdir(s):
                 shutil.copytree(s, os.path.join(SITE, sub), dirs_exist_ok=True)
+                if sub.startswith("donors"):
+                    for _f in os.listdir(os.path.join(SITE, sub)):
+                        if _f.endswith(".html"):
+                            _p = os.path.join(SITE, sub, _f)
+                            with open(_p, encoding="utf-8", errors="replace") as f:
+                                _t = f.read()
+                            with open(_p, "w", encoding="utf-8", newline="\n") as f:
+                                f.write(ensure_main(_t))
                 print(f"  + {sub}/: {len(os.listdir(s))} profile pages")
 
     with _lane("bids_copy"):
@@ -1757,6 +1868,12 @@ Sources are linked on every page.</div>
         # contexts (public site root + king-local, where index.html is the King shell).
         with open(os.path.join(SITE, "reports.html"), "w", encoding="utf-8") as f:
             f.write(index)
+    with _lane("explainer_media"):
+        # videos of upcoming meetings for maui_explainers.html (made on the owner's machine; absent in CI)
+        _media = os.path.join(os.path.dirname(MAUIOS), "_status", "public_media")
+        if os.path.isdir(_media) and os.path.exists(os.path.join(SITE, "maui_explainers.html")):
+            shutil.copytree(_media, os.path.join(SITE, "media"), dirs_exist_ok=True)
+            print("  + media/: upcoming meeting videos")
     with _lane("public_front_door"):
         # [front door] 2026-07: the education page (Lux et Veritas PONO) is now the public front door
         # per owner request — it fronts the whole government watcher (daily briefing + yearly meeting
@@ -1782,6 +1899,7 @@ Sources are linked on every page.</div>
                 # target pages are siblings in the deployed root. Source stays untouched.
                 for _a in ('href="site/', "href='site/", 'src="site/', "src='site/"):
                     _front = _front.replace(_a, _a[:-5])   # drop the trailing "site/"
+                _front = add_coming_up(_front, SITE)
             with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n") as _f:
                 _f.write(_front)
             if _idx_src == _edu_root:
@@ -1843,6 +1961,15 @@ Sources are linked on every page.</div>
             if not os.path.exists(_asrc):
                 raise RuntimeError("canonical %s missing at repo root - stamp skipped, pages keep inline blobs" % _an)
             shutil.copy(_asrc, os.path.join(SITE, _an))
+        # Public explainer sharing stays a separate, credential-free browser asset. It is
+        # referenced by generated agenda_explainer.html and must ship with the static build;
+        # copying it here cannot stage, approve, schedule, or publish a social post.
+        _share_src = os.path.join(_here, "assets", "sgi-share.js")
+        if not os.path.exists(_share_src):
+            raise RuntimeError("canonical assets/sgi-share.js missing - public sharing cannot be built")
+        _share_dir = os.path.join(SITE, "assets")
+        os.makedirs(_share_dir, exist_ok=True)
+        shutil.copy(_share_src, os.path.join(_share_dir, "sgi-share.js"))
         import pathlib as _pl
         # rebuild_site.py sits next to this file. If build_site is ever IMPORTED (e.g. publish_audit.py) or
         # run from a foreign cwd, this dir may not be on sys.path -> `No module named 'rebuild_site'` silently
@@ -1852,6 +1979,7 @@ Sources are linked on every page.</div>
             sys.path.insert(0, _here)
         import rebuild_site as _rs
         _rs.SITE_DIR = _pl.Path(SITE)   # honor KA_SITE overrides; asset ../ depth computed from the real SITE
+        _rs.BUILD_V = BUILD_V   # ONE date for the whole build: two dates reorder the stylesheets
         _sfiles = [p for p in sorted(_rs.SITE_DIR.glob("**/*.html"))
                    if ".git" not in p.parts and "__pycache__" not in p.parts]
         # ASSET dimension: give headless civic fragments a real <head>/<body> FIRST, so the stamp below
@@ -2014,7 +2142,8 @@ Sources are linked on every page.</div>
                 _t = _t.replace("https://%s:8443" % _TSNET, (_pub or "#"))
                 _t = _t.replace("https://%s" % _TSNET, "https://12sgi.com").replace(_TSNET, "12sgi.com")
                 if _t != _o:
-                    open(_h, "w", encoding="utf-8").write(_t); _n += 1
+                    open(_h, "w", encoding="utf-8").write(_t)
+                    _n += 1
             except Exception:
                 pass
         if _n:
@@ -2029,7 +2158,8 @@ Sources are linked on every page.</div>
         try:
             import sys as _sys
             _tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")
-            if _tp not in _sys.path: _sys.path.insert(0, _tp)
+            if _tp not in _sys.path:
+                _sys.path.insert(0, _tp)
             import fix_link_prefixes as _flp
             _lt, _lf = _flp.fix_site(SITE)
             print("  + link normalize: %d href/src fixed across %d page(s) (no broken internal links)" % (_lt, _lf))
@@ -2042,7 +2172,8 @@ Sources are linked on every page.</div>
         # so they can never ship: the /go/* owner-console routes, the go.html launcher, and the owner Vue
         # shells (king/app.html, king/go.html). king/ civic pages + king/index.html landing STAY (intended
         # public). This removes from the OUTPUT only; the private-king sources are untouched.
-        import shutil as _sh, glob as _glob
+        import glob as _glob
+        import shutil as _sh
         _purge = [os.path.join(SITE, "go"), os.path.join(SITE, "go.html"),
                   os.path.join(SITE, "king", "go"),   # redirect-stub dir: dead-end doors that still advertise ops names (docker/ollama/logs) publicly
                   os.path.join(SITE, "king", "app.html"), os.path.join(SITE, "king", "go.html"),
@@ -2053,10 +2184,12 @@ Sources are linked on every page.</div>
         _gone = []
         for _p in _purge:
             if os.path.isdir(_p):
-                _sh.rmtree(_p, ignore_errors=True); _gone.append(os.path.basename(_p) + "/")
+                _sh.rmtree(_p, ignore_errors=True)
+                _gone.append(os.path.basename(_p) + "/")
             elif os.path.exists(_p):
                 try:
-                    os.remove(_p); _gone.append(os.path.relpath(_p, SITE))
+                    os.remove(_p)
+                    _gone.append(os.path.relpath(_p, SITE))
                 except OSError:
                     pass
         # ROBUST self-declaration sweep: drop ANY public page that marks itself private/owner-only/
@@ -2073,7 +2206,8 @@ Sources are linked on every page.</div>
                 _fp = os.path.join(_root, _fn)
                 try:
                     if _priv_re.search(open(_fp, encoding="utf-8", errors="ignore").read(4000)):
-                        os.remove(_fp); _gone.append(os.path.relpath(_fp, SITE))
+                        os.remove(_fp)
+                        _gone.append(os.path.relpath(_fp, SITE))
                 except OSError:
                     pass
         print("  + owner-ops purge: dropped %d private surface(s) from PUBLIC build [%s]"
@@ -2081,7 +2215,8 @@ Sources are linked on every page.</div>
     with _lane("reconcile"):
         # reconcile post-build scan: warn-only (dev UX); the hard-block runs in CI on seed_reports (publish.yml)
         try:
-            import subprocess as _sp, sys as _sys
+            import subprocess as _sp
+            import sys as _sys
             _rp = os.path.join(os.path.dirname(__file__), "tools", "reconcile.py")
             if os.path.isfile(_rp):
                 _r = _sp.run([_sys.executable, _rp, "--scan", SITE, "html", "--route-only"],
@@ -2099,7 +2234,7 @@ Sources are linked on every page.</div>
         _bi_path = os.path.join(SITE, "buildinfo.json")
         _bi = json.load(open(_bi_path, encoding="utf-8")) if os.path.exists(_bi_path) else {}
         _bi["lanes"] = _LANE_REPORT
-        _failed = [l["lane"] for l in _LANE_REPORT if not l["ok"]]
+        _failed = [row["lane"] for row in _LANE_REPORT if not row["ok"]]
         _bi["lanes_failed"] = _failed
         json.dump(_bi, open(_bi_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"  + lane report: {len(_LANE_REPORT)} lanes, {len(_failed)} failed"
@@ -2107,4 +2242,5 @@ Sources are linked on every page.</div>
     return 0
 
 if __name__ == "__main__":
-    import sys; sys.exit(main())
+    import sys
+    sys.exit(main())
