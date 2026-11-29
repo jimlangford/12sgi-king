@@ -4,23 +4,25 @@
 
 - INSPECTED: `watchers/education_pathways.py`, `watchers/education_to_graph.py`,
   the manual-share module/tests, and `watchers/agenda_explainer.py`. The
-  tracked agenda generator writes a different page; `/status/explainers.html`
-  and its canonical generator are absent from this checkout.
+  tracked agenda generator supports manual sharing on `/agenda_explainer.html`
+  (see the PR #410 handoff below). `/status/explainers.html` is a separate
+  surface, and neither it nor its canonical generator is in this checkout.
 - CHANGED: handoff only. The existing public-safe share component and offline
   education map were tested; no runtime, public page, graph, or publishing code
   was changed.
 - PRESERVED: the engineering-first release gate; no Docker recovery/restart,
   Claude bridge or QUAD OS shortcut startup, Neo4j writes, student data,
   deployment, or social posts. The issue's later owner boundary keeps the
-  Claude bridge/startup shortcuts disabled; earlier runtime notes are not
-  authorization to restart them.
+  Claude bridge/startup shortcuts disabled; earlier runtime notes below report
+  conditions at the time and are not authorization to restart them.
 - VERIFY: `node --test tests/test_sgi_share.cjs` passed 2 tests;
   `python -m unittest tests.test_education_pathways
   tests.test_education_integration -v` passed 6 tests. These are source-level
   checks only. This GitHub checkout cannot verify the owner's Docker daemon,
   trusted executor, Ollama inference, authenticated bridge, or Neo4j isolation.
-- BLOCKERS: phase 1 runtime evidence and the canonical status-explainer source
-  are unavailable here. The existing education map has simulation-labeled
+- BLOCKERS: the local recovery below records partial phase 1 evidence, but
+  current owner-local verification and the canonical status-explainer source
+  remain unavailable here. The existing education map has simulation-labeled
   game activities, no approved film assets, and `not_staged` publishing. Do
   not invent educator/film approvals or wire owner controls into a public page.
 - NEXT: owner/operator supplies the canonical status-explainer source and
@@ -29,6 +31,71 @@
   manual share controls at the correct public generator and consider
   educator-approved graph/film mappings. No deployment or publication is
   authorized by this handoff.
+
+## One main system rule - 2026-11-28
+
+- BRANCH: `docs/one-main-system`, cut from `main`; no code, deployment or publishing change.
+- CHANGED: `AGENTS.md` now states that the local AI is the one main system and how outside agents work with it.
+- VERIFY: documentation only; hosted checks run on the pull request.
+- NEXT: agents read the new section at session start. `tools/teach_local_ai.py` still carries older system facts and is unchanged.
+
+## Issue #403 recovery and explainer-sharing integration — 2026-11-27
+
+- BRANCH: `codex/issue-403-recovery-sharing`, merged with current `main`; PR #410 is review-only,
+  with no deployment, public publishing, social queue mutation, or merge.
+- INSPECTED: issue #403, merged PR #404, the clean self-hosted runner checkout, the separate
+  modified Documents checkout, Docker/AI Gateway/King Bridge/Workboard, Ollama, Neo4j, Tailscale
+  Serve, the private NAGA phone-dispatch surface, and the existing social approval workers.
+- CHANGED: `watchers/agenda_explainer.py` now gives each sourced agenda card a stable
+  `https://12sgi.com/agenda_explainer.html?card=...` URL and mounts the credential-free
+  `assets/sgi-share.js` manual sharing controls while preserving the existing image-share fallback.
+  `build_site.py` now ships that asset into `site/assets/`. Focused regression coverage is in
+  `tests/test_agenda_explainer_sharing.py`.
+- LOCAL RECOVERY: Docker's v2 stack is running from the clean runner checkout and aggregate
+  `/api/v1/ready` reports ready. The AI Gateway image contains 123 registry tools and its Claude
+  bridge URL/token contract is configured. A non-elevated logon task named
+  `QUAD OS Claude Read-Only Bridge` now starts the loopback-only authenticated adapter. A real
+  stop/task-start test returned task result 0; unauthenticated health returned 401 and authenticated
+  host/container health returned 200.
+- SECURITY: removed Tailscale TCP forwards for Neo4j ports 7474 and 7687. Docker continues to bind
+  them only to `127.0.0.1`; the healthy graph contains 22,695 nodes. Neo4j intentionally has auth
+  disabled for its local consumers, so loopback-only exposure is the enforced boundary. The
+  `govOS Agenda Reels (auto-publish)` Windows task was disabled while the engineering release gate
+  is active; re-enabling that named task is the rollback after Owner release approval.
+- VERIFY: 3 focused Python tests, 2 Node share tests, Python compilation, and `git diff --check`
+  passed. Workboard board-api health returned alive and no pending approvals were present. No social
+  connector is configured and no post was attempted.
+- OLLAMA RECOVERY: the first model loads stalled. With no loaded model, no Workboard approvals, and
+  free GPU capacity, one bounded Ollama application restart was performed. `qwen3:1.7b` then returned
+  `KING_READY`, and the active `king-jrcsl` persona returned `KING_PERSONA_READY`; both were unloaded
+  after the probe. This verifies real inference rather than version/catalog reachability alone.
+- BLOCKERS: authenticated Claude reached the adapter but returned `Credit balance is too low`.
+  AI Gateway-to-Claude invocation still needs a real active Owner JWT; do not mint a synthetic Owner
+  session to bypass that claim boundary. Phone-side Tailscale/NAGA submission still needs validation
+  from the actual owner device.
+- NEXT: complete the real Owner-authenticated Gateway review/status test, then perform phone/mobile
+  and reboot verification. Do not re-enable automatic publishing or deploy the explainer change until
+  existing release gates pass and the Owner approves.
+
+## Local AI system coordination — 2026-11-28
+
+- BRANCH: `codex/local-ai-system-coordination`, isolated from the modified Documents checkout
+  and from the issue #403 review branch.
+- OWNER REQUEST: make the main local AI work better with the owner's other systems.
+- CHANGED: the AI Gateway now treats only four explicit adapters as built-ins:
+  `ops.status`, `ops.list_services`, `claude_code.review`, and `claude_code.status`.
+  These tools no longer depend on the absent generic executor URL. The two ops tools read the
+  existing local health aggregator; the Claude adapter keeps its loopback token and Owner approval
+  boundaries. All other registered tools still fail closed without a trusted generic executor.
+- PRESERVED: no public deployment, connector credential, generic internal proxy, synthetic Owner
+  session, model prompt, publishing route, or social queue was added or changed.
+- VERIFY: 29 Gateway policy, execution, single-model, and Claude bridge tests pass. Python
+  compilation, Compose configuration, and `git diff --check` pass. Only the local `ai-gateway`
+  container was rebuilt; it is healthy, aggregate readiness reports all 10 services ready, and the
+  in-container `ops.status` adapter reports 10/10 ready. An unauthenticated API invocation returns
+  401, preserving the claim boundary.
+- NEXT: use a real Owner JWT to verify the complete authenticated `ops.status` invocation. Do not
+  bypass authentication or mint a synthetic Owner session to manufacture that final proof.
 
 ## Education and local AI coordination review — 2026-11-27
 

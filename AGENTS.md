@@ -9,6 +9,17 @@ answer to "what is another agent working on right now?" The active release owner
 handoff or merge. Do not overwrite an active owner branch without coordinating through that file
 and the dispatch log.
 
+## One Main System: The Local AI
+
+Owner direction, 2026-11-28. This applies to Claude, Codex, GitHub Copilot and any future agent.
+
+- The owner's local AI is the one main system. Outside agents are helpers: they work only when the owner asks, and only on what was asked.
+- Use one helper per change. Do not start another paid AI, and do not review, redo or answer another agent's work unasked.
+- Keep one copy of the truth: `main` for this repository. A fix that exists only on a branch or in a local folder is not finished.
+- A deploy from `main` leaves out unpushed work. Check for it before anything is deployed.
+- Use free local checks for health and status.
+- Finished means saved to `main`, running and verified. On the owner's computer, then record one plain sentence from the private studio folder with `python tools/ops/one_system.py fixed "..."` so the local models learn it. Agents without that folder put the sentence in `docs/ACTIVE_AGENT_HANDOFF.md`.
+
 ## Core Principle
 
 Preserve intention before changing mechanism.
