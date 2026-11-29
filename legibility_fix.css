@@ -19,13 +19,15 @@
    Any overlay over the Maui map (or any map/photo) uses a translucent GRADIENT, never solid black,
    so the reference underneath stays visible. Map sits at z0; overlay at z1 with low alpha. */
 .map, .map-layer, .maui-map, [data-layer="map"]{ position:relative; z-index:0; filter:none !important; }
-.overlay, .map-overlay, .scrim, .veil, [data-layer="overlay"]{
+/* only overlays that sit on a map: a pop-up window also called "overlay" must stay tappable (2026-11-29, the game's
+   help screen could not be closed) */
+.map .overlay, .map-layer .overlay, .maui-map .overlay, .map .scrim, .map .veil, .map-overlay, [data-layer="overlay"]{
   background:linear-gradient(rgba(8,12,18,.30), rgba(8,12,18,.55)) !important;  /* was solid black */
   -webkit-backdrop-filter:none; backdrop-filter:none;
   z-index:1; pointer-events:none;
 }
 /* if an overlay carries text, keep the text readable without hiding the map: a soft local shadow */
-.overlay *, .map-overlay *{ text-shadow:0 1px 3px rgba(0,0,0,.75); color:var(--leg-ink) !important; }
+.map .overlay *, .map-layer .overlay *, .maui-map .overlay *, .map-overlay *{ text-shadow:0 1px 3px rgba(0,0,0,.75); color:var(--leg-ink) !important; }
 
 /* 2) NO MORE BLACK-ON-BLACK TEXT BOXES ------------------------------------------------------
    Convert opaque black boxes to translucent panels with LIGHT, legible text. Covers the common
@@ -126,3 +128,22 @@ section, .section, .surface{ color:var(--leg-ink); }
 [style*="background:white"] p,[style*="background:white"] li,[style*="background:white"] span,
 [style*="background:#f7"] p,[style*="background:#f7"] li,[style*="background:#f7"] span,
 [style*="background:#eef"] p,[style*="background:#eef"] li,[style*="background:#eef"] span{ color:var(--aurora-ink) !important; }
+
+/* ============================================================================================
+   6) SHARED PARTS carry their own ground AND ink (owner 2026-11-28: unreadable top bar, drop-downs,
+   notes and footers on a phone). These appear on dark and light pages alike, so neither colour may
+   be left to the page.
+   ============================================================================================ */
+.govos-nav, .tenant-nav{ background:#0b1b33 !important; color:#eef5ff !important; }
+.govos-nav .gn-brand, .govos-nav .gn-brand b, .tenant-nav .tn-here b{ color:#ffffff !important; }
+.govos-nav .gn-brand .sub, .govos-nav .gn-toggle, .tenant-nav .tn-lbl,
+.tenant-nav .tn-here{ color:#cfe0f5 !important; }
+.govos-nav .gn-menu a{ background:#0b1b33; color:#eef5ff !important; }
+.tenant-nav select, .govos-nav select{ background:#ffffff !important; color:#0b1b2f !important;
+  border:1px solid #bacde6 !important; }
+.govos-narrative{ background:#eef6f1 !important; color:#14263c !important; }
+.govos-narrative b{ color:#14613a !important; }
+.govos-narrative a{ color:#0a4a8f !important; }
+.govos-olelo-foot, .sgi-copyright, footer.cs-foot{ background:#0b1b33 !important; color:#cfe0f5 !important; }
+.govos-olelo-foot a, .sgi-copyright a, footer.cs-foot a{ color:#b9dcff !important; }
+.govos-olelo-foot a, .sgi-copyright a, footer.cs-foot a, .govos-narrative a{ text-decoration:underline !important; }
