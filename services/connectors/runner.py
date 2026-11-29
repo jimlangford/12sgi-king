@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from services.connectors.registry import refresh, status
-from services.connectors.token_store import PLATFORMS, token_status
+from services.connectors.registry import refresh, status  # noqa: E402
+from services.connectors.token_store import PLATFORMS, token_status  # noqa: E402
 
 logging.basicConfig(
     level=logging.INFO,
@@ -59,6 +59,13 @@ def refresh_all() -> dict:
     results = {}
     for platform in PLATFORMS:
         try:
+            card = status(platform)
+            if card.get("source") == "host":
+                ok = card["status"] == "valid"
+                log.info("%s: held by the host computer (%s)", platform, card["host_state"])
+                results[platform] = (ok, "host:" + card["host_state"])
+                continue
+
             s = token_status(platform)
             if s == "needs_auth":
                 log.info("%s: needs authentication (skipping)", platform)

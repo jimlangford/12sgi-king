@@ -21,6 +21,9 @@ from pathlib import Path
 from typing import Literal
 
 _DB_PATH = Path(os.environ.get("CONNECTOR_TOKEN_DB", "/tmp/govos_v2_connectors.db"))
+# The host computer holds the publishing sign-ins and copies its live check here (names and states, never a key).
+_HOST_STATUS = Path(os.environ.get("CONNECTOR_HOST_STATUS", "/data/dispatch/host_connections.json"))
+_HOST_FRESH_SECONDS = 3 * 3600
 
 TokenStatus = Literal["valid", "refreshable", "needs_auth"]
 
@@ -153,9 +156,37 @@ def token_status(platform: str, db_path: Path = _DB_PATH) -> TokenStatus:
     return "needs_auth"
 
 
+def host_state(platform: str, path: Path | None = None) -> str | None:
+    """What the host computer last found for this platform, or None when it has not reported recently."""
+    try:
+        report = json.loads((path or _HOST_STATUS).read_text(encoding="utf-8"))
+        if _now_ts() - int(report["checked_at"]) > _HOST_FRESH_SECONDS:
+            return None
+        return str(report["channels"][platform]["state"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def status_card(platform: str, db_path: Path = _DB_PATH) -> dict:
-    """Return a full status card for a platform suitable for the console UI."""
+    """Return a full status card for a platform suitable for the console UI.
+
+    A token stored here wins. Without one, the host computer's sign-in is reported instead of "needs_auth"."""
     row = get_token(platform, db_path=db_path)
+    found = None if row else host_state(platform)
+    if found and found != "unknown":
+        return {
+            "platform": platform,
+            "status": "valid" if found in ("ready", "unproven") else "needs_auth",
+            "source": "host",
+            "host_state": found,
+            "account_id": None,
+            "account_label": "signed in on the host computer" if found in ("ready", "unproven") else None,
+            "expires_at": None,
+            "expires_in_seconds": None,
+            "has_refresh_token": False,
+            "scopes": [],
+            "updated_at": None,
+        }
     status = token_status(platform, db_path=db_path)
     now = _now_ts()
     expires_at = (row or {}).get("expires_at")
