@@ -33,7 +33,7 @@ OUT_HTML = os.path.join(KING_LOCAL, "blog.html")
 
 # ── Design tokens (matches quados_dashboard) ──────────────────────────────
 CSS = """
-:root{--bg:#0a0805;--surf:#161210;--surf2:#1e1810;--gold:#c8a060;--text:#e8dcc8;--muted:#928272;--border:rgba(200,160,96,.2);--red:#c04040;--grn:#3a8a60}
+:root{--bg:#0a0805;--surf:#161210;--surf2:#1e1810;--gold:#c8a060;--text:#e8dcc8;--muted:#a8987f;--border:rgba(200,160,96,.2);--red:#c04040;--grn:#3a8a60}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.65;padding-top:46px;min-height:100vh}
 a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
