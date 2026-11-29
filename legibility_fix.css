@@ -19,13 +19,15 @@
    Any overlay over the Maui map (or any map/photo) uses a translucent GRADIENT, never solid black,
    so the reference underneath stays visible. Map sits at z0; overlay at z1 with low alpha. */
 .map, .map-layer, .maui-map, [data-layer="map"]{ position:relative; z-index:0; filter:none !important; }
-.overlay, .map-overlay, .scrim, .veil, [data-layer="overlay"]{
+/* only overlays that sit on a map: a pop-up window also called "overlay" must stay tappable (2026-11-29, the game's
+   help screen could not be closed) */
+.map .overlay, .map-layer .overlay, .maui-map .overlay, .map .scrim, .map .veil, .map-overlay, [data-layer="overlay"]{
   background:linear-gradient(rgba(8,12,18,.30), rgba(8,12,18,.55)) !important;  /* was solid black */
   -webkit-backdrop-filter:none; backdrop-filter:none;
   z-index:1; pointer-events:none;
 }
 /* if an overlay carries text, keep the text readable without hiding the map: a soft local shadow */
-.overlay *, .map-overlay *{ text-shadow:0 1px 3px rgba(0,0,0,.75); color:var(--leg-ink) !important; }
+.map .overlay *, .map-layer .overlay *, .maui-map .overlay *, .map-overlay *{ text-shadow:0 1px 3px rgba(0,0,0,.75); color:var(--leg-ink) !important; }
 
 /* 2) NO MORE BLACK-ON-BLACK TEXT BOXES ------------------------------------------------------
    Convert opaque black boxes to translucent panels with LIGHT, legible text. Covers the common
