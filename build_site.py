@@ -1956,7 +1956,7 @@ Sources are linked on every page.</div>
         # inline pages intact (never links to a css that isn't there). Runs before the king-local
         # mirror so the private superset inherits the stamped pages too (private-first).
         _here = os.path.dirname(os.path.abspath(__file__))
-        for _an in ("govos.css", "govos-shell.js", "legibility_fix.css"):
+        for _an in ("govos.css", "govos-shell.js", "legibility_fix.css", "legibility_guard.js"):
             _asrc = os.path.join(_here, _an)
             if not os.path.exists(_asrc):
                 raise RuntimeError("canonical %s missing at repo root - stamp skipped, pages keep inline blobs" % _an)
@@ -2061,7 +2061,7 @@ Sources are linked on every page.</div>
                     print("  + king-local blog: re-rendered PRIVATE nav (static=False) over the public mirror copy")
                 except Exception as _kbe:
                     print("  ! king-local blog re-render skipped: %s" % str(_kbe)[:120])
-            for sub in ("data", "donors", "king"):   # +king: civic/templates tree so go.html resolves on the private server (true superset)
+            for sub in ("data", "donors", "king", "lege"):   # +king: civic/templates tree so go.html resolves on the private server (true superset)
                 s = os.path.join(SITE, sub)
                 if os.path.isdir(s):
                     shutil.copytree(s, os.path.join(KLOCAL, sub), dirs_exist_ok=True)

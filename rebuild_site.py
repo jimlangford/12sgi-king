@@ -18,6 +18,7 @@ What it does:
 """
 import argparse
 import datetime
+import hashlib
 import os
 import pathlib
 import re
@@ -148,6 +149,29 @@ def inject_legibility(html, prefix):
         fixed = html.replace('</head>', correct + '\n</head>', 1)
     return _dedupe(fixed, correct)
 
+def asset_version(name, content=None):
+    """The build date plus a short fingerprint of the file, so a same-day change reaches phones that cached it."""
+    if content is None:
+        try:
+            content = (pathlib.Path(__file__).parent / name).read_bytes()
+        except OSError:
+            return BUILD_V
+    return '{}-{}'.format(BUILD_V, hashlib.sha1(content.replace(b'\r\n', b'\n')).hexdigest()[:8])
+
+def order_styles(html, prefix):
+    """The readability rules load after every other style, followed by the readability guard.
+    Owner 2026-11-28 (unreadable pages): the rules used to sit above the shared theme, which then replaced them.
+    The shared theme stays where it is, so page layouts do not move."""
+    if '</head>' not in html:
+        return html
+    html = re.sub(r'<link\b[^>]+href="[^"]*legibility_fix\.css(?:\?[^"]*)?"[^>]*/?>\n?', '', html)
+    html = re.sub(r'<script\b[^>]+src="[^"]*legibility_guard\.js(?:\?[^"]*)?"[^>]*></script>\n?', '', html)
+    last = ('<link rel="stylesheet" href="{0}legibility_fix.css?v={1}">\n'
+            '<script src="{0}legibility_guard.js?v={2}" defer></script>\n').format(
+                prefix, asset_version('legibility_fix.css'), asset_version('legibility_guard.js'))
+    at = html.find('</head>')
+    return html[:at] + last + html[at:]
+
 def inject_tenant_switcher(html, tenant_id):
     """
     If the page has no .tenant-nav, inject a lightweight placeholder that
@@ -215,10 +239,10 @@ def rebuild_page(html_path, dry_run=False, verbose=True):
     # 3. Determine prefix for asset paths
     prefix = asset_prefix(path)
 
-    # 4. Inject shared CSS + JS (legibility LAST so it wins the cascade — R13)
+    # 4. Inject shared CSS + JS, readability rules and guard last
     html = inject_css(html, prefix)
     html = inject_js(html, prefix)
-    html = inject_legibility(html, prefix)
+    html = order_styles(html, prefix)
 
     # 5. Normalise CRLF → LF
     html = html.replace('\r\n', '\n').replace('\r', '\n')
