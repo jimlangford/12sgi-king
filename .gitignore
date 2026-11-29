@@ -2,7 +2,7 @@
 legiscan_key.txt
 *.key
 .env
-<<<<<<< main
+.env.v2
 config/*
 !config/owner_policy.json
 !config/platform_version.json
@@ -14,10 +14,6 @@ config/*
 !config/ai_tool_registry.v2.json
 !config/ai_profiles/
 !config/ai_profiles/*.json
-=======
-.env.v2
-config/
->>>>>>> origin/main
 
 # generated locally (CI builds it fresh; deploy uploads it)
 site/
