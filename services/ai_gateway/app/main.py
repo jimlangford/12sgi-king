@@ -85,6 +85,9 @@ GPU_ROUTER_READY_URL = os.environ.get("GPU_ROUTER_READY_URL", f"{GPU_ROUTER_URL}
 GPU_INFER_TIMEOUT = float(os.environ.get("GPU_INFER_TIMEOUT", "120"))
 CLAUDE_BRIDGE_URL = os.environ.get("CLAUDE_CODE_BRIDGE_URL", "http://host.docker.internal:8127").rstrip("/")
 CLAUDE_BRIDGE_TOKEN = os.environ.get("CLAUDE_CODE_BRIDGE_TOKEN", "").strip()
+SYSTEM_HEALTH_URL = os.environ.get(
+    "SYSTEM_HEALTH_URL", "http://health:8000/api/v1/ready"
+).rstrip("/")
 
 # Risk classes that create a pending action rather than executing immediately.
 APPROVAL_REQUIRED_CLASSES = {
@@ -312,6 +315,8 @@ def _get_tool(tool_id: str) -> dict | None:
 
 
 _CLAUDE_TOOLS = {"claude_code.review", "claude_code.status"}
+_OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
+_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS
 
 
 def _call_claude_bridge(tool_id: str, parameters: dict) -> dict:
@@ -345,10 +350,62 @@ def _call_claude_bridge(tool_id: str, parameters: dict) -> dict:
         raise HTTPException(status_code=503, detail="Claude Code host bridge is unavailable") from exc
 
 
+def _call_system_health(tool_id: str) -> dict:
+    """Read the existing local health aggregator without opening a generic proxy."""
+    call = request.Request(SYSTEM_HEALTH_URL, method="GET")
+    try:
+        with request.urlopen(call, timeout=REQUEST_TIMEOUT) as response:
+            health = json.loads(response.read().decode("utf-8"))
+        if not isinstance(health, dict):
+            raise ValueError("health response must be a JSON object")
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="System health service rejected the request") from exc
+    except Exception as exc:
+        _log.exception("Local system health aggregator unavailable")
+        raise HTTPException(status_code=503, detail="Local system health is unavailable") from exc
+
+    raw_services = health.get("services") or {}
+    if not isinstance(raw_services, dict):
+        raise HTTPException(status_code=502, detail="Local system health returned invalid services")
+
+    services = []
+    for name, raw in sorted(raw_services.items()):
+        item = raw if isinstance(raw, dict) else {}
+        services.append(
+            {
+                "name": name,
+                "ok": item.get("ok") is True,
+                "status": item.get("reported_status") or ("ready" if item.get("ok") is True else "unavailable"),
+                "dependencies": item.get("dependencies") or {},
+                "detail": item.get("detail", ""),
+                "provenance": item.get("provenance") or {},
+            }
+        )
+
+    if tool_id == "ops.list_services":
+        return {
+            "status": health.get("status", "unknown"),
+            "timestamp": health.get("timestamp"),
+            "services": services,
+        }
+
+    unavailable = [item["name"] for item in services if not item["ok"]]
+    return {
+        "status": health.get("status", "unknown"),
+        "timestamp": health.get("timestamp"),
+        "service_count": len(services),
+        "ready_count": len(services) - len(unavailable),
+        "unavailable_services": unavailable,
+        "platform": health.get("platform") or {},
+    }
+
+
 def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
     """Call the configured trusted executor; fail closed when unavailable."""
     if tool["tool_id"] in _CLAUDE_TOOLS:
         return _call_claude_bridge(tool["tool_id"], parameters)
+    if tool["tool_id"] in _OPS_HEALTH_TOOLS:
+        return _call_system_health(tool["tool_id"])
     if not TOOL_EXECUTOR_URL:
         raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
     payload = {
@@ -857,15 +914,14 @@ async def invoke_tool(
         request_timeout=REQUEST_TIMEOUT,
     )
 
-    if not TOOL_EXECUTOR_URL:
+    tool = _get_tool(tool_id)
+    if not tool:
+        raise HTTPException(status_code=404, detail=f"Tool not found: {tool_id}")
+    if not TOOL_EXECUTOR_URL and tool_id not in _BUILTIN_TOOLS:
         raise HTTPException(
             status_code=503,
             detail="Tool execution is unavailable: no trusted executor is configured.",
         )
-
-    tool = _get_tool(tool_id)
-    if not tool:
-        raise HTTPException(status_code=404, detail=f"Tool not found: {tool_id}")
 
     # Authorization is always derived from the authenticated session — never
     # from model-supplied arguments.
