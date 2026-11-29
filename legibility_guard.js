@@ -61,6 +61,15 @@
     return false;
   }
 
+  /* markers dimmed on purpose (a see-through parent) keep their colour */
+  function dimmed(el) {
+    for (var n = el; n; n = n.parentElement) if (+getComputedStyle(n).opacity < 0.9) return true;
+    return false;
+  }
+
+  /* a link inside running text must not rely on colour alone to be seen */
+  function underline(link) { link.style.setProperty('text-decoration', 'underline', 'important'); }
+
   function mend(el) {
     if (/^(SCRIPT|STYLE|NOSCRIPT|OPTION|HEAD|META|TITLE)$/.test(el.tagName) || el.ownerSVGElement || !ownWords(el)) return;
     var cs = getComputedStyle(el);
@@ -68,7 +77,7 @@
     var ink = parse(cs.color);
     if (!ink || ink[3] < 0.1) return;
     var bg = ground(el);
-    if (!bg) return;
+    if (!bg || dimmed(el)) return;
     var size = parseFloat(cs.fontSize), need = (size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700)) ? 3 : 4.5;
     if (contrast(over(ink, bg), bg) >= need) return;
     var set = el.closest('a') ? LINK : INK;
@@ -76,6 +85,8 @@
     var pick = contrast(fromHex(set[side][0]), bg) >= need ? set[side][0] : set[side][1];
     if (contrast(fromHex(pick), bg) < need) pick = INK[side][1];
     el.style.setProperty('color', pick, 'important');
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (c.tagName === 'A') underline(c);
+    if (el.tagName === 'A' && el.parentElement && ownWords(el.parentElement)) underline(el);
   }
 
   function sweep() {
