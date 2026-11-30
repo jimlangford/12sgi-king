@@ -3,6 +3,16 @@
 Lightweight coordination log for parallel work on the civic surfaces.
 Append newest entries at the top. Keep it factual: intent + result.
 
+## 2026-11-30 — News vs Record source coordination
+
+**PUBLIC / BRIDGE** — `copilot/news-record-refresh` updates the repository seed
+for four news-record pairs. No owner-local files or deployment were changed.
+**OPEN QUESTION:** Does the laptop's `config/news_records.json` contain newer
+records that need reconciliation before regenerating `reports/mauios/news_record.html`?
+The build may select that local report instead of the seed.
+**NEXT:** reconcile the owner-local source, rebuild on the serving laptop, and
+confirm the public page; check the Mākena permit before adding a study deadline.
+
 ## 2026-11-23 — CI YAML lint repair
 
 **PRIVATE / BRIDGE** — `copilot/fix-compose-yaml-lint`, based on `738fe2c`;
