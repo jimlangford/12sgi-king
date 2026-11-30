@@ -17,6 +17,10 @@ Tailscale services.
   grants entry to that circle only; the API still requires an authenticated, authorized
   player.
 - Do not add a direct host-port publish or route broader backend APIs through this location.
+- CORS is off unless `GAMES_CORS_ORIGINS` (comma-separated exact origins) or
+  `GAMES_CORS_ORIGIN_REGEX` is set. Compose defaults the regex to Facebook Instant Games
+  bundle origins (`https://*.apps.fbsbx.com`); only `GET`/`POST` with `Authorization` and
+  `Content-Type` headers are allowed, and credentials (cookies) are never allowed.
 
 ## API used by `game_studio/circle_core.js`
 

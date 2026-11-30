@@ -644,6 +644,8 @@ services:
       GAME_LOBBY_TENANT_ID: ${GAME_LOBBY_TENANT_ID:-tribegamestudios}
       GAME_JOIN_RATE_LIMIT_PER_MINUTE: ${GAME_JOIN_RATE_LIMIT_PER_MINUTE:-20}
       GAME_JOIN_RATE_LIMIT_PER_HOUR: ${GAME_JOIN_RATE_LIMIT_PER_HOUR:-200}
+      GAMES_CORS_ORIGINS: ${GAMES_CORS_ORIGINS:-}
+      GAMES_CORS_ORIGIN_REGEX: ${GAMES_CORS_ORIGIN_REGEX:-https://[a-z0-9-]+\.apps\.fbsbx\.com}
     volumes:
     - games-data:/data
     expose:

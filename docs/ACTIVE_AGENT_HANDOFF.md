@@ -1,5 +1,20 @@
 # Active Agent Handoff
 
+## Games API CORS for Facebook Instant Games — 2026-11-30
+
+- BRANCH: `copilot/games-api-fb-cors`; BRIDGE change, no deployment or host-route change.
+- CHANGED: `services/games/app/main.py` adds opt-in CORS (`GAMES_CORS_ORIGINS`,
+  `GAMES_CORS_ORIGIN_REGEX`; GET/POST, Authorization/Content-Type, no credentials).
+  `docker-compose.v2.yml` defaults the regex to `https://*.apps.fbsbx.com` origins.
+- PRESERVED: no public host route was added. `https://12sgi.com/games/api/konane/me` still
+  returns the static 404 "Private surface", so the public host does not forward `/games/api/`.
+- VERIFY: 35 game/client-migration tests pass, including new CORS tests; Ruff 0.17.5 and
+  YAML parse pass. `docker compose config` was not run (no Compose plugin here).
+- NEXT (owner): (1) route `12sgi.com/games/api/` to the Compose web-server and rebuild `games`;
+  (2) decide Facebook player sign-in. The API needs an auth-service Bearer token, which a
+  Facebook player does not have; a server check of FBInstant signed player info is needed
+  before circles work inside Facebook.
+
 ## One main system rule - 2026-11-28
 
 - BRANCH: `docs/one-main-system`, cut from `main`; no code, deployment or publishing change.

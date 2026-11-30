@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from services.authz import audit_auth_event, require_claims
@@ -38,7 +39,25 @@ JOIN_RATE_LIMIT_PER_HOUR = max(
     min(3600, int(os.environ.get("GAME_JOIN_RATE_LIMIT_PER_HOUR", "200"))),
 )
 
+# Cross-origin access is opt-in for embedded clients (e.g. Facebook Instant Games served from
+# *.apps.fbsbx.com). Auth is a Bearer header, so credentials (cookies) are never allowed.
+CORS_ORIGINS = [
+    o.strip() for o in os.environ.get("GAMES_CORS_ORIGINS", "").split(",") if o.strip()
+]
+# Starlette full-matches the regex, so anchors are unnecessary.
+CORS_ORIGIN_REGEX = os.environ.get("GAMES_CORS_ORIGIN_REGEX", "").strip() or None
+
 app = FastAPI(title="TribeGameStudios Multiplayer API", version=VERSION)
+if CORS_ORIGINS or CORS_ORIGIN_REGEX:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=CORS_ORIGINS,
+        allow_origin_regex=CORS_ORIGIN_REGEX,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Authorization", "Content-Type"],
+        allow_credentials=False,
+        max_age=600,
+    )
 
 
 @contextmanager

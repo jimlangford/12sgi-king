@@ -219,5 +219,48 @@ class TestGameCircles(unittest.TestCase):
         self.assertEqual(other_player.status_code, 404)
 
 
+class TestGameCors(unittest.TestCase):
+    def _client(self, env):
+        tmp = tempfile.TemporaryDirectory(prefix="game-cors-")
+        self.addCleanup(tmp.cleanup)
+        module = load_module(
+            GAMES_MAIN,
+            f"games_api_cors_{time.time_ns()}",
+            env_overrides={"GAMES_DB_PATH": str(Path(tmp.name) / "games.db"), **env},
+            env_clear_keys=("GAMES_CORS_ORIGINS", "GAMES_CORS_ORIGIN_REGEX"),
+        )
+        client = TestClient(module.app)
+        self.addCleanup(client.close)
+        return client
+
+    def _preflight(self, client, origin):
+        return client.options(
+            "/games/api/konane/me",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Headers": "authorization",
+            },
+        )
+
+    def test_cors_is_off_by_default(self):
+        client = self._client({})
+        response = client.get("/games/api/konane/me", headers={"Origin": "https://x.apps.fbsbx.com"})
+        self.assertNotIn("access-control-allow-origin", response.headers)
+
+    def test_cors_regex_allows_instant_games_origin_only(self):
+        client = self._client({"GAMES_CORS_ORIGIN_REGEX": r"https://[a-z0-9-]+\.apps\.fbsbx\.com"})
+        allowed = self._preflight(client, "https://apps-123.apps.fbsbx.com")
+        self.assertEqual(allowed.status_code, 200)
+        self.assertEqual(
+            allowed.headers["access-control-allow-origin"], "https://apps-123.apps.fbsbx.com"
+        )
+        self.assertIn("authorization", allowed.headers["access-control-allow-headers"].lower())
+        self.assertNotIn("access-control-allow-credentials", allowed.headers)
+        for origin in ("https://evil.example.com", "https://x.apps.fbsbx.com.evil.example"):
+            denied = self._preflight(client, origin)
+            self.assertNotIn("access-control-allow-origin", denied.headers)
+
+
 if __name__ == "__main__":
     unittest.main()
