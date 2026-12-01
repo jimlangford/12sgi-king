@@ -101,6 +101,15 @@ class LocalAiDashboardTests(unittest.TestCase):
                 else:
                     self.assertTrue(url.startswith(MOUNTS))
 
+    def test_work_status_is_read_only_and_does_not_claim_completion(self):
+        self.assertIn('id="workReceipts"', self.dashboard)
+        self.assertIn('id="workReceiptStatus" role="status"', self.dashboard)
+        self.assertIn("Array.isArray(data.items)", self.dashboard)
+        self.assertIn("row.textContent = id + ' — ' + state", self.dashboard)
+        self.assertIn("Completion evidence is not verified here.", self.dashboard)
+        self.assertIn("No execution evidence confirmed.", self.dashboard)
+        self.assertNotRegex(self.dashboard, r"method\s*:\s*['\"]POST")
+
     def test_the_deploy_step_ships_every_file_the_dashboard_loads(self):
         deploy = DEPLOY_PATH.read_text(encoding="utf-8")
         beside = re.findall(r"requestJson\('\./([^']+)'", self.dashboard)
