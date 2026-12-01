@@ -1,0 +1,242 @@
+// TribeGameStudios circle multiplayer API at the Cloudflare edge: https://12sgi.com/games/api/<game>/...
+// Contract: game_studio/circle_core.js. Matches live in D1. Game state is an opaque string; rules stay in the client.
+// Only the six routes below are answered here; every other path goes to the site's own server unchanged.
+
+const SEATS = { konane: 2, weiqi: 2, sage: 4, mahjong: 2 };   // how many may join
+const NEEDS = { konane: 2, weiqi: 2, sage: 1, mahjong: 2 };   // how many must be present before a turn counts
+// Exact origins only (owner 2026-11-29). The first one is where this Facebook Instant Game is served from.
+const ORIGINS = [
+  "https://apps-4410639039148905.apps.fbsbx.com",   // Konane
+  "https://apps-1659992322447645.apps.fbsbx.com",   // Weiqi
+  "https://apps-29793816056972490.apps.fbsbx.com",  // SAGE Mahjong
+  "https://apps-2351124301958814.apps.fbsbx.com",   // SAGE
+  "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
+  "https://elementlotus.com", "https://www.elementlotus.com",
+];
+const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|match|match\/new|match\/join|match\/turn)$/;
+const METHOD = { me: "GET", lobby: "GET", match: "GET", "match/new": "POST", "match/join": "POST", "match/turn": "POST" };
+const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const FB_GUEST = /^fb:[A-Za-z0-9_-]{1,64}$/;
+const FB_SIGNED = /^fbsig:([A-Za-z0-9_-]{16,128}={0,2})\.([A-Za-z0-9_-]{16,1800}={0,2})$/;
+const SIGNED_FOR_SECONDS = 24 * 3600;     // how old a Facebook signature may be
+const CLOCK_SLACK_SECONDS = 300;
+const MAX_STATE_BYTES = 256 * 1024;
+const MAX_BODY_BYTES = 600 * 1024;
+const LOBBY_SECONDS = 24 * 3600;
+const KEEP_SECONDS = 7 * 24 * 3600;
+const MAX_NEW_PER_DAY = 40;
+const KING_TENANT = "tribegamestudios";
+
+function corsHeaders(request) {
+  const origin = request.headers.get("Origin");
+  const headers = {
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    Vary: "Origin",
+  };
+  if (origin && ORIGINS.includes(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+const reply = (status, body) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+  });
+const fail = (status, error) => reply(status, { ok: false, error });
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// A King session is checked by its issuer. The token is sent only there; it is never stored or logged here.
+async function kingPlayer(token, env, fetcher) {
+  if (!env.KING_INTROSPECT_URL || !env.KING_SERVICE_TOKEN) return null;
+  const res = await fetcher(env.KING_INTROSPECT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Service-Token": env.KING_SERVICE_TOKEN },
+    body: JSON.stringify({ token }),
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) throw new Error("sign-in service unavailable");
+  const data = await res.json();
+  const claims = data && data.active ? data.claims || {} : null;
+  if (!claims || !claims.sub) return null;
+  const member = claims.role === "RegisteredUser" && claims.tenant_id === KING_TENANT;
+  if (claims.role !== "Owner" && !member) return null;
+  return "king:" + (await sha256Hex(String(claims.sub))).slice(0, 20);   // never an email address
+}
+
+const fromBase64Url = (text) =>
+  Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+
+// Proof from Facebook: "fbsig:<signature>.<payload>", the string from FBInstant getSignedPlayerInfoAsync().
+// The signature is HMAC-SHA256 of the payload text with the app secret (a Worker secret, never in this file).
+async function signedPlayer(token, env, now) {
+  const parts = FB_SIGNED.exec(token);
+  if (!parts || !env.FB_APP_SECRET) return null;
+  let claims;
+  try {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.FB_APP_SECRET),
+      { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+    const genuine = await crypto.subtle.verify("HMAC", key, fromBase64Url(parts[1]), new TextEncoder().encode(parts[2]));
+    if (!genuine) return null;
+    claims = JSON.parse(new TextDecoder().decode(fromBase64Url(parts[2])));
+  } catch {
+    return null;                                            // not base64 or not JSON
+  }
+  if (!claims || claims.algorithm !== "HMAC-SHA256" || !Number.isFinite(claims.issued_at)) return null;
+  if (claims.issued_at < now - SIGNED_FOR_SECONDS || claims.issued_at > now + CLOCK_SLACK_SECONDS) return null;
+  const player = "fb:" + claims.player_id;
+  return typeof claims.player_id === "string" && FB_GUEST.test(player) ? player : null;
+}
+
+// "fb:<playerId>" is a guest name, not proof. It stops working for a player who has once signed in with proof,
+// and for everyone when FB_UNVERIFIED_GUESTS is "off".
+async function identify(request, env, fetcher, now) {
+  const found = /^Bearer\s+(\S+)$/i.exec(request.headers.get("Authorization") || "");
+  if (!found) return null;
+  const token = found[1];
+  if (token.startsWith("fbsig:")) {
+    const player = await signedPlayer(token, env, now);
+    if (player) {
+      await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
+    }
+    return player;
+  }
+  if (token.startsWith("fb:")) {
+    if (!FB_GUEST.test(token) || env.FB_UNVERIFIED_GUESTS === "off") return null;
+    const proven = await env.DB.prepare("SELECT id FROM verified_players WHERE id = ?").bind(token).first();
+    return proven ? null : token;
+  }
+  return kingPlayer(token, env, fetcher);
+}
+
+function view(row, me) {
+  const players = JSON.parse(row.players);
+  const seat = players.indexOf(me);
+  return {
+    ok: true, id: row.id, code: row.code, players, seat, rev: row.rev, state: row.state ?? null,
+    your_turn: seat === row.turn_seat, turn_of: players[row.turn_seat] ?? null,
+  };
+}
+
+const byId = (db, game, id, since) =>
+  db.prepare("SELECT * FROM matches WHERE id = ? AND game = ? AND updated >= ?").bind(id, game, since).first();
+const byCode = (db, game, code, since) =>
+  db.prepare("SELECT * FROM matches WHERE game = ? AND code = ? AND updated >= ?").bind(game, code, since).first();
+
+async function lobby(db, game, me, now) {
+  const { results } = await db
+    .prepare("SELECT code, players FROM matches WHERE game = ? AND player_count < 2 AND created >= ? ORDER BY created DESC LIMIT 60")
+    .bind(game, now - LOBBY_SECONDS).all();
+  const matches = [];
+  for (const row of results) {
+    const players = JSON.parse(row.players);
+    if (!players.includes(me)) matches.push({ code: row.code, players: players.length });
+  }
+  return reply(200, { ok: true, matches: matches.slice(0, 25) });
+}
+
+async function create(db, game, me, now) {
+  await db.prepare("DELETE FROM matches WHERE updated < ?").bind(now - KEEP_SECONDS).run();
+  const made = await db.prepare("SELECT COUNT(*) AS n FROM matches WHERE creator = ? AND created >= ?")
+    .bind(me, now - LOBBY_SECONDS).first();
+  if (made.n >= MAX_NEW_PER_DAY) return fail(429, "too many circles today");
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const bytes = crypto.getRandomValues(new Uint8Array(6));
+    const code = [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
+    const id = crypto.randomUUID().replaceAll("-", "").slice(0, 24);
+    const done = await db.prepare(
+      "INSERT OR IGNORE INTO matches (id, game, code, creator, players, player_count, turn_seat, rev, state, created, updated) " +
+      "VALUES (?, ?, ?, ?, ?, 1, 0, 0, NULL, ?, ?)").bind(id, game, code, me, JSON.stringify([me]), now, now).run();
+    if (done.meta.changes === 1) return reply(200, view(await byId(db, game, id, 0), me));
+  }
+  return fail(503, "could not open a circle, try again");
+}
+
+async function join(db, game, me, body, now) {
+  const code = String(body.code || "").trim().toUpperCase();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const row = await byCode(db, game, code, now - KEEP_SECONDS);
+    if (!row) return fail(404, "match not found");
+    const players = JSON.parse(row.players);
+    if (players.includes(me)) return reply(200, view(row, me));
+    if (players.length >= SEATS[game]) break;
+    players.push(me);
+    const done = await db.prepare("UPDATE matches SET players = ?, player_count = ?, updated = ? WHERE id = ? AND player_count = ?")
+      .bind(JSON.stringify(players), players.length, now, row.id, players.length - 1).run();
+    if (done.meta.changes === 1) return reply(200, view(await byId(db, game, row.id, 0), me));
+  }
+  return fail(409, "that circle has filled");
+}
+
+async function turn(db, game, me, body, now) {
+  if (typeof body.state !== "string") return fail(400, "state must be a string");
+  if (new TextEncoder().encode(body.state).length > MAX_STATE_BYTES) return fail(413, "state too large");
+  const row = await byId(db, game, String(body.id || ""), now - KEEP_SECONDS);
+  const players = row ? JSON.parse(row.players) : [];
+  if (!row || !players.includes(me)) return fail(404, "match not found");
+  const stale = () => fail(409, "stale turn — refresh");
+  if (body.rev !== row.rev) return stale();
+  if (players.length < NEEDS[game]) return fail(409, "waiting for a friend to join");
+  if (players[row.turn_seat] !== me) return fail(409, "not your turn — the circle waits");
+  const done = await db.prepare("UPDATE matches SET state = ?, rev = rev + 1, turn_seat = ?, updated = ? WHERE id = ? AND rev = ?")
+    .bind(body.state, (row.turn_seat + 1) % players.length, now, row.id, row.rev).run();
+  if (done.meta.changes !== 1) return stale();
+  return reply(200, view(await byId(db, game, row.id, 0), me));
+}
+
+async function api(request, env, game, action, url, fetcher, now) {
+  if (request.method !== METHOD[action]) return fail(405, "method not allowed");
+  let me = null;
+  try {
+    me = await identify(request, env, fetcher, now);
+  } catch {
+    if (action !== "me") return fail(503, "sign-in service unavailable");
+  }
+  if (action === "me") return reply(200, { ok: true, logged_in: !!me, who: me });
+  if (!me) return fail(401, "sign in required");
+  if (action === "lobby") return lobby(env.DB, game, me, now);
+  if (action === "match") {
+    const row = await byId(env.DB, game, url.searchParams.get("id") || "", now - KEEP_SECONDS);
+    if (!row || !JSON.parse(row.players).includes(me)) return fail(404, "match not found");
+    return reply(200, view(row, me));
+  }
+  if (action === "match/new") return create(env.DB, game, me, now);
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "invalid request");
+  }
+  if (!body || typeof body !== "object") return fail(400, "invalid request");
+  return action === "match/join" ? join(env.DB, game, me, body, now) : turn(env.DB, game, me, body, now);
+}
+
+export async function handle(request, env, fetcher = fetch, now = Math.floor(Date.now() / 1000)) {
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/games/api/")) return fetcher(request);
+  const cors = corsHeaders(request);
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Max-Age": "600" } });
+  }
+  const found = ROUTE.exec(url.pathname);
+  let response;
+  if (!found) {
+    response = await fetcher(request);          // stays behind the site's own private-surface answer
+  } else {
+    try {
+      response = await api(request, env, found[1], found[2], url, fetcher, now);
+    } catch {
+      response = fail(500, "server error");     // no details, nothing logged with a token
+    }
+  }
+  const out = new Response(response.body, response);
+  for (const [name, value] of Object.entries(cors)) out.headers.set(name, value);
+  return out;
+}
+
+export default { fetch: (request, env) => handle(request, env) };
