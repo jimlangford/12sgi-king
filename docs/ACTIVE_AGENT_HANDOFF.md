@@ -1,5 +1,31 @@
 # Active Agent Handoff
 
+## News vs Record refresh — 2026-11-30
+
+- BRANCH: `copilot/news-record-refresh`, based on `origin/main` at `aab6183`;
+  PUBLIC content change, not deployed.
+- INSPECTED: the news-record seed, its renderer, build-source selection, the
+  public reporting and government records linked from the page.
+- CHANGED: `seed_reports/mauios/news_record.html` updates the Mākena permit and
+  Maui SMA decision and adds sourced council and police-oversight pairs. The
+  disputed Mākena study deadline and unverified final lobbyist-penalty text are
+  not asserted; allegations, reporting, and analysis remain labeled.
+- PRESERVED: no owner laptop, private project files, live site, or deployment
+  bridge was changed. The renderer's `config/news_records.json` and local
+  `reports/mauios/news_record.html` are outside this checkout. `build_site.py`
+  can prefer the local report over the repository seed, so the seed alone does
+  not guarantee a persistent laptop update.
+- VERIFY: `python tools/local_validation.py --stage build` and
+  `python tools/reconcile.py --gate seed_reports html --route-only` passed.
+  The isolated output passed four-pair, source, status, and labeling checks.
+  The public host could not be resolved from this session.
+- NEXT: reconcile the refreshed records with the owner-local generator input
+  without overwriting newer local work; regenerate the report, build on the
+  laptop, and verify `https://12sgi.com/news_record.html`. Verify the permit
+  itself before publishing a carrying-capacity deadline.
+- LOCAL-AI LEARNING: The News vs Record seed is refreshed; sync the owner-local
+  generator records before rebuilding.
+
 ## One main system rule - 2026-11-28
 
 - BRANCH: `docs/one-main-system`, cut from `main`; no code, deployment or publishing change.
