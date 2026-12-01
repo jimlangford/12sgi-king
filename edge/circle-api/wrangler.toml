@@ -1,0 +1,13 @@
+name = "tribegame-circle-api"
+main = "worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = false
+
+routes = [
+  { pattern = "12sgi.com/games/api/*", zone_name = "12sgi.com" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tribegame-circle"
+database_id = "76cbb139-1293-481d-864f-f7bf0794e855"
