@@ -160,6 +160,15 @@
       <div class="status-card"><div class="status-label">Machine</div><div class="status-value" id="statusSystem" data-state="checking">Checking</div><div class="status-note" id="noteSystem">CPU, memory and storage</div></div>
     </section>
 
+    <section class="section" aria-labelledby="work-receipts-title">
+      <h2 id="work-receipts-title">Workboard execution status</h2>
+      <p>Reported job states are not proof of successful execution. Open the Work Board for evidence and approvals.</p>
+      <button class="filter" id="refreshWork" type="button">Refresh work status</button>
+      <p id="workReceiptStatus" role="status">Waiting for Work Board.</p>
+      <ul id="workReceipts"></ul>
+      <a class="back" href="/board/">Open Work Board</a>
+    </section>
+
     <div class="toolbar" aria-label="Function filters">
       <input class="search" id="search" type="search" placeholder="Find a function, system or task" aria-label="Find a function">
       <div class="filters">
@@ -202,16 +211,40 @@
           });
       }
 
+      function refreshWork() {
+        var button = document.getElementById('refreshWork');
+        var status = document.getElementById('workReceiptStatus');
+        var list = document.getElementById('workReceipts');
+        if (button.disabled) return;
+        button.disabled = true;
+        list.replaceChildren();
+        status.textContent = 'Reading Work Board…';
+        requestJson('/board/api/items', 20000).then(function (data) {
+          if (!data || !Array.isArray(data.items)) throw new Error('Invalid Work Board response');
+          var items = data.items.filter(function (item) { return item && typeof item === 'object'; });
+          var queued = items.filter(function (item) { return item.status === 'queued'; }).length;
+          setStatus('Work', 'up', queued + ' queued', 'Read from the Work Board');
+          items.slice(0, 20).forEach(function (item) {
+            var row = document.createElement('li');
+            var id = typeof item.id === 'string' || typeof item.id === 'number' ? String(item.id) : 'ID unavailable';
+            var state = typeof item.status === 'string' ? item.status : 'Unknown state';
+            row.textContent = id + ' — ' + state;
+            list.appendChild(row);
+          });
+          status.textContent = items.length + ' reported jobs; showing up to 20 in source order. Completion evidence is not verified here.';
+        }).catch(function () {
+          setStatus('Work', 'down', 'Not confirmed', 'Open Work Board for diagnosis');
+          status.textContent = 'Work Board unavailable or invalid response. No execution evidence confirmed.';
+        }).finally(function () { button.disabled = false; });
+      }
+
       function probeStatus() {
         requestJson('/king/api/models', 15000).then(function (data) {
           var models = data.ollama || [];
           setStatus('Models', models.length ? 'up' : 'down', models.length + ' installed', 'Listed by the local model service');
         }).catch(function () { setStatus('Models', 'down', 'Not confirmed', 'Open Models for diagnosis'); });
 
-        requestJson('/board/api/items', 20000).then(function (data) {
-          var queued = (data.items || []).filter(function (item) { return item.status === 'queued'; }).length;
-          setStatus('Work', 'up', queued + ' queued', 'Read from the Work Board');
-        }).catch(function () { setStatus('Work', 'down', 'Not confirmed', 'Open Work Board for diagnosis'); });
+        refreshWork();
 
         requestJson('/status/system_status.json', 15000).then(function (data) {
           var graph = (data.servers || {})['Neo4j :7474'];
@@ -321,6 +354,7 @@
       }).catch(function () {
         sectionsNode.innerHTML = '<div class="empty">The function registry could not be loaded. Open System Health or use the consolidated launcher.</div>';
       });
+      document.getElementById('refreshWork').addEventListener('click', refreshWork);
       probeStatus();
     }());
   </script>
