@@ -181,31 +181,69 @@ async function rating(db, game, me) {
   return reply(200, { ok: true, trophies: row ? row.trophies : START_TROPHIES, wins: row ? row.wins : 0, losses: row ? row.losses : 0 });
 }
 
-// Points: earned in SAGE gameplay (in-game earnings convert 1:1, capped
-// per reported session). Reports are idempotent per sessionRef so a
-// retried client call never double-counts.
+// Points: one stewardship currency across all games. SAGE score() converts
+// at score/1000 (legacy {earned}); other games report unit counts converted
+// by POINT_RATES. Every report is weighted by tonight's kaulana mahina
+// multiplier — SAGE's own moonWindow curve — computed server-side from the
+// lunar age so clients never self-report the multiplier. Capped per
+// session; idempotent per sessionRef.
+const POINT_RATES = {
+  konane: { captures: 5, win: 50 },
+  weiqi: { win: 50, margin: 1 },
+  mahjong: { pairs: 10, win: 50 },
+  sage: { moons: 10 },
+  nodes: { mastered: 10, all54: 250 },
+  hina: { journal: 20 },
+};
+const SYNODIC = 29.530588853;
+const NEW_MOON_EPOCH = Date.UTC(2000, 0, 6, 18, 14) / 1000; // known new moon
+function moonInfo(nowSec) {
+  const age = ((nowSec - NEW_MOON_EPOCH) % (SYNODIC * 86400)) / 86400;
+  const po = Math.min(30, Math.floor(age) + 1);              // tonight's pō 1..30
+  const sageMoon = Math.max(1, Math.min(13, Math.ceil(po / 30 * 13)));
+  const multiplier = Math.round((1.0 + 0.10 * (1 - Math.abs((sageMoon - 7) / 7.0))) * 1000) / 1000;
+  const anahulu = po <= 10 ? "Hoʻonui" : po <= 20 ? "Poepoe" : "ʻEmi";
+  return { po, sageMoon, multiplier, anahulu };
+}
+
 async function pointsGet(db, me) {
   const row = await db.prepare("SELECT points, earned_total FROM player_points WHERE player = ?").bind(me).first();
   return reply(200, { ok: true, points: row ? row.points : 0, earned_total: row ? row.earned_total : 0 });
 }
 
 async function pointsReport(db, me, body, now) {
-  const earned = Math.floor(Number(body.earned));
   const sessionRef = String(body.sessionRef || "").slice(0, 80);
-  if (!Number.isFinite(earned) || earned < 0 || !sessionRef) return fail(400, "bad_request");
-  const pts = Math.min(earned * POINTS_PER_EARNED, MAX_POINTS_PER_REPORT);
+  if (!sessionRef) return fail(400, "bad_request");
+  // Base points: legacy SAGE {earned} = score()/1000 (POINTS_PER_EARNED),
+  // or {game, units:{...}} converted by POINT_RATES.
+  let base = 0, earnedRaw = 0;
+  if (body.units && typeof body.units === "object") {
+    const rates = POINT_RATES[String(body.game || "")];
+    if (!rates) return fail(400, "bad_request");
+    for (const [k, rate] of Object.entries(rates)) {
+      const n = Math.floor(Number(body.units[k]));
+      if (Number.isFinite(n) && n > 0) { base += n * rate; earnedRaw += n; }
+    }
+    if (body.game === "weiqi" && base > 100) base = 100; // win 50 + margin cap 50
+  } else {
+    earnedRaw = Math.floor(Number(body.earned));
+    if (!Number.isFinite(earnedRaw) || earnedRaw < 0) return fail(400, "bad_request");
+    base = earnedRaw * POINTS_PER_EARNED;
+  }
+  const moon = moonInfo(now);
+  const pts = Math.min(Math.round(base * moon.multiplier), MAX_POINTS_PER_REPORT);
   const ins = await db.prepare("INSERT OR IGNORE INTO points_reports (session_ref, player, earned, points, created) VALUES (?, ?, ?, ?, ?)")
-    .bind(sessionRef, me, earned, pts, now).run();
+    .bind(sessionRef, me, earnedRaw, pts, now).run();
   if (ins.meta.changes !== 1) {
     const row = await db.prepare("SELECT points FROM player_points WHERE player = ?").bind(me).first();
-    return reply(200, { ok: true, duplicate: true, points: row ? row.points : 0 });
+    return reply(200, { ok: true, duplicate: true, points: row ? row.points : 0, moon });
   }
   await db.prepare(
     "INSERT INTO player_points (player, points, earned_total, updated) VALUES (?, ?, ?, ?) " +
     "ON CONFLICT(player) DO UPDATE SET points = points + ?, earned_total = earned_total + ?, updated = ?")
-    .bind(me, pts, earned, now, pts, earned, now).run();
+    .bind(me, pts, earnedRaw, now, pts, earnedRaw, now).run();
   const row = await db.prepare("SELECT points, earned_total FROM player_points WHERE player = ?").bind(me).first();
-  return reply(200, { ok: true, added: pts, points: row.points, earned_total: row.earned_total });
+  return reply(200, { ok: true, added: pts, base, points: row.points, earned_total: row.earned_total, moon });
 }
 
 // Report a finished match. Either seated player may report; the first
