@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElementLotus Multiplayer Lobby — 12sgi.com/games</title>
+<style>
+  :root{--bg:#0d1b1e;--card:#14333a;--ink:#f2ead8;--muted:#b9c4bd;--gold:#e8b64c;--good:#57c785;--bad:#e06666;--line:#2a4a52}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:1.6rem;margin:.2em 0} .sub{color:var(--muted);margin:.2em 0 1em}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex:1 1 200px;font-size:.95rem}
+  .step b{color:var(--gold)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+  .tab{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:1rem}
+  .tab[aria-selected="true"]{background:var(--gold);color:#1c1607;border-color:var(--gold);font-weight:700}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .dot.live{background:var(--good)} .dot.down{background:var(--bad)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  button.act{background:var(--gold);color:#1c1607;border:0;border-radius:10px;padding:12px 18px;min-height:44px;font-size:1rem;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+  input{padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a1417;color:var(--ink);font-size:1rem;text-transform:uppercase;min-height:44px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .code{font-size:1.8rem;letter-spacing:.15em;font-weight:800;color:var(--gold)}
+  .muted{color:var(--muted)} .small{font-size:.9rem}
+  table{width:100%;border-collapse:collapse} td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+  #inviteBanner{display:none;background:#274b2f;border:1px solid var(--good);border-radius:12px;padding:14px 16px;margin:12px 0}
+  #status{margin:8px 0;color:var(--muted)}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+  <h1>ElementLotus Multiplayer Lobby</h1>
+  <p class="sub">Open a table in Konane, Weiqi, SAGE Mahjong, or SAGE — share the invite link, and play a friend anywhere. No account needed on the web; Facebook sign-in happens inside the Facebook apps.</p>
+
+  <div class="steps" aria-label="How it works">
+    <div class="step"><b>1</b> Create a table (or join one below)</div>
+    <div class="step"><b>2</b> Share the invite link or code</div>
+    <div class="step"><b>3</b> Your friend joins — you play here</div>
+  </div>
+
+  <div id="inviteBanner" role="status"></div>
+  <section class="panel" aria-label="Player banner" style="text-align:center">
+    <div id="bannerName" style="font-weight:700;font-size:1.1rem">Web guest</div>
+    <div class="muted">🏆 <span id="bannerTrophies">1000</span> trophies · <span id="bannerRecord">0W – 0L</span> · ⭐ <span id="bannerPoints">0</span> points</div>
+    <div class="row" style="justify-content:center;margin-top:6px">
+      <input id="sageEarned" type="number" min="0" placeholder="SAGE earnings this session" style="max-width:210px">
+      <button class="ghost" id="sageReportBtn">Add SAGE points</button>
+    </div>
+    <p class="small muted">Points come from what you earn playing SAGE (1 point per unit earned, up to 500 per session). The SAGE app reports automatically once wired; until then, enter your session earnings here.</p>
+    <div id="adSlot" style="margin-top:10px;border:1px dashed var(--line,#888);border-radius:10px;padding:10px">
+      <span class="muted small">Ad space — sponsors keep the games free.</span>
+      <div class="row" style="justify-content:center;margin-top:6px">
+        <input id="passCode" type="text" placeholder="Remove Ads pass code (ELOTUS-…)" style="max-width:240px;text-transform:uppercase">
+        <button class="ghost" id="passBtn">Remove ads</button>
+      </div>
+    </div>
+    <p class="small" id="noAdsNote" hidden>✓ No Ads active — thanks for supporting the games.</p>
+    <div style="margin:14px 0">
+      <button class="act" id="playNowBtn" style="font-size:1.5rem;padding:20px 44px;border-radius:14px;letter-spacing:1px">⚔️ BATTLE</button>
+    </div>
+    <div id="searching" class="muted" style="display:none">Searching for an opponent near your trophies… <button class="ghost" id="cancelSearchBtn">Cancel</button></div>
+    <div class="row" style="justify-content:center;margin-top:8px">
+      <button class="ghost" id="fbLoginBtn">Continue with Facebook</button>
+      <button class="ghost" id="igLoginBtn">Instagram (via Facebook)</button>
+      <button class="ghost" id="guestBtn">Play as guest</button>
+    </div>
+    <span id="whoami" class="muted small">One tap: log in and get matched automatically.</span>
+  </section>
+  <p id="status" aria-live="polite">Checking the game servers…</p>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <section class="panel" aria-label="Open tables">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Open tables</h2>
+      <button class="ghost" id="refreshBtn">Refresh</button>
+    </div>
+    <div id="tables"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section class="panel" aria-label="Start or join">
+    <div class="row" style="margin-bottom:12px">
+      <button class="act" id="quickBtn" style="font-size:1.15rem;padding:16px 22px">▶ Quick Match — play with a friend</button>
+    </div>
+    <div class="row">
+      <button class="ghost" id="createBtn">Create a table</button>
+      <span class="muted">or</span>
+      <input id="joinCode" placeholder="MATCH CODE" maxlength="6" aria-label="Match code">
+      <button class="ghost" id="joinBtn">Join table</button>
+    </div>
+    <p class="small muted" id="guestNote"></p>
+  </section>
+
+  <section class="panel" id="matchPanel" hidden aria-label="Your table">
+    <h2 style="margin-top:0">Your table</h2>
+    <p>Code: <span class="code" id="mCode"></span></p>
+    <p id="mTurn" aria-live="polite"></p>
+    <p class="muted" id="mPlayers"></p>
+    <div class="row">
+      <button class="act" id="shareBtn">Share invite</button>
+      <button class="ghost" id="copyLinkBtn">Copy invite link</button>
+      <button class="ghost" id="copyCodeBtn">Copy code</button>
+      <button class="ghost" id="leaveBtn">Leave table</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="muted">Game finished?</span>
+      <button class="ghost" id="wonBtn">🏆 I won</button>
+      <button class="ghost" id="lostBtn">I lost</button>
+      <button class="act" id="playAgainBtn" hidden>▶ Play Again</button>
+    </div>
+    <p class="small muted" id="finishNote"></p>
+    <p class="small muted">Play the game in its app or web version; this lobby keeps your table, code, and turn status. Konane moves sync through the table automatically in the game clients.</p>
+  </section>
+
+  <p class="small muted">Play in Facebook:
+    <a href="https://fb.gg/play/4410639039148905">Konane</a> ·
+    <a href="https://fb.gg/play/1659992322447645">Weiqi</a> ·
+    <a href="https://fb.gg/play/29793816056972490">SAGE Mahjong</a> ·
+    <a href="https://fb.gg/play/2351124301958814">SAGE</a> ·
+    <a href="https://fb.gg/play/1161248940167894">54 Nodes</a><br>
+    <a href="https://elementlotus.com">elementlotus.com</a> · <a href="https://www.facebook.com/elementlotusgame">ElementLotus on Facebook</a></p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var GAMES = [
+    {id:"konane", name:"Konane", seats:2},
+    {id:"weiqi", name:"Weiqi", seats:2},
+    {id:"mahjong", name:"SAGE Mahjong", seats:2},
+    {id:"sage", name:"SAGE", seats:4}
+  ];
+  var API = "/games/api"; // same-origin on 12sgi.com; absolute fallback if opened elsewhere
+  if (location.hostname !== "12sgi.com" && location.hostname !== "www.12sgi.com") API = "https://12sgi.com/games/api";
+  var guest = localStorage.getItem("elotus.guest");
+  if (!guest) { guest = "web-" + Math.random().toString(36).slice(2,10); localStorage.setItem("elotus.guest", guest); }
+  var TOKEN = "fb:" + guest;
+  var FB_APP_ID = "1140228478998873"; // ElementLotus Lobby — Facebook Login app (Game apps can't add Login)
+
+  // Facebook Login: the JS SDK returns a signedRequest the Worker verifies
+  // with the app secret (fbsig: token). Falls back to guest if unavailable.
+  var fbReadyResolve;
+  var fbReady = new Promise(function(res){ fbReadyResolve = res; });
+  setTimeout(function(){ fbReadyResolve(false); }, 3500); // never block guest play on FB
+  window.fbAsyncInit = function(){
+    FB.init({ appId: FB_APP_ID, cookie: true, xfbml: false, version: "v21.0" });
+    FB.getLoginStatus(function(r){
+      if (r.status === "connected") useFbAuth(r.authResponse);
+      fbReadyResolve(r.status === "connected");
+    });
+  };
+  (function(d, s, id){
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "https://connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+  })(document, "script", "facebook-jssdk");
+
+  function useFbAuth(auth){
+    if (!auth || !auth.signedRequest) return;
+    TOKEN = "fbsig:" + auth.signedRequest;
+    FB.api("/me", {fields: "name"}, function(me){
+      var label = (me && me.name) ? me.name : "Facebook player";
+      // Only claim "verified" after the Worker confirms the signed request.
+      api("/" + game + "/me").then(function(r){
+        var verified = r.status === 200 && r.j.logged_in;
+        document.getElementById("whoami").textContent = "Logged in as " + label + (verified ? " (verified by the game server)." : " (server check pending).");
+        document.getElementById("bannerName").textContent = label;
+        loadRating();
+        document.getElementById("fbLoginBtn").textContent = "Logged in with Facebook";
+        setStatus("Welcome, " + label + " — pick a game and Quick Match.");
+        loadLobby();
+      }).catch(function(){
+        document.getElementById("whoami").textContent = "Logged in as " + label + ".";
+        loadLobby();
+      });
+    });
+  }
+  function fbLogin(thenPlay){
+    if (typeof FB === "undefined") { setStatus("Facebook login is still loading — try again in a moment."); return; }
+    FB.login(function(r){
+      if (r.authResponse) { useFbAuth(r.authResponse); if (thenPlay) fbReady.then(quickMatch); }
+      else setStatus("Facebook login was cancelled — you can keep playing as a guest.");
+    }, {scope: "public_profile"});
+  }
+  // One-tap automation: log in (if needed) then Quick Match. Returning
+  // players who are already connected skip straight to matching.
+  function playNow(){
+    setStatus("Getting you to a table…");
+    if (TOKEN.indexOf("fbsig:") === 0) { quickMatch(); return; }
+    if (typeof FB !== "undefined") {
+      FB.getLoginStatus(function(r){
+        if (r.status === "connected") { useFbAuth(r.authResponse); quickMatch(); }
+        else fbLogin(true);
+      });
+    } else { quickMatch(); }
+  }
+  var params = new URLSearchParams(location.search);
+  var game = (params.get("game") || "konane").toLowerCase();
+  if (!GAMES.some(function(g){return g.id===game;})) game = "konane";
+  var inviteCode = (params.get("code") || "").toUpperCase();
+  if (!/^[A-HJKMNPQRSTUVWXYZ2-9]{6}$/.test(inviteCode)) inviteCode = ""; // match codes: 6 chars from the server alphabet
+  var match = null, pollTimer = null;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function api(path, opts){
+    opts = opts || {};
+    var headers = { "Authorization": "Bearer " + TOKEN };
+    if (opts.body) headers["Content-Type"] = "application/json";
+    return fetch(API + path, { method: opts.method || "GET", headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function(r){ return r.json().then(function(j){ return {status:r.status, j:j}; }); });
+  }
+  function gameName(){ return GAMES.filter(function(g){return g.id===game;})[0].name; }
+  function inviteLink(code){ return location.origin + location.pathname + "?game=" + game + "&code=" + code; }
+
+  function renderTabs(live){
+    $("tabs").innerHTML = GAMES.map(function(g){
+      var dot = live && live[g.id] ? '<span class="dot live"></span>' : '<span class="dot down"></span>';
+      return '<button class="tab" role="tab" data-game="'+g.id+'" aria-selected="'+(g.id===game)+'">'+dot+g.name+' · '+g.seats+' seats</button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
+      b.addEventListener("click", function(){ game = b.dataset.game; renderTabs(live); loadLobby(); loadRating(); });
+    });
+  }
+  function setStatus(text){ $("status").textContent = text; }
+
+  function loadLobby(){
+    api("/" + game + "/lobby").then(function(r){
+      if (r.status !== 200) { $("tables").innerHTML = '<p class="muted">Tables unavailable right now.</p>'; return; }
+      var rows = r.j.matches || [];
+      if (!rows.length) { $("tables").innerHTML = '<p class="muted">No open tables yet — create one and share the invite.</p>'; return; }
+      $("tables").innerHTML = "<table><tr><th>Code</th><th>Players</th><th></th></tr>" + rows.map(function(m){
+        return "<tr><td><b>"+m.code+"</b></td><td>"+m.players+" waiting</td><td><button class='ghost' data-join='"+m.code+"'>Join</button></td></tr>";
+      }).join("") + "</table>";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-join]"), function(b){
+        b.addEventListener("click", function(){ join(b.dataset.join); });
+      });
+    }).catch(function(){ $("tables").innerHTML = '<p class="muted">Could not reach the game servers from this page.</p>'; });
+  }
+
+  function showMatch(m){
+    match = m;
+    try { localStorage.setItem("elotus.lastMatch", JSON.stringify({id:m.id, game:game, code:m.code})); } catch(e){}
+    $("matchPanel").hidden = false;
+    $("mCode").textContent = m.code;
+    $("mTurn").textContent = m.your_turn ? "Your move." : ("Waiting — turn: " + (m.turn_of || "…"));
+    $("mPlayers").textContent = "At the table: " + m.players.join(", ") + " · revision " + m.rev;
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(function(){
+      api("/" + game + "/match?id=" + encodeURIComponent(match.id)).then(function(r){
+        if (r.status === 200) showMatch(r.j);
+      }).catch(function(){});
+    }, 5000);
+  }
+  function create(){
+    api("/" + game + "/match/new", {method:"POST", body:{}}).then(function(r){
+      if (r.status === 200) { showMatch(r.j); setStatus("Table created — share the invite link."); }
+      else setStatus("Could not create a table (" + (r.j.error || r.status) + ").");
+    }).catch(function(){ setStatus("Could not reach the game servers from this page."); });
+  }
+  function join(code, retried){
+    code = (code || "").trim().toUpperCase();
+    if (!/^[A-HJKMNPQRSTUVWXYZ2-9]{6}$/.test(code)) { setStatus("That code doesn't look right — check it and try again."); return; }
+    api("/" + game + "/match/join", {method:"POST", body:{code:code}}).then(function(r){
+      if (r.status === 200) { showMatch(r.j); setStatus("You're at the table."); }
+      else if (r.status === 401 && !retried) {
+        setStatus("Log in with Facebook to join this table — retrying after login…");
+        fbReady.then(function(){ join(code, true); });
+      }
+      else setStatus("Could not join (" + (r.j.error || r.status) + ").");
+    }).catch(function(){ setStatus("Could not reach the game servers from this page."); });
+  }
+
+  var searching = false;
+  function quickMatch(){
+    searching = true;
+    document.getElementById("searching").style.display = "block";
+    setStatus("Searching for an opponent…");
+    api("/" + game + "/lobby").then(function(r){
+      if (!searching) return;
+      var open = (r.status === 200 && r.j.matches) ? r.j.matches.filter(function(m){ return m.players >= 1; }) : [];
+      var mine = (r.j && r.j.my_trophies) || 1000;
+      if (open.length) {
+        // Clash Royale-style: prefer the table closest to my trophies.
+        open.sort(function(a,b){ return Math.abs((a.trophies||1000)-mine) - Math.abs((b.trophies||1000)-mine); });
+        document.getElementById("searching").style.display = "none";
+        join(open[0].code);
+      } else { document.getElementById("searching").style.display = "none"; create(); }
+    }).catch(function(){ document.getElementById("searching").style.display = "none"; create(); });
+  }
+  function loadRating(){
+    api("/" + game + "/rating").then(function(r){
+      if (r.status === 200) {
+        document.getElementById("bannerTrophies").textContent = r.j.trophies;
+        document.getElementById("bannerRecord").textContent = r.j.wins + "W – " + r.j.losses + "L";
+      }
+    }).catch(function(){});
+    api("/sage/points").then(function(r){
+      if (r.status === 200) document.getElementById("bannerPoints").textContent = r.j.points;
+    }).catch(function(){});
+  }
+  function reportSagePoints(){
+    var earned = Math.floor(Number(document.getElementById("sageEarned").value));
+    if (!Number.isFinite(earned) || earned < 0) { setStatus("Enter your SAGE session earnings first."); return; }
+    var ref = "web-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    api("/sage/points/report", {method:"POST", body:{earned: earned, sessionRef: ref}}).then(function(r){
+      if (r.status === 200) {
+        document.getElementById("bannerPoints").textContent = r.j.points;
+        setStatus("⭐ +" + r.j.added + " points from SAGE — total " + r.j.points + ".");
+      } else setStatus("Could not add points (" + (r.j.error || r.status) + ").");
+    }).catch(function(){ setStatus("Could not reach the game servers."); });
+  }
+  function reportFinish(won){
+    if (!match) return;
+    var winnerSeat = won ? match.seat : (match.players.length > 1 ? (match.seat === 0 ? 1 : 0) : match.seat);
+    api("/" + game + "/match/finish", {method:"POST", body:{id: match.id, winnerSeat: winnerSeat}}).then(function(r){
+      if (r.status === 200) {
+        document.getElementById("finishNote").textContent = "Result saved — you now have " + r.j.my_trophies + " trophies.";
+        document.getElementById("playAgainBtn").hidden = false;
+        loadRating();
+      } else setStatus("Could not save result (" + (r.j.error || r.status) + ").");
+    }).catch(function(){ setStatus("Could not reach the game servers."); });
+  }
+  $("wonBtn").addEventListener("click", function(){ reportFinish(true); });
+  $("lostBtn").addEventListener("click", function(){ reportFinish(false); });
+  $("playAgainBtn").addEventListener("click", function(){ match = null; $("matchPanel").hidden = true; playNow(); });
+  function applyNoAds(on){
+    document.getElementById("adSlot").hidden = !!on;
+    document.getElementById("noAdsNote").hidden = !on;
+  }
+  function loadEntitlement(){
+    api("/entitlement/me").then(function(r){
+      if (r.status === 200) applyNoAds(!!r.j.no_ads);
+    }).catch(function(){});
+  }
+  function redeemPass(){
+    var code = document.getElementById("passCode").value.trim().toUpperCase();
+    if (!code) { setStatus("Enter your pass code first."); return; }
+    var fbId = (TOKEN.indexOf("fb:") === 0) ? TOKEN.slice(3) : "";
+    api("/entitlement/validate", {method:"POST", body:{code: code, fbId: fbId}}).then(function(r){
+      if (r.status === 200) {
+        applyNoAds(!!r.j.no_ads);
+        setStatus(r.j.no_ads ? "✓ Ads removed — enjoy!" : "Pass applied: " + r.j.tier + ".");
+      } else setStatus("Pass not accepted (" + (r.j.error || r.status) + ").");
+    }).catch(function(){ setStatus("Could not reach the game servers."); });
+  }
+  $("passBtn").addEventListener("click", redeemPass);
+  $("sageReportBtn").addEventListener("click", reportSagePoints);
+  $("cancelSearchBtn").addEventListener("click", function(){ searching = false; document.getElementById("searching").style.display = "none"; setStatus("Search cancelled."); });
+  $("playNowBtn").addEventListener("click", playNow);
+  $("guestBtn").addEventListener("click", quickMatch);
+  $("fbLoginBtn").addEventListener("click", function(){ fbLogin(false); });
+  $("igLoginBtn").addEventListener("click", function(){
+    // Instagram accounts linked to Facebook authenticate through Facebook Login;
+    // standalone Instagram OAuth needs the Instagram app product + server exchange.
+    setStatus("Instagram sign-in uses your linked Facebook account — continuing with Facebook…");
+    fbLogin();
+  });
+  $("quickBtn").addEventListener("click", quickMatch);
+  $("createBtn").addEventListener("click", create);
+  $("joinBtn").addEventListener("click", function(){ join($("joinCode").value); });
+  $("refreshBtn").addEventListener("click", loadLobby);
+  $("leaveBtn").addEventListener("click", function(){
+    match = null; if (pollTimer) clearInterval(pollTimer); $("matchPanel").hidden = true; setStatus("You left the table.");
+  });
+  $("copyCodeBtn").addEventListener("click", function(){ if (match) navigator.clipboard.writeText(match.code); });
+  $("copyLinkBtn").addEventListener("click", function(){ if (match) navigator.clipboard.writeText(inviteLink(match.code)); });
+  $("shareBtn").addEventListener("click", function(){
+    if (!match) return;
+    var url = inviteLink(match.code);
+    if (navigator.share) navigator.share({title:"Join my " + gameName() + " table", text:"Join my " + gameName() + " table — code " + match.code, url:url});
+    else navigator.clipboard.writeText(url);
+  });
+
+  // Recipient-first: invite links auto-join (no typing, no extra tap).
+  // Wait for Facebook login status first so the join uses the final identity;
+  // retry once after login if the guest attempt is refused.
+  if (inviteCode) {
+    $("joinCode").value = inviteCode;
+    var b = $("inviteBanner");
+    b.style.display = "block";
+    var strong = document.createElement("b");
+    strong.textContent = "You've been invited to a " + gameName() + " table";
+    b.appendChild(strong);
+    b.appendChild(document.createTextNode(" — code "));
+    var codeEl = document.createElement("b");
+    codeEl.textContent = inviteCode;
+    b.appendChild(codeEl);
+    b.appendChild(document.createTextNode(". Joining you now…"));
+    fbReady.then(function(){ join(inviteCode); });
+  }
+  // Resume last table on reopen
+  var resumed = false;
+  try {
+    var last = JSON.parse(localStorage.getItem("elotus.lastMatch") || "null");
+    if (last && last.id && last.game === game && !inviteCode) {
+      api("/" + game + "/match?id=" + encodeURIComponent(last.id)).then(function(r){
+        if (r.status === 200) { resumed = true; showMatch(r.j); setStatus("Welcome back — your table is still open."); }
+      }).catch(function(){});
+    }
+  } catch(e){}
+  // Deep-link automation: ?auto=1 (from the space / share links) logs in
+  // and matches automatically — zero taps after opening the link.
+  if (params.get("auto") === "1" && !inviteCode) {
+    fbReady.then(function(){ setTimeout(function(){ if (!resumed && !match) playNow(); }, 600); });
+  }
+  $("guestNote").textContent = "Playing as web guest " + guest + " (no account needed).";
+
+  // Server status per game, then first lobby load
+  var live = {};
+  Promise.all(GAMES.map(function(g){
+    return api("/" + g.id + "/me").then(function(r){ live[g.id] = r.status === 200; }).catch(function(){ live[g.id] = false; });
+  })).then(function(){
+    renderTabs(live);
+    var anyLive = Object.keys(live).some(function(k){ return live[k]; });
+    setStatus(anyLive ? "● Live — tables are open." : "● Game servers unreachable from this page — try 12sgi.com/games or the Facebook apps.");
+    loadLobby(); loadRating(); loadEntitlement();
+  });
+})();
+</script>
+</body>
+</html>
