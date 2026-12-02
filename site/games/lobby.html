@@ -44,7 +44,12 @@
   <div id="inviteBanner" role="status"></div>
   <section class="panel" aria-label="Player banner" style="text-align:center">
     <div id="bannerName" style="font-weight:700;font-size:1.1rem">Web guest</div>
-    <div class="muted">🏆 <span id="bannerTrophies">1000</span> trophies · <span id="bannerRecord">0W – 0L</span></div>
+    <div class="muted">🏆 <span id="bannerTrophies">1000</span> trophies · <span id="bannerRecord">0W – 0L</span> · ⭐ <span id="bannerPoints">0</span> points</div>
+    <div class="row" style="justify-content:center;margin-top:6px">
+      <input id="sageEarned" type="number" min="0" placeholder="SAGE earnings this session" style="max-width:210px">
+      <button class="ghost" id="sageReportBtn">Add SAGE points</button>
+    </div>
+    <p class="small muted">Points come from what you earn playing SAGE (1 point per unit earned, up to 500 per session). The SAGE app reports automatically once wired; until then, enter your session earnings here.</p>
     <div style="margin:14px 0">
       <button class="act" id="playNowBtn" style="font-size:1.5rem;padding:20px 44px;border-radius:14px;letter-spacing:1px">⚔️ BATTLE</button>
     </div>
@@ -286,6 +291,20 @@
         document.getElementById("bannerRecord").textContent = r.j.wins + "W – " + r.j.losses + "L";
       }
     }).catch(function(){});
+    api("/sage/points").then(function(r){
+      if (r.status === 200) document.getElementById("bannerPoints").textContent = r.j.points;
+    }).catch(function(){});
+  }
+  function reportSagePoints(){
+    var earned = Math.floor(Number(document.getElementById("sageEarned").value));
+    if (!Number.isFinite(earned) || earned < 0) { setStatus("Enter your SAGE session earnings first."); return; }
+    var ref = "web-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    api("/sage/points/report", {method:"POST", body:{earned: earned, sessionRef: ref}}).then(function(r){
+      if (r.status === 200) {
+        document.getElementById("bannerPoints").textContent = r.j.points;
+        setStatus("⭐ +" + r.j.added + " points from SAGE — total " + r.j.points + ".");
+      } else setStatus("Could not add points (" + (r.j.error || r.status) + ").");
+    }).catch(function(){ setStatus("Could not reach the game servers."); });
   }
   function reportFinish(won){
     if (!match) return;
@@ -301,6 +320,7 @@
   $("wonBtn").addEventListener("click", function(){ reportFinish(true); });
   $("lostBtn").addEventListener("click", function(){ reportFinish(false); });
   $("playAgainBtn").addEventListener("click", function(){ match = null; $("matchPanel").hidden = true; playNow(); });
+  $("sageReportBtn").addEventListener("click", reportSagePoints);
   $("cancelSearchBtn").addEventListener("click", function(){ searching = false; document.getElementById("searching").style.display = "none"; setStatus("Search cancelled."); });
   $("playNowBtn").addEventListener("click", playNow);
   $("guestBtn").addEventListener("click", quickMatch);
