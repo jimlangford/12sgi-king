@@ -1,6 +1,9 @@
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from build_site import recolor_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,6 +42,17 @@ class TestPublicFrontDoor(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("python tools/local_validation.py --stage build", workflow)
+
+    def test_civic_recolor_preserves_frontdoor_documents(self):
+        source = (ROOT / "education.html").read_bytes()
+        self.assertIn(b"standalone-aurora", source[:400])
+        with TemporaryDirectory() as root:
+            for name in ("index.html", "education.html", "reports.html"):
+                (Path(root) / name).write_bytes(source)
+            recolor_tree(root)
+            for name in ("index.html", "education.html"):
+                self.assertEqual((Path(root) / name).read_bytes(), source)
+            self.assertIn("legibility_fix.css", (Path(root) / "reports.html").read_text(encoding="utf-8"))
 
     def test_public_root_pages_do_not_link_to_private_launcher(self):
         for name in ("grants.html", "platform.html"):
