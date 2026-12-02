@@ -48,3 +48,12 @@ CREATE TABLE IF NOT EXISTS player_ratings (
   updated INTEGER NOT NULL,
   PRIMARY KEY (player, game)
 );
+
+-- Modes (Dec. 2, 2026): per-game queue on matches; daily moon chest claims.
+-- Existing DBs: ALTER TABLE matches ADD COLUMN mode TEXT DEFAULT 'classic';
+CREATE TABLE IF NOT EXISTS daily_chests (
+  player TEXT NOT NULL,
+  day TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  PRIMARY KEY (player, day)
+);
