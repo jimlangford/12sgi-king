@@ -21,10 +21,13 @@ Secrets (set in Cloudflare Worker settings, never in this repo):
 the `CIRCLE_API_SERVICE_SECRET` GitHub Actions secret. The deployment workflow
 then configures the Cloudflare Worker secret without displaying its value.
 
-The Worker currently verifies signed Facebook player info with one app secret.
-Allowing an app's origin does not configure or verify that app's signed login.
+The Worker verifies Instant Games signatures with each game's configured secret
+(falling back to `FB_APP_SECRET`) and web-lobby signatures with
+`FB_APP_SECRET_WEBLOGIN`. Allowing an origin alone never enables sign-in.
 
 Run the local CORS checks with `node --test edge/circle-api/cors.test.mjs`.
+Run the Worker authentication, multiplayer, entitlement, and rate-limit checks
+with `node edge/circle-api/tests/test-worker.mjs`.
 
 Run the live public acceptance suite with
 `bash edge/circle-api/accept.sh https://12sgi.com/games/api/konane`.

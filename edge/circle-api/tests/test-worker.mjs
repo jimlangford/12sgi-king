@@ -1,5 +1,6 @@
-// Local tests for worker-v4.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
-import { handle } from "./worker-v4.mjs";
+// Local Worker tests with an in-memory mock D1.
+// Run from the repository root: node edge/circle-api/tests/test-worker.mjs
+import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
 let pass = 0, failCount = 0;
