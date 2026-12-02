@@ -42,6 +42,14 @@
   </div>
 
   <div id="inviteBanner" role="status"></div>
+  <section class="panel" aria-label="Login">
+    <div class="row">
+      <button class="act" id="fbLoginBtn">Continue with Facebook</button>
+      <button class="ghost" id="igLoginBtn">Continue with Instagram</button>
+      <span id="whoami" class="muted">Playing as web guest — log in to use your real name at the table.</span>
+    </div>
+    <p class="small muted">Facebook login verifies your identity with the game server (signed request). Instagram accounts linked to Facebook sign in through the same button; standalone Instagram login is coming with the Instagram app setup.</p>
+  </section>
   <p id="status" aria-live="polite">Checking the game servers…</p>
 
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -103,6 +111,40 @@
   var guest = localStorage.getItem("elotus.guest");
   if (!guest) { guest = "web-" + Math.random().toString(36).slice(2,10); localStorage.setItem("elotus.guest", guest); }
   var TOKEN = "fb:" + guest;
+  var FB_APP_ID = "4410639039148905"; // ElementLotus Games (Konane) — Facebook Login app
+
+  // Facebook Login: the JS SDK returns a signedRequest the Worker verifies
+  // with the app secret (fbsig: token). Falls back to guest if unavailable.
+  window.fbAsyncInit = function(){
+    FB.init({ appId: FB_APP_ID, cookie: true, xfbml: false, version: "v21.0" });
+    FB.getLoginStatus(function(r){ if (r.status === "connected") useFbAuth(r.authResponse); });
+  };
+  (function(d, s, id){
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "https://connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+  })(document, "script", "facebook-jssdk");
+
+  function useFbAuth(auth){
+    if (!auth || !auth.signedRequest) return;
+    TOKEN = "fbsig:" + auth.signedRequest;
+    FB.api("/me", {fields: "name"}, function(me){
+      var label = (me && me.name) ? me.name : "Facebook player";
+      document.getElementById("whoami").textContent = "Logged in as " + label + " (verified).";
+      document.getElementById("fbLoginBtn").textContent = "Logged in with Facebook";
+      setStatus("Welcome, " + label + " — pick a game and Quick Match.");
+      loadLobby();
+    });
+  }
+  function fbLogin(){
+    if (typeof FB === "undefined") { setStatus("Facebook login is still loading — try again in a moment."); return; }
+    FB.login(function(r){
+      if (r.authResponse) useFbAuth(r.authResponse);
+      else setStatus("Facebook login was cancelled — you can keep playing as a guest.");
+    }, {scope: "public_profile"});
+  }
   var params = new URLSearchParams(location.search);
   var game = (params.get("game") || "konane").toLowerCase();
   if (!GAMES.some(function(g){return g.id===game;})) game = "konane";
@@ -183,6 +225,13 @@
       else { create(); }
     }).catch(function(){ create(); });
   }
+  $("fbLoginBtn").addEventListener("click", fbLogin);
+  $("igLoginBtn").addEventListener("click", function(){
+    // Instagram accounts linked to Facebook authenticate through Facebook Login;
+    // standalone Instagram OAuth needs the Instagram app product + server exchange.
+    setStatus("Instagram sign-in uses your linked Facebook account — continuing with Facebook…");
+    fbLogin();
+  });
   $("quickBtn").addEventListener("click", quickMatch);
   $("createBtn").addEventListener("click", create);
   $("joinBtn").addEventListener("click", function(){ join($("joinCode").value); });
