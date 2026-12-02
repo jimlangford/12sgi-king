@@ -166,7 +166,13 @@
       <button class="filter" id="refreshWork" type="button">Refresh work status</button>
       <p id="workReceiptStatus" role="status">Waiting for Work Board.</p>
       <ul id="workReceipts"></ul>
-      <a class="back" href="/board/">Open Work Board</a>
+      <div class="filters" aria-label="Existing execution and review surfaces">
+        <a class="back" href="/board/talk">Request work through Local AI</a>
+        <a class="back" href="/board/">Open Work Board</a>
+        <a class="back" href="/king/owner_jobs.html">Review owner jobs and evidence</a>
+        <a class="back" href="/board/owner">Owner decisions</a>
+      </div>
+      <p>Requests, approvals and evidence remain in their existing services. This dashboard does not grant execution authority.</p>
     </section>
 
     <div class="toolbar" aria-label="Function filters">
@@ -205,10 +211,9 @@
         var timer = setTimeout(function () { controller.abort(); }, timeout || 3500);
         return fetch(url, { cache: 'no-store', signal: controller.signal })
           .then(function (response) {
-            clearTimeout(timer);
             if (!response.ok) throw new Error('HTTP ' + response.status);
             return response.json();
-          });
+          }).finally(function () { clearTimeout(timer); });
       }
 
       function refreshWork() {

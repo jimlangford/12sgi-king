@@ -110,6 +110,12 @@ class LocalAiDashboardTests(unittest.TestCase):
         self.assertIn("No execution evidence confirmed.", self.dashboard)
         self.assertNotRegex(self.dashboard, r"method\s*:\s*['\"]POST")
 
+    def test_execution_handoff_uses_existing_private_surfaces(self):
+        for href in ("/board/talk", "/board/", "/king/owner_jobs.html", "/board/owner"):
+            self.assertIn(f'href="{href}"', self.dashboard)
+        self.assertIn("does not grant execution authority", self.dashboard)
+        self.assertIn(".finally(function () { clearTimeout(timer); })", self.dashboard)
+
     def test_the_deploy_step_ships_every_file_the_dashboard_loads(self):
         deploy = DEPLOY_PATH.read_text(encoding="utf-8")
         beside = re.findall(r"requestJson\('\./([^']+)'", self.dashboard)
