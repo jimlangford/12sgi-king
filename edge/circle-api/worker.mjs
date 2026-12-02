@@ -283,9 +283,9 @@ async function rateHit(db, key, limit, now) {
   return false;
 }
 
-async function entitlementIdentity(request, env, body, now, fetcher) {
-  // Paid entitlements require proof of account control. A client-supplied fbId
-  // is never authority: guest fb: tokens remain multiplayer-only.
+async function entitlementIdentity(request, env, body, now) {
+  // Paid entitlements are Facebook-exclusive and require a signed request.
+  // Client fbId, guest fb: tokens, and King sessions remain non-authoritative.
   const signed = body && typeof body.signedRequest === "string" ? body.signedRequest : null;
   if (signed) {
     const token = signed.startsWith("fbsig:") ? signed : "fbsig:" + signed;
@@ -298,27 +298,20 @@ async function entitlementIdentity(request, env, body, now, fetcher) {
   const found = /^Bearer\s+(\S+)$/i.exec(request.headers.get("Authorization") || "");
   if (!found) return null;
   const token = found[1];
-  if (token.startsWith("fbsig:")) {
-    const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
-    if (!player) return null;
-    await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
-    return { id: player, verified: true };
-  }
-  if (token.startsWith("fb:")) return null;
-  const player = await kingPlayer(token, env, fetcher);
-  if (player) return { id: player, verified: true };
-  return null;
+  if (!token.startsWith("fbsig:")) return null;
+  const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
+  if (!player) return null;
+  await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
+  return { id: player, verified: true };
 }
 
-async function entValidate(request, env, body, now, fetcher) {
+async function entValidate(request, env, body, now) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (await rateHit(env.DB, "val:ip:" + ip, VALIDATE_PER_IP_HOUR, now)) return fail(429, "rate_limited");
   const code = normalizeCode(body && body.code);
   if (!codeWellFormed(code)) return fail(400, "bad_format");
   const hash = await sha256Hex(code);
-  let who;
-  try { who = await entitlementIdentity(request, env, body, now, fetcher); }
-  catch { return fail(503, "sign-in service unavailable"); }
+  const who = await entitlementIdentity(request, env, body, now);
   if (!who) return fail(401, "sign in required");
   const row = await env.DB.prepare("SELECT * FROM pass_codes WHERE code_hash = ?").bind(hash).first();
   if (!row) {
@@ -337,9 +330,8 @@ async function entValidate(request, env, body, now, fetcher) {
   return res;
 }
 
-async function entMe(request, env, fetcher, now) {
-  let who = null;
-  try { who = await entitlementIdentity(request, env, null, now, fetcher); } catch { return fail(503, "sign-in service unavailable"); }
+async function entMe(request, env, now) {
+  const who = await entitlementIdentity(request, env, null, now);
   if (!who) return fail(401, "sign in required");
   const row = await env.DB.prepare(
     "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(who.id).first();
@@ -386,17 +378,17 @@ async function entRevoke(request, env, body) {
   return reply(200, { ok: true, revoked: done.meta.changes });
 }
 
-async function entitlement(request, env, action, fetcher, now) {
+async function entitlement(request, env, action, now) {
   if (action === "me") {
     if (request.method !== "GET") return fail(405, "method not allowed");
-    return entMe(request, env, fetcher, now);
+    return entMe(request, env, now);
   }
   if (request.method !== "POST") return fail(405, "method not allowed");
   if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
   let body;
   try { body = await request.json(); } catch { return fail(400, "invalid request"); }
   if (!body || typeof body !== "object") return fail(400, "invalid request");
-  if (action === "validate") return entValidate(request, env, body, now, fetcher);
+  if (action === "validate") return entValidate(request, env, body, now);
   if (action === "issue") return entIssue(request, env, body, now);
   return entRevoke(request, env, body);
 }
@@ -413,7 +405,7 @@ export async function handle(request, env, fetcher = fetch, now = Math.floor(Dat
   let response;
   if (ent) {
     try {
-      response = await entitlement(request, env, ent[1], fetcher, now);
+      response = await entitlement(request, env, ent[1], now);
     } catch {
       response = fail(500, "server error");
     }
