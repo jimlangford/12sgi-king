@@ -1,5 +1,5 @@
-// Local tests for worker-v6.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
-import { handle } from "./worker-v6.mjs";
+// Local tests for worker-v7.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
 let pass = 0, failCount = 0;
@@ -142,11 +142,13 @@ check("second finish idempotent", fin2.status === 200 && fin2.body.my_trophies =
 r = await call("/games/api/sage/points", { headers: bearer("fb:111") });
 check("points default 0", r.status === 200 && r.body.points === 0);
 const pr = await call("/games/api/sage/points/report", post("fb:111", { earned: 120, sessionRef: "sess-1" }));
-check("points report +120", pr.status === 200 && pr.body.points === 120);
+check("points report moon-weighted", pr.status === 200 && pr.body.added >= 120 && pr.body.added <= 132 && pr.body.moon && pr.body.moon.po >= 1);
 const pr2 = await call("/games/api/sage/points/report", post("fb:111", { earned: 120, sessionRef: "sess-1" }));
-check("points report idempotent", pr2.status === 200 && pr2.body.duplicate === true && pr2.body.points === 120);
+check("points report idempotent", pr2.status === 200 && pr2.body.duplicate === true && pr2.body.points === pr.body.points);
 const pr3 = await call("/games/api/sage/points/report", post("fb:111", { earned: 9999, sessionRef: "sess-2" }));
-check("points cap 500", pr3.status === 200 && pr3.body.added === 500 && pr3.body.points === 620);
+check("points cap 500", pr3.status === 200 && pr3.body.added === 500 && pr3.body.points === pr.body.points + 500);
+const pr4 = await call("/games/api/konane/points/report", post("fb:111", { game: "konane", units: { captures: 4, win: 1 }, sessionRef: "sess-3" }));
+check("konane units convert 70 base", pr4.status === 200 && pr4.body.base === 70);
 // Entitlement: issue → validate binds → me → idempotent → 409 other → revoke → 410
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "S", expires: "2027-06-01T00:00:00Z", orderRef: "ord1" }, { "X-Service-Secret": "wrong" }));
 check("issue wrong secret 401", r.status === 401);
