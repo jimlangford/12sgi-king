@@ -1,5 +1,24 @@
 # Active Agent Handoff
 
+## Circle API Instant Games follow-up — 2026-12-02
+
+- BRANCH: local `main`, based on `508bdf9`; changes not yet pushed or deployed.
+- INSPECTED: recovered Worker source committed on upstream main, Cloudflare route
+  configuration, and the documented private runner and backup boundaries.
+- CHANGED: configured the www API route, preserved and tested the exact allowed
+  app origins, added the apex Facebook origin, and documented the single-secret
+  signed-login limitation.
+- PRESERVED: Worker secrets, D1 data, private backup, and owner-machine files.
+- VERIFY: local Node CORS tests, Worker syntax and TOML parsing passed. All three
+  live preflights failed DNS resolution; the original `accept.sh` is absent.
+- NEXT: confirm the owner machine has no unpushed Worker changes before a push
+  that may trigger Cloudflare deployment. Deploy and verify both routes and run
+  the original acceptance script for each origin on a networked machine; back up
+  the Worker directory through the owner's existing private backup. Verify each
+  app's signed-login configuration separately without exposing secrets.
+- LOCAL-AI LEARNING: Worker CORS allowlisting and app-specific signed-login
+  verification are separate requirements.
+
 ## News vs Record refresh — 2026-11-30
 
 - BRANCH: `copilot/news-record-refresh`, based on `origin/main` at `aab6183`;
