@@ -59,7 +59,7 @@
     </div>
     <p class="small" id="noAdsNote" hidden>✓ No Ads active — thanks for supporting the games.</p>
     <div style="margin:14px 0">
-      <button class="act" id="playNowBtn" style="font-size:1.5rem;padding:20px 44px;border-radius:14px;letter-spacing:1px">⚔️ BATTLE</button>
+      <button class="act" id="playNowBtn" style="font-size:1.5rem;padding:20px 44px;border-radius:14px;letter-spacing:1px">▶ PLAY</button>
     </div>
     <div id="searching" class="muted" style="display:none">Searching for an opponent near your trophies… <button class="ghost" id="cancelSearchBtn">Cancel</button></div>
     <div class="row" style="justify-content:center;margin-top:8px">
@@ -83,7 +83,7 @@
 
   <section class="panel" aria-label="Start or join">
     <div class="row" style="margin-bottom:12px">
-      <button class="act" id="quickBtn" style="font-size:1.15rem;padding:16px 22px">▶ Quick Match — play with a friend</button>
+      <button class="act" id="quickBtn" style="font-size:1.15rem;padding:16px 22px">👥 Play with a friend</button>
     </div>
     <div class="row">
       <button class="ghost" id="createBtn">Create a table</button>
@@ -100,6 +100,7 @@
     <p id="mTurn" aria-live="polite"></p>
     <p class="muted" id="mPlayers"></p>
     <div class="row">
+      <a class="act" id="openGameBtn" href="#" target="_blank" rel="noopener" hidden style="text-decoration:none">🎮 Open the game</a>
       <button class="act" id="shareBtn">Share invite</button>
       <button class="ghost" id="copyLinkBtn">Copy invite link</button>
       <button class="ghost" id="copyCodeBtn">Copy code</button>
@@ -171,7 +172,7 @@
         document.getElementById("bannerName").textContent = label;
         loadRating();
         document.getElementById("fbLoginBtn").textContent = "Logged in with Facebook";
-        setStatus("Welcome, " + label + " — pick a game and Quick Match.");
+        setStatus("Welcome, " + label + " — pick a game and tap PLAY.");
         loadLobby();
       }).catch(function(){
         document.getElementById("whoami").textContent = "Logged in as " + label + ".";
@@ -242,8 +243,17 @@
     }).catch(function(){ $("tables").innerHTML = '<p class="muted">Could not reach the game servers from this page.</p>'; });
   }
 
+  var GAME_URLS = { konane: "https://12sgi.com/games/konane.html", weiqi: "https://12sgi.com/games/weiqi.html", mahjong: "https://12sgi.com/games/mahjong.html", sage: "https://12sgi.com/sage/" };
+  var openedFor = null;
   function showMatch(m){
     match = m;
+    // Paired? Open the working game automatically (once per table).
+    var og = document.getElementById("openGameBtn");
+    if (m.players && m.players.length >= 2) {
+      var url = GAME_URLS[game] + "?match=" + encodeURIComponent(m.code);
+      og.href = url; og.hidden = false;
+      if (openedFor !== m.id) { openedFor = m.id; window.open(url, "_blank"); setStatus("Paired! Opening the game…"); }
+    } else { og.hidden = true; }
     try { localStorage.setItem("elotus.lastMatch", JSON.stringify({id:m.id, game:game, code:m.code})); } catch(e){}
     $("matchPanel").hidden = false;
     $("mCode").textContent = m.code;
@@ -360,7 +370,7 @@
     setStatus("Instagram sign-in uses your linked Facebook account — continuing with Facebook…");
     fbLogin();
   });
-  $("quickBtn").addEventListener("click", quickMatch);
+  $("quickBtn").addEventListener("click", function(){ create(); setStatus("Table ready — share the invite with your friend."); });
   $("createBtn").addEventListener("click", create);
   $("joinBtn").addEventListener("click", function(){ join($("joinCode").value); });
   $("refreshBtn").addEventListener("click", loadLobby);
