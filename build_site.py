@@ -1072,6 +1072,7 @@ def recolor_tree(root):
     .html (+ .css recolor). Skips .js/.json (no logic touched). Same pass for public site/ and (via king_recolor)
     the private King — one concept, all access points. The heal improves each page toward the standard each run."""
     n = 0
+    standalone_public = ("index.html", "education.html", os.path.join("games", "lobby.html"))
     for dp, _dn, fns in os.walk(root):
         for fn in fns:
             ext = fn.rsplit(".", 1)[-1].lower()
@@ -1081,8 +1082,8 @@ def recolor_tree(root):
             try:
                 with open(p, encoding="utf-8", errors="ignore") as source:
                     t = source.read()
-                if dp == root and fn in ("index.html", "education.html") and "standalone-aurora" in t[:400]:
-                    continue  # The public front door provides its own navigation and accessible styles.
+                if os.path.relpath(p, root) in standalone_public and "standalone-aurora" in t[:400]:
+                    continue  # These entry points supply their own navigation and styles.
                 # AURORA-KEEP (Jimmy 2026-07-16 "go.html -> aurora-gold"): a page that declares its own
                 # AURORA·GOLD palette opts OUT of the Yale-blue recolor + civic-chrome footer, but — unlike
                 # standalone-aurora — STILL receives the shared govos shell (nav/js) it depends on. Mobile-heal
@@ -1505,6 +1506,8 @@ def main():
             shutil.copytree(_ghsrc, _ghdst, dirs_exist_ok=True)
             _gh_files = [f for f in os.listdir(_ghsrc) if f.endswith(".html")]
             print("  + games/: TribeGameStudios hub (%d HTML games, static, always-up)" % len(_gh_files))
+        if not os.path.isfile(os.path.join(SITE, "games", "lobby.html")):
+            raise RuntimeError("games/lobby.html missing from the build; multiplayer invite links would fail")
 
     with _lane("king_public_system"):
         # [king-system] publish the public King System shell at /king/
