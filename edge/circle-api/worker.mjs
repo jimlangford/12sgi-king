@@ -14,8 +14,10 @@ const ORIGINS = [
   "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
   "https://elementlotus.com", "https://www.elementlotus.com",
 ];
-const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|rating|match|match\/new|match\/join|match\/turn|match\/finish)$/;
-const METHOD = { me: "GET", lobby: "GET", match: "GET", rating: "GET", "match/new": "POST", "match/join": "POST", "match/turn": "POST", "match/finish": "POST" };
+const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|rating|points|points\/report|match|match\/new|match\/join|match\/turn|match\/finish)$/;
+const METHOD = { me: "GET", lobby: "GET", match: "GET", rating: "GET", points: "GET", "points/report": "POST", "match/new": "POST", "match/join": "POST", "match/turn": "POST", "match/finish": "POST" };
+const POINTS_PER_EARNED = 1;        // 1 point per unit earned in SAGE
+const MAX_POINTS_PER_REPORT = 500;  // anti-farm cap per reported session
 const START_TROPHIES = 1000, WIN_TROPHIES = 25, LOSS_TROPHIES = 15;
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const FB_GUEST = /^fb:[A-Za-z0-9_-]{1,64}$/;
@@ -179,6 +181,33 @@ async function rating(db, game, me) {
   return reply(200, { ok: true, trophies: row ? row.trophies : START_TROPHIES, wins: row ? row.wins : 0, losses: row ? row.losses : 0 });
 }
 
+// Points: earned in SAGE gameplay (in-game earnings convert 1:1, capped
+// per reported session). Reports are idempotent per sessionRef so a
+// retried client call never double-counts.
+async function pointsGet(db, me) {
+  const row = await db.prepare("SELECT points, earned_total FROM player_points WHERE player = ?").bind(me).first();
+  return reply(200, { ok: true, points: row ? row.points : 0, earned_total: row ? row.earned_total : 0 });
+}
+
+async function pointsReport(db, me, body, now) {
+  const earned = Math.floor(Number(body.earned));
+  const sessionRef = String(body.sessionRef || "").slice(0, 80);
+  if (!Number.isFinite(earned) || earned < 0 || !sessionRef) return fail(400, "bad_request");
+  const pts = Math.min(earned * POINTS_PER_EARNED, MAX_POINTS_PER_REPORT);
+  const ins = await db.prepare("INSERT OR IGNORE INTO points_reports (session_ref, player, earned, points, created) VALUES (?, ?, ?, ?, ?)")
+    .bind(sessionRef, me, earned, pts, now).run();
+  if (ins.meta.changes !== 1) {
+    const row = await db.prepare("SELECT points FROM player_points WHERE player = ?").bind(me).first();
+    return reply(200, { ok: true, duplicate: true, points: row ? row.points : 0 });
+  }
+  await db.prepare(
+    "INSERT INTO player_points (player, points, earned_total, updated) VALUES (?, ?, ?, ?) " +
+    "ON CONFLICT(player) DO UPDATE SET points = points + ?, earned_total = earned_total + ?, updated = ?")
+    .bind(me, pts, earned, now, pts, earned, now).run();
+  const row = await db.prepare("SELECT points, earned_total FROM player_points WHERE player = ?").bind(me).first();
+  return reply(200, { ok: true, added: pts, points: row.points, earned_total: row.earned_total });
+}
+
 // Report a finished match. Either seated player may report; the first
 // report settles it (state JSON gains {finished:true, winner:<player>}).
 // Winner +25 trophies, other seated players -15 (floor 0).
@@ -264,6 +293,7 @@ async function api(request, env, game, action, url, fetcher, now) {
   }
   if (action === "me") return reply(200, { ok: true, logged_in: !!me, who: me });
   if (!me) return fail(401, "sign in required");
+  if (action === "points") return pointsGet(env.DB, me);
   if (action === "rating") return rating(env.DB, game, me);
   if (action === "lobby") return lobby(env.DB, game, me, now);
   if (action === "match") {
@@ -280,6 +310,7 @@ async function api(request, env, game, action, url, fetcher, now) {
     return fail(400, "invalid request");
   }
   if (!body || typeof body !== "object") return fail(400, "invalid request");
+  if (action === "points/report") return pointsReport(env.DB, me, body, now);
   if (action === "match/finish") return finish(env.DB, game, me, body, now);
   return action === "match/join" ? join(env.DB, game, me, body, now) : turn(env.DB, game, me, body, now);
 }

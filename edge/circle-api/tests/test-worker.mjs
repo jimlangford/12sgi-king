@@ -1,12 +1,12 @@
-// Local tests for worker-v5.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
-import { handle } from "./worker-v5.mjs";
+// Local tests for worker-v6.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+import { handle } from "./worker-v6.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
 let pass = 0, failCount = 0;
 const check = (name, cond) => { cond ? pass++ : failCount++; console.log((cond ? "PASS " : "FAIL ") + name); };
 
 function mockDB() {
-  const matches = [], passCodes = [], rates = new Map(), verified = new Set(), ratings = new Map();
+  const matches = [], passCodes = [], rates = new Map(), verified = new Set(), ratings = new Map(), pointsMap = new Map(), reports = new Set();
   const prep = (sql) => ({
     bind(...args) { this.args = args; return this; },
     async run() {
@@ -53,6 +53,16 @@ function mockDB() {
         if (!m) return { meta: { changes: 0 } };
         m.state = a[0]; m.updated = a[1]; return { meta: { changes: 1 } };
       }
+      if (sql.startsWith("INSERT OR IGNORE INTO points_reports")) {
+        if (reports.has(a[0])) return { meta: { changes: 0 } };
+        reports.add(a[0]); return { meta: { changes: 1 } };
+      }
+      if (sql.startsWith("INSERT INTO player_points")) {
+        const cur = pointsMap.get(a[0]);
+        if (!cur) pointsMap.set(a[0], { player: a[0], points: a[1], earned_total: a[2], updated: a[3] });
+        else { cur.points += a[4]; cur.earned_total += a[5]; cur.updated = a[6]; }
+        return { meta: { changes: 1 } };
+      }
       if (sql.startsWith("INSERT INTO player_ratings")) {
         const key = a[0] + "|" + a[1];
         const cur = ratings.get(key);
@@ -71,6 +81,7 @@ function mockDB() {
       if (sql.startsWith("SELECT * FROM matches WHERE game")) return matches.find(m => m.game === a[0] && m.code === a[1]) || null;
       if (sql.startsWith("SELECT id FROM verified_players")) return verified.has(a[0]) ? { id: a[0] } : null;
       if (sql.includes("FROM player_ratings")) return ratings.get(a[0] + "|" + a[1]) || null;
+      if (sql.includes("FROM player_points")) return pointsMap.get(a[0]) || null;
       if (sql.startsWith("SELECT * FROM pass_codes WHERE code_hash")) return passCodes.find(p => p.code_hash === a[0]) || null;
       if (sql.startsWith("SELECT code_hash FROM pass_codes WHERE order_ref")) return passCodes.find(p => p.order_ref === a[0]) || null;
       if (sql.startsWith("SELECT * FROM pass_codes WHERE bound_fbid")) return passCodes.filter(p => p.bound_fbid === a[0] && !p.revoked).sort((x, y) => y.expires_at.localeCompare(x.expires_at))[0] || null;
@@ -128,6 +139,14 @@ const fin = await call("/games/api/konane/match/finish", post("fb:111", { id: id
 check("finish settles +25", fin.status === 200 && fin.body.my_trophies === 1025);
 const fin2 = await call("/games/api/konane/match/finish", post("fb:222", { id: id, winnerSeat: 1 }));
 check("second finish idempotent", fin2.status === 200 && fin2.body.my_trophies === 985);
+r = await call("/games/api/sage/points", { headers: bearer("fb:111") });
+check("points default 0", r.status === 200 && r.body.points === 0);
+const pr = await call("/games/api/sage/points/report", post("fb:111", { earned: 120, sessionRef: "sess-1" }));
+check("points report +120", pr.status === 200 && pr.body.points === 120);
+const pr2 = await call("/games/api/sage/points/report", post("fb:111", { earned: 120, sessionRef: "sess-1" }));
+check("points report idempotent", pr2.status === 200 && pr2.body.duplicate === true && pr2.body.points === 120);
+const pr3 = await call("/games/api/sage/points/report", post("fb:111", { earned: 9999, sessionRef: "sess-2" }));
+check("points cap 500", pr3.status === 200 && pr3.body.added === 500 && pr3.body.points === 620);
 // Entitlement: issue → validate binds → me → idempotent → 409 other → revoke → 410
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "S", expires: "2027-06-01T00:00:00Z", orderRef: "ord1" }, { "X-Service-Secret": "wrong" }));
 check("issue wrong secret 401", r.status === 401);
