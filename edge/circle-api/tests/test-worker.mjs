@@ -1,5 +1,5 @@
 // Local tests for worker-v7.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
-import { handle } from "./worker-v7.mjs";
+import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
 let pass = 0, failCount = 0;
