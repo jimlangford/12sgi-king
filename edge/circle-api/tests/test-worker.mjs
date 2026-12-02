@@ -157,13 +157,17 @@ r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires
 const expCode = r.body.code;
 r = await call("/games/api/entitlement/validate", post(nodesTok, { code: expCode }));
 check("expired 410", r.status === 410);
-// Authenticated King identities remain a supported entitlement authority.
+// Entitlements are Facebook-exclusive even when a King session is otherwise valid.
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2027-06-01T00:00:00Z", orderRef: "ord3" }, { "X-Service-Secret": "svc-test" }));
 const kingCode = r.body.code;
 r = await call("/games/api/entitlement/validate", post("king-session", { code: kingCode }));
-check("authenticated King subject binds PACK", r.status === 200 && r.body.tier === "PACK" && r.headers.get("X-Entitlement-Identity") === "verified");
+check("authenticated King subject cannot bind Facebook entitlement", r.status === 401);
 r = await call("/games/api/entitlement/me", { headers: bearer("king-session") });
-check("King subject reads PACK", r.status === 200 && r.body.tier === "PACK");
+check("authenticated King subject cannot read Facebook entitlement", r.status === 401);
+r = await call("/games/api/entitlement/validate", post(nodesTok, { code: kingCode }));
+check("signed Facebook subject binds PACK", r.status === 200 && r.body.tier === "PACK");
+r = await call("/games/api/entitlement/me", { headers: bearer(nodesTok) });
+check("signed Facebook subject reads PACK", r.status === 200 && r.body.tier === "PACK");
 // Rate limit: 11th validate from one IP
 let last;
 for (let i = 0; i < 11; i++) last = await call("/games/api/entitlement/validate", { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4" }, body: JSON.stringify({ code: "garbage", fbId: "555" }) });

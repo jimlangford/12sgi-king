@@ -24,6 +24,9 @@ then configures the Cloudflare Worker secret without displaying its value.
 The Worker verifies Instant Games signatures with each game's configured secret
 (falling back to `FB_APP_SECRET`) and web-lobby signatures with
 `FB_APP_SECRET_WEBLOGIN`. Allowing an origin alone never enables sign-in.
+Paid entitlement binding and lookup are Facebook-exclusive: they require a
+valid Facebook signed request. King sessions and guest tokens remain available
+for multiplayer only and cannot claim or read paid tiers.
 
 Run the local CORS checks with `node --test edge/circle-api/cors.test.mjs`.
 Check that deployment tooling stays pinned with
