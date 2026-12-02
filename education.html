@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- standalone-aurora: this front door has its own navigation and styles. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,40 +14,43 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
   h1,h2,h3,h4,h5,.eyebrow{font-family:Georgia,'Times New Roman',serif}
-  a{color:var(--accent);text-decoration:none}
+  a{color:var(--accent);text-underline-offset:.2em}
   a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .skip-link{position:absolute;z-index:11;top:8px;left:12px;background:var(--bg);padding:8px 12px;transform:translateY(-150%)}
+  .skip-link:focus{transform:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,28,46,.96);backdrop-filter:blur(4px);z-index:10}
   .topbar{display:flex;align-items:center;gap:22px;padding:14px 20px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
-  .brand{font-weight:700;letter-spacing:.2px;color:var(--ink);white-space:nowrap}
+  .brand{font-weight:700;color:var(--ink);white-space:nowrap}
   .brand b{color:var(--gold)}
   nav.pills{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
   nav.pills a{color:var(--ink-dim);font-weight:600}
-  nav.pills a.active{color:var(--accent)}
-  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  nav.pills a,.btn{text-decoration:none}
+  #learn{scroll-margin-top:72px}
+  .eyebrow{font-size:.75rem;text-transform:uppercase;color:var(--gold);font-weight:700}
   section{padding:46px 0}
-  .hero{padding-top:56px}
-  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:.35rem 0 .6rem;line-height:1.15}
+  .hero{padding-top:42px;padding-bottom:34px}
+  .hero h1{font-size:2.6rem;margin:.35rem 0 .6rem;line-height:1.15}
   .hero p.lead{font-size:1.05rem;color:var(--ink-dim);max-width:720px}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
   .btn{display:inline-block;padding:.7rem 1.15rem;border-radius:9px;font-weight:700;font-size:.92rem}
   .btn.primary{background:#17669d;color:#fff}
   .btn.secondary{border:1.5px solid var(--accent);color:var(--accent)}
-  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
   .card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
   .card h3{margin:.1rem 0 .5rem;font-size:1.05rem}
   .card .m{color:var(--ink-dim);font-size:.88rem}
   .card a.go{display:inline-block;margin-top:.6rem;font-size:.85rem;font-weight:700}
   .watch{border:1.5px solid var(--ok);background:#0d2d24}
-  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px}
   .pillar{padding:18px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
   .pillar h4{margin:.2rem 0 .4rem}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;border-bottom:1px solid var(--line)}
+  .tabs[hidden]{display:none}
   .tab{padding:.55rem .9rem;font-size:.88rem;font-weight:700;color:var(--ink-dim);border-bottom:3px solid transparent;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none}
-  .tab.active{color:var(--accent);border-bottom-color:var(--accent)}
-  .panel{display:none;padding-top:20px}
-  .panel.active{display:block}
-  .band-emoji{font-size:1.4rem}
+  .tab[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+  .panel{padding-top:20px}
   .activity{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
   .activity h5{margin:.1rem 0 .3rem}
   .stds{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -56,30 +60,36 @@
   .soon{color:var(--ink-dim);font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#0b1d2c}
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--ink-dim);font-size:.85rem}
   footer a{color:var(--ink-dim)}
+  @media(max-width:600px){
+    header.top{position:static}
+    .topbar{gap:8px}
+    #learn{scroll-margin-top:12px}
+    .hero{padding-top:28px}
+    .hero h1{font-size:2rem}
+  }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="topbar">
     <div class="brand">12 <b>Stones</b> Global</div>
-    <nav class="pills">
+    <nav class="pills" aria-label="Primary">
       <a href="site/index.html">Home</a>
       <a href="site/reports.html">Civic</a>
       <a href="site/news_record.html">News vs Record</a>
-      <a href="education.html" class="active">Learn</a>
+      <a href="#learn">Learn</a>
       <a href="site/studio.html">Studio</a>
       <a href="site/games/">Games</a>
     </nav>
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <div class="wrap hero">
-  <div class="eyebrow">12 Stones Global · public tools</div>
-  <h1>Civic evidence, learning by doing, and story worlds.</h1>
-  <p class="lead">Start with the public record. Follow it through a practical learning activity, a game, or a
-     story project. 12 Stones Global keeps the evidence, the learning, and the creative work connected without
-     asking visitors to navigate the private operating system behind it.</p>
+  <h1>12 Stones Global</h1>
+  <p class="lead">Explore public records, try a learning activity, and discover games, films, and music.</p>
   <div class="cta-row">
     <a class="btn primary" href="site/reports.html">Open Civic Dashboard</a>
     <a class="btn secondary" href="site/studio.html">Explore the Studio</a>
@@ -104,8 +114,7 @@
       </div>
       <div class="card">
         <h3>News vs Record</h3>
-        <div class="m">Every news story paired with the underlying primary source: the official minutes, the filed
-          document, or the recorded vote when a source pairing is available. Check the frame against the fact.</div>
+        <div class="m">Compare selected news coverage with official minutes, filed documents, and recorded votes.</div>
         <a class="go" href="site/news_record.html">Compare a story -&gt;</a>
       </div>
     </div>
@@ -158,13 +167,13 @@
     </div>
   </section>
 
-  <section>
-    <div class="eyebrow">Learning activities by stage</div>
+  <section id="learn" aria-labelledby="learning-heading">
+    <h2 id="learning-heading">Learning activities by stage</h2>
     <p class="lead" style="margin-bottom:0">These are adaptable activities built around public sources. They are
       not a claim of state or district approval; educators and organizations remain responsible for local curriculum,
       accessibility, privacy, consent, and safety review.</p>
-    <div class="tabs" id="gradeTabs">
-      <button class="tab active" data-panel="k2">K – 2</button>
+    <div class="tabs" id="gradeTabs" role="group" aria-label="Learning stage" hidden>
+      <button class="tab" data-panel="k2">K – 2</button>
       <button class="tab" data-panel="g35">Grades 3 – 5</button>
       <button class="tab" data-panel="g68">Grades 6 – 8</button>
       <button class="tab" data-panel="g912">Grades 9 – 12</button>
@@ -172,7 +181,7 @@
       <button class="tab" data-panel="grad">Graduate &amp; Professional</button>
     </div>
 
-    <div class="panel active" id="k2">
+    <div class="panel" id="k2">
       <p class="m" style="color:var(--ink-dim);margin:14px 0 4px">Ages 5 – 8 · Kindergarten through Grade 2</p>
       <h3>Our Community &amp; the People Who Serve It</h3>
       <p>Young learners can discover that local government is made of people with jobs, decisions, and a connection
@@ -296,6 +305,7 @@
     </div>
   </section>
 </div>
+</main>
 
 <footer>
   <div class="wrap">
@@ -305,14 +315,21 @@
 </footer>
 
 <script>
-document.querySelectorAll('#gradeTabs .tab').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    document.querySelectorAll('#gradeTabs .tab').forEach(function(b){ b.classList.remove('active'); });
-    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.panel).classList.add('active');
+const gradeTabs = document.getElementById('gradeTabs');
+const gradeButtons = gradeTabs.querySelectorAll('button');
+function selectGrade(selected) {
+  gradeButtons.forEach(function(button) {
+    const active = button === selected;
+    button.setAttribute('aria-controls', button.dataset.panel);
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.dataset.panel).hidden = !active;
   });
+}
+gradeButtons.forEach(function(button) {
+  button.addEventListener('click', function() { selectGrade(button); });
 });
+selectGrade(gradeButtons[0]);
+gradeTabs.hidden = false;
 </script>
 
 </body>

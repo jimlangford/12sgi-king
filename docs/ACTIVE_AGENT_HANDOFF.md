@@ -1,5 +1,16 @@
 # Active Agent Handoff
 
+## 12sgi.com public front door release — 2026-12-02
+
+- PUBLIC. `education.html` supplies both `/` and `/education.html` and owns the
+  navigation on both. Civic reports keep their shared navigation. The civic hub
+  remains the root fallback if the education source is absent.
+- VERIFY. Ten focused tests and the isolated Python build passed. Chrome checked
+  homepage links and learning controls at 320, 390, and 1440 pixels, including
+  access to every activity with JavaScript disabled.
+- DEPLOY. Rebuild from GitHub main using the owner-local site workflow. Check both
+  12sgi hosts and confirm the Element LOTUS WordPress homepage independently.
+
 ## Circle API Instant Games follow-up — 2026-12-02
 
 - BRANCH: `main`, based on `508bdf9`; deployment status unverified.
