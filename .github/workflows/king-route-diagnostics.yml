@@ -1,0 +1,31 @@
+name: King private route diagnostics
+on:
+  push:
+    branches: [chatgpt/king-route-diagnostics]
+    paths: [.github/workflows/king-route-diagnostics.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: [self-hosted, king-server, windows]
+    timeout-minutes: 5
+    steps:
+      - name: Verify private routing without changing services
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $failed = $false
+          foreach ($url in @(
+            'http://127.0.0.1:8799/health',
+            'http://127.0.0.1:8799/',
+            'http://127.0.0.1:8799/api/items',
+            'http://127.0.0.1:8799/board/api/items',
+            'http://127.0.0.1:8109/api/v2/ready',
+            'https://king.tail760750.ts.net/board/',
+            'https://king.tail760750.ts.net/board/api/items'
+          )) {
+            $code = & curl.exe --silent --output NUL --write-out '%{http_code}' --max-time 8 $url
+            Write-Host "$url HTTP $code"
+            if ($code -eq '000') { $failed = $true }
+          }
+          if ($failed) { throw 'One or more connections failed; inspect status codes before repair.' }
