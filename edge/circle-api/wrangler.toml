@@ -6,6 +6,8 @@ workers_dev = false
 routes = [
   { pattern = "12sgi.com/games/api/*", zone_name = "12sgi.com" },
   { pattern = "www.12sgi.com/games/api/*", zone_name = "12sgi.com" },
+  { pattern = "12sgi.com/games/lobby.html", zone_name = "12sgi.com" },
+  { pattern = "www.12sgi.com/games/lobby.html", zone_name = "12sgi.com" },
 ]
 
 [[d1_databases]]

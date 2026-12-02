@@ -1,3 +1,4 @@
+import { LOBBY_HTML } from "./lobby-html.mjs";
 // TribeGameStudios circle multiplayer API at the Cloudflare edge: https://12sgi.com/games/api/<game>/...
 // Contract: game_studio/circle_core.js. Matches live in D1. Game state is an opaque string; rules stay in the client.
 // Only the six routes below are answered here; every other path goes to the site's own server unchanged.
@@ -500,6 +501,11 @@ async function entitlement(request, env, action, fetcher, now) {
 
 export async function handle(request, env, fetcher = fetch, now = Math.floor(Date.now() / 1000)) {
   const url = new URL(request.url);
+  // Option A (Jim, Dec. 2, 2026): the Worker serves the lobby page itself, so
+  // lobby changes deploy with the API pipeline (merge -> tests -> live).
+  if (url.pathname === "/games/lobby.html" && request.method === "GET") {
+    return new Response(LOBBY_HTML, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
+  }
   if (!url.pathname.startsWith("/games/api/")) return fetcher(request);
   const cors = corsHeaders(request);
   if (request.method === "OPTIONS") {
