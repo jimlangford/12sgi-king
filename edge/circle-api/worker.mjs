@@ -11,7 +11,7 @@ const ORIGINS = [
   "https://apps-29793816056972490.apps.fbsbx.com",  // SAGE Mahjong
   "https://apps-2351124301958814.apps.fbsbx.com",   // SAGE
   "https://apps-1161248940167894.apps.fbsbx.com",   // 54 Nodes (entitlement calls)
-  "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
+  "https://facebook.com", "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
   "https://elementlotus.com", "https://www.elementlotus.com",
 ];
 const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|match|match\/new|match\/join|match\/turn)$/;
