@@ -19,3 +19,14 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: edge/circle-api
           command: deploy
+      - name: Configure entitlement service secret
+        working-directory: edge/circle-api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SERVICE_SECRET: ${{ secrets.CIRCLE_API_SERVICE_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SERVICE_SECRET"
+          printf '%s' "$SERVICE_SECRET" | npx wrangler secret put SERVICE_SECRET
