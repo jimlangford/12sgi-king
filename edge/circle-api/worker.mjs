@@ -357,9 +357,10 @@ async function api(request, env, game, action, url, fetcher, now) {
 // Pass codes are stored only as SHA-256 hashes. Plaintext is returned once by
 // issue and never logged. Tiers: P=PACK, K=KAHU, S=STUDIO. Passes are
 // time-boxed, never auto-bill; expiry is the end of the paid period.
-const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO" };
+const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO", N: "NOADS" };
+const TIER_RANK = { FREE: 0, NOADS: 1, KAHU: 2, PACK: 3, STUDIO: 4 };
 const ENT_ROUTE = /^\/games\/api\/entitlement\/(validate|me|issue|revoke)$/;
-const CODE_RE = /^ELOTUS-([PKS][A-Z2-9]{3})-([A-Z2-9]{4})-([A-Z2-9])$/;
+const CODE_RE = /^ELOTUS-([PKSN][A-Z2-9]{3})-([A-Z2-9]{4})-([A-Z2-9])$/;
 const VALIDATE_PER_IP_HOUR = 10;
 const VALIDATE_FAIL_PER_PREFIX_HOUR = 5;
 
@@ -424,7 +425,7 @@ async function entValidate(request, env, body, now) {
       .bind(who.id, new Date(now * 1000).toISOString(), hash).run();
     if (bound.meta.changes !== 1) return fail(409, "code_bound_to_other_account");
   }
-  const res = reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
+  const res = reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", no_ads: row.tier === "N", expires: row.expires_at });
   res.headers.set("X-Entitlement-Identity", who.verified ? "verified" : "unverified");
   return res;
 }
@@ -433,10 +434,14 @@ async function entMe(request, env, fetcher, now) {
   let me = null;
   try { me = await identify(request, env, fetcher, now, null); } catch { return fail(503, "sign-in service unavailable"); }
   if (!me) return fail(401, "sign in required");
-  const row = await env.DB.prepare(
-    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(me).first();
-  if (!row || Date.parse(row.expires_at) <= now * 1000) return reply(200, { ok: true, tier: "FREE", expires: null });
-  return reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
+  const { results } = await env.DB.prepare(
+    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(me).all();
+  const active = (results || []).filter((r) => Date.parse(r.expires_at) > now * 1000);
+  if (!active.length) return reply(200, { ok: true, tier: "FREE", no_ads: false, expires: null });
+  // Highest curriculum tier wins; no_ads is true if ANY active NOADS code is bound.
+  let best = active[0];
+  for (const r of active) if ((TIER_RANK[TIERS[r.tier]] || 0) > (TIER_RANK[TIERS[best.tier]] || 0)) best = r;
+  return reply(200, { ok: true, tier: TIERS[best.tier] || "FREE", no_ads: active.some((r) => r.tier === "N"), expires: best.expires_at });
 }
 
 async function serviceOk(request, env) {
