@@ -10,6 +10,8 @@
   access to every activity with JavaScript disabled.
 - DEPLOY. Rebuild from GitHub main using the owner-local site workflow. Check both
   12sgi hosts and confirm the Element LOTUS WordPress homepage independently.
+- GAMES. The source for the multiplayer invite URL is now
+  `game_studio/lobby.html`. Make lobby edits there so the site rebuild retains them.
 
 ## Circle API Instant Games follow-up — 2026-12-02
 
