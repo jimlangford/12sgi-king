@@ -1,5 +1,16 @@
 # Active Agent Handoff
 
+## Production readiness coordination — 2026-12-02
+
+- BRANCH: `chatgpt/readiness-handoff-436`; documentation-only, no deployment.
+- OWNER REQUEST: coordinate local AI and external helpers on outstanding engineering readiness.
+- INSPECTED: AGENTS.md, CANON.md, AI change broadcast contract, deployment runbook, existing handoffs and issue #436.
+- CHANGED: [issue #436](https://github.com/jimlangford/12sgi-king/issues/436) is the shared K-01 through K-14 readiness ledger. Local AI remains primary; one authorized helper per change. Existing release owners retain their lanes; reconcile prior tasks before claiming new ones.
+- PRESERVED: all existing handoffs, private routes, approval boundaries, runtime and publishing state.
+- VERIFY: five successful PR #434 head workflows previously observed; merge/runtime provenance and current host health not verified. Issue #436 had no acknowledgment comments at inspection. The previously suggested dispatch script path is absent on main; do not assume it exists locally.
+- NEXT: local owner-authenticated Workboard should reconcile issue #436 against existing tasks, acknowledge with a durable task receipt, and begin read-only P0 diagnostics. External helpers read this handoff and issue when authorized; do not invoke additional paid agents automatically. Engineering self-heal remains within existing policy; production and public publishing stay gated. Do not supersede the Circle API release owner.
+- LOCAL-AI LEARNING: a shared readiness ledger is not a runtime receipt; record actual task ownership, candidate SHA, test evidence and blockers before declaring completion.
+
 ## Circle API Instant Games follow-up — 2026-12-02
 
 - BRANCH: `main`, based on `508bdf9`; deployment status unverified.
