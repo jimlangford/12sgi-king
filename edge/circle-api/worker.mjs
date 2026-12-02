@@ -10,7 +10,8 @@ const ORIGINS = [
   "https://apps-1659992322447645.apps.fbsbx.com",   // Weiqi
   "https://apps-29793816056972490.apps.fbsbx.com",  // SAGE Mahjong
   "https://apps-2351124301958814.apps.fbsbx.com",   // SAGE
-  "https://facebook.com", "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
+  "https://apps-1161248940167894.apps.fbsbx.com",   // 54 Nodes (entitlement calls)
+  "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
   "https://elementlotus.com", "https://www.elementlotus.com",
 ];
 const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|match|match\/new|match\/join|match\/turn)$/;
@@ -71,14 +72,24 @@ async function kingPlayer(token, env, fetcher) {
 const fromBase64Url = (text) =>
   Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
+// Per-app secrets (v2): each Instant Game app has its own secret. The game in the route
+// selects FB_APP_SECRET_<GAME> (e.g. FB_APP_SECRET_WEIQI); FB_APP_SECRET remains the
+// fallback (Konane's secret lives there today), so existing deployments keep working.
+const APP_SECRET_ENV = { konane: "FB_APP_SECRET_KONANE", weiqi: "FB_APP_SECRET_WEIQI", mahjong: "FB_APP_SECRET_MAHJONG", sage: "FB_APP_SECRET_SAGE", nodes: "FB_APP_SECRET_NODES" };
+function appSecret(env, game) {
+  const named = game && APP_SECRET_ENV[game] ? env[APP_SECRET_ENV[game]] : null;
+  return named || env.FB_APP_SECRET || null;
+}
+
 // Proof from Facebook: "fbsig:<signature>.<payload>", the string from FBInstant getSignedPlayerInfoAsync().
 // The signature is HMAC-SHA256 of the payload text with the app secret (a Worker secret, never in this file).
-async function signedPlayer(token, env, now) {
+async function signedPlayer(token, env, now, game) {
   const parts = FB_SIGNED.exec(token);
-  if (!parts || !env.FB_APP_SECRET) return null;
+  const secret = appSecret(env, game);
+  if (!parts || !secret) return null;
   let claims;
   try {
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.FB_APP_SECRET),
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
       { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
     const genuine = await crypto.subtle.verify("HMAC", key, fromBase64Url(parts[1]), new TextEncoder().encode(parts[2]));
     if (!genuine) return null;
@@ -94,12 +105,12 @@ async function signedPlayer(token, env, now) {
 
 // "fb:<playerId>" is a guest name, not proof. It stops working for a player who has once signed in with proof,
 // and for everyone when FB_UNVERIFIED_GUESTS is "off".
-async function identify(request, env, fetcher, now) {
+async function identify(request, env, fetcher, now, game) {
   const found = /^Bearer\s+(\S+)$/i.exec(request.headers.get("Authorization") || "");
   if (!found) return null;
   const token = found[1];
   if (token.startsWith("fbsig:")) {
-    const player = await signedPlayer(token, env, now);
+    const player = await signedPlayer(token, env, now, game);
     if (player) {
       await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
     }
@@ -192,7 +203,7 @@ async function api(request, env, game, action, url, fetcher, now) {
   if (request.method !== METHOD[action]) return fail(405, "method not allowed");
   let me = null;
   try {
-    me = await identify(request, env, fetcher, now);
+    me = await identify(request, env, fetcher, now, game);
   } catch {
     if (action !== "me") return fail(503, "sign-in service unavailable");
   }
@@ -216,6 +227,140 @@ async function api(request, env, game, action, url, fetcher, now) {
   return action === "match/join" ? join(env.DB, game, me, body, now) : turn(env.DB, game, me, body, now);
 }
 
+// ---- Entitlement (spec: studio-tier-backend-spec.md §2/§3/§6) ----
+// Pass codes are stored only as SHA-256 hashes. Plaintext is returned once by
+// issue and never logged. Tiers: P=PACK, K=KAHU, S=STUDIO. Passes are
+// time-boxed, never auto-bill; expiry is the end of the paid period.
+const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO" };
+const ENT_ROUTE = /^\/games\/api\/entitlement\/(validate|me|issue|revoke)$/;
+const CODE_RE = /^ELOTUS-([PKS][A-Z2-9]{3})-([A-Z2-9]{4})-([A-Z2-9])$/;
+const VALIDATE_PER_IP_HOUR = 10;
+const VALIDATE_FAIL_PER_PREFIX_HOUR = 5;
+
+const normalizeCode = (code) => String(code || "").trim().toUpperCase().replace(/\s+/g, "");
+function codeChecksum(body) {   // body = the 8 chars between ELOTUS- and the final dash
+  let sum = 0;
+  for (const ch of body) sum += ALPHABET.indexOf(ch);
+  return ALPHABET[sum % ALPHABET.length];
+}
+function codeWellFormed(code) {
+  const m = CODE_RE.exec(code);
+  return !!m && codeChecksum(m[1] + m[2]) === m[3];
+}
+function mintCode(tierChar) {
+  const pick = () => ALPHABET[crypto.getRandomValues(new Uint8Array(1))[0] % ALPHABET.length];
+  const body = tierChar + pick() + pick() + pick() + pick() + pick() + pick() + pick();
+  return `ELOTUS-${body.slice(0, 4)}-${body.slice(4)}-${codeChecksum(body)}`;
+}
+
+async function rateHit(db, key, limit, now) {
+  const windowStart = now - (now % 3600);
+  const row = await db.prepare("SELECT count, window_start FROM rate_limits WHERE key = ?").bind(key).first();
+  if (!row || row.window_start !== windowStart) {
+    await db.prepare("INSERT OR REPLACE INTO rate_limits (key, window_start, count) VALUES (?, ?, 1)").bind(key, windowStart).run();
+    return false;
+  }
+  if (row.count >= limit) return true;
+  await db.prepare("UPDATE rate_limits SET count = count + 1 WHERE key = ?").bind(key).run();
+  return false;
+}
+
+async function entitlementIdentity(request, env, body, now) {
+  // Verified signed request wins; client fbId is the unverified fallback.
+  const signed = body && typeof body.signedRequest === "string" ? body.signedRequest : null;
+  if (signed) {
+    const token = signed.startsWith("fbsig:") ? signed : "fbsig:" + signed;
+    const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
+    if (player) return { id: player, verified: true };
+  }
+  const fbId = body && body.fbId != null ? String(body.fbId) : null;
+  if (fbId && FB_GUEST.test("fb:" + fbId)) return { id: "fb:" + fbId, verified: false };
+  return null;
+}
+
+async function entValidate(request, env, body, now) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (await rateHit(env.DB, "val:ip:" + ip, VALIDATE_PER_IP_HOUR, now)) return fail(429, "rate_limited");
+  const code = normalizeCode(body && body.code);
+  if (!codeWellFormed(code)) return fail(400, "bad_format");
+  const hash = await sha256Hex(code);
+  const who = await entitlementIdentity(request, env, body, now);
+  if (!who) return fail(401, "sign in required");
+  const row = await env.DB.prepare("SELECT * FROM pass_codes WHERE code_hash = ?").bind(hash).first();
+  if (!row) {
+    if (await rateHit(env.DB, "val:fail:" + hash.slice(0, 8), VALIDATE_FAIL_PER_PREFIX_HOUR, now)) return fail(429, "rate_limited");
+    return fail(404, "unknown_code");
+  }
+  if (row.revoked || Date.parse(row.expires_at) <= now * 1000) return fail(410, "code_expired");
+  if (row.bound_fbid && row.bound_fbid !== who.id) return fail(409, "code_bound_to_other_account");
+  if (!row.bound_fbid) {
+    const bound = await env.DB.prepare("UPDATE pass_codes SET bound_fbid = ?, bound_at = ? WHERE code_hash = ? AND bound_fbid IS NULL")
+      .bind(who.id, new Date(now * 1000).toISOString(), hash).run();
+    if (bound.meta.changes !== 1) return fail(409, "code_bound_to_other_account");
+  }
+  const res = reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
+  res.headers.set("X-Entitlement-Identity", who.verified ? "verified" : "unverified");
+  return res;
+}
+
+async function entMe(request, env, fetcher, now) {
+  let me = null;
+  try { me = await identify(request, env, fetcher, now, null); } catch { return fail(503, "sign-in service unavailable"); }
+  if (!me) return fail(401, "sign in required");
+  const row = await env.DB.prepare(
+    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(me).first();
+  if (!row || Date.parse(row.expires_at) <= now * 1000) return reply(200, { ok: true, tier: "FREE", expires: null });
+  return reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
+}
+
+async function serviceOk(request, env) {
+  if (!env.SERVICE_SECRET) return false;
+  const given = request.headers.get("X-Service-Secret") || "";
+  return (await sha256Hex(given)) === (await sha256Hex(env.SERVICE_SECRET));
+}
+
+async function entIssue(request, env, body, now) {
+  if (!(await serviceOk(request, env))) return fail(401, "service secret required");
+  const tierChar = String((body && body.tier) || "").toUpperCase();
+  const expires = String((body && body.expires) || "");
+  if (!TIERS[tierChar] || !Number.isFinite(Date.parse(expires))) return fail(400, "bad_request");
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const code = mintCode(tierChar);
+    const done = await env.DB.prepare(
+      "INSERT OR IGNORE INTO pass_codes (code_hash, tier, expires_at, order_ref, revoked, created_at) VALUES (?, ?, ?, ?, 0, ?)")
+      .bind(await sha256Hex(code), tierChar, new Date(Date.parse(expires)).toISOString(),
+        body.orderRef ? String(body.orderRef) : null, new Date(now * 1000).toISOString()).run();
+    if (done.meta.changes === 1) return reply(200, { ok: true, code, tier: TIERS[tierChar], expires: new Date(Date.parse(expires)).toISOString() });
+  }
+  return fail(503, "could not mint a code, try again");
+}
+
+async function entRevoke(request, env, body) {
+  if (!(await serviceOk(request, env))) return fail(401, "service secret required");
+  let done;
+  if (body && body.orderRef) {
+    done = await env.DB.prepare("UPDATE pass_codes SET revoked = 1 WHERE order_ref = ?").bind(String(body.orderRef)).run();
+  } else if (body && body.code) {
+    done = await env.DB.prepare("UPDATE pass_codes SET revoked = 1 WHERE code_hash = ?").bind(await sha256Hex(normalizeCode(body.code))).run();
+  } else return fail(400, "bad_request");
+  return reply(200, { ok: true, revoked: done.meta.changes });
+}
+
+async function entitlement(request, env, action, fetcher, now) {
+  if (action === "me") {
+    if (request.method !== "GET") return fail(405, "method not allowed");
+    return entMe(request, env, fetcher, now);
+  }
+  if (request.method !== "POST") return fail(405, "method not allowed");
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
+  let body;
+  try { body = await request.json(); } catch { return fail(400, "invalid request"); }
+  if (!body || typeof body !== "object") return fail(400, "invalid request");
+  if (action === "validate") return entValidate(request, env, body, now);
+  if (action === "issue") return entIssue(request, env, body, now);
+  return entRevoke(request, env, body);
+}
+
 export async function handle(request, env, fetcher = fetch, now = Math.floor(Date.now() / 1000)) {
   const url = new URL(request.url);
   if (!url.pathname.startsWith("/games/api/")) return fetcher(request);
@@ -224,8 +369,15 @@ export async function handle(request, env, fetcher = fetch, now = Math.floor(Dat
     return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Max-Age": "600" } });
   }
   const found = ROUTE.exec(url.pathname);
+  const ent = ENT_ROUTE.exec(url.pathname);
   let response;
-  if (!found) {
+  if (ent) {
+    try {
+      response = await entitlement(request, env, ent[1], fetcher, now);
+    } catch {
+      response = fail(500, "server error");
+    }
+  } else if (!found) {
     response = await fetcher(request);          // stays behind the site's own private-surface answer
   } else {
     try {
