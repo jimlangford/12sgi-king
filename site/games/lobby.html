@@ -42,16 +42,19 @@
   </div>
 
   <div id="inviteBanner" role="status"></div>
-  <section class="panel" aria-label="Login">
-    <div class="row">
-      <button class="act" id="playNowBtn" style="font-size:1.2rem;padding:16px 24px">▶ Play now</button>
-      <span id="whoami" class="muted">One tap: log in with Facebook and get matched to a table automatically.</span>
+  <section class="panel" aria-label="Player banner" style="text-align:center">
+    <div id="bannerName" style="font-weight:700;font-size:1.1rem">Web guest</div>
+    <div class="muted">🏆 <span id="bannerTrophies">1000</span> trophies · <span id="bannerRecord">0W – 0L</span></div>
+    <div style="margin:14px 0">
+      <button class="act" id="playNowBtn" style="font-size:1.5rem;padding:20px 44px;border-radius:14px;letter-spacing:1px">⚔️ BATTLE</button>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div id="searching" class="muted" style="display:none">Searching for an opponent near your trophies… <button class="ghost" id="cancelSearchBtn">Cancel</button></div>
+    <div class="row" style="justify-content:center;margin-top:8px">
       <button class="ghost" id="fbLoginBtn">Continue with Facebook</button>
       <button class="ghost" id="igLoginBtn">Instagram (via Facebook)</button>
       <button class="ghost" id="guestBtn">Play as guest</button>
     </div>
+    <span id="whoami" class="muted small">One tap: log in and get matched automatically.</span>
   </section>
   <p id="status" aria-live="polite">Checking the game servers…</p>
 
@@ -89,6 +92,13 @@
       <button class="ghost" id="copyCodeBtn">Copy code</button>
       <button class="ghost" id="leaveBtn">Leave table</button>
     </div>
+    <div class="row" style="margin-top:10px">
+      <span class="muted">Game finished?</span>
+      <button class="ghost" id="wonBtn">🏆 I won</button>
+      <button class="ghost" id="lostBtn">I lost</button>
+      <button class="act" id="playAgainBtn" hidden>▶ Play Again</button>
+    </div>
+    <p class="small muted" id="finishNote"></p>
     <p class="small muted">Play the game in its app or web version; this lobby keeps your table, code, and turn status. Konane moves sync through the table automatically in the game clients.</p>
   </section>
 
@@ -145,6 +155,8 @@
       api("/" + game + "/me").then(function(r){
         var verified = r.status === 200 && r.j.logged_in;
         document.getElementById("whoami").textContent = "Logged in as " + label + (verified ? " (verified by the game server)." : " (server check pending).");
+        document.getElementById("bannerName").textContent = label;
+        loadRating();
         document.getElementById("fbLoginBtn").textContent = "Logged in with Facebook";
         setStatus("Welcome, " + label + " — pick a game and Quick Match.");
         loadLobby();
@@ -198,7 +210,7 @@
       return '<button class="tab" role="tab" data-game="'+g.id+'" aria-selected="'+(g.id===game)+'">'+dot+g.name+' · '+g.seats+' seats</button>';
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
-      b.addEventListener("click", function(){ game = b.dataset.game; renderTabs(live); loadLobby(); });
+      b.addEventListener("click", function(){ game = b.dataset.game; renderTabs(live); loadLobby(); loadRating(); });
     });
   }
   function setStatus(text){ $("status").textContent = text; }
@@ -250,14 +262,46 @@
     }).catch(function(){ setStatus("Could not reach the game servers from this page."); });
   }
 
+  var searching = false;
   function quickMatch(){
-    setStatus("Finding a table…");
+    searching = true;
+    document.getElementById("searching").style.display = "block";
+    setStatus("Searching for an opponent…");
     api("/" + game + "/lobby").then(function(r){
+      if (!searching) return;
       var open = (r.status === 200 && r.j.matches) ? r.j.matches.filter(function(m){ return m.players >= 1; }) : [];
-      if (open.length) { join(open[0].code); }
-      else { create(); }
-    }).catch(function(){ create(); });
+      var mine = (r.j && r.j.my_trophies) || 1000;
+      if (open.length) {
+        // Clash Royale-style: prefer the table closest to my trophies.
+        open.sort(function(a,b){ return Math.abs((a.trophies||1000)-mine) - Math.abs((b.trophies||1000)-mine); });
+        document.getElementById("searching").style.display = "none";
+        join(open[0].code);
+      } else { document.getElementById("searching").style.display = "none"; create(); }
+    }).catch(function(){ document.getElementById("searching").style.display = "none"; create(); });
   }
+  function loadRating(){
+    api("/" + game + "/rating").then(function(r){
+      if (r.status === 200) {
+        document.getElementById("bannerTrophies").textContent = r.j.trophies;
+        document.getElementById("bannerRecord").textContent = r.j.wins + "W – " + r.j.losses + "L";
+      }
+    }).catch(function(){});
+  }
+  function reportFinish(won){
+    if (!match) return;
+    var winnerSeat = won ? match.seat : (match.players.length > 1 ? (match.seat === 0 ? 1 : 0) : match.seat);
+    api("/" + game + "/match/finish", {method:"POST", body:{id: match.id, winnerSeat: winnerSeat}}).then(function(r){
+      if (r.status === 200) {
+        document.getElementById("finishNote").textContent = "Result saved — you now have " + r.j.my_trophies + " trophies.";
+        document.getElementById("playAgainBtn").hidden = false;
+        loadRating();
+      } else setStatus("Could not save result (" + (r.j.error || r.status) + ").");
+    }).catch(function(){ setStatus("Could not reach the game servers."); });
+  }
+  $("wonBtn").addEventListener("click", function(){ reportFinish(true); });
+  $("lostBtn").addEventListener("click", function(){ reportFinish(false); });
+  $("playAgainBtn").addEventListener("click", function(){ match = null; $("matchPanel").hidden = true; playNow(); });
+  $("cancelSearchBtn").addEventListener("click", function(){ searching = false; document.getElementById("searching").style.display = "none"; setStatus("Search cancelled."); });
   $("playNowBtn").addEventListener("click", playNow);
   $("guestBtn").addEventListener("click", quickMatch);
   $("fbLoginBtn").addEventListener("click", function(){ fbLogin(false); });
@@ -325,7 +369,7 @@
     renderTabs(live);
     var anyLive = Object.keys(live).some(function(k){ return live[k]; });
     setStatus(anyLive ? "● Live — tables are open." : "● Game servers unreachable from this page — try 12sgi.com/games or the Facebook apps.");
-    loadLobby();
+    loadLobby(); loadRating();
   });
 })();
 </script>
