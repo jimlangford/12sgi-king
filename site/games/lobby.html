@@ -55,8 +55,11 @@
   </section>
 
   <section class="panel" aria-label="Start or join">
+    <div class="row" style="margin-bottom:12px">
+      <button class="act" id="quickBtn" style="font-size:1.15rem;padding:16px 22px">▶ Quick Match — play with a friend</button>
+    </div>
     <div class="row">
-      <button class="act" id="createBtn">Create a table</button>
+      <button class="ghost" id="createBtn">Create a table</button>
       <span class="muted">or</span>
       <input id="joinCode" placeholder="MATCH CODE" maxlength="6" aria-label="Match code">
       <button class="ghost" id="joinBtn">Join table</button>
@@ -145,6 +148,7 @@
 
   function showMatch(m){
     match = m;
+    try { localStorage.setItem("elotus.lastMatch", JSON.stringify({id:m.id, game:game, code:m.code})); } catch(e){}
     $("matchPanel").hidden = false;
     $("mCode").textContent = m.code;
     $("mTurn").textContent = m.your_turn ? "Your move." : ("Waiting — turn: " + (m.turn_of || "…"));
@@ -171,6 +175,15 @@
     }).catch(function(){ setStatus("Could not reach the game servers from this page."); });
   }
 
+  function quickMatch(){
+    setStatus("Finding a table…");
+    api("/" + game + "/lobby").then(function(r){
+      var open = (r.status === 200 && r.j.matches) ? r.j.matches.filter(function(m){ return m.players >= 1; }) : [];
+      if (open.length) { join(open[0].code); }
+      else { create(); }
+    }).catch(function(){ create(); });
+  }
+  $("quickBtn").addEventListener("click", quickMatch);
   $("createBtn").addEventListener("click", create);
   $("joinBtn").addEventListener("click", function(){ join($("joinCode").value); });
   $("refreshBtn").addEventListener("click", loadLobby);
@@ -186,15 +199,23 @@
     else navigator.clipboard.writeText(url);
   });
 
-  // Recipient-first: invite link handling
+  // Recipient-first: invite links auto-join (no typing, no extra tap)
   if (inviteCode) {
     $("joinCode").value = inviteCode;
     var b = $("inviteBanner");
     b.style.display = "block";
-    b.innerHTML = "<b>You've been invited to a " + gameName() + " table</b> — code <b>" + inviteCode + "</b>. " +
-      '<button class="act" id="inviteJoin">Join table</button>';
-    $("inviteJoin").addEventListener("click", function(){ join(inviteCode); });
+    b.innerHTML = "<b>You've been invited to a " + gameName() + " table</b> — code <b>" + inviteCode + "</b>. Joining you now…";
+    join(inviteCode);
   }
+  // Resume last table on reopen
+  try {
+    var last = JSON.parse(localStorage.getItem("elotus.lastMatch") || "null");
+    if (last && last.id && last.game === game && !inviteCode) {
+      api("/" + game + "/match?id=" + encodeURIComponent(last.id)).then(function(r){
+        if (r.status === 200) { showMatch(r.j); setStatus("Welcome back — your table is still open."); }
+      }).catch(function(){});
+    }
+  } catch(e){}
   $("guestNote").textContent = "Playing as web guest " + guest + " (no account needed).";
 
   // Server status per game, then first lobby load
