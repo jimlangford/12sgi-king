@@ -24,6 +24,21 @@ CREATE TABLE IF NOT EXISTS verified_players (
   first_verified INTEGER NOT NULL -- epoch ms
 );
 
+CREATE TABLE IF NOT EXISTS player_points (
+  player TEXT PRIMARY KEY,
+  points INTEGER NOT NULL DEFAULT 0,
+  earned_total INTEGER NOT NULL DEFAULT 0,
+  updated INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS points_reports (
+  session_ref TEXT PRIMARY KEY,
+  player TEXT NOT NULL,
+  earned INTEGER NOT NULL,
+  points INTEGER NOT NULL,
+  created INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS player_ratings (
   player TEXT NOT NULL,
   game TEXT NOT NULL,
