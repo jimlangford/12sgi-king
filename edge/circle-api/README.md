@@ -21,3 +21,8 @@ The Worker currently verifies signed Facebook player info with one app secret.
 Allowing an app's origin does not configure or verify that app's signed login.
 
 Run the local CORS checks with `node --test edge/circle-api/cors.test.mjs`.
+
+Run the live public acceptance suite with
+`bash edge/circle-api/accept.sh https://12sgi.com/games/api/konane`.
+It verifies authentication behavior, every Instant Games preflight, rejection
+of an unlisted origin, the `www` route, and a complete two-player match flow.
