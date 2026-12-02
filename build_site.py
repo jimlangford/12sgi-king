@@ -720,8 +720,8 @@ def ensure_main(html):
 
 COMING_UP = (
     '<section style="padding-top:0" aria-labelledby="coming-up"><h2 id="coming-up">Coming up in Maui</h2><div class="grid3">'
-    '<div class="card watch"><h3>Watch before you testify</h3><div class="m">A short video for each upcoming County meeting, in '
-    'plain words, from the official public record.</div><a class="go" href="maui_explainers.html">Watch the meetings -&gt;</a></div>'
+    '<div class="card watch"><h3>Watch before you testify</h3><div class="m">Browse public meeting explainers and '
+    'follow the official record for current agendas.</div><a class="go" href="maui_explainers.html">Browse explainers &rarr;</a></div>'
     '<div class="card watch"><h3>The money, bill by bill</h3><div class="m">Campaign money on file, related County contracts and '
     'subcontracts, and votes so far for each bill coming up.</div><a class="go" href="meeting_money.html">Follow the money -&gt;</a>'
     '</div></div></section>\n  ')
@@ -1079,7 +1079,10 @@ def recolor_tree(root):
                 continue
             p = os.path.join(dp, fn)
             try:
-                t = open(p, encoding="utf-8", errors="ignore").read()
+                with open(p, encoding="utf-8", errors="ignore") as source:
+                    t = source.read()
+                if dp == root and fn in ("index.html", "education.html") and "standalone-aurora" in t[:400]:
+                    continue  # The public front door provides its own navigation and accessible styles.
                 # AURORA-KEEP (Jimmy 2026-07-16 "go.html -> aurora-gold"): a page that declares its own
                 # AURORA·GOLD palette opts OUT of the Yale-blue recolor + civic-chrome footer, but — unlike
                 # standalone-aurora — STILL receives the shared govos shell (nav/js) it depends on. Mobile-heal
@@ -1094,7 +1097,8 @@ def recolor_tree(root):
                         r = unify_font(r)   # match the home page: flat civic pages -> Segoe sans (King ceremonial register keeps its serif)
                         r = ensure_civic_chrome(r)   # unify look to the home page: civic_shell tokens + shared footer (gn- nav stays)
                 if r != t:
-                    open(p, "w", encoding="utf-8", newline="\n").write(r)
+                    with open(p, "w", encoding="utf-8", newline="\n") as output:
+                        output.write(r)
                     n += 1
             except Exception:
                 pass
@@ -1882,30 +1886,21 @@ Sources are linked on every page.</div>
         # hub), and the private launcher at /go.html are all still untouched.
         _edu_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "education.html")
         _studio_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "element_lotus_public", "index.html")
-        _govos_fallback = os.path.join(SITE, "king", "govos_signup.html")
-        _go_built = os.path.join(SITE, "go.html")
         if os.path.exists(_studio_root):
             shutil.copy(_studio_root, os.path.join(SITE, "studio.html"))
             print("  + studio.html: former front-door shell, preserved at a stable URL")
-        _idx_src = _edu_root if os.path.exists(_edu_root) else (
-            _studio_root if os.path.exists(_studio_root) else (
-                _govos_fallback if os.path.exists(_govos_fallback) else _go_built))
-        if os.path.exists(_idx_src):
-            _front = open(_idx_src, encoding="utf-8", errors="replace").read()
-            if _idx_src == _edu_root:
-                # LINK FIX (2026-07-16): education.html is authored at the REPO ROOT (links prefixed
-                # `site/…` so they resolve there), but it is deployed FROM site/ AS the root index — so
-                # every `site/…` nav link 404s on 12sgi.com. Strip the prefix on href/src only; the
-                # target pages are siblings in the deployed root. Source stays untouched.
-                for _a in ('href="site/', "href='site/", 'src="site/', "src='site/"):
-                    _front = _front.replace(_a, _a[:-5])   # drop the trailing "site/"
-                _front = add_coming_up(_front, SITE)
-            with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n") as _f:
-                _f.write(_front)
-            if _idx_src == _edu_root:
-                with open(os.path.join(SITE, "education.html"), "w", encoding="utf-8", newline="\n") as _f:
+        if os.path.isfile(_edu_root):
+            with open(_edu_root, encoding="utf-8") as _f:
+                _front = _f.read()
+            for _a in ('href="site/', "href='site/", 'src="site/', "src='site/"):
+                _front = _front.replace(_a, _a[:-5])
+            _front = add_coming_up(_front, SITE)
+            for _page in ("index.html", "education.html"):
+                with open(os.path.join(SITE, _page), "w", encoding="utf-8", newline="\n") as _f:
                     _f.write(_front)
-            print("  + index.html = %s (public front door: civic education leads; go.html stays the private launcher)" % os.path.basename(_idx_src))
+            print("  + index.html and education.html: 12 Stones Global front door")
+        else:
+            print("  ! education.html source missing; retaining the public civic hub at index.html")
     with _lane("cname"):
         # GitHub Pages custom domain for the public mirror / interactive artifacts at 12sgi.com.
         # The CNAME file in the deployed artifact tells GitHub Pages the custom domain. Written every build
