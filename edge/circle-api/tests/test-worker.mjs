@@ -1,4 +1,4 @@
-// Local tests for worker-v7.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+// Local tests for worker-v8.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
 import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
@@ -88,7 +88,12 @@ function mockDB() {
       if (sql.startsWith("SELECT count, window_start FROM rate_limits")) return rates.get(a[0]) || null;
       return null;
     },
-    async all() { return { results: [] }; },
+    async all() {
+      const a = this.args || [];
+      if (sql.includes("FROM pass_codes WHERE bound_fbid")) return { results: passCodes.filter(x => x.bound_fbid === a[0] && !x.revoked) };
+      if (sql.includes("FROM matches")) return { results: [] };
+      return { results: [] };
+    },
   });
   return { prepare: prep };
 }
@@ -171,6 +176,12 @@ r = await call("/games/api/entitlement/revoke", post("fb:1", { orderRef: "ord1" 
 check("revoke ok", r.status === 200 && r.body.revoked === 1);
 r = await call("/games/api/entitlement/me", { headers: bearer("fb:555") });
 check("me FREE after revoke", r.status === 200 && r.body.tier === "FREE");
+const issN = await call("/games/api/entitlement/issue", post("fb:1", { tier: "N", expires: "2027-06-01T00:00:00Z", orderRef: "ordN" }, { "X-Service-Secret": "svc-test" }));
+check("issue NOADS ok", issN.status === 200 && issN.body.tier === "NOADS");
+const valN = await call("/games/api/entitlement/validate", post("fb:1", { code: issN.body.code, fbId: "555" }));
+check("validate NOADS no_ads true", valN.status === 200 && valN.body.no_ads === true);
+r = await call("/games/api/entitlement/me", { headers: bearer("fb:555") });
+check("me no_ads true", r.status === 200 && r.body.no_ads === true);
 // Expired code
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2026-01-01T00:00:00Z", orderRef: "ord2" }, { "X-Service-Secret": "svc-test" }));
 const expCode = r.body.code;
