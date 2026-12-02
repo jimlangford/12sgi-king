@@ -11,7 +11,7 @@ const ORIGINS = [
   "https://apps-29793816056972490.apps.fbsbx.com",  // SAGE Mahjong
   "https://apps-2351124301958814.apps.fbsbx.com",   // SAGE
   "https://apps-1161248940167894.apps.fbsbx.com",   // 54 Nodes (entitlement calls)
-  "https://facebook.com", "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
+  "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
   "https://elementlotus.com", "https://www.elementlotus.com",
 ];
 const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|match|match\/new|match\/join|match\/turn)$/;
@@ -80,27 +80,45 @@ function appSecret(env, game) {
   const named = game && APP_SECRET_ENV[game] ? env[APP_SECRET_ENV[game]] : null;
   return named || env.FB_APP_SECRET || null;
 }
+// Web-lobby Facebook Login uses a separate Meta app (ElementLotus Lobby);
+// its signed requests verify against FB_APP_SECRET_WEBLOGIN. Try the
+// per-game secret first, then the web-login secret.
+function appSecrets(env, game) {
+  const list = [];
+  const primary = appSecret(env, game);
+  if (primary) list.push(primary);
+  if (env.FB_APP_SECRET_WEBLOGIN && env.FB_APP_SECRET_WEBLOGIN !== primary) list.push(env.FB_APP_SECRET_WEBLOGIN);
+  return list;
+}
 
 // Proof from Facebook: "fbsig:<signature>.<payload>", the string from FBInstant getSignedPlayerInfoAsync().
 // The signature is HMAC-SHA256 of the payload text with the app secret (a Worker secret, never in this file).
 async function signedPlayer(token, env, now, game) {
   const parts = FB_SIGNED.exec(token);
-  const secret = appSecret(env, game);
-  if (!parts || !secret) return null;
+  const secrets = appSecrets(env, game);
+  if (!parts || !secrets.length) return null;
   let claims;
   try {
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
-      { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-    const genuine = await crypto.subtle.verify("HMAC", key, fromBase64Url(parts[1]), new TextEncoder().encode(parts[2]));
-    if (!genuine) return null;
     claims = JSON.parse(new TextDecoder().decode(fromBase64Url(parts[2])));
   } catch {
     return null;                                            // not base64 or not JSON
   }
+  let genuine = false;
+  for (const secret of secrets) {
+    try {
+      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
+        { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+      if (await crypto.subtle.verify("HMAC", key, fromBase64Url(parts[1]), new TextEncoder().encode(parts[2]))) { genuine = true; break; }
+    } catch { /* try next secret */ }
+  }
+  if (!genuine) return null;
   if (!claims || claims.algorithm !== "HMAC-SHA256" || !Number.isFinite(claims.issued_at)) return null;
   if (claims.issued_at < now - SIGNED_FOR_SECONDS || claims.issued_at > now + CLOCK_SLACK_SECONDS) return null;
-  const player = "fb:" + claims.player_id;
-  return typeof claims.player_id === "string" && FB_GUEST.test(player) ? player : null;
+  // Instant Games signed requests carry player_id; Facebook Login signed
+  // requests carry user_id (Meta signed-request docs). Accept either.
+  const rawId = claims.player_id != null ? claims.player_id : claims.user_id;
+  const player = "fb:" + String(rawId);
+  return (typeof rawId === "string" || typeof rawId === "number") && FB_GUEST.test(player) ? player : null;
 }
 
 // "fb:<playerId>" is a guest name, not proof. It stops working for a player who has once signed in with proof,
@@ -324,6 +342,12 @@ async function entIssue(request, env, body, now) {
   const tierChar = String((body && body.tier) || "").toUpperCase();
   const expires = String((body && body.expires) || "");
   if (!TIERS[tierChar] || !Number.isFinite(Date.parse(expires))) return fail(400, "bad_request");
+  // Idempotency: one order mints at most one code. A retried purchase
+  // webhook gets 409 duplicate_order instead of a second code.
+  if (body.orderRef) {
+    const existing = await env.DB.prepare("SELECT code_hash FROM pass_codes WHERE order_ref = ?").bind(String(body.orderRef)).first();
+    if (existing) return fail(409, "duplicate_order");
+  }
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = mintCode(tierChar);
     const done = await env.DB.prepare(
