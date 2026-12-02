@@ -44,11 +44,14 @@
   <div id="inviteBanner" role="status"></div>
   <section class="panel" aria-label="Login">
     <div class="row">
-      <button class="act" id="fbLoginBtn">Continue with Facebook</button>
-      <button class="ghost" id="igLoginBtn">Instagram (via Facebook)</button>
-      <span id="whoami" class="muted">Playing as web guest — log in to use your real name at the table.</span>
+      <button class="act" id="playNowBtn" style="font-size:1.2rem;padding:16px 24px">▶ Play now</button>
+      <span id="whoami" class="muted">One tap: log in with Facebook and get matched to a table automatically.</span>
     </div>
-    <p class="small muted">Facebook login verifies your identity with the game server (signed request). Instagram accounts linked to Facebook sign in through the same button; standalone Instagram login is coming with the Instagram app setup.</p>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" id="fbLoginBtn">Continue with Facebook</button>
+      <button class="ghost" id="igLoginBtn">Instagram (via Facebook)</button>
+      <button class="ghost" id="guestBtn">Play as guest</button>
+    </div>
   </section>
   <p id="status" aria-live="polite">Checking the game servers…</p>
 
@@ -151,12 +154,24 @@
       });
     });
   }
-  function fbLogin(){
+  function fbLogin(thenPlay){
     if (typeof FB === "undefined") { setStatus("Facebook login is still loading — try again in a moment."); return; }
     FB.login(function(r){
-      if (r.authResponse) useFbAuth(r.authResponse);
+      if (r.authResponse) { useFbAuth(r.authResponse); if (thenPlay) fbReady.then(quickMatch); }
       else setStatus("Facebook login was cancelled — you can keep playing as a guest.");
     }, {scope: "public_profile"});
+  }
+  // One-tap automation: log in (if needed) then Quick Match. Returning
+  // players who are already connected skip straight to matching.
+  function playNow(){
+    setStatus("Getting you to a table…");
+    if (TOKEN.indexOf("fbsig:") === 0) { quickMatch(); return; }
+    if (typeof FB !== "undefined") {
+      FB.getLoginStatus(function(r){
+        if (r.status === "connected") { useFbAuth(r.authResponse); quickMatch(); }
+        else fbLogin(true);
+      });
+    } else { quickMatch(); }
   }
   var params = new URLSearchParams(location.search);
   var game = (params.get("game") || "konane").toLowerCase();
@@ -243,7 +258,9 @@
       else { create(); }
     }).catch(function(){ create(); });
   }
-  $("fbLoginBtn").addEventListener("click", fbLogin);
+  $("playNowBtn").addEventListener("click", playNow);
+  $("guestBtn").addEventListener("click", quickMatch);
+  $("fbLoginBtn").addEventListener("click", function(){ fbLogin(false); });
   $("igLoginBtn").addEventListener("click", function(){
     // Instagram accounts linked to Facebook authenticate through Facebook Login;
     // standalone Instagram OAuth needs the Instagram app product + server exchange.
@@ -284,14 +301,20 @@
     fbReady.then(function(){ join(inviteCode); });
   }
   // Resume last table on reopen
+  var resumed = false;
   try {
     var last = JSON.parse(localStorage.getItem("elotus.lastMatch") || "null");
     if (last && last.id && last.game === game && !inviteCode) {
       api("/" + game + "/match?id=" + encodeURIComponent(last.id)).then(function(r){
-        if (r.status === 200) { showMatch(r.j); setStatus("Welcome back — your table is still open."); }
+        if (r.status === 200) { resumed = true; showMatch(r.j); setStatus("Welcome back — your table is still open."); }
       }).catch(function(){});
     }
   } catch(e){}
+  // Deep-link automation: ?auto=1 (from the space / share links) logs in
+  // and matches automatically — zero taps after opening the link.
+  if (params.get("auto") === "1" && !inviteCode) {
+    fbReady.then(function(){ setTimeout(function(){ if (!resumed && !match) playNow(); }, 600); });
+  }
   $("guestNote").textContent = "Playing as web guest " + guest + " (no account needed).";
 
   // Server status per game, then first lobby load
