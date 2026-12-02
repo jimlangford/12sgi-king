@@ -1,4 +1,4 @@
-// Local tests for worker-v11.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+// Local tests for worker-v12.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
 import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
@@ -122,7 +122,7 @@ function mockDB() {
   return { prepare: prep, _matches: matches };
 }
 
-const _db = mockDB(); const env = { DB: _db, _matches: _db._matches, FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test" };
+const _db = mockDB(); const env = { DB: _db, _matches: _db._matches, FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test", IG_APP_ID: "igapp123", IG_APP_SECRET: "igsecret" };
 const fetcher = async () => new Response("origin", { status: 404 });
 const req = (path, opts = {}) => new Request("https://12sgi.com" + path, opts);
 const call = async (path, opts) => { const r = await handle(req(path, opts), env, fetcher, NOW); return { status: r.status, body: await r.json().catch(() => null), headers: r.headers }; };
@@ -218,6 +218,17 @@ const cj = await call("/games/api/circles/join", post("fb:2", { code: cc.body.ci
 check("circle join members 2", cj.status === 200 && cj.body.circle.members === 2);
 const cm = await call("/games/api/circles/me", { headers: bearer("fb:2") });
 check("circle me lists it", cm.status === 200 && cm.body.circles.length === 1);
+const igStart = await handle(new Request("https://12sgi.com/games/api/auth/instagram/start"), env, async () => new Response("origin"));
+check("ig start redirects to instagram", igStart.status === 302 && (igStart.headers.get("location") || "").includes("instagram.com/oauth/authorize"));
+const igFetcher = async (u) => String(u).includes("access_token") && String(u).includes("api.instagram.com")
+  ? new Response(JSON.stringify({ access_token: "tok", user_id: 42 }), { status: 200, headers: { "Content-Type": "application/json" } })
+  : new Response(JSON.stringify({ id: "987654321", username: "testuser" }), { status: 200, headers: { "Content-Type": "application/json" } });
+const igCb = await handle(new Request("https://12sgi.com/games/api/auth/instagram/callback?code=abc"), env, igFetcher);
+const igLoc = igCb.headers.get("location") || "";
+check("ig callback redirects with session", igCb.status === 302 && igLoc.includes("igsession=igsession%3A987654321."));
+const igTok = decodeURIComponent(igLoc.split("igsession=")[1].split("&")[0]);
+const igMe = await call("/games/api/konane/me", { headers: bearer(igTok) });
+check("ig session identifies as ig:", igMe.status === 200 && igMe.body.who === "ig:987654321");
 // Expired code
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2026-01-01T00:00:00Z", orderRef: "ord2" }, { "X-Service-Secret": "svc-test" }));
 const expCode = r.body.code;
