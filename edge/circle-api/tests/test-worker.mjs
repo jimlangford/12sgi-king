@@ -65,8 +65,21 @@ function mockDB() {
   return { prepare: prep };
 }
 
-const env = { DB: mockDB(), FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test" };
-const fetcher = async () => new Response("origin", { status: 404 });
+const env = {
+  DB: mockDB(), FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret",
+  FB_APP_SECRET_NODES: "nodes-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret",
+  SERVICE_SECRET: "svc-test", KING_INTROSPECT_URL: "https://king.test/introspect", KING_SERVICE_TOKEN: "king-service-test",
+};
+const fetcher = async (input, init = {}) => {
+  if (String(input) === env.KING_INTROSPECT_URL) {
+    const body = JSON.parse(init.body || "{}");
+    if (body.token === "king-session") {
+      return Response.json({ active: true, claims: { sub: "owner@example.test", role: "Owner" } });
+    }
+    return Response.json({ active: false }, { status: 401 });
+  }
+  return new Response("origin", { status: 404 });
+};
 const req = (path, opts = {}) => new Request("https://12sgi.com" + path, opts);
 const call = async (path, opts) => { const r = await handle(req(path, opts), env, fetcher, NOW); return { status: r.status, body: await r.json().catch(() => null), headers: r.headers }; };
 const bearer = (t) => ({ Authorization: "Bearer " + t });
@@ -105,6 +118,9 @@ check("web-login secret accepted on konane", r.status === 200 && r.body.who === 
 const loginTok = await sign("weblogin-secret", { algorithm: "HMAC-SHA256", issued_at: NOW, user_id: 888 });
 r = await call("/games/api/konane/me", { headers: bearer(loginTok) });
 check("FB Login user_id payload accepted", r.status === 200 && r.body.who === "fb:888" && r.body.logged_in === true);
+const nodesTok = await sign("nodes-secret", { algorithm: "HMAC-SHA256", issued_at: NOW, player_id: "555" });
+const nodesOtherTok = await sign("nodes-secret", { algorithm: "HMAC-SHA256", issued_at: NOW, player_id: "666" });
+const genericGameTok = await sign("konane-secret", { algorithm: "HMAC-SHA256", issued_at: NOW, player_id: "555" });
 // Entitlement: issue → validate binds → me → idempotent → 409 other → revoke → 410
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "S", expires: "2027-06-01T00:00:00Z", orderRef: "ord1" }, { "X-Service-Secret": "wrong" }));
 check("issue wrong secret 401", r.status === 401);
@@ -113,25 +129,41 @@ check("issue ok", r.status === 200 && /^ELOTUS-S/.test(r.body.code));
 const dup = await call("/games/api/entitlement/issue", post("fb:1", { tier: "S", expires: "2027-06-01T00:00:00Z", orderRef: "ord1" }, { "X-Service-Secret": "svc-test" }));
 check("duplicate order 409", dup.status === 409 && dup.body.error === "duplicate_order");
 const passCode = r.body.code;
+// An unsigned fbId, with or without a forgeable guest bearer, cannot claim a paid code.
+r = await call("/games/api/entitlement/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: passCode, fbId: "555" }) });
+check("unsigned fbId rejected", r.status === 401);
 r = await call("/games/api/entitlement/validate", post("fb:1", { code: passCode, fbId: "555" }));
-check("validate binds STUDIO", r.status === 200 && r.body.tier === "STUDIO");
-r = await call("/games/api/entitlement/validate", post("fb:1", { code: passCode, fbId: "555" }));
-check("validate idempotent", r.status === 200 && r.body.tier === "STUDIO");
-r = await call("/games/api/entitlement/validate", post("fb:1", { code: passCode, fbId: "666" }));
+check("guest bearer cannot bind entitlement", r.status === 401);
+r = await call("/games/api/entitlement/validate", post("fb:1", { code: passCode, signedRequest: nodesTok.slice(6) }));
+check("signed request binds STUDIO", r.status === 200 && r.body.tier === "STUDIO" && r.headers.get("X-Entitlement-Identity") === "verified");
+r = await call("/games/api/entitlement/validate", post(nodesTok, { code: passCode }));
+check("signed bearer validate is idempotent", r.status === 200 && r.body.tier === "STUDIO");
+r = await call("/games/api/entitlement/validate", post(nodesOtherTok, { code: passCode }));
 check("validate other account 409", r.status === 409);
 r = await call("/games/api/entitlement/me", { headers: bearer("fb:555") });
+check("forged guest bearer cannot read paid tier", r.status === 401);
+r = await call("/games/api/entitlement/me", { headers: bearer(nodesTok) });
 check("me STUDIO", r.status === 200 && r.body.tier === "STUDIO");
-r = await call("/games/api/entitlement/validate", post("fb:1", { code: "ELOTUS-PAAA-AAAA-A", fbId: "555" }));
+r = await call("/games/api/entitlement/me", { headers: bearer(genericGameTok) });
+check("generic game signature still reads STUDIO", r.status === 200 && r.body.tier === "STUDIO");
+r = await call("/games/api/entitlement/validate", post(nodesTok, { code: "ELOTUS-PAAA-AAAA-A" }));
 check("unknown/bad code rejected", r.status === 400 || r.status === 404);
 r = await call("/games/api/entitlement/revoke", post("fb:1", { orderRef: "ord1" }, { "X-Service-Secret": "svc-test" }));
 check("revoke ok", r.status === 200 && r.body.revoked === 1);
-r = await call("/games/api/entitlement/me", { headers: bearer("fb:555") });
+r = await call("/games/api/entitlement/me", { headers: bearer(nodesTok) });
 check("me FREE after revoke", r.status === 200 && r.body.tier === "FREE");
 // Expired code
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2026-01-01T00:00:00Z", orderRef: "ord2" }, { "X-Service-Secret": "svc-test" }));
 const expCode = r.body.code;
-r = await call("/games/api/entitlement/validate", post("fb:1", { code: expCode, fbId: "555" }));
+r = await call("/games/api/entitlement/validate", post(nodesTok, { code: expCode }));
 check("expired 410", r.status === 410);
+// Authenticated King identities remain a supported entitlement authority.
+r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2027-06-01T00:00:00Z", orderRef: "ord3" }, { "X-Service-Secret": "svc-test" }));
+const kingCode = r.body.code;
+r = await call("/games/api/entitlement/validate", post("king-session", { code: kingCode }));
+check("authenticated King subject binds PACK", r.status === 200 && r.body.tier === "PACK" && r.headers.get("X-Entitlement-Identity") === "verified");
+r = await call("/games/api/entitlement/me", { headers: bearer("king-session") });
+check("King subject reads PACK", r.status === 200 && r.body.tier === "PACK");
 // Rate limit: 11th validate from one IP
 let last;
 for (let i = 0; i < 11; i++) last = await call("/games/api/entitlement/validate", { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4" }, body: JSON.stringify({ code: "garbage", fbId: "555" }) });

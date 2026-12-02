@@ -283,26 +283,42 @@ async function rateHit(db, key, limit, now) {
   return false;
 }
 
-async function entitlementIdentity(request, env, body, now) {
-  // Verified signed request wins; client fbId is the unverified fallback.
+async function entitlementIdentity(request, env, body, now, fetcher) {
+  // Paid entitlements require proof of account control. A client-supplied fbId
+  // is never authority: guest fb: tokens remain multiplayer-only.
   const signed = body && typeof body.signedRequest === "string" ? body.signedRequest : null;
   if (signed) {
     const token = signed.startsWith("fbsig:") ? signed : "fbsig:" + signed;
     const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
-    if (player) return { id: player, verified: true };
+    if (player) {
+      await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
+      return { id: player, verified: true };
+    }
   }
-  const fbId = body && body.fbId != null ? String(body.fbId) : null;
-  if (fbId && FB_GUEST.test("fb:" + fbId)) return { id: "fb:" + fbId, verified: false };
+  const found = /^Bearer\s+(\S+)$/i.exec(request.headers.get("Authorization") || "");
+  if (!found) return null;
+  const token = found[1];
+  if (token.startsWith("fbsig:")) {
+    const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
+    if (!player) return null;
+    await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
+    return { id: player, verified: true };
+  }
+  if (token.startsWith("fb:")) return null;
+  const player = await kingPlayer(token, env, fetcher);
+  if (player) return { id: player, verified: true };
   return null;
 }
 
-async function entValidate(request, env, body, now) {
+async function entValidate(request, env, body, now, fetcher) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (await rateHit(env.DB, "val:ip:" + ip, VALIDATE_PER_IP_HOUR, now)) return fail(429, "rate_limited");
   const code = normalizeCode(body && body.code);
   if (!codeWellFormed(code)) return fail(400, "bad_format");
   const hash = await sha256Hex(code);
-  const who = await entitlementIdentity(request, env, body, now);
+  let who;
+  try { who = await entitlementIdentity(request, env, body, now, fetcher); }
+  catch { return fail(503, "sign-in service unavailable"); }
   if (!who) return fail(401, "sign in required");
   const row = await env.DB.prepare("SELECT * FROM pass_codes WHERE code_hash = ?").bind(hash).first();
   if (!row) {
@@ -322,11 +338,11 @@ async function entValidate(request, env, body, now) {
 }
 
 async function entMe(request, env, fetcher, now) {
-  let me = null;
-  try { me = await identify(request, env, fetcher, now, null); } catch { return fail(503, "sign-in service unavailable"); }
-  if (!me) return fail(401, "sign in required");
+  let who = null;
+  try { who = await entitlementIdentity(request, env, null, now, fetcher); } catch { return fail(503, "sign-in service unavailable"); }
+  if (!who) return fail(401, "sign in required");
   const row = await env.DB.prepare(
-    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(me).first();
+    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(who.id).first();
   if (!row || Date.parse(row.expires_at) <= now * 1000) return reply(200, { ok: true, tier: "FREE", expires: null });
   return reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
 }
@@ -380,7 +396,7 @@ async function entitlement(request, env, action, fetcher, now) {
   let body;
   try { body = await request.json(); } catch { return fail(400, "invalid request"); }
   if (!body || typeof body !== "object") return fail(400, "invalid request");
-  if (action === "validate") return entValidate(request, env, body, now);
+  if (action === "validate") return entValidate(request, env, body, now, fetcher);
   if (action === "issue") return entIssue(request, env, body, now);
   return entRevoke(request, env, body);
 }

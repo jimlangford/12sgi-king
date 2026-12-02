@@ -16,21 +16,23 @@ jobs:
       - name: Test Circle API
         run: |
           node --test edge/circle-api/cors.test.mjs
+          node --test edge/circle-api/tests/deploy-workflow.test.mjs
           node edge/circle-api/tests/test-worker.mjs
-      - uses: cloudflare/wrangler-action@v3
+      - name: Validate entitlement service secret
+        env:
+          SERVICE_SECRET: ${{ secrets.CIRCLE_API_SERVICE_SECRET }}
+        shell: bash
+        run: test -n "$SERVICE_SECRET"
+      # Pin the reviewed action commit and Wrangler version because this step
+      # receives production deployment and entitlement credentials.
+      - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd
+        env:
+          SERVICE_SECRET: ${{ secrets.CIRCLE_API_SERVICE_SECRET }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: edge/circle-api
+          wranglerVersion: "3.90.0"
+          secrets: |
+            SERVICE_SECRET
           command: deploy
-      - name: Configure entitlement service secret
-        working-directory: edge/circle-api
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          SERVICE_SECRET: ${{ secrets.CIRCLE_API_SERVICE_SECRET }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "$SERVICE_SECRET"
-          printf '%s' "$SERVICE_SECRET" | npx wrangler secret put SERVICE_SECRET

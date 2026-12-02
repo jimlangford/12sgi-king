@@ -26,6 +26,8 @@ The Worker verifies Instant Games signatures with each game's configured secret
 `FB_APP_SECRET_WEBLOGIN`. Allowing an origin alone never enables sign-in.
 
 Run the local CORS checks with `node --test edge/circle-api/cors.test.mjs`.
+Check that deployment tooling stays pinned with
+`node --test edge/circle-api/tests/deploy-workflow.test.mjs`.
 Run the Worker authentication, multiplayer, entitlement, and rate-limit checks
 with `node edge/circle-api/tests/test-worker.mjs`.
 
