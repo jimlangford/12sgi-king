@@ -170,9 +170,15 @@ const byId = (db, game, id, since) =>
 const byCode = (db, game, code, since) =>
   db.prepare("SELECT * FROM matches WHERE game = ? AND code = ? AND updated >= ?").bind(game, code, since).first();
 
-async function trophiesOf(db, game, player) {
-  const row = await db.prepare("SELECT trophies FROM player_ratings WHERE player = ? AND game = ?").bind(player, game).first();
-  return row ? row.trophies : START_TROPHIES;
+async function trophiesOf(db, game, player, mode) {
+  const m = mode || DEFAULT_MODE[game];
+  const row = await db.prepare("SELECT trophies FROM player_ratings_mode WHERE player = ? AND game = ? AND mode = ?").bind(player, game, m).first();
+  if (row) return row.trophies;
+  if (m === DEFAULT_MODE[game]) { // legacy per-game rating seeds the default mode
+    const legacy = await db.prepare("SELECT trophies FROM player_ratings WHERE player = ? AND game = ?").bind(player, game).first();
+    if (legacy) return legacy.trophies;
+  }
+  return START_TROPHIES;
 }
 
 async function lobby(db, game, me, now, mode) {
@@ -182,14 +188,19 @@ async function lobby(db, game, me, now, mode) {
   const matches = [];
   for (const row of results) {
     const players = JSON.parse(row.players);
-    if (!players.includes(me)) matches.push({ code: row.code, players: players.length, mode: row.mode, trophies: await trophiesOf(db, game, players[0]) });
+    if (!players.includes(me)) matches.push({ code: row.code, players: players.length, mode: row.mode, trophies: await trophiesOf(db, game, players[0], mode) });
   }
-  return reply(200, { ok: true, mode, matches: matches.slice(0, 25), my_trophies: await trophiesOf(db, game, me) });
+  return reply(200, { ok: true, mode, matches: matches.slice(0, 25), my_trophies: await trophiesOf(db, game, me, mode) });
 }
 
-async function rating(db, game, me) {
-  const row = await db.prepare("SELECT trophies, wins, losses FROM player_ratings WHERE player = ? AND game = ?").bind(me, game).first();
-  return reply(200, { ok: true, trophies: row ? row.trophies : START_TROPHIES, wins: row ? row.wins : 0, losses: row ? row.losses : 0 });
+async function rating(db, game, me, mode) {
+  const row = await db.prepare("SELECT trophies, wins, losses FROM player_ratings_mode WHERE player = ? AND game = ? AND mode = ?").bind(me, game, mode).first();
+  if (row) return reply(200, { ok: true, mode, trophies: row.trophies, wins: row.wins, losses: row.losses });
+  if (mode === DEFAULT_MODE[game]) {
+    const legacy = await db.prepare("SELECT trophies, wins, losses FROM player_ratings WHERE player = ? AND game = ?").bind(me, game).first();
+    if (legacy) return reply(200, { ok: true, mode, trophies: legacy.trophies, wins: legacy.wins, losses: legacy.losses });
+  }
+  return reply(200, { ok: true, mode, trophies: START_TROPHIES, wins: 0, losses: 0 });
 }
 
 // Points: one stewardship currency across all games. SAGE score() converts
@@ -266,7 +277,7 @@ async function finish(db, game, me, body, now) {
   if (!row || !players.includes(me)) return fail(404, "match not found");
   let st = {};
   try { st = row.state ? JSON.parse(row.state) : {}; } catch { st = {}; }
-  if (st && st.finished) return reply(200, { ok: true, finished: true, winner: st.winner, my_trophies: await trophiesOf(db, game, me) });
+  if (st && st.finished) return reply(200, { ok: true, finished: true, winner: st.winner, my_trophies: await trophiesOf(db, game, me, row.mode || DEFAULT_MODE[game]) });
   const winner = players[Number(body.winnerSeat)];
   if (!winner) return fail(400, "bad winnerSeat");
   st = { ...(typeof st === "object" ? st : {}), finished: true, winner };
@@ -276,9 +287,9 @@ async function finish(db, game, me, body, now) {
   for (const p of players) {
     const delta = p === winner ? WIN_TROPHIES : -LOSS_TROPHIES;
     await db.prepare(
-      "INSERT INTO player_ratings (player, game, trophies, wins, losses, updated) VALUES (?, ?, ?, ?, ?, ?) " +
-      "ON CONFLICT(player, game) DO UPDATE SET trophies = MAX(0, trophies + ?), wins = wins + ?, losses = losses + ?, updated = ?")
-      .bind(p, game, START_TROPHIES + delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now, delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now).run();
+      "INSERT INTO player_ratings_mode (player, game, mode, trophies, wins, losses, updated) VALUES (?, ?, ?, ?, ?, ?, ?) " +
+      "ON CONFLICT(player, game, mode) DO UPDATE SET trophies = MAX(0, trophies + ?), wins = wins + ?, losses = losses + ?, updated = ?")
+      .bind(p, game, row.mode || DEFAULT_MODE[game], START_TROPHIES + delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now, delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now).run();
   }
   // Daily moon chest: winner's first win of the Hawaiʻi day earns +50 points.
   let chest = 0;
@@ -291,7 +302,7 @@ async function finish(db, game, me, body, now) {
       "ON CONFLICT(player) DO UPDATE SET points = points + ?, updated = ?")
       .bind(winner, chest, now, chest, now).run();
   }
-  return reply(200, { ok: true, finished: true, winner, chest, my_trophies: await trophiesOf(db, game, me) });
+  return reply(200, { ok: true, finished: true, winner, chest, my_trophies: await trophiesOf(db, game, me, row.mode || DEFAULT_MODE[game]) });
 }
 
 async function create(db, game, me, now, mode) {
@@ -354,7 +365,7 @@ async function api(request, env, game, action, url, fetcher, now) {
   if (action === "me") return reply(200, { ok: true, logged_in: !!me, who: me });
   if (!me) return fail(401, "sign in required");
   if (action === "points") return pointsGet(env.DB, me);
-  if (action === "rating") return rating(env.DB, game, me);
+  if (action === "rating") return rating(env.DB, game, me, validMode(game, url.searchParams.get("mode") || ""));
   if (action === "lobby") return lobby(env.DB, game, me, now, validMode(game, url.searchParams.get("mode") || ""));
   if (action === "match") {
     const row = await byId(env.DB, game, url.searchParams.get("id") || "", now - KEEP_SECONDS);
@@ -382,6 +393,52 @@ async function api(request, env, game, action, url, fetcher, now) {
 const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO", N: "NOADS" };
 const TIER_RANK = { FREE: 0, NOADS: 1, KAHU: 2, PACK: 3, STUDIO: 4 };
 const ENT_ROUTE = /^\/games\/api\/entitlement\/(validate|me|issue|revoke)$/;
+const CIRCLE_ROUTE = /^\/games\/api\/circles\/(create|join|me)$/;
+
+// Circles (clans): private groups with a join code. Members see each other
+// and can rally around tables; gameplay itself stays in the game queues.
+async function circles(request, env, action, fetcher, now) {
+  let me = null;
+  try { me = await identify(request, env, fetcher, now, null); } catch { return fail(503, "sign-in service unavailable"); }
+  if (!me) return fail(401, "sign in required");
+  const db = env.DB;
+  if (action === "me") {
+    const { results } = await db.prepare(
+      "SELECT c.id, c.code, c.name, c.owner FROM circles c JOIN circle_members m ON m.circle_id = c.id WHERE m.player = ? ORDER BY c.created DESC").bind(me).all();
+    const out = [];
+    for (const c of results || []) {
+      const cnt = await db.prepare("SELECT COUNT(*) AS n FROM circle_members WHERE circle_id = ?").bind(c.id).first();
+      out.push({ id: c.id, code: c.code, name: c.name, owner: c.owner, members: cnt ? cnt.n : 0, mine: c.owner === me });
+    }
+    return reply(200, { ok: true, circles: out });
+  }
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
+  let body;
+  try { body = await request.json(); } catch { return fail(400, "invalid request"); }
+  if (action === "create") {
+    const name = String(body.name || "").trim().slice(0, 40);
+    if (!name) return fail(400, "name required");
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const bytes = crypto.getRandomValues(new Uint8Array(6));
+      const code = [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
+      const id = crypto.randomUUID().replaceAll("-", "").slice(0, 24);
+      const done = await db.prepare("INSERT OR IGNORE INTO circles (id, code, name, owner, created) VALUES (?, ?, ?, ?, ?)").bind(id, code, name, me, now).run();
+      if (done.meta.changes === 1) {
+        await db.prepare("INSERT OR IGNORE INTO circle_members (circle_id, player, joined) VALUES (?, ?, ?)").bind(id, me, now).run();
+        return reply(200, { ok: true, circle: { id, code, name, owner: me, members: 1, mine: true } });
+      }
+    }
+    return fail(503, "could not create circle, try again");
+  }
+  // join
+  const code = String(body.code || "").trim().toUpperCase();
+  if (!/^[A-HJKMNPQRSTUVWXYZ2-9]{6}$/.test(code)) return fail(400, "bad code");
+  const c = await db.prepare("SELECT * FROM circles WHERE code = ?").bind(code).first();
+  if (!c) return fail(404, "circle not found");
+  await db.prepare("INSERT OR IGNORE INTO circle_members (circle_id, player, joined) VALUES (?, ?, ?)").bind(c.id, me, now).run();
+  const cnt = await db.prepare("SELECT COUNT(*) AS n FROM circle_members WHERE circle_id = ?").bind(c.id).first();
+  return reply(200, { ok: true, circle: { id: c.id, code: c.code, name: c.name, owner: c.owner, members: cnt ? cnt.n : 0, mine: c.owner === me } });
+}
 const CODE_RE = /^ELOTUS-([PKSN][A-Z2-9]{3})-([A-Z2-9]{4})-([A-Z2-9])$/;
 const VALIDATE_PER_IP_HOUR = 10;
 const VALIDATE_FAIL_PER_PREFIX_HOUR = 5;
@@ -534,8 +591,15 @@ export async function handle(request, env, fetcher = fetch, now = Math.floor(Dat
   }
   const found = ROUTE.exec(url.pathname);
   const ent = ENT_ROUTE.exec(url.pathname);
+  const circ = CIRCLE_ROUTE.exec(url.pathname);
   let response;
-  if (ent) {
+  if (circ) {
+    try {
+      response = await circles(request, env, circ[1], fetcher, now);
+    } catch {
+      response = fail(500, "server error");
+    }
+  } else if (ent) {
     try {
       response = await entitlement(request, env, ent[1], fetcher, now);
     } catch {
