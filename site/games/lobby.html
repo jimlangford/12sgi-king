@@ -111,7 +111,7 @@
   var guest = localStorage.getItem("elotus.guest");
   if (!guest) { guest = "web-" + Math.random().toString(36).slice(2,10); localStorage.setItem("elotus.guest", guest); }
   var TOKEN = "fb:" + guest;
-  var FB_APP_ID = "4410639039148905"; // ElementLotus Games (Konane) — Facebook Login app
+  var FB_APP_ID = "1140228478998873"; // ElementLotus Lobby — Facebook Login app (Game apps can't add Login)
 
   // Facebook Login: the JS SDK returns a signedRequest the Worker verifies
   // with the app secret (fbsig: token). Falls back to guest if unavailable.
