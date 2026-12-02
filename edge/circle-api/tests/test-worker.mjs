@@ -1,4 +1,4 @@
-// Local tests for worker-v9.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+// Local tests for worker-v10.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
 import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
@@ -6,14 +6,19 @@ let pass = 0, failCount = 0;
 const check = (name, cond) => { cond ? pass++ : failCount++; console.log((cond ? "PASS " : "FAIL ") + name); };
 
 function mockDB() {
-  const matches = [], passCodes = [], rates = new Map(), verified = new Set(), ratings = new Map(), pointsMap = new Map(), reports = new Set();
+  const matches = [], passCodes = [], rates = new Map(), verified = new Set(), ratings = new Map(), pointsMap = new Map(), reports = new Set(), chests = new Set();
   const prep = (sql) => ({
     bind(...args) { this.args = args; return this; },
     async run() {
       const a = this.args;
+      if (sql.startsWith("INSERT OR IGNORE INTO daily_chests")) {
+        const k = a[0] + "|" + a[1];
+        if (chests.has(k)) return { meta: { changes: 0 } };
+        chests.add(k); return { meta: { changes: 1 } };
+      }
       if (sql.startsWith("INSERT OR IGNORE INTO matches")) {
         if (matches.some(m => m.code === a[2])) return { meta: { changes: 0 } };
-        matches.push({ id: a[0], game: a[1], code: a[2], creator: a[3], players: a[4], player_count: 1, turn_seat: 0, rev: 0, state: null, created: a[5], updated: a[6] });
+        matches.push({ id: a[0], game: a[1], code: a[2], creator: a[3], players: a[4], player_count: 1, turn_seat: 0, rev: 0, state: null, created: a[5], updated: a[6], mode: a[7] });
         return { meta: { changes: 1 } };
       }
       if (sql.startsWith("DELETE FROM matches")) return { meta: { changes: 0 } };
@@ -95,10 +100,10 @@ function mockDB() {
       return { results: [] };
     },
   });
-  return { prepare: prep };
+  return { prepare: prep, _matches: matches };
 }
 
-const env = { DB: mockDB(), FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test" };
+const _db = mockDB(); const env = { DB: _db, _matches: _db._matches, FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test" };
 const fetcher = async () => new Response("origin", { status: 404 });
 const req = (path, opts = {}) => new Request("https://12sgi.com" + path, opts);
 const call = async (path, opts) => { const r = await handle(req(path, opts), env, fetcher, NOW); return { status: r.status, body: await r.json().catch(() => null), headers: r.headers }; };
@@ -145,7 +150,7 @@ check("finish settles +25", fin.status === 200 && fin.body.my_trophies === 1025)
 const fin2 = await call("/games/api/konane/match/finish", post("fb:222", { id: id, winnerSeat: 1 }));
 check("second finish idempotent", fin2.status === 200 && fin2.body.my_trophies === 985);
 r = await call("/games/api/sage/points", { headers: bearer("fb:111") });
-check("points default 0", r.status === 200 && r.body.points === 0);
+check("points include daily chest 50", r.status === 200 && r.body.points === 50);
 const pr = await call("/games/api/sage/points/report", post("fb:111", { earned: 120, sessionRef: "sess-1" }));
 check("points report moon-weighted", pr.status === 200 && pr.body.added >= 120 && pr.body.added <= 132 && pr.body.moon && pr.body.moon.po >= 1);
 const pr2 = await call("/games/api/sage/points/report", post("fb:111", { earned: 120, sessionRef: "sess-1" }));
@@ -184,6 +189,10 @@ r = await call("/games/api/entitlement/me", { headers: bearer("fb:555") });
 check("me no_ads true", r.status === 200 && r.body.no_ads === true);
 const lobbyRes = await handle(new Request("https://12sgi.com/games/lobby.html"), env, async () => new Response("origin"));
 check("lobby served by worker", lobbyRes.status === 200 && (lobbyRes.headers.get("content-type") || "").includes("text/html"));
+const nm = await call("/games/api/weiqi/match/new?mode=w19", post("fb:1", {}));
+check("create with mode w19", nm.status === 200 && env._matches.some(m => m.mode === "w19"));
+const nm2 = await call("/games/api/weiqi/match/new?mode=bogus", post("fb:1", {}));
+check("bogus mode falls back to w9", nm2.status === 200 && env._matches.some(m => m.mode === "w9"));
 // Expired code
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2026-01-01T00:00:00Z", orderRef: "ord2" }, { "X-Service-Secret": "svc-test" }));
 const expCode = r.body.code;

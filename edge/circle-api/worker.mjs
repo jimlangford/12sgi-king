@@ -4,6 +4,16 @@ import { LOBBY_HTML } from "./lobby-html.mjs";
 // Only the six routes below are answered here; every other path goes to the site's own server unchanged.
 
 const SEATS = { konane: 2, weiqi: 2, sage: 4, mahjong: 2 };   // how many may join
+// Game modes (Clash-style queues). Solo modes never create matches — the
+// client opens the game directly. Multiplayer modes are separate queues.
+const MODES = {
+  konane: ["classic", "quick"],
+  weiqi: ["w9", "w13", "w19"],
+  mahjong: ["match"],
+  sage: ["coop"],
+};
+const DEFAULT_MODE = { konane: "classic", weiqi: "w9", mahjong: "match", sage: "coop" };
+const validMode = (game, m) => (MODES[game] || []).includes(m) ? m : DEFAULT_MODE[game];
 const NEEDS = { konane: 2, weiqi: 2, sage: 1, mahjong: 2 };   // how many must be present before a turn counts
 // Exact origins only (owner 2026-11-29). The first one is where this Facebook Instant Game is served from.
 const ORIGINS = [
@@ -165,16 +175,16 @@ async function trophiesOf(db, game, player) {
   return row ? row.trophies : START_TROPHIES;
 }
 
-async function lobby(db, game, me, now) {
+async function lobby(db, game, me, now, mode) {
   const { results } = await db
-    .prepare("SELECT code, players FROM matches WHERE game = ? AND player_count < 2 AND created >= ? ORDER BY created DESC LIMIT 60")
-    .bind(game, now - LOBBY_SECONDS).all();
+    .prepare("SELECT code, players, mode FROM matches WHERE game = ? AND mode = ? AND player_count < 2 AND created >= ? ORDER BY created DESC LIMIT 60")
+    .bind(game, mode, now - LOBBY_SECONDS).all();
   const matches = [];
   for (const row of results) {
     const players = JSON.parse(row.players);
-    if (!players.includes(me)) matches.push({ code: row.code, players: players.length, trophies: await trophiesOf(db, game, players[0]) });
+    if (!players.includes(me)) matches.push({ code: row.code, players: players.length, mode: row.mode, trophies: await trophiesOf(db, game, players[0]) });
   }
-  return reply(200, { ok: true, matches: matches.slice(0, 25), my_trophies: await trophiesOf(db, game, me) });
+  return reply(200, { ok: true, mode, matches: matches.slice(0, 25), my_trophies: await trophiesOf(db, game, me) });
 }
 
 async function rating(db, game, me) {
@@ -270,10 +280,21 @@ async function finish(db, game, me, body, now) {
       "ON CONFLICT(player, game) DO UPDATE SET trophies = MAX(0, trophies + ?), wins = wins + ?, losses = losses + ?, updated = ?")
       .bind(p, game, START_TROPHIES + delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now, delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now).run();
   }
-  return reply(200, { ok: true, finished: true, winner, my_trophies: await trophiesOf(db, game, me) });
+  // Daily moon chest: winner's first win of the Hawaiʻi day earns +50 points.
+  let chest = 0;
+  const day = new Date((now - 10 * 3600) * 1000).toISOString().slice(0, 10); // HST = UTC-10
+  const claimed = await db.prepare("INSERT OR IGNORE INTO daily_chests (player, day, created) VALUES (?, ?, ?)").bind(winner, day, now).run();
+  if (claimed.meta.changes === 1) {
+    chest = 50;
+    await db.prepare(
+      "INSERT INTO player_points (player, points, earned_total, updated) VALUES (?, ?, 0, ?) " +
+      "ON CONFLICT(player) DO UPDATE SET points = points + ?, updated = ?")
+      .bind(winner, chest, now, chest, now).run();
+  }
+  return reply(200, { ok: true, finished: true, winner, chest, my_trophies: await trophiesOf(db, game, me) });
 }
 
-async function create(db, game, me, now) {
+async function create(db, game, me, now, mode) {
   await db.prepare("DELETE FROM matches WHERE updated < ?").bind(now - KEEP_SECONDS).run();
   const made = await db.prepare("SELECT COUNT(*) AS n FROM matches WHERE creator = ? AND created >= ?")
     .bind(me, now - LOBBY_SECONDS).first();
@@ -283,8 +304,8 @@ async function create(db, game, me, now) {
     const code = [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
     const id = crypto.randomUUID().replaceAll("-", "").slice(0, 24);
     const done = await db.prepare(
-      "INSERT OR IGNORE INTO matches (id, game, code, creator, players, player_count, turn_seat, rev, state, created, updated) " +
-      "VALUES (?, ?, ?, ?, ?, 1, 0, 0, NULL, ?, ?)").bind(id, game, code, me, JSON.stringify([me]), now, now).run();
+      "INSERT OR IGNORE INTO matches (id, game, code, creator, players, player_count, turn_seat, rev, state, created, updated, mode) " +
+      "VALUES (?, ?, ?, ?, ?, 1, 0, 0, NULL, ?, ?, ?)").bind(id, game, code, me, JSON.stringify([me]), now, now, mode).run();
     if (done.meta.changes === 1) return reply(200, view(await byId(db, game, id, 0), me));
   }
   return fail(503, "could not open a circle, try again");
@@ -334,13 +355,13 @@ async function api(request, env, game, action, url, fetcher, now) {
   if (!me) return fail(401, "sign in required");
   if (action === "points") return pointsGet(env.DB, me);
   if (action === "rating") return rating(env.DB, game, me);
-  if (action === "lobby") return lobby(env.DB, game, me, now);
+  if (action === "lobby") return lobby(env.DB, game, me, now, validMode(game, url.searchParams.get("mode") || ""));
   if (action === "match") {
     const row = await byId(env.DB, game, url.searchParams.get("id") || "", now - KEEP_SECONDS);
     if (!row || !JSON.parse(row.players).includes(me)) return fail(404, "match not found");
     return reply(200, view(row, me));
   }
-  if (action === "match/new") return create(env.DB, game, me, now);
+  if (action === "match/new") return create(env.DB, game, me, now, validMode(game, url.searchParams.get("mode") || ""));
   if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
   let body;
   try {
