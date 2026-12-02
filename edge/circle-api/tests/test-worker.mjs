@@ -1,4 +1,4 @@
-// Local tests for worker-v8.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+// Local tests for worker-v9.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
 import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
@@ -182,6 +182,8 @@ const valN = await call("/games/api/entitlement/validate", post("fb:1", { code: 
 check("validate NOADS no_ads true", valN.status === 200 && valN.body.no_ads === true);
 r = await call("/games/api/entitlement/me", { headers: bearer("fb:555") });
 check("me no_ads true", r.status === 200 && r.body.no_ads === true);
+const lobbyRes = await handle(new Request("https://12sgi.com/games/lobby.html"), env, async () => new Response("origin"));
+check("lobby served by worker", lobbyRes.status === 200 && (lobbyRes.headers.get("content-type") || "").includes("text/html"));
 // Expired code
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2026-01-01T00:00:00Z", orderRef: "ord2" }, { "X-Service-Secret": "svc-test" }));
 const expCode = r.body.code;
