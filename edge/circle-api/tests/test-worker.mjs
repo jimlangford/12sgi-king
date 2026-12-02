@@ -1,4 +1,4 @@
-// Local tests for worker-v10.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+// Local tests for worker-v11.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
 import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
@@ -6,11 +6,19 @@ let pass = 0, failCount = 0;
 const check = (name, cond) => { cond ? pass++ : failCount++; console.log((cond ? "PASS " : "FAIL ") + name); };
 
 function mockDB() {
-  const matches = [], passCodes = [], rates = new Map(), verified = new Set(), ratings = new Map(), pointsMap = new Map(), reports = new Set(), chests = new Set();
+  const matches = [], passCodes = [], rates = new Map(), verified = new Set(), ratings = new Map(), pointsMap = new Map(), reports = new Set(), chests = new Set(), circlesArr = [], members = [];
   const prep = (sql) => ({
     bind(...args) { this.args = args; return this; },
     async run() {
       const a = this.args;
+      if (sql.startsWith("INSERT OR IGNORE INTO circles")) {
+        if (circlesArr.some(c => c.code === a[1])) return { meta: { changes: 0 } };
+        circlesArr.push({ id: a[0], code: a[1], name: a[2], owner: a[3], created: a[4] }); return { meta: { changes: 1 } };
+      }
+      if (sql.startsWith("INSERT OR IGNORE INTO circle_members")) {
+        if (!members.some(m => m.circle_id === a[0] && m.player === a[1])) members.push({ circle_id: a[0], player: a[1], joined: a[2] });
+        return { meta: { changes: 1 } };
+      }
       if (sql.startsWith("INSERT OR IGNORE INTO daily_chests")) {
         const k = a[0] + "|" + a[1];
         if (chests.has(k)) return { meta: { changes: 0 } };
@@ -68,6 +76,13 @@ function mockDB() {
         else { cur.points += a[4]; cur.earned_total += a[5]; cur.updated = a[6]; }
         return { meta: { changes: 1 } };
       }
+      if (sql.startsWith("INSERT INTO player_ratings_mode")) {
+        const key = a[0] + "|" + a[1] + "|" + a[2];
+        const cur = ratings.get(key);
+        if (!cur) ratings.set(key, { player: a[0], game: a[1], mode: a[2], trophies: a[3], wins: a[4], losses: a[5], updated: a[6] });
+        else { cur.trophies = Math.max(0, cur.trophies + a[7]); cur.wins += a[8]; cur.losses += a[9]; cur.updated = a[10]; }
+        return { meta: { changes: 1 } };
+      }
       if (sql.startsWith("INSERT INTO player_ratings")) {
         const key = a[0] + "|" + a[1];
         const cur = ratings.get(key);
@@ -81,10 +96,13 @@ function mockDB() {
     },
     async first() {
       const a = this.args;
+      if (sql.includes("COUNT(*)") && sql.includes("circle_members")) return { n: members.filter(m => m.circle_id === a[0]).length };
       if (sql.includes("COUNT(*)")) return { n: matches.filter(m => m.creator === a[0]).length };
+      if (sql.startsWith("SELECT * FROM circles WHERE code")) return circlesArr.find(c => c.code === a[0]) || null;
       if (sql.startsWith("SELECT * FROM matches WHERE id")) return matches.find(m => m.id === a[0] && m.game === a[1]) || null;
       if (sql.startsWith("SELECT * FROM matches WHERE game")) return matches.find(m => m.game === a[0] && m.code === a[1]) || null;
       if (sql.startsWith("SELECT id FROM verified_players")) return verified.has(a[0]) ? { id: a[0] } : null;
+      if (sql.includes("FROM player_ratings_mode")) return ratings.get(a[0] + "|" + a[1] + "|" + a[2]) || null;
       if (sql.includes("FROM player_ratings")) return ratings.get(a[0] + "|" + a[1]) || null;
       if (sql.includes("FROM player_points")) return pointsMap.get(a[0]) || null;
       if (sql.startsWith("SELECT * FROM pass_codes WHERE code_hash")) return passCodes.find(p => p.code_hash === a[0]) || null;
@@ -96,6 +114,7 @@ function mockDB() {
     async all() {
       const a = this.args || [];
       if (sql.includes("FROM pass_codes WHERE bound_fbid")) return { results: passCodes.filter(x => x.bound_fbid === a[0] && !x.revoked) };
+      if (sql.includes("FROM circles c JOIN")) { const ids = members.filter(m => m.player === a[0]).map(m => m.circle_id); return { results: circlesArr.filter(c => ids.includes(c.id)) }; }
       if (sql.includes("FROM matches")) return { results: [] };
       return { results: [] };
     },
@@ -193,6 +212,12 @@ const nm = await call("/games/api/weiqi/match/new?mode=w19", post("fb:1", {}));
 check("create with mode w19", nm.status === 200 && env._matches.some(m => m.mode === "w19"));
 const nm2 = await call("/games/api/weiqi/match/new?mode=bogus", post("fb:1", {}));
 check("bogus mode falls back to w9", nm2.status === 200 && env._matches.some(m => m.mode === "w9"));
+const cc = await call("/games/api/circles/create", post("fb:1", { name: "Test Circle" }));
+check("circle create", cc.status === 200 && !!cc.body.circle.code);
+const cj = await call("/games/api/circles/join", post("fb:2", { code: cc.body.circle.code }));
+check("circle join members 2", cj.status === 200 && cj.body.circle.members === 2);
+const cm = await call("/games/api/circles/me", { headers: bearer("fb:2") });
+check("circle me lists it", cm.status === 200 && cm.body.circles.length === 1);
 // Expired code
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2026-01-01T00:00:00Z", orderRef: "ord2" }, { "X-Service-Secret": "svc-test" }));
 const expCode = r.body.code;
