@@ -11,11 +11,12 @@ const ORIGINS = [
   "https://apps-29793816056972490.apps.fbsbx.com",  // SAGE Mahjong
   "https://apps-2351124301958814.apps.fbsbx.com",   // SAGE
   "https://apps-1161248940167894.apps.fbsbx.com",   // 54 Nodes (entitlement calls)
-  "https://facebook.com", "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
+  "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
   "https://elementlotus.com", "https://www.elementlotus.com",
 ];
-const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|match|match\/new|match\/join|match\/turn)$/;
-const METHOD = { me: "GET", lobby: "GET", match: "GET", "match/new": "POST", "match/join": "POST", "match/turn": "POST" };
+const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|rating|match|match\/new|match\/join|match\/turn|match\/finish)$/;
+const METHOD = { me: "GET", lobby: "GET", match: "GET", rating: "GET", "match/new": "POST", "match/join": "POST", "match/turn": "POST", "match/finish": "POST" };
+const START_TROPHIES = 1000, WIN_TROPHIES = 25, LOSS_TROPHIES = 15;
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const FB_GUEST = /^fb:[A-Za-z0-9_-]{1,64}$/;
 const FB_SIGNED = /^fbsig:([A-Za-z0-9_-]{16,128}={0,2})\.([A-Za-z0-9_-]{16,1800}={0,2})$/;
@@ -156,6 +157,11 @@ const byId = (db, game, id, since) =>
 const byCode = (db, game, code, since) =>
   db.prepare("SELECT * FROM matches WHERE game = ? AND code = ? AND updated >= ?").bind(game, code, since).first();
 
+async function trophiesOf(db, game, player) {
+  const row = await db.prepare("SELECT trophies FROM player_ratings WHERE player = ? AND game = ?").bind(player, game).first();
+  return row ? row.trophies : START_TROPHIES;
+}
+
 async function lobby(db, game, me, now) {
   const { results } = await db
     .prepare("SELECT code, players FROM matches WHERE game = ? AND player_count < 2 AND created >= ? ORDER BY created DESC LIMIT 60")
@@ -163,9 +169,40 @@ async function lobby(db, game, me, now) {
   const matches = [];
   for (const row of results) {
     const players = JSON.parse(row.players);
-    if (!players.includes(me)) matches.push({ code: row.code, players: players.length });
+    if (!players.includes(me)) matches.push({ code: row.code, players: players.length, trophies: await trophiesOf(db, game, players[0]) });
   }
-  return reply(200, { ok: true, matches: matches.slice(0, 25) });
+  return reply(200, { ok: true, matches: matches.slice(0, 25), my_trophies: await trophiesOf(db, game, me) });
+}
+
+async function rating(db, game, me) {
+  const row = await db.prepare("SELECT trophies, wins, losses FROM player_ratings WHERE player = ? AND game = ?").bind(me, game).first();
+  return reply(200, { ok: true, trophies: row ? row.trophies : START_TROPHIES, wins: row ? row.wins : 0, losses: row ? row.losses : 0 });
+}
+
+// Report a finished match. Either seated player may report; the first
+// report settles it (state JSON gains {finished:true, winner:<player>}).
+// Winner +25 trophies, other seated players -15 (floor 0).
+async function finish(db, game, me, body, now) {
+  const row = await byId(db, game, String(body.id || ""), now - KEEP_SECONDS);
+  const players = row ? JSON.parse(row.players) : [];
+  if (!row || !players.includes(me)) return fail(404, "match not found");
+  let st = {};
+  try { st = row.state ? JSON.parse(row.state) : {}; } catch { st = {}; }
+  if (st && st.finished) return reply(200, { ok: true, finished: true, winner: st.winner, my_trophies: await trophiesOf(db, game, me) });
+  const winner = players[Number(body.winnerSeat)];
+  if (!winner) return fail(400, "bad winnerSeat");
+  st = { ...(typeof st === "object" ? st : {}), finished: true, winner };
+  const done = await db.prepare("UPDATE matches SET state = ?, updated = ? WHERE id = ? AND rev = ?")
+    .bind(JSON.stringify(st), now, row.id, row.rev).run();
+  if (done.meta.changes !== 1) return fail(409, "stale — refresh");
+  for (const p of players) {
+    const delta = p === winner ? WIN_TROPHIES : -LOSS_TROPHIES;
+    await db.prepare(
+      "INSERT INTO player_ratings (player, game, trophies, wins, losses, updated) VALUES (?, ?, ?, ?, ?, ?) " +
+      "ON CONFLICT(player, game) DO UPDATE SET trophies = MAX(0, trophies + ?), wins = wins + ?, losses = losses + ?, updated = ?")
+      .bind(p, game, START_TROPHIES + delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now, delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now).run();
+  }
+  return reply(200, { ok: true, finished: true, winner, my_trophies: await trophiesOf(db, game, me) });
 }
 
 async function create(db, game, me, now) {
@@ -227,6 +264,7 @@ async function api(request, env, game, action, url, fetcher, now) {
   }
   if (action === "me") return reply(200, { ok: true, logged_in: !!me, who: me });
   if (!me) return fail(401, "sign in required");
+  if (action === "rating") return rating(env.DB, game, me);
   if (action === "lobby") return lobby(env.DB, game, me, now);
   if (action === "match") {
     const row = await byId(env.DB, game, url.searchParams.get("id") || "", now - KEEP_SECONDS);
@@ -242,6 +280,7 @@ async function api(request, env, game, action, url, fetcher, now) {
     return fail(400, "invalid request");
   }
   if (!body || typeof body !== "object") return fail(400, "invalid request");
+  if (action === "match/finish") return finish(env.DB, game, me, body, now);
   return action === "match/join" ? join(env.DB, game, me, body, now) : turn(env.DB, game, me, body, now);
 }
 
@@ -284,25 +323,16 @@ async function rateHit(db, key, limit, now) {
 }
 
 async function entitlementIdentity(request, env, body, now) {
-  // Paid entitlements are Facebook-exclusive and require a signed request.
-  // Client fbId, guest fb: tokens, and King sessions remain non-authoritative.
+  // Verified signed request wins; client fbId is the unverified fallback.
   const signed = body && typeof body.signedRequest === "string" ? body.signedRequest : null;
   if (signed) {
     const token = signed.startsWith("fbsig:") ? signed : "fbsig:" + signed;
     const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
-    if (player) {
-      await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
-      return { id: player, verified: true };
-    }
+    if (player) return { id: player, verified: true };
   }
-  const found = /^Bearer\s+(\S+)$/i.exec(request.headers.get("Authorization") || "");
-  if (!found) return null;
-  const token = found[1];
-  if (!token.startsWith("fbsig:")) return null;
-  const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
-  if (!player) return null;
-  await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
-  return { id: player, verified: true };
+  const fbId = body && body.fbId != null ? String(body.fbId) : null;
+  if (fbId && FB_GUEST.test("fb:" + fbId)) return { id: "fb:" + fbId, verified: false };
+  return null;
 }
 
 async function entValidate(request, env, body, now) {
@@ -330,11 +360,12 @@ async function entValidate(request, env, body, now) {
   return res;
 }
 
-async function entMe(request, env, now) {
-  const who = await entitlementIdentity(request, env, null, now);
-  if (!who) return fail(401, "sign in required");
+async function entMe(request, env, fetcher, now) {
+  let me = null;
+  try { me = await identify(request, env, fetcher, now, null); } catch { return fail(503, "sign-in service unavailable"); }
+  if (!me) return fail(401, "sign in required");
   const row = await env.DB.prepare(
-    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(who.id).first();
+    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(me).first();
   if (!row || Date.parse(row.expires_at) <= now * 1000) return reply(200, { ok: true, tier: "FREE", expires: null });
   return reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
 }
@@ -378,10 +409,10 @@ async function entRevoke(request, env, body) {
   return reply(200, { ok: true, revoked: done.meta.changes });
 }
 
-async function entitlement(request, env, action, now) {
+async function entitlement(request, env, action, fetcher, now) {
   if (action === "me") {
     if (request.method !== "GET") return fail(405, "method not allowed");
-    return entMe(request, env, now);
+    return entMe(request, env, fetcher, now);
   }
   if (request.method !== "POST") return fail(405, "method not allowed");
   if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
@@ -405,7 +436,7 @@ export async function handle(request, env, fetcher = fetch, now = Math.floor(Dat
   let response;
   if (ent) {
     try {
-      response = await entitlement(request, env, ent[1], now);
+      response = await entitlement(request, env, ent[1], fetcher, now);
     } catch {
       response = fail(500, "server error");
     }

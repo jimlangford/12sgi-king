@@ -23,3 +23,13 @@ CREATE TABLE IF NOT EXISTS verified_players (
   id TEXT PRIMARY KEY,            -- fb:<id> once a signed request verified
   first_verified INTEGER NOT NULL -- epoch ms
 );
+
+CREATE TABLE IF NOT EXISTS player_ratings (
+  player TEXT NOT NULL,
+  game TEXT NOT NULL,
+  trophies INTEGER NOT NULL DEFAULT 1000,
+  wins INTEGER NOT NULL DEFAULT 0,
+  losses INTEGER NOT NULL DEFAULT 0,
+  updated INTEGER NOT NULL,
+  PRIMARY KEY (player, game)
+);
