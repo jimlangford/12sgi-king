@@ -2,7 +2,7 @@
 
 ## Circle API Instant Games follow-up — 2026-12-02
 
-- BRANCH: local `main`, based on `508bdf9`; changes not yet pushed or deployed.
+- BRANCH: `main`, based on `508bdf9`; deployment status unverified.
 - INSPECTED: recovered Worker source committed on upstream main, Cloudflare route
   configuration, and the documented private runner and backup boundaries.
 - CHANGED: configured the www API route, preserved and tested the exact allowed
@@ -11,8 +11,8 @@
 - PRESERVED: Worker secrets, D1 data, private backup, and owner-machine files.
 - VERIFY: local Node CORS tests, Worker syntax and TOML parsing passed. All three
   live preflights failed DNS resolution; the original `accept.sh` is absent.
-- NEXT: confirm the owner machine has no unpushed Worker changes before a push
-  that may trigger Cloudflare deployment. Deploy and verify both routes and run
+- NEXT: owner authorized the push despite the inaccessible machine's unverified
+  local changes. Check Cloudflare deployment and verify both routes, then run
   the original acceptance script for each origin on a networked machine; back up
   the Worker directory through the owner's existing private backup. Verify each
   app's signed-login configuration separately without exposing secrets.
