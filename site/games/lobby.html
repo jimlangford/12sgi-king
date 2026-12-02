@@ -45,7 +45,7 @@
   <section class="panel" aria-label="Login">
     <div class="row">
       <button class="act" id="fbLoginBtn">Continue with Facebook</button>
-      <button class="ghost" id="igLoginBtn">Continue with Instagram</button>
+      <button class="ghost" id="igLoginBtn">Instagram (via Facebook)</button>
       <span id="whoami" class="muted">Playing as web guest — log in to use your real name at the table.</span>
     </div>
     <p class="small muted">Facebook login verifies your identity with the game server (signed request). Instagram accounts linked to Facebook sign in through the same button; standalone Instagram login is coming with the Instagram app setup.</p>
@@ -115,9 +115,15 @@
 
   // Facebook Login: the JS SDK returns a signedRequest the Worker verifies
   // with the app secret (fbsig: token). Falls back to guest if unavailable.
+  var fbReadyResolve;
+  var fbReady = new Promise(function(res){ fbReadyResolve = res; });
+  setTimeout(function(){ fbReadyResolve(false); }, 3500); // never block guest play on FB
   window.fbAsyncInit = function(){
     FB.init({ appId: FB_APP_ID, cookie: true, xfbml: false, version: "v21.0" });
-    FB.getLoginStatus(function(r){ if (r.status === "connected") useFbAuth(r.authResponse); });
+    FB.getLoginStatus(function(r){
+      if (r.status === "connected") useFbAuth(r.authResponse);
+      fbReadyResolve(r.status === "connected");
+    });
   };
   (function(d, s, id){
     var js, fjs = d.getElementsByTagName(s)[0];
@@ -132,10 +138,17 @@
     TOKEN = "fbsig:" + auth.signedRequest;
     FB.api("/me", {fields: "name"}, function(me){
       var label = (me && me.name) ? me.name : "Facebook player";
-      document.getElementById("whoami").textContent = "Logged in as " + label + " (verified).";
-      document.getElementById("fbLoginBtn").textContent = "Logged in with Facebook";
-      setStatus("Welcome, " + label + " — pick a game and Quick Match.");
-      loadLobby();
+      // Only claim "verified" after the Worker confirms the signed request.
+      api("/" + game + "/me").then(function(r){
+        var verified = r.status === 200 && r.j.logged_in;
+        document.getElementById("whoami").textContent = "Logged in as " + label + (verified ? " (verified by the game server)." : " (server check pending).");
+        document.getElementById("fbLoginBtn").textContent = "Logged in with Facebook";
+        setStatus("Welcome, " + label + " — pick a game and Quick Match.");
+        loadLobby();
+      }).catch(function(){
+        document.getElementById("whoami").textContent = "Logged in as " + label + ".";
+        loadLobby();
+      });
     });
   }
   function fbLogin(){
@@ -149,6 +162,7 @@
   var game = (params.get("game") || "konane").toLowerCase();
   if (!GAMES.some(function(g){return g.id===game;})) game = "konane";
   var inviteCode = (params.get("code") || "").toUpperCase();
+  if (!/^[A-HJKMNPQRSTUVWXYZ2-9]{6}$/.test(inviteCode)) inviteCode = ""; // match codes: 6 chars from the server alphabet
   var match = null, pollTimer = null;
   var $ = function(id){ return document.getElementById(id); };
 
@@ -208,11 +222,15 @@
       else setStatus("Could not create a table (" + (r.j.error || r.status) + ").");
     }).catch(function(){ setStatus("Could not reach the game servers from this page."); });
   }
-  function join(code){
+  function join(code, retried){
     code = (code || "").trim().toUpperCase();
-    if (!code) { setStatus("Enter a match code first."); return; }
+    if (!/^[A-HJKMNPQRSTUVWXYZ2-9]{6}$/.test(code)) { setStatus("That code doesn't look right — check it and try again."); return; }
     api("/" + game + "/match/join", {method:"POST", body:{code:code}}).then(function(r){
       if (r.status === 200) { showMatch(r.j); setStatus("You're at the table."); }
+      else if (r.status === 401 && !retried) {
+        setStatus("Log in with Facebook to join this table — retrying after login…");
+        fbReady.then(function(){ join(code, true); });
+      }
       else setStatus("Could not join (" + (r.j.error || r.status) + ").");
     }).catch(function(){ setStatus("Could not reach the game servers from this page."); });
   }
@@ -248,13 +266,22 @@
     else navigator.clipboard.writeText(url);
   });
 
-  // Recipient-first: invite links auto-join (no typing, no extra tap)
+  // Recipient-first: invite links auto-join (no typing, no extra tap).
+  // Wait for Facebook login status first so the join uses the final identity;
+  // retry once after login if the guest attempt is refused.
   if (inviteCode) {
     $("joinCode").value = inviteCode;
     var b = $("inviteBanner");
     b.style.display = "block";
-    b.innerHTML = "<b>You've been invited to a " + gameName() + " table</b> — code <b>" + inviteCode + "</b>. Joining you now…";
-    join(inviteCode);
+    var strong = document.createElement("b");
+    strong.textContent = "You've been invited to a " + gameName() + " table";
+    b.appendChild(strong);
+    b.appendChild(document.createTextNode(" — code "));
+    var codeEl = document.createElement("b");
+    codeEl.textContent = inviteCode;
+    b.appendChild(codeEl);
+    b.appendChild(document.createTextNode(". Joining you now…"));
+    fbReady.then(function(){ join(inviteCode); });
   }
   // Resume last table on reopen
   try {
