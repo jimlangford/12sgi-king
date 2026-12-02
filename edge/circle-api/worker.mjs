@@ -153,6 +153,7 @@ async function identify(request, env, fetcher, now, game) {
     const proven = await env.DB.prepare("SELECT id FROM verified_players WHERE id = ?").bind(token).first();
     return proven ? null : token;
   }
+  if (token.startsWith("igsession:")) return igSessionPlayer(token, env);
   return kingPlayer(token, env, fetcher);
 }
 
@@ -394,6 +395,55 @@ const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO", N: "NOADS" };
 const TIER_RANK = { FREE: 0, NOADS: 1, KAHU: 2, PACK: 3, STUDIO: 4 };
 const ENT_ROUTE = /^\/games\/api\/entitlement\/(validate|me|issue|revoke)$/;
 const CIRCLE_ROUTE = /^\/games\/api\/circles\/(create|join|me)$/;
+const IG_ROUTE = /^\/games\/api\/auth\/instagram\/(start|callback)$/;
+const IG_REDIRECT = "https://12sgi.com/games/api/auth/instagram/callback";
+
+// Instagram session tokens: igsession:<igId>.<exp>.<hmac> signed with a key
+// derived from SERVICE_SECRET. Identity is "ig:<id>" everywhere else.
+async function igKey(env) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ig-session:" + (env.SERVICE_SECRET || "")));
+  return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+async function mintIgSession(env, igId, now) {
+  const exp = now + 30 * 24 * 3600;
+  const payload = igId + "." + exp;
+  const sig = await crypto.subtle.sign("HMAC", await igKey(env), new TextEncoder().encode(payload));
+  return "igsession:" + payload + "." + b64u(sig);
+}
+async function igSessionPlayer(token, env) {
+  if (!env.SERVICE_SECRET) return null;
+  const parts = token.slice("igsession:".length).split(".");
+  if (parts.length !== 3) return null;
+  const [igId, exp, sig] = parts;
+  if (!/^\d{1,32}$/.test(igId) || Number(exp) < Math.floor(Date.now() / 1000)) return null;
+  const sigBytes = Uint8Array.from(atob(sig.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
+  const ok = await crypto.subtle.verify("HMAC", await igKey(env), sigBytes, new TextEncoder().encode(igId + "." + exp));
+  return ok ? "ig:" + igId : null;
+}
+
+async function instagramAuth(request, env, action, fetcher, now) {
+  if (!env.IG_APP_ID || !env.IG_APP_SECRET) return fail(503, "instagram login not configured");
+  const url = new URL(request.url);
+  if (action === "start") {
+    const auth = "https://www.instagram.com/oauth/authorize?client_id=" + encodeURIComponent(env.IG_APP_ID) +
+      "&redirect_uri=" + encodeURIComponent(IG_REDIRECT) + "&scope=instagram_business_basic&response_type=code";
+    return new Response(null, { status: 302, headers: { Location: auth } });
+  }
+  const code = url.searchParams.get("code") || "";
+  if (!code) return fail(400, "missing code");
+  const form = new URLSearchParams({ client_id: env.IG_APP_ID, client_secret: env.IG_APP_SECRET, grant_type: "authorization_code", redirect_uri: IG_REDIRECT, code });
+  const tokRes = await fetcher("https://api.instagram.com/oauth/access_token", { method: "POST", body: form });
+  if (!tokRes.ok) return fail(502, "instagram token exchange failed");
+  const tok = await tokRes.json();
+  const meRes = await fetcher("https://graph.instagram.com/me?fields=id,username&access_token=" + encodeURIComponent(tok.access_token || ""));
+  if (!meRes.ok) return fail(502, "instagram profile failed");
+  const prof = await meRes.json();
+  if (!prof.id) return fail(502, "instagram profile missing id");
+  const session = await mintIgSession(env, String(prof.id), now);
+  const back = "https://12sgi.com/games/lobby.html#igsession=" + encodeURIComponent(session) + "&iguser=" + encodeURIComponent(prof.username || "");
+  return new Response(null, { status: 302, headers: { Location: back } });
+}
 
 // Circles (clans): private groups with a join code. Members see each other
 // and can rally around tables; gameplay itself stays in the game queues.
@@ -592,8 +642,15 @@ export async function handle(request, env, fetcher = fetch, now = Math.floor(Dat
   const found = ROUTE.exec(url.pathname);
   const ent = ENT_ROUTE.exec(url.pathname);
   const circ = CIRCLE_ROUTE.exec(url.pathname);
+  const ig = IG_ROUTE.exec(url.pathname);
   let response;
-  if (circ) {
+  if (ig) {
+    try {
+      response = await instagramAuth(request, env, ig[1], fetcher, now);
+    } catch {
+      response = fail(500, "server error");
+    }
+  } else if (circ) {
     try {
       response = await circles(request, env, circ[1], fetcher, now);
     } catch {
