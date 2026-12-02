@@ -1,0 +1,90 @@
+name: Runtime integration — Local AI (king-server, private)
+
+# Manual-only. Runs on the private self-hosted runner and tests the already
+# running king-bridge on localhost. It never deploys, restarts services, or
+# touches public 12sgi.com / GitHub Pages.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or commit to test (default: PR #434 head)"
+        required: false
+        default: "b60126b2aef5c5d37575aaa26ca4ccc1cb6cbbd6"
+      allow_poll:
+        description: "Run poll-based tests (drains pending engineering jobs on the real workboard)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+concurrency:
+  group: runtime-integration-king-server
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-integration:
+    name: Runtime integration — king-server
+    runs-on: [self-hosted, king-server, windows]
+    timeout-minutes: 30
+
+    env:
+      V2_ENV_FILE: "C:\\Users\\12sgi\\Documents\\Claude\\12sgi-king\\.env.v2"
+      KING_BRIDGE_URL: "http://127.0.0.1:8109"
+      ALLOW_POLL: ${{ inputs.allow_poll }}
+      OWNER_TEST_BEARER: ${{ secrets.OWNER_TEST_BEARER }}
+      EVIDENCE_PATH: runtime-integration-evidence.json
+
+    steps:
+      - name: Checkout tested ref
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Require owner test credential
+        shell: pwsh
+        run: |
+          if (-not $env:OWNER_TEST_BEARER) {
+            Write-Error "Secret OWNER_TEST_BEARER is not set; owner-access checks cannot run"
+            exit 1
+          }
+
+      - name: Verify bridge is up
+        shell: pwsh
+        run: |
+          $r = Invoke-WebRequest -UseBasicParsing -Uri "$env:KING_BRIDGE_URL/api/v2/ready" -TimeoutSec 15
+          Write-Host "king-bridge ready: HTTP $($r.StatusCode)"
+
+      # actions/setup-python hangs on this runner; use the python already installed.
+      - name: Run runtime integration checks
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = $PWD.Path
+          python scripts/runtime_integration_pr434.py
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runtime-integration-evidence
+          path: runtime-integration-evidence.json
+          if-no-files-found: warn
+
+      - name: Publish summary
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path $env:EVIDENCE_PATH) {
+            $ev = Get-Content $env:EVIDENCE_PATH -Raw | ConvertFrom-Json
+            "| Test | Name | Status |" | Out-File $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+            "|---|---|---|" | Out-File $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+            foreach ($r in $ev.results) {
+              "| $($r.test) | $($r.name) | $($r.status) |" | Out-File $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+            }
+          }
