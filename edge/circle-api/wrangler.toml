@@ -14,3 +14,6 @@ routes = [
 binding = "DB"
 database_name = "tribegame-circle"
 database_id = "76cbb139-1293-481d-864f-f7bf0794e855"
+
+[vars]
+IG_APP_ID = "1688276953080542"
