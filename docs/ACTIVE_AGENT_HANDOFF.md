@@ -8,18 +8,18 @@
 
 ## Canonical website worktree preservation review — 2026-12-03
 
-- INSPECTED: the active website checkout is 5 commits behind and 53 ahead of current `origin/main`; patch comparison finds 12 unique commits. It also has 386 uncommitted files, predominantly generated `site/` pages.
+- INSPECTED: after PR #481, the active website checkout is 9 commits behind and 53 ahead of current `origin/main`; patch comparison still finds 12 unique commits. It has 388 dirty entries (386 modified and 2 untracked), including 324 generated `site/` pages.
 - DISTINCT WORK: the unique commits include dated blog-digest records, an older Circle API Worker snapshot, a local AI page snapshot, generated public-site output, and bridge-status documentation. These require source, currency, and release review before integration.
 - PRESERVED: no reset, stash, bulk cherry-pick, merge, or publish was performed. The dirty checkout and its local mirror remain intact; the production pause stays active.
 - NEXT: review the 12 distinct commits and uncommitted non-generated source in small batches against current `main`; keep generated public content out of production until the pause is lifted.
 
 ## Local AI Gateway Work Board reads — 2026-12-03
 
-- BRANCH: `codex/gateway-workboard-read`, based on current `main` at `d35d5874`.
-- CHANGED: added Owner-only, paginated, field-allowlisted `workboard.list` and `workboard.get` built-ins against the fixed local Work Board read endpoint. Card bodies, raw proof, and arbitrary paths are omitted. Work Board create/update/resolve/approve/reject remain fail-closed without the trusted executor.
-- VERIFY: 33 focused Gateway execution and policy tests passed; Ruff, Python compile, registry JSON parse, and `git diff --check` passed. The deployed Gateway container can reach the local Work Board API (91 items, 29 lanes). The deployed Gateway remains at `7860aebf`; no Owner credential or authenticated live invocation was used.
-- PRESERVED: production pause remains active. No queue writes, approvals, renders, deployment, or publishing were performed. The broad registry linter still reports all 123 existing entries as missing `service`; this repository-wide baseline is separate from the Gateway tests.
-- NEXT: review and merge only after branch checks, then deploy through the paused local release gate when the owner’s engineering gate permits it; verify the authenticated Owner invocation with an existing Owner session. Do not mint a token or enable Work Board writes in this change.
+- MAIN: PR #481 merged as `1d69e970`; the registry and Gateway now expose Owner-only, paginated, field-allowlisted `workboard.list` and `workboard.get` built-ins against the fixed local Work Board read endpoint. Card bodies, raw proof, and arbitrary paths are omitted. Work Board create/update/resolve/approve/reject remain fail-closed without a trusted executor.
+- VERIFY: 33 focused Gateway execution and policy tests passed; Ruff, Python compile, registry JSON parse, and `git diff --check` passed. Python 3.11/3.12 tests, all four accessibility shards, lint, and secret scan passed. The deployed Gateway container can reach the local Work Board API (91 items, 29 lanes).
+- LIVE: Gateway readiness still reports `7860aebf`, while `main` is `1d69e970`. Its running Compose labels point to the clean `12sgi-king-main` v2 configuration plus the Studio local overlay; the dirty canonical website checkout and its untracked Compose override are not in the live stack configuration. `/api/v2/tools` remains 401 without Owner auth. The production pause is active; no Owner credential or authenticated live invocation was used. This source merge did not deploy.
+- PRESERVED: no queue writes, approvals, renders, deployment, or publishing were performed. The broad registry linter still reports all 123 entries as missing `service`; this repository-wide baseline is separate from the focused Gateway checks.
+- NEXT: deploy only through the local release gate when the owner resumes production; then verify the read tools with an existing Owner session. Do not mint a token or enable Work Board writes in this change.
 
 ## Private King shared-asset fix and recovery checkpoint — 2026-12-02
 
