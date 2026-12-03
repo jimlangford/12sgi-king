@@ -1,9 +1,16 @@
 # Active Agent Handoff
 
+## Local full-stack deploy readiness gate — 2026-12-03
+
+- STUDIO FIX: commit `39f97bd` extends the local deploy helper to probe AI Gateway readiness, verify build commits for versioned APIs, inspect all default Compose services for running/healthy state, and copy console pages only after every readiness gate passes.
+- VERIFY: 16 focused deploy tests pass; Ruff on the test module, Python compile, and targeted diff checks pass. The read-only deploy status reports `13/13` default Compose services running, but nine versioned API responses do not match clean `main` `6a5ea844`: auth, tenant, documents, storage, ai, health, king-bridge at `c654ce77`; GPU Router at `942a9ece`; Gateway at `7860aebf`. All checked endpoints return HTTP 200. The deploy helper returns nonzero on the revision drift; dry-run remains `production_paused`.
+- HOLD: `config/production_pause.flag` remains active. No stack deploy, container restart, queue write, render, or publishing operation occurred.
+- NEXT: review the remaining canonical-checkout build-input differences; after engineering review and the owner release gate, deploy from clean `main` and verify all API revisions, container health, and an Owner-authenticated Work Board read.
+
 ## Full King runtime source audit — 2026-12-03
 
 - LIVE: Docker labels for all 13 `12sgi-king` services show a mixed source. `ai-gateway` uses the clean `12sgi-king-main` worktree; `gpu-router` uses the `local-ai-chat-routing` Codex worktree; the other 11 services use the canonical `12sgi-king` checkout, which has 388 dirty entries. The Gateway's private environment file remains owner-local outside the main worktree.
-- CORRECTION: the prior Gateway handoff's clean-main-plus-Studio-overlay statement describes only the `ai-gateway` container, not the full stack. The Gateway itself still reports `7860aebf`; merged `main` is `a9307cf1`.
+- CORRECTION: the prior Gateway handoff's clean-main-plus-Studio-overlay statement describes only the `ai-gateway` container, not the full stack. The Gateway still reports `7860aebf`; `main` is now `6a5ea844`.
 - AUDIT: Studio commit `c570fcd` updates the independence check to inspect every King container and fail when any service is not sourced from clean main. Five focused scheduler/source tests pass; compile, new-test lint, and targeted diff checks pass. The current audit reports 94% (39 pass, 3 warnings, 1 source failure).
 - HOLD: `config/production_pause.flag` is active; the live render API reports `render_paused=true`, `production_paused=true`, and zero stuck jobs. No container, queue, render, or publish operation was performed.
 - NEXT: preserve all worktrees; after engineering review and owner release, deploy the full stack from clean main and verify every container label, service readiness, and the Owner-authenticated Work Board read path.
