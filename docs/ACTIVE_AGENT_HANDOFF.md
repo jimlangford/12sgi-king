@@ -889,3 +889,11 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - VERIFY: The Local AI proof backlog fell from seven cards to six. Other blocked cards remain visible and unchanged. Production pause is still active.
 - LEARNING: `one_system.py fixed` recorded the cancellation in Studio and rebuilt 45 local models.
 - COLLABORATION: A BRIDGE notice shares the sanitized result with Local AI, Claude Code, Codex, and Copilot. It is repository context, not live chat delivery.
+
+## Local deployment helper pause guard — 2026-12-03
+
+- CODE: PR #477 merged to `main` as `690bf29d`. The legacy local deployment helper now checks the authoritative Studio production-pause flag before pull, preflight, image build, or Compose work and fails closed if the flag source is unavailable. Its startup text no longer claims that GitHub can reach the loopback webhook or that push deploy is configured.
+- VERIFY: clean worktree tests passed (28 passed, 1 skipped because nginx is unavailable, 15 subtests); Ruff, local Python lint, compile, and diff checks passed. All pre-merge GitHub checks passed. Post-merge test, lint, and secret-scan checks passed; the accessibility workflow was still running at this update.
+- STATE: the Studio production pause remains active. No production deploy or publish was run. The deploy-helper guard is merged but is not yet installed in the running checkout; do not mark it runtime-complete or record it with `one_system.py fixed` yet.
+- COORDINATION: the canonical King checkout already has matching unsaved edits in these same three files. Preserve them and reconcile against `main`; do not overwrite or reset the shared checkout. Its larger unsaved batch remains intact.
+- NEXT: verify the post-merge accessibility workflow, reconcile the overlapping checkout only after its unsaved batch is reviewed, then validate the running deploy helper behind the active pause. Keep production paused.
