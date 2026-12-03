@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from build_site import recolor_tree
+from build_site import COMING_UP, add_coming_up, recolor_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,6 +21,17 @@ class _HrefCollector(HTMLParser):
 
 
 class TestPublicFrontDoor(unittest.TestCase):
+    def test_current_explainer_front_door_leads_to_share_cards_and_keeps_video_route(self):
+        self.assertIn('href="agenda_explainer.html"', COMING_UP)
+        self.assertIn('href="maui_explainers.html"', COMING_UP)
+        self.assertIn("Browse &amp; share explainers", COMING_UP)
+
+        with TemporaryDirectory() as root:
+            for name in ("agenda_explainer.html", "maui_explainers.html", "meeting_money.html"):
+                (Path(root) / name).touch()
+            page = add_coming_up("<html><body><section>Existing front door</section></body></html>", root)
+        self.assertLess(page.index('href="agenda_explainer.html"'), page.index("Existing front door"))
+
     def test_frontdoor_describes_current_public_lanes(self):
         source = (ROOT / "education.html").read_text(encoding="utf-8")
         self.assertNotIn("in development", source.lower())
