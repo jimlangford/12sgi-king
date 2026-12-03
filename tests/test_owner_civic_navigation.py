@@ -1,7 +1,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
 
-
 PAGE = (
     Path(__file__).resolve().parents[1]
     / "king_public_src"
@@ -46,6 +45,8 @@ def test_civic_reference_cards_use_public_routes_on_every_host():
     }
 
     for label, href in expected.items():
-        matches = [(text, target) for text, target in parser.items if text.startswith(label)]
+        matches = [
+            (text, target) for text, target in parser.items if text.startswith(label)
+        ]
         assert len(matches) == 1, f"expected one {label} card, found {len(matches)}"
         assert matches[0][1] == href
