@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
 12sgi-king Local CI/CD Quick Start
-Optional legacy helper; this is not the canonical local deploy path.
-The webhook binds to loopback and needs a separately configured relay for GitHub pushes.
+Run this to start your complete self-hosted deployment system.
 """
 
-import subprocess
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -81,7 +80,6 @@ print()
 input("Press ENTER to continue...")
 
 # Start services in new terminals
-
 def start_cicd_server():
     """Start CI/CD server in new terminal."""
     if sys.platform == "win32":
