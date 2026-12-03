@@ -1,52 +1,33 @@
 <!doctype html>
+<!-- standalone-aurora: ElementLotus "Night Ocean" game page. build_site.py leaves this file's palette and chrome alone. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAGE Mahjong · TribeGameStudios</title>
-<meta name="description" content="SAGE Mahjong — 108 tiles, 54 nodes, every deal solvable. Match the journey pair by pair. TribeGameStudios · 12sgi.">
+<title>SAGE Mahjong · ElementLotus Games</title>
+<meta name="description" content="SAGE Mahjong — 108 tiles, 54 nodes, every deal solvable. Match the journey pair by pair. ElementLotus Games · 12sgi.">
+<meta name="theme-color" content="#081426">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E🀄%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="elotus_chrome.css">
 <style>
-/* SAGE Mahjong · 12sgi-design canon: warm volcanic near-black, one gold accent. Zero external deps. */
-:root{
-  --bg:#161209; --s1:#231d10; --s2:#2e2716; --s3:#3e351f; --line:#5a4f33;
-  --gold:#e3ad33; --gold-hi:#f4c95d;
-  --ink:#f7f1e3; --ink-2:#d8cdb0; --ink-3:#ab9e7f;
-  --fire:#f87171; --mauka:#4ade80; --kula:#fbbf24; --makai:#38bdf8; --override:#c084fc; --synergy:#ffffff;
-  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-tap-highlight-color:transparent}
-header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--s1);flex-wrap:wrap}
-.wordmark strong{font-size:17px;font-weight:700;color:var(--gold)}
-.wordmark .sub{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;margin-left:8px}
-.hlinks{margin-left:auto;display:flex;gap:14px}
-.hlinks a{font-size:12px;color:var(--gold);text-decoration:none}
-.hlinks a:hover{text-decoration:underline}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 18px;flex-wrap:wrap}
-.bar .stat{font-size:12px;color:var(--ink-2);background:var(--s1);border:1px solid var(--line);border-radius:7px;padding:6px 10px}
-.bar .stat b{color:var(--gold-hi)}
-.bar button{
-  font-size:12px;font-weight:600;letter-spacing:.04em;cursor:pointer;
-  color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:7px;padding:7px 12px;
-}
-.bar button:hover{border-color:var(--gold);color:var(--gold-hi)}
-#board-wrap{position:relative;margin:6px auto 40px;overflow:auto;max-width:100%;padding:6px 10px 20px}
+/* SAGE Mahjong · page-specific only. Everything shared (strip, buttons, stats, waves) lives in elotus_chrome.css. */
+:root{--mauka:#57c785;--kula:#e8b64c;--makai:#5bb8d6;--synergy:#f2ead8}
+.el-main.wide{max-width:1100px;padding:10px 6px 8px}
+.el-main.wide .el-stats,.el-main.wide .el-actions,.el-main.wide .el-eyebrow{max-width:560px;margin-left:auto;margin-right:auto;padding:0 8px}
+.el-main.wide .el-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#board-wrap{position:relative;margin:6px auto 12px;overflow:hidden;max-width:100%;padding:4px 2px 18px}
 #board{position:relative;margin:0 auto;transform-origin:top left}
 .tile{
   position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  border-radius:6px;border:1px solid var(--line);cursor:pointer;user-select:none;
-  background:linear-gradient(160deg,var(--s3),var(--s2));
-  box-shadow:2px 3px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+  border-radius:6px;border:1px solid var(--hair2);cursor:pointer;user-select:none;
+  background:linear-gradient(160deg,#12325e,#0a1f3c);
+  box-shadow:2px 3px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
   transition:transform 90ms, box-shadow 90ms, opacity 160ms;
 }
-.tile .art{
-  position:absolute;inset:0;border-radius:5px;background-size:cover;background-position:center top;
-  opacity:.92;
-}
+.tile .art{position:absolute;inset:0;border-radius:5px;background-size:cover;background-position:center top;opacity:.92}
 .tile .strip{
   position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:4px;
-  background:rgba(10,8,4,.82);border-radius:0 0 5px 5px;padding:2px 3px;
+  background:rgba(8,20,38,.86);border-radius:0 0 5px 5px;padding:2px 3px;
 }
 .tile .g{font-size:16px;line-height:1}
 .tile .n{font-weight:800;font-size:10px;line-height:1}
@@ -56,56 +37,70 @@ header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:
 .tile.zmakai{border-color:var(--makai)}     .tile.zmakai .n{color:var(--makai)}
 .tile.zuniversal{border-color:var(--synergy)} .tile.zuniversal .n{color:var(--synergy)}
 .tile.blocked{filter:brightness(.62) saturate(.6);cursor:default}
-.tile.sel{outline:2px solid var(--gold);outline-offset:1px;transform:translateY(-3px);box-shadow:3px 6px 0 rgba(0,0,0,.6)}
-.tile.hint{outline:2px dashed var(--gold-hi);outline-offset:1px}
+.tile.sel{outline:2px solid var(--gold2);outline-offset:1px;transform:translateY(-3px);box-shadow:3px 6px 0 rgba(0,0,0,.6),0 0 14px rgba(245,214,123,.55)}
+.tile.hint{outline:2px dashed var(--gold2);outline-offset:1px}
 .tile.gone{opacity:0;pointer-events:none;transform:scale(.7)}
 #overlay{
   position:fixed;inset:0;display:none;align-items:center;justify-content:center;
-  background:rgba(10,8,4,.82);z-index:50;text-align:center;padding:24px;
+  background:rgba(4,10,20,.84);z-index:50;text-align:center;padding:24px;
 }
-#overlay .card{background:var(--s1);border:1px solid var(--gold);border-radius:14px;padding:34px 40px;max-width:420px}
-#overlay h2{color:var(--gold);font-size:24px;margin-bottom:8px}
-#overlay p{color:var(--ink-2);font-size:14px;margin-bottom:18px}
-#overlay button{font-size:14px;font-weight:700;cursor:pointer;color:#161209;background:var(--gold);border:0;border-radius:9px;padding:12px 22px}
-footer{padding:14px 18px 30px;text-align:center;font-size:11px;color:var(--ink-3)}
-footer a{color:var(--gold);text-decoration:none}
+#overlay .card{background:linear-gradient(180deg,#0e2242,#0a1f3c);border:1px solid var(--hair2);border-radius:16px;padding:30px 28px;max-width:420px;width:100%;box-shadow:0 0 44px rgba(245,214,123,.16)}
+#overlay h2{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+#overlay p{color:var(--sand);font-size:15px;margin-bottom:18px}
+.join{margin:0 0 16px;text-align:left}
+.join .lead{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.join .row{display:flex;gap:8px}
+.join input{flex:1;min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--hair2);background:rgba(8,20,38,.8);color:var(--sand);font-size:15px}
+.join .el-btn{min-width:84px}
+.join .join-msg{margin-top:6px;font-size:12px;color:var(--gold2);min-height:16px}
+.el-foot{padding:6px 18px 4px;text-align:center;font-size:12px;color:var(--muted);max-width:640px;margin:0 auto}
+.el-foot a{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 </style>
 </head>
-<body>
-<header>
-  <div class="wordmark"><strong>SAGE Mahjong</strong><span class="sub">TribeGameStudios</span></div>
-  <nav class="hlinks">
-    <a href="mahjong_crosswalk.html">the crosswalk lens</a>
-    <a href="index.html">← all games</a>
-  </nav>
+<body class="el-page">
+
+<header class="el-strip" data-game="mahjong">
+  <div class="el-left"><span class="el-mark" aria-hidden="true"></span><span class="el-po" id="el-po" aria-label="Tonight's moon night"></span></div>
+  <h1 class="el-title">SAGE Mahjong</h1>
+  <a class="el-back" href="lobby.html">← Lobby</a>
+  <div class="el-match" id="el-match" hidden></div>
 </header>
 
-<div class="bar">
-  <span class="stat">pairs left <b id="pairs">54</b></span>
-  <span class="stat">time <b id="clock">0:00</b></span>
-  <span class="stat">moves <b id="moves">0</b></span>
-  <button id="btn-hint">hint</button>
-  <button id="btn-shuffle">shuffle</button>
-  <button id="btn-new">new game</button>
-</div>
+<main class="el-main wide">
+  <p class="el-eyebrow">Match the journey, pair by pair</p>
 
-<div id="board-wrap"><div id="board"></div></div>
+  <div class="el-stats">
+    <div class="el-stat"><div class="k">Pairs left</div><div class="v" id="pairs">54</div></div>
+    <div class="el-stat"><div class="k">Time</div><div class="v" id="clock">0:00</div></div>
+    <div class="el-stat"><div class="k">Moves</div><div class="v" id="moves">0</div></div>
+  </div>
 
-<div id="overlay"><div class="card">
+  <div class="el-stage" style="padding:0"><div id="board-wrap"><div id="board"></div></div></div>
+
+  <div class="el-actions">
+    <button class="el-btn ghost" id="btn-hint" type="button">Show a hint</button>
+    <button class="el-btn ghost" id="btn-shuffle" type="button">Shuffle tiles</button>
+    <button class="el-btn" id="btn-new" type="button">New game</button>
+  </div>
+
+  <p class="el-foot">108 tiles · 54 nodes · every deal is solvable — 54 = 108 ÷ 2. <a href="mahjong_crosswalk.html">See the crosswalk lens</a> for the map. 🪷 Built local, owned by you.</p>
+</main>
+
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-title"><div class="card">
   <h2 id="ov-title">Pau! 🪷</h2>
   <p id="ov-text">The whole journey, matched — all 54 nodes, both halves made whole.</p>
-  <div style="margin:0 0 14px;text-align:left">
-    <div style="font-size:12px;color:var(--ink-2);margin-bottom:6px">Games are free — and <b style="color:var(--gold)">multiplayer circles</b> are in free beta. <a href="https://elementlotus.com/product/multiplayer-circles-pass-free-beta/" style="color:var(--gold)">Get the free pass</a> or join the list:</div>
-    <div style="display:flex;gap:6px">
-      <input id="mj-em" type="email" placeholder="you@example.com" style="flex:1;min-width:0;padding:9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px">
-      <button onclick="ohanaJoin('mj-em','mj-msg')" style="padding:9px 12px;border-radius:7px;border:1px solid var(--line);background:var(--s2);color:var(--gold);font-weight:700;cursor:pointer">join</button>
+  <div class="join">
+    <div class="lead">Games are free — and <b style="color:var(--gold)">multiplayer circles</b> are in free beta. <a href="https://elementlotus.com/product/multiplayer-circles-pass-free-beta/" style="color:var(--gold)">Get the free pass</a> or join the list:</div>
+    <div class="row">
+      <input id="mj-em" type="email" placeholder="you@example.com" aria-label="Your email for the ʻohana list">
+      <button class="el-btn ghost" type="button" onclick="ohanaJoin('mj-em','mj-msg')">Join</button>
     </div>
-    <div id="mj-msg" style="margin-top:5px;font-size:11px;color:var(--gold)"></div>
+    <div id="mj-msg" class="join-msg" role="status"></div>
   </div>
-  <button id="ov-btn">play again</button>
+  <button class="el-btn" id="ov-btn" type="button" style="width:100%">Play again</button>
 </div></div>
 
-<footer>108 tiles · 54 nodes · Bamboo 🀐 Circles 🀙 Characters 🀇 on the SAGE card art · every deal is solvable — 54 = 108 ÷ 2, the <a href="mahjong_crosswalk.html">crosswalk</a> holds the map. 🪷 built local, owned by you.</footer>
+<div class="el-waves" aria-hidden="true"></div>
 
 <script src="mahjong_core.js"></script>
 <script>
@@ -164,13 +159,18 @@ footer a{color:var(--gold);text-decoration:none}
     fitBoard();
   }
 
+  /* The board is scaled with a CSS transform, which does not shrink its layout box — that left a ~980px-wide
+     box poking out of the page and forced sideways scrolling on phones. The wrapper now clips it and takes
+     the scaled height, so the page only ever scrolls vertically and the controls below stay reachable. */
   function fitBoard(){
     var wrap = document.getElementById("board-wrap");
-    var avail = wrap.clientWidth - 20;
+    var avail = wrap.clientWidth - 6;
     var w = parseInt(boardEl.style.width, 10) || 1;
+    var h = parseInt(boardEl.style.height, 10) || 1;
     var s = Math.min(1, avail / w);
     boardEl.style.transform = "scale(" + s + ")";
-    boardEl.style.marginBottom = s < 1 ? (-(1 - s) * parseInt(boardEl.style.height, 10)) + "px" : "0";
+    boardEl.style.marginBottom = "0";
+    wrap.style.height = Math.ceil(h * s + 24) + "px";
   }
   window.addEventListener("resize", fitBoard);
 
@@ -217,10 +217,10 @@ footer a{color:var(--gold);text-decoration:none}
   function stuck(){
     setText("ov-title", "No moves left");
     setText("ov-text", "The path closed — shuffle the remaining tiles and keep going.");
-    ovBtn.textContent = "shuffle & continue";
+    ovBtn.textContent = "Shuffle & continue";
     ovBtn.onclick = function(){
       document.getElementById("overlay").style.display = "none";
-      ovBtn.textContent = "play again";
+      ovBtn.textContent = "Play again";
       ovBtn.onclick = newGame;
       M.shuffleRemaining(game); render();
     };
@@ -232,7 +232,7 @@ footer a{color:var(--gold);text-decoration:none}
     setText("ov-title", "Pau! 🪷");
     setText("ov-text", "All 54 nodes matched in " + moves + " moves — " +
       document.getElementById("clock").textContent + ". Universal Synergy.");
-    ovBtn.textContent = "play again";
+    ovBtn.textContent = "Play again";
     ovBtn.onclick = newGame;
     document.getElementById("overlay").style.display = "flex";
   }
@@ -265,5 +265,6 @@ function ohanaJoin(inputId, msgId){
   }).catch(function(){ msg.textContent = 'could not reach the list — try again later'; });
 }
 </script>
+<script src="elotus_chrome.js" defer></script>
 </body>
 </html>
