@@ -88,6 +88,7 @@ CLAUDE_BRIDGE_TOKEN = os.environ.get("CLAUDE_CODE_BRIDGE_TOKEN", "").strip()
 SYSTEM_HEALTH_URL = os.environ.get(
     "SYSTEM_HEALTH_URL", "http://health:8000/api/v1/ready"
 ).rstrip("/")
+DOCUMENTS_SERVICE_URL = os.environ.get("DOCUMENTS_SERVICE_URL", "http://documents:8103").rstrip("/")
 
 # Risk classes that create a pending action rather than executing immediately.
 APPROVAL_REQUIRED_CLASSES = {
@@ -316,7 +317,8 @@ def _get_tool(tool_id: str) -> dict | None:
 
 _CLAUDE_TOOLS = {"claude_code.review", "claude_code.status"}
 _OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
-_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS
+_DOCUMENT_READ_TOOLS = {"documents.get"}
+_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS
 
 
 def _tool_execution_view(tool: dict) -> dict:
@@ -326,6 +328,10 @@ def _tool_execution_view(tool: dict) -> dict:
         path = "gateway_builtin"
         configured = True
         reason = None
+    elif tool_id in _DOCUMENT_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(DOCUMENTS_SERVICE_URL)
+        reason = None if configured else "Documents service URL is not configured."
     elif tool_id in _CLAUDE_TOOLS:
         path = "gateway_builtin"
         configured = len(CLAUDE_BRIDGE_TOKEN) >= 64
@@ -429,12 +435,40 @@ def _call_system_health(tool_id: str) -> dict:
     }
 
 
+def _call_document_read(tool_id: str, parameters: dict, authorization: str | None) -> dict:
+    """Read one document through its tenant-aware service endpoint."""
+    if tool_id != "documents.get":
+        raise HTTPException(status_code=404, detail="Unsupported document read tool")
+    document_id = str(parameters.get("id", "")).strip()
+    if not document_id:
+        raise HTTPException(status_code=422, detail="Document id is required")
+    if not authorization:
+        raise HTTPException(status_code=401, detail="Authenticated document access is required")
+    target = f"{DOCUMENTS_SERVICE_URL}/api/v2/documents/{quote(document_id, safe='')}"
+    call = request.Request(target, method="GET", headers={"Authorization": authorization})
+    try:
+        with request.urlopen(call, timeout=REQUEST_TIMEOUT) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("document response must be a JSON object")
+        return result
+    except error.HTTPError as exc:
+        # The service owns scope and tenant enforcement; preserve its status without
+        # forwarding implementation details or response bodies into the model.
+        raise HTTPException(status_code=exc.code, detail="Documents service rejected the read") from exc
+    except Exception as exc:
+        _log.exception("Documents service unavailable")
+        raise HTTPException(status_code=503, detail="Documents service is unavailable") from exc
+
+
 def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
     """Call the configured trusted executor; fail closed when unavailable."""
     if tool["tool_id"] in _CLAUDE_TOOLS:
         return _call_claude_bridge(tool["tool_id"], parameters)
     if tool["tool_id"] in _OPS_HEALTH_TOOLS:
         return _call_system_health(tool["tool_id"])
+    if tool["tool_id"] in _DOCUMENT_READ_TOOLS:
+        return _call_document_read(tool["tool_id"], parameters, authorization)
     if not TOOL_EXECUTOR_URL:
         raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
     payload = {
