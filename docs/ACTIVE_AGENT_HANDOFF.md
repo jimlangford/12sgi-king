@@ -857,3 +857,11 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - LEARNING: `one_system.py fixed` recorded this change in Studio and reported 45 local models rebuilt.
 - COLLABORATION: a BRIDGE notice was appended for Local AI, Claude Code, Codex, and Copilot. It is shared repository context, not a direct message to active external sessions.
 - NEXT: retain fail-closed behavior for other tools until each has a live service contract, identity policy, and receipt path. Keep production paused.
+
+## Local recovery self-settlement gate — 2026-12-03
+
+- CODE: The private Studio jobrunner ordering assertion now follows the current owner work order: civic, games, film, then music. Production queues were not run.
+- VERIFY: The no-render jobrunner honesty script passed; the bounded rebuild and recovery suite passed 41 tests; a fresh Local AI master-plan run marks E03 done. The plan still has other open engineering items, including broken owner-page links and unsaved cross-system changes.
+- LEARNING: `one_system.py fixed` recorded the result in Studio and rebuilt 45 local models.
+- COLLABORATION: This BRIDGE notice shares the recovery result with Local AI, Claude Code, Codex, and Copilot. The feed is repository context, not a direct notification to an active external session.
+- NEXT: Continue from the remaining engineering items in the Local AI plan. Preserve the production pause and concurrent dirty work.
