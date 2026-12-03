@@ -848,3 +848,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - RECOVERY: the active website branch's latest committed sync revision is backed up in the local bare mirror. Its working tree still has 386 uncommitted entries and is one commit behind `main`; it remains excluded from deployment. The clean `main` worktree is the deploy source.
 - COLLABORATION: Civic and branch-state BRIDGE notices are appended to the feed for Local AI, Claude Code, Codex, and Copilot. This is repository context, not a direct message. Claude's PR #462 review remains pending in `audit-quad-os`.
 - NEXT: map the remaining tools one service at a time; preserve tenant identity and Owner approvals, and do not enable generic proxy execution or unpaginated global reads. Do not unpause production.
+
+## Local AI Gateway Studio project read — 2026-12-03
+
+- CODE: PR #470 merged to `main` as `7860aebf`. `studio.get_project` returns an allowlisted project summary through the loopback Studio Assets API and is restricted to the authenticated Owner. `studio.list_projects` remains fail-closed because its current service route is global and unpaginated.
+- LIVE: rebuilt only `ai-gateway` from clean `main`; readiness reports `7860aebf`, unauthenticated tool catalog access returns 401, and all ten monitored backend services return HTTP 200. The production pause flag is present and still holds render, job, assembly, prompt, scheduling, and publishing lanes.
+- VERIFY: 30 focused Gateway tests passed; both Python CI suites, lint, secret scan, and all accessibility shards passed. Authenticated live invocation was not tested without an Owner session.
+- LEARNING: `one_system.py fixed` recorded this change in Studio and reported 45 local models rebuilt.
+- COLLABORATION: a BRIDGE notice was appended for Local AI, Claude Code, Codex, and Copilot. It is shared repository context, not a direct message to active external sessions.
+- NEXT: retain fail-closed behavior for other tools until each has a live service contract, identity policy, and receipt path. Keep production paused.
