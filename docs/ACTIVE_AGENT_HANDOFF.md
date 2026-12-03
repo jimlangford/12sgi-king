@@ -821,3 +821,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - VERIFY: 26 focused Gateway execution/policy tests passed; GitHub CI, lint, secret scan, and all accessibility shards passed. The fix was recorded with `one_system.py fixed` and shared to local models. Owner production pause remains active; ComfyUI is idle-down because render queues are empty.
 - COLLABORATION: a read-only Claude review is queued in the `audit-quad-os` inbox; the authenticated result is still pending. A shared AI change-feed notice is prepared for Local AI, Claude Code, Codex, and Copilot.
 - NEXT: review the current Claude findings and design allowlisted per-domain executor coverage. Keep invocation fail-closed and production paused; never add a generic unauthenticated proxy.
+
+## Local AI Gateway document read — 2026-12-03
+
+- CODE: PR #464 merged to `main` as `cebafb85`. `documents.get` is a narrow Gateway built-in. It forwards the authenticated caller token to the Documents service, which independently enforces `documents:read` and tenant access; all other document tools still fail closed without a trusted executor.
+- LIVE: only `ai-gateway` was rebuilt from clean `main`; readiness reports `cebafb85`. Unauthenticated tool catalog access returns 401. All ten monitored backend services report HTTP 200. Owner production pause remains active.
+- VERIFY: 27 focused Gateway policy/execution tests passed locally; both Python CI suites, lint, secret scan, and all four accessibility shards passed. No Owner credential was used, so authenticated live document retrieval has not been exercised.
+- LEARNING: `one_system.py fixed` recorded this change in Studio and reported 45 local models rebuilt.
+- COLLABORATION: a BRIDGE entry for Local AI, Claude Code, Codex, and Copilot is appended to `docs/AI_CHANGE_FEED.jsonl`. The feed is shared repository context only; it does not notify active external AI sessions directly.
+- NEXT: retain fail-closed behavior for the remaining registry tools. Design each adapter against its live service contract, identity and tenant policy, and receipt behavior before enabling it. Do not unpause production.
