@@ -1072,7 +1072,14 @@ def recolor_tree(root):
     .html (+ .css recolor). Skips .js/.json (no logic touched). Same pass for public site/ and (via king_recolor)
     the private King — one concept, all access points. The heal improves each page toward the standard each run."""
     n = 0
-    standalone_public = ("index.html", "education.html", os.path.join("games", "lobby.html"))
+    standalone_public = (
+        "index.html", "education.html", os.path.join("games", "lobby.html"),
+        # ElementLotus "Night Ocean" game pages + their shared chrome (marker `standalone-aurora` in the first
+        # 400 chars of each): they carry their own navy/gold design, so no Yale-blue recolor, no govOS header.
+        os.path.join("games", "konane.html"), os.path.join("games", "weiqi.html"),
+        os.path.join("games", "mahjong.html"), os.path.join("games", "elotus_chrome.css"),
+        os.path.join("sage", "index.html"), os.path.join("sage", "css", "sage.css"),
+    )
     for dp, _dn, fns in os.walk(root):
         for fn in fns:
             ext = fn.rsplit(".", 1)[-1].lower()
@@ -1508,6 +1515,10 @@ def main():
             print("  + games/: TribeGameStudios hub (%d HTML games, static, always-up)" % len(_gh_files))
         if not os.path.isfile(os.path.join(SITE, "games", "lobby.html")):
             raise RuntimeError("games/lobby.html missing from the build; multiplayer invite links would fail")
+        for _chrome in ("elotus_chrome.css", "elotus_chrome.js"):
+            # konane/weiqi/mahjong and ../sage all link these; without them every game page loses its strip.
+            if not os.path.isfile(os.path.join(SITE, "games", _chrome)):
+                raise RuntimeError("games/%s missing from the build; the Night Ocean game pages would lose their chrome" % _chrome)
 
     with _lane("king_public_system"):
         # [king-system] publish the public King System shell at /king/
