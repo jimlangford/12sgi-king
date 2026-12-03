@@ -946,12 +946,20 @@ def _claim_next_pending_job(conn: sqlite3.Connection, lanes: set[str], worker_na
 
 
 def _call_ollama(model: str, prompt: str, options: dict | None) -> dict[str, Any]:
-    payload = {"model": model, "prompt": prompt, "stream": False}
-    if options:
-        payload["options"] = options
+    safe_options = dict(options or {})
+    chat_messages = safe_options.pop("_ollama_chat_messages", None)
+    payload = {"model": model, "stream": False}
+    endpoint = "/api/generate"
+    if chat_messages is not None:
+        payload["messages"] = chat_messages
+        endpoint = "/api/chat"
+    else:
+        payload["prompt"] = prompt
+    if safe_options:
+        payload["options"] = safe_options
     data = json.dumps(payload).encode()
     req = request.Request(
-        f"{GPU_RUNTIME_URL}/api/generate",
+        f"{GPU_RUNTIME_URL}{endpoint}",
         data=data,
         headers={"Content-Type": "application/json"},
         method="POST",
@@ -1204,7 +1212,8 @@ def _build_infer_response(row: sqlite3.Row, job_type: str, model: str) -> dict[s
     elif job_type == "embedding":
         resp["embedding"] = result.get("embedding", [])
     else:
-        resp["response"] = result.get("response", "")
+        message = result.get("message") or {}
+        resp["response"] = result.get("response") or message.get("content", "")
     return resp
 
 
@@ -1321,6 +1330,7 @@ class InferRequest(BaseModel):
     tenant_id: str | None = None
     model: str               # Ollama model name e.g. "llama3"; or voice tag e.g. "haw"
     prompt: str              # LLM prompt or text to synthesise (voice lane)
+    messages: list[dict[str, str]] | None = None  # Native Ollama chat messages for queued inference
     options: dict | None = None  # Ollama options (temperature, …) or voice options (rate, pitch)
     job_type: str = "ollama"     # "ollama" | "voice" | "embedding" | "comfyui"
     media_job_type: str | None = None
@@ -1516,6 +1526,20 @@ def infer(
             _error(422, "invalid_media_initial_state", "Media profile has no legal initial state")
         job_type = _job_type_for_media_capability(capability)
     options_payload = dict(payload.options or {})
+    # This key is an internal worker handoff, never caller-controlled Ollama options.
+    options_payload.pop("_ollama_chat_messages", None)
+    if payload.messages is not None:
+        if job_type != "ollama":
+            _error(422, "chat_messages_job_type", "Chat messages are supported only for Ollama inference")
+        if not payload.messages:
+            _error(422, "empty_chat_messages", "At least one chat message is required")
+        for message in payload.messages:
+            if (
+                message.get("role") not in {"system", "user", "assistant"}
+                or not isinstance(message.get("content"), str)
+            ):
+                _error(422, "invalid_chat_message", "Chat messages need a supported role and string content")
+        options_payload["_ollama_chat_messages"] = payload.messages
     if capability:
         options_payload["capability"] = capability
     if workflow_id:
