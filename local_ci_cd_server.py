@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-12sgi-king Local CI/CD System
-Self-hosted deployment automation independent of GitHub billing.
+12sgi-king optional local deployment helper
+
+This legacy helper is not the canonical deploy path. Its local deploy mode does not
+require GitHub Actions; its webhook mode requires a separately configured relay because
+the listener binds to loopback.
 
 Provides:
 - Git webhook receiver (watches repo for pushes)
@@ -12,20 +15,20 @@ Provides:
 - Auto-recovery for failed services
 """
 
-import json
-import subprocess
-import time
-import sys
-import logging
-from pathlib import Path
-from datetime import datetime
-from http.server import HTTPServer, BaseHTTPRequestHandler
-import threading
-import hmac
-import hashlib
 import argparse
+import hashlib
+import hmac
+import json
+import logging
 import os
 import re
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 # Configuration
 REPO_PATH = Path(__file__).resolve().parent
@@ -42,9 +45,31 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
+def production_pause_status():
+    """Return (blocked, reason) from the authoritative Studio pause flag.
+
+    Missing or unlocatable pause state fails closed so this helper cannot deploy
+    around the local AI's production pause.
+    """
+    configured = os.environ.get("QUADOS_STUDIO_ROOT", "").strip()
+    roots = [Path(configured)] if configured else [
+        Path.home() / "Documents" / "Claude" / "Projects" / "Video System elementLOTUS"
+    ]
+    for root in roots:
+        root = root.expanduser()
+        if not (root / "docs" / "ONE_SYSTEM.md").is_file():
+            continue
+        flag = root / "config" / "production_pause.flag"
+        if flag.exists():
+            return True, f"production pause active at {flag}"
+        return False, f"production pause clear at {flag}"
+    return True, "authoritative Studio production-pause source unavailable; refusing deployment"
+
+
 class DeploymentPipeline:
     """Main CI/CD pipeline orchestrator."""
-    
+
     def __init__(self, repo_path: Path):
         self.repo_path = repo_path
         self.is_deploying = False
@@ -53,15 +78,20 @@ class DeploymentPipeline:
     def _compose_command(self, *args):
         return ["docker", "compose", "--env-file", ".env.v2",
                 "-f", "docker-compose.v2.yml", *args]
-        
+
     def run(self, commit_sha: str, branch: str = "main", update_code: bool = True):
         """Execute full deployment pipeline."""
         logger.info(f"🚀 Starting deployment pipeline: {commit_sha[:7]} on {branch}")
-        
+
+        blocked, reason = production_pause_status()
+        if blocked:
+            logger.warning("Deployment held: %s", reason)
+            return False
+
         if not self._deploy_lock.acquire(blocking=False):
             logger.warning("⏳ Deployment already in progress, skipping")
             return False
-        
+
         self.is_deploying = True
         try:
             # Step 1: Pull latest code
@@ -70,29 +100,29 @@ class DeploymentPipeline:
 
             if not self._preflight():
                 return False
-            
+
             # Step 2: Run tests
             if not self._run_tests():
                 return False
-            
+
             # Step 3: Build Docker images
             if not self._build_images():
                 return False
-            
+
             # Step 4: Deploy services
             if not self._deploy_services():
                 return False
-            
+
             # Step 5: Verify health
             if not self._verify_health():
                 return False
-            
+
             # Step 6: Log deployment
             self._log_deployment(commit_sha, "success")
-            
+
             logger.info("✅ Deployment pipeline completed successfully")
             return True
-            
+
         except Exception as e:
             logger.error(f"❌ Deployment failed: {e}")
             self._log_deployment(commit_sha, "failed", str(e))
@@ -102,8 +132,8 @@ class DeploymentPipeline:
             self._deploy_lock.release()
 
     def _preflight(self):
+        from health_check import check_disk, check_tailscale
         from setup_tailscale_hosting import validate_config
-        from health_check import check_tailscale, check_disk
 
         for check in (check_tailscale, check_disk):
             if not check()[0]:
@@ -114,7 +144,7 @@ class DeploymentPipeline:
         )
         validate_config(json.loads(result.stdout))
         return True
-    
+
     def _git_pull(self, branch: str) -> bool:
         """Pull latest code from repository."""
         logger.info("📥 Pulling latest code...")
@@ -135,7 +165,7 @@ class DeploymentPipeline:
         except Exception as e:
             logger.error(f"Git pull error: {e}")
             return False
-    
+
     def _run_tests(self) -> bool:
         """Run smoke tests."""
         logger.info("🧪 Running tests...")
@@ -156,7 +186,7 @@ class DeploymentPipeline:
         except Exception as e:
             logger.error(f"Test error: {e}")
             return False
-    
+
     def _build_images(self) -> bool:
         """Build Docker images."""
         logger.info("🔨 Building Docker images...")
@@ -177,7 +207,7 @@ class DeploymentPipeline:
         except Exception as e:
             logger.error(f"Build error: {e}")
             return False
-    
+
     def _deploy_services(self) -> bool:
         """Deploy services."""
         logger.info("🚀 Deploying services...")
@@ -199,7 +229,7 @@ class DeploymentPipeline:
         except Exception as e:
             logger.error(f"Deployment error: {e}")
             return False
-    
+
     def _verify_health(self) -> bool:
         """Verify all services are healthy."""
         logger.info("❤️ Verifying service health...")
@@ -220,7 +250,7 @@ class DeploymentPipeline:
         except Exception as e:
             logger.error(f"Health check error: {e}")
             return False
-    
+
     def _log_deployment(self, commit_sha: str, status: str, error: str = ""):
         """Log deployment result."""
         log_entry = {
@@ -229,29 +259,29 @@ class DeploymentPipeline:
             "status": status,
             "error": error
         }
-        
+
         log_dir = self.repo_path / "logs" / "ci-cd"
         log_dir.mkdir(parents=True, exist_ok=True)
         log_file = log_dir / "deployments.jsonl"
         with open(log_file, "a") as f:
             f.write(json.dumps(log_entry) + "\n")
-        
+
         logger.info(f"📋 Deployment logged: {status}")
 
 
 class GitWebhookHandler(BaseHTTPRequestHandler):
     """Webhook receiver for Git push events."""
-    
+
     pipeline = None
     webhook_secret = ""
-    
+
     def do_POST(self):
         """Handle POST webhook from Git."""
         if self.path != "/webhook":
             self.send_response(404)
             self.end_headers()
             return
-        
+
         if not self.webhook_secret:
             self.send_error(503, "Webhook secret not configured")
             return
@@ -275,7 +305,7 @@ class GitWebhookHandler(BaseHTTPRequestHandler):
         if not hmac.compare_digest(self.headers.get("X-Hub-Signature-256", ""), expected):
             self.send_error(403, "Invalid signature")
             return
-        
+
         try:
             data = json.loads(body.decode('utf-8'))
         except (ValueError, UnicodeDecodeError):
@@ -285,9 +315,9 @@ class GitWebhookHandler(BaseHTTPRequestHandler):
         if not isinstance(data, dict):
             self.send_error(400, "Expected JSON object")
             return
-        
+
         logger.info(f"📍 Webhook received: {data.get('ref', 'unknown')}")
-        
+
         # Extract commit info
         repository = data.get("repository")
         commit_sha = data.get("after", "")
@@ -300,7 +330,7 @@ class GitWebhookHandler(BaseHTTPRequestHandler):
                 and re.fullmatch(r"[0-9a-f]{40}", commit_sha)
                 and commit_sha != "0" * 40):
             logger.info(f"🔔 New commit detected: {commit_sha[:7]} on {branch}")
-            
+
             # Trigger deployment in background thread
             thread = threading.Thread(
                 target=self.pipeline.run,
@@ -308,7 +338,7 @@ class GitWebhookHandler(BaseHTTPRequestHandler):
             )
             thread.daemon = True
             thread.start()
-            
+
             self.send_response(202)
             self.send_header("Content-type", "application/json")
             self.end_headers()
@@ -316,7 +346,7 @@ class GitWebhookHandler(BaseHTTPRequestHandler):
         else:
             self.send_response(200)
             self.end_headers()
-    
+
     def log_message(self, format, *args):
         """Suppress default HTTP logging."""
         pass
@@ -344,16 +374,16 @@ def main():
     logger.info(f"Repository: {REPO_PATH}")
     logger.info(f"Webhook listening on port {WEBHOOK_PORT}")
     logger.info(f"Logs: {LOG_DIR}")
-    
+
     # Initialize pipeline
     pipeline = DeploymentPipeline(REPO_PATH)
     GitWebhookHandler.pipeline = pipeline
     GitWebhookHandler.webhook_secret = secret
-    
+
     # Start webhook server
     server = HTTPServer(("127.0.0.1", WEBHOOK_PORT), GitWebhookHandler)
     logger.info(f"✅ Webhook server running on 127.0.0.1:{WEBHOOK_PORT}/webhook")
-    
+
     try:
         server.serve_forever()
     except KeyboardInterrupt:
