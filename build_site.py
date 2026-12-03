@@ -2113,6 +2113,16 @@ Sources are linked on every page.</div>
                     print("  + " + (_kline[-1] if _kline else "king_recolor: ran, no output"))
                 except Exception as _kre:
                     print("  ! king_recolor FAILED: %s" % str(_kre)[:120])
+            # [UX audit 2026-12-02] the civic templates and owner pages are written for the PUBLIC tree's depth
+            # (../../../../govos-shell.js), but sit one folder shallower in king-local, so the script was
+            # requested from the host root (404 on 31 pages). Re-base the shared-asset paths to real depth.
+            # Idempotent; the public site/ copy is untouched. See private_asset_depth.py.
+            try:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import private_asset_depth as _pad
+                print("  + king-local shared-asset depth fix: %d page(s) re-based" % _pad.rebase_tree(KLOCAL))
+            except Exception as _pade:
+                print("  ! king-local shared-asset depth fix skipped: %s" % str(_pade)[:120])
 
     with _lane("public_api_sanitize"):
         # [build-aware API base] The generator bakes VBASE="/api" (same-origin = the PRIVATE King mirror on the
