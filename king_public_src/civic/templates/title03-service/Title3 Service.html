@@ -6,8 +6,8 @@
 <title>Title 3 — Real Property Tax · govOS · Kilo Aupuni</title>
 <link rel="stylesheet" href="../../styles.css?v=2026-06-18">
 <style>
- :root{--bg:#081420;--panel:#0f2540;--panel2:#16324e;--line:#26456a;--ink:#eaf2fc;--ink-dim:#41536b;
-   --ink-faint:#6d7f97;--accent:#4a9eff;--accent2:#6cb0f0;--ok:#1f8a5b;--warn:#b07d1a;--err:#c0322c;--lahaina:#b3541e;}
+ :root{--bg:#081420;--panel:#0f2540;--panel2:#16324e;--line:#26456a;--ink:#eaf2fc;--ink-dim:#a9bdd6;
+   --ink-faint:#93a8c2;--accent:#4a9eff;--accent2:#6cb0f0;--ok:#46c28f;--ok-fill:#1a7a50;--warn:#b07d1a;--err:#c0322c;--lahaina:#b3541e;}
  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Iowan Old Style',serif;line-height:1.6}
  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 80px}
  .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:Consolas,monospace;font-size:11.5px}
@@ -15,7 +15,7 @@
  .eyebrow{font-family:Consolas,monospace;font-size:11px;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-top:12px}
  h1{font-size:28px;font-weight:600;margin:6px 0 4px;line-height:1.15}
  .lead{font-size:15.5px;color:var(--ink-dim);max-width:80ch}
- .free{display:inline-block;background:var(--ok);color:#fff;font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:6px;text-transform:uppercase}
+ .free{display:inline-block;background:var(--ok-fill,#1a7a50);color:#fff;font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:6px;text-transform:uppercase}
  h2{font-size:13px;font-family:Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
  h3{font-size:18px;font-weight:600;margin:16px 0 4px}
  .src{font-family:Consolas,monospace;font-size:11.5px;color:var(--ink-faint)} .src a{color:var(--accent2)}
@@ -25,7 +25,7 @@
  .pos b{color:var(--accent)} .pos .b{font-family:Consolas,monospace;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:2px}
  .lens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
  .lens .col{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#0f2540;font-size:13.5px}
- .lens .col .h{font-family:Consolas,monospace;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:3px}
+ .lens .col .h{font-family:Consolas,monospace;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:3px}
  @media(max-width:560px){.lens{grid-template-columns:1fr}}
  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:11px;margin-top:10px}
  .card{display:block;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:13px 15px;text-decoration:none;color:inherit}
@@ -44,7 +44,7 @@
  svg{max-width:100%;height:auto} a{color:var(--accent2)}
  .tool{border:1px solid var(--accent);border-radius:12px;background:rgba(0,53,107,.04);padding:14px 16px;margin:10px 0}
  .tool .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
- .tool input{flex:1;min-width:170px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+ .tool input{flex:1;min-width:170px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg,#fff);color:var(--ink)}
  .tool button{font:inherit;font-size:14px;font-weight:700;padding:10px 18px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:44px}
  .tool button:disabled{opacity:.5}
  .res{margin-top:8px} .res dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:0;font-size:14px}
@@ -52,11 +52,11 @@
  .res dd{margin:0;font-weight:600;color:var(--ink)}
  .res .out{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
  .res .out a{font-family:Consolas,monospace;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:6px 10px;text-decoration:none}
- .live{display:inline-block;font-family:Consolas,monospace;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ok);border:1px solid var(--ok);border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+ .live{display:inline-block;font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ok);border:1px solid var(--ok);border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:middle}
  .model{border:1px dashed var(--warn);border-radius:10px;background:rgba(176,125,26,.06);padding:6px 12px;font-size:12.5px;color:var(--ink-dim);margin:7px 0}
  .model b{color:var(--warn)}
  .answers td{white-space:normal}
- footer{font-family:Consolas,monospace;font-size:10.5px;color:var(--ink-faint);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+ footer{font-family:Consolas,monospace;font-size:11px;color:var(--ink-faint);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
  @media(max-width:430px){ h1{font-size:23px} .wrap{padding:14px 12px 70px} .res dl{grid-template-columns:1fr} .res dt{padding-top:8px} }
 </style><link rel="stylesheet" href="../../../../govos.css">
 </head><body><div class="wrap">
