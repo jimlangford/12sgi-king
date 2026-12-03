@@ -874,3 +874,10 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - LEARNING: `one_system.py fixed` recorded this change in Studio and rebuilt 45 local models.
 - COLLABORATION: A BRIDGE notice is included for Local AI, Claude Code, Codex, and Copilot. It is shared repository context, not a live chat notification.
 - NEXT: Continue the remaining Local AI engineering items. Keep the production pause in force and preserve concurrent dirty worktrees.
+
+## Past-dated civic Work Board closeout — 2026-12-03
+
+- STATE: The Local AI Work Board archived the owner's canceled 2026-11-20 civic explainer card through the owner action, with an append-only audit reason. Its source and evidence records remain intact; no matching queue or running job existed.
+- VERIFY: The Local AI proof backlog fell from seven cards to six. Other blocked cards remain visible and unchanged. Production pause is still active.
+- LEARNING: `one_system.py fixed` recorded the cancellation in Studio and rebuilt 45 local models.
+- COLLABORATION: A BRIDGE notice shares the sanitized result with Local AI, Claude Code, Codex, and Copilot. It is repository context, not live chat delivery.
