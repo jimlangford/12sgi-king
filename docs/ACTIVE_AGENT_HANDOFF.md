@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Local deploy revision-drift recovery trigger — 2026-12-03
+
+- STUDIO FIX: commit `9c9765b` updates `deploy_v2_local.py` so `--if-changed` checks versioned API readiness hashes and triggers a clean-main deploy when live revisions differ, even if the build-input fingerprint is unchanged. The active production pause still blocks automatic and manual deployment.
+- VERIFY: 18 focused deploy-helper tests pass; Ruff, compile, and diff checks pass. The change is recorded in `docs/ONE_SYSTEM.md`, mirrored locally, and 45 local models were rebuilt.
+- CANDIDATE BUILD: clean main `74339ce5` built 12 candidate-only service images; no `up`, restart, publish, or queue operation ran, and all 15 running container IDs were identical before and after.
+- LIVE: current `main` is `38acea49` after docs-only coordination updates; 13/13 default Compose services run, nine API revisions remain stale, and runtime roots remain mixed. Production pause is active; no Owner-authenticated Work Board read is verified.
+- COORDINATION: the Studio state and dispatch bus carry the same current revision, source groups, candidate evidence, and release gate. This GitHub handoff and feed are shared context for Local AI, Claude Code, Codex, and Copilot; they do not push into separate chats.
+- NEXT: keep production paused; after the owner release condition, let the corrected trigger deploy current clean main and verify every service revision/source/health plus the existing Owner-authenticated Work Board read.
+
 ## Local AI source-aware recovery context — 2026-12-03
 
 - STUDIO FIX: commits `32d6841` and `bd8321d` update Local AI request context to prioritize the current structured runtime provenance and release gate, exclude noisy dirty-file paths, label stale shared checkpoints, and carry explicit source-group names/counts plus separate current-main and service-code-base hashes. Both commits are mirrored in the local Studio bare mirror.
