@@ -1,5 +1,12 @@
 # Active Agent Handoff
 
+## Canonical website worktree preservation review — 2026-12-03
+
+- INSPECTED: the active website checkout is 5 commits behind and 53 ahead of current `origin/main`; patch comparison finds 12 unique commits. It also has 386 uncommitted files, predominantly generated `site/` pages.
+- DISTINCT WORK: the unique commits include dated blog-digest records, an older Circle API Worker snapshot, a local AI page snapshot, generated public-site output, and bridge-status documentation. These require source, currency, and release review before integration.
+- PRESERVED: no reset, stash, bulk cherry-pick, merge, or publish was performed. The dirty checkout and its local mirror remain intact; the production pause stays active.
+- NEXT: review the 12 distinct commits and uncommitted non-generated source in small batches against current `main`; keep generated public content out of production until the pause is lifted.
+
 ## Local AI Gateway Work Board reads — 2026-12-03
 
 - BRANCH: `codex/gateway-workboard-read`, based on current `main` at `d35d5874`.
