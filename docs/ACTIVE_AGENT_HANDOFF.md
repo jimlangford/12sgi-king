@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Private King shared-asset fix and recovery checkpoint — 2026-12-02
+
+- MAIN. PR #474 merged as `b26f859d`; `build_site.py` now rebases shared assets to the private `/king/` mount depth through a tested idempotent helper.
+- LIVE. 603 private pages and 1,315 shared-asset references audited: zero path escapes/missing files, all 12 unique asset URLs HTTP 200. Running the merged helper against the live tree changed zero files.
+- LOCAL AI. `qwen3:1.7b` returned `LOCAL_AI_READY` in 2.73s with hosted APIs unused and unloaded cleanly after the probe.
+- RECOVERY. Independence check: 41 pass, 2 warn, 0 fail; King and Studio backup mirrors are current. The remaining warnings are the preserved King working batch and missing WordPress app password; authenticated WordPress staging stays off. Production pause remains active.
+- COORDINATION. This handoff and change-feed entry are shared repository context for Local AI, Claude Code, Codex, and Copilot; they do not notify separate chats.
+
 ## 12sgi.com public front door release — 2026-12-02
 
 - PUBLIC. `education.html` supplies both `/` and `/education.html` and owns the
