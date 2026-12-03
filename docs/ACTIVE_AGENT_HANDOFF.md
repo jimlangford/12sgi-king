@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Local AI repository-identity and candidate staging checkpoint — 2026-12-03
+
+- STUDIO FIX: commit `2482bf0` labels `jimlangford/12sgi-king` main separately from the private Studio worktree hash in each Local AI recovery context. It is pushed to the local Studio bare mirror; the local checkpoint now includes the explicit King main repository name.
+- VERIFY: `tests/test_one_system.py` and `tests/test_lean_charter.py` pass 14/14; F lint, Python compile, and diff checks pass; 45 local models were rebuilt. A fresh `ollama:king-reason` check correctly returned King main `2dd646b` and Studio worktree `2482bf0`. One free-form answer omitted `king-bridge` from the mismatch list, so structured checkpoint fields remain authoritative for exact lists.
+- CANDIDATE STAGE: an isolated 12-service Compose project used candidate images from `74339ce5`; nine versioned APIs, health aggregation, Board API health, and the site root returned HTTP 200. Current main `2dd646b` has the same service and Compose inputs as `74339ce5`. No host ports were published; only the candidate project volumes were used. Candidate containers and volumes were removed; all 13 production container IDs remained unchanged. The connector runner was excluded to respect the owner pause.
+- LIVE: 13/13 production Compose services run, nine API revisions remain stale, runtime sources are mixed, and independence is 94% (39 pass, 3 warnings, 1 failure). Owner-authenticated Work Board read remains unverified. The production pause is active and the local deploy dry-run remains `production_paused`.
+- COORDINATION: this handoff and AI change feed are shared GitHub context for Local AI, Claude Code, Codex, and Copilot; they do not post into separate active chats.
+- NEXT: keep production paused. After the owner resumes production, deploy clean main and verify every live revision/source/health plus an existing Owner-authenticated Work Board read.
+
 ## Local deploy revision-drift recovery trigger — 2026-12-03
 
 - STUDIO FIX: commit `9c9765b` updates `deploy_v2_local.py` so `--if-changed` checks versioned API readiness hashes and triggers a clean-main deploy when live revisions differ, even if the build-input fingerprint is unchanged. The active production pause still blocks automatic and manual deployment.
