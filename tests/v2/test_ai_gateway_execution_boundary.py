@@ -24,7 +24,7 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.module.init_db()
         self.module.require_claims = lambda **kwargs: {
             "sub": "owner-test", "role": "Owner", "tenant_id": "tenant-test",
-            "scopes": ["civic:read", "actions:approve", "actions:reject", "audit:read"],
+            "scopes": ["civic:read", "documents:read", "actions:approve", "actions:reject", "audit:read"],
         }
         self.client = TestClient(self.module.app)
 
@@ -54,9 +54,9 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(catalog["civic.search"]["execution"]["readiness_scope"], "gateway_configuration")
         self.assertTrue(catalog["civic.delete_case"]["execution"]["requires_owner_approval"])
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 2)
+        self.assertEqual(summary["gateway_builtin"], 3)
         self.assertEqual(summary["trusted_executor"], 0)
-        self.assertEqual(summary["fail_closed"], response.json()["total"] - 2)
+        self.assertEqual(summary["fail_closed"], response.json()["total"] - 3)
         self.assertIn("does not verify target-service health", summary["scope"])
 
     def test_tool_catalog_marks_configured_trusted_executor_as_configuration_only(self):
@@ -67,8 +67,8 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertGreater(response.json()["total"], 0)
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 3)
-        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 3)
+        self.assertEqual(summary["gateway_builtin"], 4)
+        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 4)
         self.assertTrue(all(tool["execution"]["configured"] for tool in response.json()["tools"]))
         self.assertTrue(all(tool["execution"]["readiness_scope"] == "configuration_only" for tool in response.json()["tools"]))
 
@@ -120,6 +120,28 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(result["service_count"], 2)
         self.assertEqual(result["ready_count"], 1)
         self.assertEqual(result["unavailable_services"], ["studio"])
+
+    def test_builtin_document_read_forwards_authenticated_request_to_tenant_guard(self):
+        self.module.TOOL_EXECUTOR_URL = ""
+        response_body = b'{"id":"doc-1","tenant_id":"tenant-test","status":"generated"}'
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return response_body
+
+        with patch.object(self.module.request, "urlopen", return_value=Response()) as urlopen:
+            response = self.client.post(
+                "/api/v2/tools/documents.get/invoke",
+                headers={"Authorization": "Bearer owner-token"},
+                json={"parameters": {"id": "doc/1"}},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"]["id"], "doc-1")
+        call = urlopen.call_args.args[0]
+        self.assertEqual(call.full_url, "http://documents:8103/api/v2/documents/doc%2F1")
+        self.assertEqual(call.get_header("Authorization"), "Bearer owner-token")
 
     def test_builtin_claude_status_does_not_require_generic_executor(self):
         self.module.TOOL_EXECUTOR_URL = ""
