@@ -1497,7 +1497,7 @@
   {
     "tool_id": "workboard.list",
     "name": "List Workboard Jobs",
-    "description": "List jobs on the workboard.",
+    "description": "List paginated Work Board summaries for the Owner. Card bodies and arbitrary paths are withheld.",
     "http_method": "GET",
     "endpoint": "/api/v2/workboard",
     "risk_class": "read",
@@ -1512,6 +1512,9 @@
         },
         "limit": {
           "type": "integer"
+        },
+        "status": {
+          "type": "string"
         }
       }
     },
@@ -1522,7 +1525,7 @@
   {
     "tool_id": "workboard.get",
     "name": "Get Workboard Job",
-    "description": "Retrieve a workboard job by ID.",
+    "description": "Retrieve a path-free Work Board summary by ID for the Owner.",
     "http_method": "GET",
     "endpoint": "/api/v2/workboard/{id}",
     "risk_class": "read",
