@@ -40,6 +40,15 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertIn("executor", response.json()["detail"])
 
+    def test_workboard_mutations_remain_fail_closed_without_executor(self):
+        self.module.TOOL_EXECUTOR_URL = ""
+        response = self.client.post(
+            "/api/v2/tools/workboard.create/invoke",
+            json={"parameters": {"lane": "ENGINEERING", "title": "Should not write"}},
+        )
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("executor", response.json()["detail"])
+
     def test_tool_catalog_reports_configuration_without_claiming_target_health(self):
         self.module.TOOL_EXECUTOR_URL = ""
         self.module.CLAUDE_BRIDGE_TOKEN = ""
@@ -57,9 +66,9 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(catalog["civic.search"]["execution"]["readiness_scope"], "gateway_configuration")
         self.assertTrue(catalog["civic.delete_case"]["execution"]["requires_owner_approval"])
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 7)
+        self.assertEqual(summary["gateway_builtin"], 9)
         self.assertEqual(summary["trusted_executor"], 0)
-        self.assertEqual(summary["fail_closed"], response.json()["total"] - 7)
+        self.assertEqual(summary["fail_closed"], response.json()["total"] - 9)
         self.assertIn("does not verify target-service health", summary["scope"])
 
     def test_tool_catalog_marks_configured_trusted_executor_as_configuration_only(self):
@@ -70,8 +79,8 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertGreater(response.json()["total"], 0)
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 8)
-        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 8)
+        self.assertEqual(summary["gateway_builtin"], 10)
+        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 10)
         self.assertTrue(all(tool["execution"]["configured"] for tool in response.json()["tools"]))
         self.assertTrue(all(tool["execution"]["readiness_scope"] == "configuration_only" for tool in response.json()["tools"]))
 
@@ -216,6 +225,67 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         with self.assertRaises(self.module.HTTPException) as denied:
             self.module._call_studio_project_read("studio.get_project", {"id": "film_12stones"}, "Partner")
         self.assertEqual(denied.exception.status_code, 403)
+
+    def test_workboard_list_is_owner_only_bounded_and_withholds_card_content(self):
+        response_body = json.dumps({"items": [
+            {"id": "wb-1", "title": "Repair queue", "status": "open", "lane": "ENGINEERING",
+             "body": "private card body", "verification_evidence": "private proof", "receipt": "private receipt"},
+            {"id": "wb-2", "title": "Archived work", "status": "archived", "lane": "CIVIC"},
+        ]}).encode("utf-8")
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size=-1): return response_body if size < 0 else response_body[:size]
+
+        self.module.TOOL_EXECUTOR_URL = ""
+        self.module.WORKBOARD_API_URL = "http://board.test"
+        with patch.object(self.module.request, "urlopen", return_value=Response()) as urlopen:
+            response = self.client.post(
+                "/api/v2/tools/workboard.list/invoke",
+                json={"parameters": {"status": "open", "limit": 1000}},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        result = response.json()["result"]
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["limit"], 100)
+        self.assertTrue(result["items"][0]["has_receipt"])
+        self.assertNotIn("body", result["items"][0])
+        self.assertNotIn("verification_evidence", result["items"][0])
+        self.assertEqual(urlopen.call_args.args[0].full_url, "http://board.test/api/items")
+        catalog = self.client.get("/api/v2/tools").json()
+        tool = next(item for item in catalog["tools"] if item["tool_id"] == "workboard.list")
+        self.assertEqual(tool["execution"]["required_role"], "Owner")
+
+        self.module.require_claims = lambda **kwargs: {"sub": "resident", "role": "Resident", "tenant_id": "tenant-test", "scopes": []}
+        denied = self.client.post("/api/v2/tools/workboard.list/invoke", json={"parameters": {}})
+        self.assertEqual(denied.status_code, 403)
+
+    def test_workboard_get_returns_only_summary_and_unknown_id_is_404(self):
+        response_body = json.dumps({"items": [
+            {"id": "wb-1", "title": "Repair queue", "status": "open", "body": "do not expose", "secret": "hidden"},
+        ]}).encode("utf-8")
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size=-1): return response_body if size < 0 else response_body[:size]
+
+        self.module.TOOL_EXECUTOR_URL = ""
+        with patch.object(self.module.request, "urlopen", return_value=Response()):
+            response = self.client.post(
+                "/api/v2/tools/workboard.get/invoke", json={"parameters": {"id": "wb-1"}}
+            )
+            missing = self.client.post(
+                "/api/v2/tools/workboard.get/invoke", json={"parameters": {"id": "unknown"}}
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"]["item"]["title"], "Repair queue")
+        self.assertNotIn("body", response.json()["result"]["item"])
+        self.assertNotIn("secret", response.json()["result"]["item"])
+        self.assertEqual(missing.status_code, 404)
 
     def test_builtin_claude_status_does_not_require_generic_executor(self):
         self.module.TOOL_EXECUTOR_URL = ""

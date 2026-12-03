@@ -1,5 +1,26 @@
 # Active Agent Handoff
 
+## Studio pause-aware recovery audit — 2026-12-03
+
+- PRIVATE FIX: Studio commit `03dcce1` aligns the independence audit with the scheduler: jobs intentionally held by the owner production pause are excluded from overdue counts, while overdue hosting-heal jobs still fail the gate. The fix is committed on the Studio continuity branch, mirrored locally, and recorded in Studio's one-system fix list.
+- VERIFY: 2 focused regression tests pass; the latest no-write independence run reports 97% (40 pass, 3 warn, 0 fail). Local `king-reason` inference returned `LOCAL_AI_READY` in 5.4 seconds with external AI opt-in off. Work Board and render status report the production pause active, zero running items, and zero stuck renders.
+- PRESERVED: no production work, render, queue mutation, publishing, or service restart occurred. This handoff shares sanitized status only; the private Studio source remains in the Studio folder.
+
+## Canonical website worktree preservation review — 2026-12-03
+
+- INSPECTED: the active website checkout is 5 commits behind and 53 ahead of current `origin/main`; patch comparison finds 12 unique commits. It also has 386 uncommitted files, predominantly generated `site/` pages.
+- DISTINCT WORK: the unique commits include dated blog-digest records, an older Circle API Worker snapshot, a local AI page snapshot, generated public-site output, and bridge-status documentation. These require source, currency, and release review before integration.
+- PRESERVED: no reset, stash, bulk cherry-pick, merge, or publish was performed. The dirty checkout and its local mirror remain intact; the production pause stays active.
+- NEXT: review the 12 distinct commits and uncommitted non-generated source in small batches against current `main`; keep generated public content out of production until the pause is lifted.
+
+## Local AI Gateway Work Board reads — 2026-12-03
+
+- BRANCH: `codex/gateway-workboard-read`, based on current `main` at `d35d5874`.
+- CHANGED: added Owner-only, paginated, field-allowlisted `workboard.list` and `workboard.get` built-ins against the fixed local Work Board read endpoint. Card bodies, raw proof, and arbitrary paths are omitted. Work Board create/update/resolve/approve/reject remain fail-closed without the trusted executor.
+- VERIFY: 33 focused Gateway execution and policy tests passed; Ruff, Python compile, registry JSON parse, and `git diff --check` passed. The deployed Gateway container can reach the local Work Board API (91 items, 29 lanes). The deployed Gateway remains at `7860aebf`; no Owner credential or authenticated live invocation was used.
+- PRESERVED: production pause remains active. No queue writes, approvals, renders, deployment, or publishing were performed. The broad registry linter still reports all 123 existing entries as missing `service`; this repository-wide baseline is separate from the Gateway tests.
+- NEXT: review and merge only after branch checks, then deploy through the paused local release gate when the owner’s engineering gate permits it; verify the authenticated Owner invocation with an existing Owner session. Do not mint a token or enable Work Board writes in this change.
+
 ## Private King shared-asset fix and recovery checkpoint — 2026-12-02
 
 - MAIN. PR #474 merged as `b26f859d`; `build_site.py` now rebases shared assets to the private `/king/` mount depth through a tested idempotent helper.
