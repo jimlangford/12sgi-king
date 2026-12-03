@@ -805,3 +805,10 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - VERIFY: `python -m unittest tests.test_local_ai_dashboard -v` passed 11 tests; `git diff --check` passed; `python build_site.py` generated `king/ops_board.html` with live queue validation; live private Work Board API answered HTTP 200. Production remains paused.
 - LIMIT: physical iPhone Safari and this branch’s deployed dashboard routes are not yet verified.
 - NEXT: push the branch, open a PR, merge through repository policy, then confirm the private deployment workflow and check all three live routes on King.
+
+### Deployment evidence — 2026-12-02
+
+- PR #459 merged as `7907b6b5`; all PR CI, lint, secret-scan, and accessibility checks passed.
+- GitHub reports `deploy-v2-king-server.yml` is `disabled_manually`, so workflow dispatch was unavailable. Applied the workflow's exact three-file HTML copy to the configured `king-local` directory with rollback backups at `C:\Users\12sgi\AppData\Local\king-extract\deploy\king-local\rollback-20261202-...`.
+- Live verification: `/king/go.html`, `/king/go/local-ai.html`, and `/king/board.html` returned HTTP 200 and contain the expected summary/navigation scripts. `/board/api/items` returned HTTP 200, `queue_status.ok=true`, and 91 items. `/board/api/render-live` returned HTTP 200 with `render_paused=true`, `production_paused=true`, and `stuck=0`.
+- Physical iPhone Safari interaction remains unverified. GitHub's private deploy workflow remains disabled; do not claim it ran.
