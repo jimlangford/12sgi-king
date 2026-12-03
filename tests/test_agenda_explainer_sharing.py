@@ -1,4 +1,5 @@
 import importlib.util
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,3 +50,16 @@ def test_static_builder_ships_the_share_asset_without_connector_code():
     assert 'os.path.join(_here, "assets", "sgi-share.js")' in source
     assert 'os.path.join(_share_dir, "sgi-share.js")' in source
     assert "publish_approved_social" not in source
+
+
+def test_past_meetings_and_same_day_completed_meetings_are_not_shareable():
+    module = _module()
+    now = datetime(2026, 12, 2, 18, 0, tzinfo=timezone(timedelta(hours=-10)))
+    meetings = [
+        {"date": "2026-12-01", "title": "Yesterday"},
+        {"date": "2026-12-02", "title": "End time: 1:55 p.m."},
+        {"date": "2026-12-02", "title": "End time: 8:00 p.m."},
+        {"date": "2026-12-03", "title": "Tomorrow"},
+    ]
+
+    assert [m["title"] for m in module.upcoming_only(meetings, now)] == ["End time: 8:00 p.m.", "Tomorrow"]
