@@ -13,8 +13,8 @@ Facebook, X — with the caption + link; for the visual, screenshot/download the
 login and no auto-posting: publishing is the user's tap. A narrated-VIDEO render lane is phase 2.)
 Output: reports/mauios/agenda_explainer.html
 """
-import os, json, html, hashlib
-from datetime import datetime, timezone, timedelta
+import os, json, html, hashlib, re
+from datetime import date, datetime, timezone, timedelta
 try:
     import moon_calendar          # kaulana mahina: the meeting date's pō + aloha offering on each card
 except Exception:
@@ -38,6 +38,33 @@ NAMES = {"state":"State of Hawaiʻi","maui":"Maui County","honolulu":"City & Cou
 ORDER = ["maui","honolulu","state","hawaii","kauai","nyc","nys","liverpool","london","hongkong",
          "tokyo","singapore","zurich","frankfurt","paris","dubai"]
 PUBLIC_EXPLAINER_URL = "https://12sgi.com/agenda_explainer.html"
+
+
+def upcoming_only(meetings, now=None):
+    """Keep future meetings and same-day meetings whose explicit end time has not passed."""
+    now = now or now_hst()
+    out = []
+    for meeting in meetings or []:
+        raw_date = str(meeting.get("date", "")).strip()
+        # Multi-day sources use YYYY-MM-DD/YYYY-MM-DD; expire on the final day.
+        date_parts = re.split(r"[/–—]", raw_date)
+        try:
+            meeting_day = date.fromisoformat(date_parts[-1].strip())
+        except (TypeError, ValueError):
+            continue
+        if meeting_day < now.date():
+            continue
+        if meeting_day == now.date():
+            text = " ".join(str(meeting.get(k, "")) for k in ("title", "body"))
+            end = re.search(r"\b(?:end\s*time|ends?\s*(?:at)?|until)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b", text, re.I)
+            if end:
+                hour = int(end.group(1)) % 12 + (12 if end.group(3).lower() == "p" else 0)
+                minute = int(end.group(2) or 0)
+                end_time = datetime.combine(meeting_day, datetime.min.time(), now.tzinfo) + timedelta(hours=hour, minutes=minute)
+                if end_time <= now:
+                    continue
+        out.append(meeting)
+    return out
 
 def links_for(tid):
     out = {}
@@ -127,7 +154,7 @@ def build():
     for tid in ORDER:
         s = srcs.get(tid)
         if not s: continue
-        items = (s.get("upcoming") or [])[:3]
+        items = upcoming_only(s.get("upcoming") or [], now_hst())[:3]
         if not items: continue
         nm = NAMES.get(tid, tid)
         tcards = "".join(card(tid, m, n + i) for i, m in enumerate(items)); n += len(items)
