@@ -830,3 +830,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - LEARNING: `one_system.py fixed` recorded this change in Studio and reported 45 local models rebuilt.
 - COLLABORATION: a BRIDGE entry for Local AI, Claude Code, Codex, and Copilot is appended to `docs/AI_CHANGE_FEED.jsonl`. The feed is shared repository context only; it does not notify active external AI sessions directly.
 - NEXT: retain fail-closed behavior for the remaining registry tools. Design each adapter against its live service contract, identity and tenant policy, and receipt behavior before enabling it. Do not unpause production.
+
+## Local AI Gateway asset reads and branch recovery — 2026-12-03
+
+- CODE: PR #466 merged to `main` as `00980e0f`. `assets.list` and `assets.get` route through Studio Assets only for the authenticated Owner role. List pages are capped at 100 and host/container paths are removed from returned metadata. The protected catalog reports the Owner role requirement. The service itself remains loopback-only.
+- LIVE: rebuilt only `ai-gateway` from clean `main`; `/api/v2/ready` reports `00980e0f`, unauthenticated `/api/v2/tools` returns 401, all ten monitored services return HTTP 200, and the production pause flag remains active. No Owner credential was used, so live authenticated invocation is unverified.
+- VERIFY: 28 focused Gateway tests passed; Python CI on 3.11 and 3.12, lint, secret scan, and all accessibility shards passed.
+- RECOVERY: local bare mirrors now contain the committed revisions of the active King branch, Studio branch, and Local AI coordination branch. Uncommitted working changes remain untouched. The local independence gate passes with 98 percent, 41 passes, 2 warnings, and zero failures; warnings are the large uncommitted King batch and absent WordPress app password.
+- COLLABORATION: two BRIDGE notices were added to the shared change feed for Local AI, Claude Code, Codex, and Copilot. The feed does not notify active external sessions. Claude's separate read-only review request for PR #462 remains pending in `audit-quad-os`.
+- NEXT: retain fail-closed behavior for every other tool until it has a matching live service contract and verified identity/tenant policy. Keep production paused. Do not claim authenticated Owner tool execution until it has been tested with an authorized session.
