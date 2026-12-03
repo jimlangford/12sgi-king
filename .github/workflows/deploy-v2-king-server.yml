@@ -67,9 +67,37 @@ permissions:
   contents: read
 
 jobs:
+  owner-production-pause:
+    name: Check Studio production pause
+    runs-on: [self-hosted, king-server, windows]
+    timeout-minutes: 2
+    outputs:
+      paused: ${{ steps.pause.outputs.paused }}
+    steps:
+      - name: Checkout pause gate
+        uses: actions/checkout@v7
+
+      - name: Read the canonical Studio pause flag
+        id: pause
+        shell: pwsh
+        run: |
+          $result = python tools/ops/production_pause_gate.py
+          if ($LASTEXITCODE -ne 0 -or $result.Trim() -notin @("true", "false")) {
+            Write-Error "Could not read the Studio production pause state; deployment is blocked"
+            exit 1
+          }
+          "paused=$($result.Trim())" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          if ($result.Trim() -eq "true") {
+            Write-Host "Owner production pause is active (or Studio config is unavailable); private deployment will be skipped."
+          } else {
+            Write-Host "Owner production pause is clear."
+          }
+
   deploy-v2-private:
     name: V2 private deploy — king-server
     runs-on: [self-hosted, king-server, windows]
+    needs: owner-production-pause
+    if: needs.owner-production-pause.outputs.paused != 'true'
     timeout-minutes: 20
 
     env:
