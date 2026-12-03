@@ -15,20 +15,20 @@ Provides:
 - Auto-recovery for failed services
 """
 
-import argparse
-import hashlib
-import hmac
 import json
+import subprocess
+import time
+import sys
 import logging
+from pathlib import Path
+from datetime import datetime
+from http.server import HTTPServer, BaseHTTPRequestHandler
+import threading
+import hmac
+import hashlib
+import argparse
 import os
 import re
-import subprocess
-import sys
-import threading
-import time
-from datetime import datetime
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
 
 # Configuration
 REPO_PATH = Path(__file__).resolve().parent
@@ -47,10 +47,10 @@ logger = logging.getLogger(__name__)
 
 
 def production_pause_status():
-    """Return (blocked, reason) from the authoritative Studio pause flag.
+    """Return (blocked, reason) using the Studio system-of-record pause flag.
 
-    Missing or unlocatable pause state fails closed so this helper cannot deploy
-    around the local AI's production pause.
+    A missing or unlocatable authoritative flag is fail-closed: this legacy helper must
+    never deploy around the local AI's production pause.
     """
     configured = os.environ.get("QUADOS_STUDIO_ROOT", "").strip()
     roots = [Path(configured)] if configured else [
@@ -132,8 +132,8 @@ class DeploymentPipeline:
             self._deploy_lock.release()
 
     def _preflight(self):
-        from health_check import check_disk, check_tailscale
         from setup_tailscale_hosting import validate_config
+        from health_check import check_tailscale, check_disk
 
         for check in (check_tailscale, check_disk):
             if not check()[0]:
