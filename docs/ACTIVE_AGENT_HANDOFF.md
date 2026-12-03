@@ -1,5 +1,11 @@
 # Active Agent Handoff
 
+## Studio pause-aware recovery audit — 2026-12-03
+
+- PRIVATE FIX: Studio commit `03dcce1` aligns the independence audit with the scheduler: jobs intentionally held by the owner production pause are excluded from overdue counts, while overdue hosting-heal jobs still fail the gate. The fix is committed on the Studio continuity branch, mirrored locally, and recorded in Studio's one-system fix list.
+- VERIFY: 2 focused regression tests pass; the latest no-write independence run reports 97% (40 pass, 3 warn, 0 fail). Local `king-reason` inference returned `LOCAL_AI_READY` in 5.4 seconds with external AI opt-in off. Work Board and render status report the production pause active, zero running items, and zero stuck renders.
+- PRESERVED: no production work, render, queue mutation, publishing, or service restart occurred. This handoff shares sanitized status only; the private Studio source remains in the Studio folder.
+
 ## Canonical website worktree preservation review — 2026-12-03
 
 - INSPECTED: the active website checkout is 5 commits behind and 53 ahead of current `origin/main`; patch comparison finds 12 unique commits. It also has 386 uncommitted files, predominantly generated `site/` pages.
