@@ -839,3 +839,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - RECOVERY: local bare mirrors now contain the committed revisions of the active King branch, Studio branch, and Local AI coordination branch. Uncommitted working changes remain untouched. The local independence gate passes with 98 percent, 41 passes, 2 warnings, and zero failures; warnings are the large uncommitted King batch and absent WordPress app password.
 - COLLABORATION: two BRIDGE notices were added to the shared change feed for Local AI, Claude Code, Codex, and Copilot. The feed does not notify active external sessions. Claude's separate read-only review request for PR #462 remains pending in `audit-quad-os`.
 - NEXT: retain fail-closed behavior for every other tool until it has a matching live service contract and verified identity/tenant policy. Keep production paused. Do not claim authenticated Owner tool execution until it has been tested with an authorized session.
+
+## Local AI Gateway Civic case read — 2026-12-03
+
+- CODE: PR #468 merged to `main` as `e1ac9e8b`. `civic.get_case` forwards the caller's Authorization header to the Tenant service, which checks `tenant:read` and resource tenant ownership. `civic.list_cases` remains fail-closed because the existing API returns an unpaginated all-tenant list.
+- LIVE: only `ai-gateway` was rebuilt from clean `main`; readiness reports `e1ac9e8b`, unauthenticated tool catalog access returns 401, all ten monitored backend services return HTTP 200, and production remains paused.
+- VERIFY: 29 focused Gateway tests passed; both Python CI versions, lint, secret scan, and all accessibility shards passed. Authenticated case retrieval has not been live-tested because no Owner credential was used.
+- RECOVERY: the active website branch's latest committed sync revision is backed up in the local bare mirror. Its working tree still has 386 uncommitted entries and is one commit behind `main`; it remains excluded from deployment. The clean `main` worktree is the deploy source.
+- COLLABORATION: Civic and branch-state BRIDGE notices are appended to the feed for Local AI, Claude Code, Codex, and Copilot. This is repository context, not a direct message. Claude's PR #462 review remains pending in `audit-quad-os`.
+- NEXT: map the remaining tools one service at a time; preserve tenant identity and Owner approvals, and do not enable generic proxy execution or unpaginated global reads. Do not unpause production.
