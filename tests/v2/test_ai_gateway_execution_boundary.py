@@ -56,9 +56,9 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(catalog["civic.search"]["execution"]["readiness_scope"], "gateway_configuration")
         self.assertTrue(catalog["civic.delete_case"]["execution"]["requires_owner_approval"])
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 5)
+        self.assertEqual(summary["gateway_builtin"], 6)
         self.assertEqual(summary["trusted_executor"], 0)
-        self.assertEqual(summary["fail_closed"], response.json()["total"] - 5)
+        self.assertEqual(summary["fail_closed"], response.json()["total"] - 6)
         self.assertIn("does not verify target-service health", summary["scope"])
 
     def test_tool_catalog_marks_configured_trusted_executor_as_configuration_only(self):
@@ -69,8 +69,8 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertGreater(response.json()["total"], 0)
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 6)
-        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 6)
+        self.assertEqual(summary["gateway_builtin"], 7)
+        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 7)
         self.assertTrue(all(tool["execution"]["configured"] for tool in response.json()["tools"]))
         self.assertTrue(all(tool["execution"]["readiness_scope"] == "configuration_only" for tool in response.json()["tools"]))
 
@@ -167,6 +167,28 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         with self.assertRaises(self.module.HTTPException) as denied:
             self.module._call_asset_read("assets.list", {}, "Resident")
         self.assertEqual(denied.exception.status_code, 403)
+
+    def test_civic_case_read_forwards_token_to_tenant_scoped_service(self):
+        self.module.TOOL_EXECUTOR_URL = ""
+        response_body = b'{"id":"case-1","tenant_id":"tenant-test","status":"open"}'
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return response_body
+
+        with patch.object(self.module.request, "urlopen", return_value=Response()) as urlopen:
+            response = self.client.post(
+                "/api/v2/tools/civic.get_case/invoke",
+                headers={"Authorization": "Bearer tenant-user"},
+                json={"parameters": {"id": "case/1"}},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"]["id"], "case-1")
+        call = urlopen.call_args.args[0]
+        self.assertEqual(call.full_url, "http://tenant:8102/api/v2/cases/case%2F1")
+        self.assertEqual(call.get_header("Authorization"), "Bearer tenant-user")
 
     def test_builtin_claude_status_does_not_require_generic_executor(self):
         self.module.TOOL_EXECUTOR_URL = ""
