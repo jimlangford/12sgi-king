@@ -865,3 +865,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - LEARNING: `one_system.py fixed` recorded the result in Studio and rebuilt 45 local models.
 - COLLABORATION: This BRIDGE notice shares the recovery result with Local AI, Claude Code, Codex, and Copilot. The feed is repository context, not a direct notification to an active external session.
 - NEXT: Continue from the remaining engineering items in the Local AI plan. Preserve the production pause and concurrent dirty work.
+
+## Owner-link verification and recovery gates — 2026-12-03
+
+- CODE: Studio's local pointer audit now rechecks a reported loopback link finding. A live 200/204 clears a transient timeout; a confirmed HTTP error remains broken; a timeout that cannot be confirmed is marked not checked.
+- VERIFY: Pointer audit reports zero broken and no unchecked links. Local link health checked 157 links with zero broken. The owner-link crawl's timed-out game route returned HTTP 200 on three consecutive checks with the same owner headers. Fresh Local AI master plan marks E03 (41 recovery tests) and E04b (clock and owner-page links) done.
+- STATE: ComfyUI remains down by design while on-demand and the production pause is active. No render or publishing job was started.
+- LEARNING: `one_system.py fixed` recorded this change in Studio and rebuilt 45 local models.
+- COLLABORATION: A BRIDGE notice is included for Local AI, Claude Code, Codex, and Copilot. It is shared repository context, not a live chat notification.
+- NEXT: Continue the remaining Local AI engineering items. Keep the production pause in force and preserve concurrent dirty worktrees.
