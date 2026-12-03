@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Public civic explainer front door — 2026-12-03
+
+- INSPECTED: live `https://12sgi.com/agenda_explainer.html` has current shareable fact cards with Share Graphic, Save Card, and Copy Caption; its current Maui list contains Dec 3, 4, and 8, not the past Dec 2 meeting. The homepage's “Browse explainers” card instead linked to `maui_explainers.html`, whose served build still showed Dec 2 although the current local source filters it out.
+- CHANGED: `build_site.py` now sends “Browse & share explainers” to the current share-card page and keeps the Maui video page as a secondary link. Its menu label now describes that route as Maui Meeting Videos. A focused front-door regression test covers these destinations.
+- PRESERVED: the existing share behavior, video route, past civic records, and all active King/Studio dirty work remain intact. No social posting, WordPress write, or queue operation occurred.
+- VERIFY: `tests/test_public_frontdoor.py` and `tests/test_agenda_explainer_sharing.py` pass (9 tests, 2 subtests); `git diff --check` passes. Current Studio independence audit is 97% (40 pass, 3 warn, 0 fail); local King/Studio/King-main production-pause files are absent. The site build and public front-door update are pending.
+- NEXT: sync this main change through the local website updater, run the gated site build, then confirm `12sgi.com`'s root CTA, share page, and date-filtered video page. Preserve 388 unsaved King entries; WordPress API staging remains unavailable without its owner credential.
+
 ## Clean-main candidate runtime verification — 2026-12-03
 
 - CANDIDATE: clean local King `main` at `9bfcd54a` (one commit ahead of GitHub `origin/main` `3a071cd1`). This is candidate evidence only; it is not a GitHub-main deployment or a live release.

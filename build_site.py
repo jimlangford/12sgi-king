@@ -144,7 +144,7 @@ PAGES = [
     ("officials_scorecard.html",         "Maui Officials Scorecard",     "Council votes + recusals from the minutes."),
     ("bill_audit_trail.html",            "Bill Audit Trail",             "Every measure from the committee vote to the floor vote, with the campaign money on file for each member who voted and County vendors who also gave to them."),
     ("meeting_money.html",               "Money by Meeting",             "Upcoming Maui meetings bill by bill: votes so far, campaign money on file, related County contracts and federal subcontracts, with every contract and subaward on file. Public records, framed as questions."),
-    ("maui_explainers.html",             "Maui: Coming Up",              "Short videos on each upcoming County meeting in plain words, from the official public record, with how to testify and the money behind each meeting."),
+    ("maui_explainers.html",             "Maui Meeting Videos",           "Video explainers for Maui County meetings, with official source links and captions."),
     ("committee_votes_maui.html",        "Maui Committee Votes",         "How each Council member voted in committee, read from the Committee Reports in the County's agenda packets."),
     ("candidates_2026_maui.html",        "2026 Candidates & Their Money", "Everyone who filed for Mayor + all 9 Council seats by the June 2 2026 deadline, set beside the campaign money on file for each (real-estate slice flagged). Sourced to the County Clerk filing list + HICSC; 'no money on file' usually means the report isn't posted yet, not that none was raised."),
     ("council_votes_maui.html",          "Council Votes - Nay Narratives","Every Maui Council split vote + the dissenter's own recorded words, beside the campaign money behind each seat. Public records, framed as questions."),
@@ -345,7 +345,7 @@ NAV_LABEL = {
     "great_mahele_overlay.html": "The Great Mahele on the Map",
     "maui_contract_awards.html": "Contract Awards",
     "meeting_money.html": "Money by Meeting",
-    "maui_explainers.html": "Maui: Coming Up",
+    "maui_explainers.html": "Maui Meeting Videos",
     "lobby_money_watch.html": "Lobby + Money",
     "officials_scorecard.html": "Officials Scorecard",
     "lege_legislator_scorecard.html": "Legislator Scorecard",
@@ -720,16 +720,18 @@ def ensure_main(html):
 
 COMING_UP = (
     '<section style="padding-top:0" aria-labelledby="coming-up"><h2 id="coming-up">Coming up in Maui</h2><div class="grid3">'
-    '<div class="card watch"><h3>Watch before you testify</h3><div class="m">Browse public meeting explainers and '
-    'follow the official record for current agendas.</div><a class="go" href="maui_explainers.html">Browse explainers &rarr;</a></div>'
+    '<div class="card watch"><h3>Share the current explainers</h3><div class="m">Browse current meetings, '
+    'share a sourced fact card, or save it as an image.</div><a class="go" href="agenda_explainer.html">Browse &amp; share explainers &rarr;</a>'
+    '<p><a href="maui_explainers.html">Watch Maui meeting videos</a></p></div>'
     '<div class="card watch"><h3>The money, bill by bill</h3><div class="m">Campaign money on file, related County contracts and '
     'subcontracts, and votes so far for each bill coming up.</div><a class="go" href="meeting_money.html">Follow the money -&gt;</a>'
     '</div></div></section>\n  ')
 
 
 def add_coming_up(front, site):
-    """Put the upcoming-meetings entry first on the front page, only when both pages were built (never a dead link)."""
-    if all(os.path.exists(os.path.join(site, p)) for p in ("maui_explainers.html", "meeting_money.html")):
+    """Put current shareable explainers first, only when every linked destination was built."""
+    if all(os.path.exists(os.path.join(site, p)) for p in
+           ("agenda_explainer.html", "maui_explainers.html", "meeting_money.html")):
         return front.replace("<section", COMING_UP + "<section", 1)
     return front
 
