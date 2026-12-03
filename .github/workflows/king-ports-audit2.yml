@@ -1,0 +1,28 @@
+name: King listening ports audit 2
+on:
+  push:
+    branches: [claude/king-ports-audit2]
+    paths: [.github/workflows/king-ports-audit2.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: [self-hosted, king-server, windows]
+    timeout-minutes: 5
+    steps:
+      - name: List listening ports and Docker publishes (read-only)
+        shell: pwsh
+        run: |
+          Write-Host '--- TCP listeners (non-loopback first) ---'
+          $conns = Get-NetTCPConnection -State Listen | Sort-Object LocalPort
+          foreach ($c in $conns) {
+            $p = Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue
+            $tag = if ($c.LocalAddress -in @('127.0.0.1','::1')) { 'LOOPBACK' } else { 'EXPOSED ' }
+            Write-Host "$tag $($c.LocalAddress):$($c.LocalPort) pid=$($c.OwningProcess) $($p.ProcessName)"
+          }
+          Write-Host '--- Docker published ports ---'
+          docker ps --format "{{.Names}}|{{.Ports}}"
+          Write-Host '--- board-api override file ---'
+          Get-Content 'C:\Users\12sgi\Documents\Claude\12sgi-king\docker-compose.override.yml' | ForEach-Object { Write-Host $_ }
+          Write-Host '--- enabled inbound Allow firewall rules (names matching docker/king/12sgi/python) ---'
+          Get-NetFirewallRule -Enabled True -Direction Inbound -Action Allow | Where-Object { $_.DisplayName -match 'docker|king|12sgi|python|comfy' } | ForEach-Object { Write-Host $_.DisplayName }
