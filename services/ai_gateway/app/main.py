@@ -319,6 +319,35 @@ _OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
 _BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS
 
 
+def _tool_execution_view(tool: dict) -> dict:
+    """Describe the configured dispatch path without claiming target health."""
+    tool_id = str(tool.get("tool_id", ""))
+    if tool_id in _OPS_HEALTH_TOOLS:
+        path = "gateway_builtin"
+        configured = True
+        reason = None
+    elif tool_id in _CLAUDE_TOOLS:
+        path = "gateway_builtin"
+        configured = len(CLAUDE_BRIDGE_TOKEN) >= 64
+        reason = None if configured else "Claude Code bridge credentials are not configured."
+    elif TOOL_EXECUTOR_URL:
+        path = "trusted_executor"
+        configured = True
+        reason = None
+    else:
+        path = "none"
+        configured = False
+        reason = "No trusted executor is configured."
+
+    return {
+        "path": path,
+        "configured": configured,
+        "readiness_scope": "configuration_only" if configured else "gateway_configuration",
+        "reason": reason,
+        "requires_owner_approval": tool.get("risk_class") in APPROVAL_REQUIRED_CLASSES,
+    }
+
+
 def _call_claude_bridge(tool_id: str, parameters: dict) -> dict:
     """Narrow host-side adapter to the read-only Claude review bridge. claude_code.review is an approval-required risk class:
     it reaches this function only after the Owner confirms the pending action. The owner_instruction argument is filled in by
@@ -910,7 +939,23 @@ def list_tools(
         registry = [t for t in registry if t.get("service") == service]
     if risk_class:
         registry = [t for t in registry if t.get("risk_class") == risk_class]
-    return {"tools": registry, "total": len(registry)}
+    tools = []
+    counts = {"gateway_builtin": 0, "trusted_executor": 0, "fail_closed": 0}
+    for tool in registry:
+        execution = _tool_execution_view(tool)
+        if execution["path"] == "none" or not execution["configured"]:
+            counts["fail_closed"] += 1
+        else:
+            counts[execution["path"]] += 1
+        tools.append({**tool, "execution": execution})
+    return {
+        "tools": tools,
+        "total": len(tools),
+        "execution_summary": {
+            **counts,
+            "scope": "configuration only; this does not verify target-service health or authorize an invocation",
+        },
+    }
 
 
 @app.post("/api/v2/tools/{tool_id}/invoke")

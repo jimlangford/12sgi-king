@@ -40,6 +40,38 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertIn("executor", response.json()["detail"])
 
+    def test_tool_catalog_reports_configuration_without_claiming_target_health(self):
+        self.module.TOOL_EXECUTOR_URL = ""
+        self.module.CLAUDE_BRIDGE_TOKEN = ""
+        response = self.client.get("/api/v2/tools")
+
+        self.assertEqual(response.status_code, 200)
+        catalog = {tool["tool_id"]: tool for tool in response.json()["tools"]}
+        self.assertEqual(catalog["ops.status"]["execution"]["path"], "gateway_builtin")
+        self.assertTrue(catalog["ops.status"]["execution"]["configured"])
+        self.assertEqual(catalog["civic.search"]["execution"]["path"], "none")
+        self.assertFalse(catalog["civic.search"]["execution"]["configured"])
+        self.assertEqual(catalog["civic.search"]["execution"]["readiness_scope"], "gateway_configuration")
+        self.assertTrue(catalog["civic.delete_case"]["execution"]["requires_owner_approval"])
+        summary = response.json()["execution_summary"]
+        self.assertEqual(summary["gateway_builtin"], 2)
+        self.assertEqual(summary["trusted_executor"], 0)
+        self.assertEqual(summary["fail_closed"], response.json()["total"] - 2)
+        self.assertIn("does not verify target-service health", summary["scope"])
+
+    def test_tool_catalog_marks_configured_trusted_executor_as_configuration_only(self):
+        self.module.TOOL_EXECUTOR_URL = "http://executor.test"
+        self.module.CLAUDE_BRIDGE_TOKEN = "x" * 64
+        response = self.client.get("/api/v2/tools", params={"risk_class": "read"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertGreater(response.json()["total"], 0)
+        summary = response.json()["execution_summary"]
+        self.assertEqual(summary["gateway_builtin"], 3)
+        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 3)
+        self.assertTrue(all(tool["execution"]["configured"] for tool in response.json()["tools"]))
+        self.assertTrue(all(tool["execution"]["readiness_scope"] == "configuration_only" for tool in response.json()["tools"]))
+
     def test_dispatch_sends_registry_contract_and_returns_real_executor_result(self):
         self.module.TOOL_EXECUTOR_URL = "http://executor.test"
         response_body = b'{"records":[]}'
