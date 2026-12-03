@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Production resumed; one-shell + education-spine design — 2026-12-03
+
+- OWNER DECISION: Jimmy lifted the production pause. `config/production_pause.flag` was archived (not deleted) to the Studio `config/archive/production_pause.flag.lifted-20261203-105523`; `production_pause_gate.py` now prints `false` and the live render API reports `production_paused=false`, `render_paused=false`. The job queue was empty at the time.
+- POLICY: healing is engineering's job and must not block production. Heal in place and in parallel; do not use a global halt as the healing tool. Publishing still needs owner approval through the creative/output lanes; the unpause does not bypass that.
+- STILL OPEN (not caused by the unpause): runtime sources are mixed across three checkouts and nine API revisions are stale; the deploy of clean `main` plus the Owner-authenticated Work Board read are unverified. Other flags (`youtube_reauth_needed`, `hf_disabled`, `tunnel_disabled`, etc.) are separate and untouched.
+- DESIGN: `docs/NAV_SHARED_SHELL_RETHINK.md` records the decisions: one Night Ocean CSS, a mark + 12sgi.com bar, Education as the civic spine (curriculum units feeding games and films, music videos a separate read-only lane), and preflight before render. Design only; no page changed.
+- NEXT: pilot `shell.css` + the static bar on the games and Education; then the curriculum unit record with status `draft_aligned` -> `educator_reviewed` -> `doe_approved`.
+
 ## Local AI repository-identity and candidate staging checkpoint — 2026-12-03
 
 - STUDIO FIX: commit `2482bf0` labels `jimlangford/12sgi-king` main separately from the private Studio worktree hash in each Local AI recovery context. It is pushed to the local Studio bare mirror; the local checkpoint now includes the explicit King main repository name.
