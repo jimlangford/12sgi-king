@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## Clean-main candidate runtime verification — 2026-12-03
+
+- CANDIDATE: clean local King `main` at `9bfcd54a` (one commit ahead of GitHub `origin/main` `3a071cd1`). This is candidate evidence only; it is not a GitHub-main deployment or a live release.
+- BUILD: 11 candidate-only service images built from that clean checkout. The existing Nginx image served the web container; `connector-runner` was excluded.
+- VERIFY: all nine versioned APIs returned HTTP 200 with exact candidate commit `9bfcd54`; health, King Bridge, Games, web root, and Board API `/health` also returned HTTP 200; all 12 candidate containers became healthy.
+- ISOLATION: zero host ports, three project-scoped data volumes, and the Board API source mount pointed to a detached candidate-only worktree. Candidate health checked local Ollama, Neo4j, and Studio Assets status. Candidate containers, network, volumes, images, and worktree were removed; all 15 pre-existing container IDs stayed unchanged.
+- LEARNING: a read-only mount of the main checkout made Board API restart because its error monitor creates a local `logs` directory. The successful probe used a disposable detached worktree, preserving the main checkout.
+- LIVE GATES: production remains paused. Non-owner requests to `/king/onboard_readiness.html` and `/king/site-map.html` still return HTTP 200; runtime sources remain mixed, nine live API revisions differ from current main, King server differs from Studio source, and Owner-authenticated Work Board read is unverified.
+- NEXT: preserve the pause and existing work; resolve the live privacy and provenance gates, then stage clean GitHub main only after the release gate passes.
+
 ## Local AI repository-identity and candidate staging checkpoint — 2026-12-03
 
 - STUDIO FIX: commit `2482bf0` labels `jimlangford/12sgi-king` main separately from the private Studio worktree hash in each Local AI recovery context. It is pushed to the local Studio bare mirror; the local checkpoint now includes the explicit King main repository name.
