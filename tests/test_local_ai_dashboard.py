@@ -76,13 +76,26 @@ class LocalAiDashboardTests(unittest.TestCase):
         self.assertNotIn("api.anthropic.com", lowered)
         self.assertNotIn("api.openai.com", lowered)
 
-    def test_private_go_route_leads_to_the_launcher_that_headlines_the_local_ai_dashboard(self):
+    def test_private_go_route_keeps_the_local_ai_control_center_available(self):
         # /go/ redirects to the King launcher (tests/test_king_go_wrapper_parity.py pins that); the launcher is where the
         # Local AI dashboard is the headline entry.
         self.assertIn("/king/go.html", self.go_index)
         # relative: right at /king/go.html, at /go.html and in the public build, which rewrites it per folder
         self.assertIn('href="go/local-ai.html"', self.go_launcher)
         self.assertIn("Local AI is the primary operating system", self.go_launcher)
+
+    def test_launcher_has_one_live_work_front_door_and_checks_the_actual_queue(self):
+        self.assertIn('href="/board/" id="liveWorkPrimary"', self.go_launcher)
+        self.assertEqual(self.go_launcher.count('href="/board/"'), 1)
+        self.assertNotIn('id="liveBoard"', self.go_launcher)
+        self.assertNotIn('id="beBoard"', self.go_launcher)
+        self.assertIn("fetch('/board/api/items'", self.go_launcher)
+        self.assertIn("d.queue_status.ok!==true", self.go_launcher)
+        self.assertNotIn("mode:'no-cors'", self.go_launcher)
+        self.assertIn('id="workFreshness"', self.go_launcher)
+        for section_id in ("workRunning", "workNeedsYou", "workReceipts"):
+            self.assertIn(f'id="{section_id}"', self.go_launcher)
+        self.assertIn("Can’t reach King", self.go_launcher)
 
     def test_every_function_link_names_the_program_that_serves_it(self):
         for section in self.registry["sections"]:
@@ -102,13 +115,25 @@ class LocalAiDashboardTests(unittest.TestCase):
                     self.assertTrue(url.startswith(MOUNTS))
 
     def test_work_status_is_read_only_and_does_not_claim_completion(self):
-        self.assertIn('id="workReceipts"', self.dashboard)
-        self.assertIn('id="workReceiptStatus" role="status"', self.dashboard)
+        self.assertIn('id="runningWork"', self.dashboard)
+        self.assertIn('id="needsWork"', self.dashboard)
+        self.assertIn('id="receiptWork"', self.dashboard)
+        self.assertIn('id="workReceiptStatus" class="work-updated" role="status"', self.dashboard)
         self.assertIn("Array.isArray(data.items)", self.dashboard)
-        self.assertIn("row.textContent = id + ' — ' + state", self.dashboard)
-        self.assertIn("Completion evidence is not verified here.", self.dashboard)
-        self.assertIn("No execution evidence confirmed.", self.dashboard)
+        self.assertIn("data.queue_status.ok !== true", self.dashboard)
+        self.assertIn("working_live === true", self.dashboard)
+        self.assertIn("/board/approvals/work?item=", self.dashboard)
+        self.assertIn("Can’t reach King", self.dashboard)
+        self.assertIn("No open jobs", self.dashboard)
         self.assertNotRegex(self.dashboard, r"method\s*:\s*['\"]POST")
+
+    def test_ops_board_does_not_claim_an_empty_queue_before_the_live_response(self):
+        ops = (ROOT / "king_public_src" / "ops_board.html").read_text(encoding="utf-8")
+        self.assertIn('id="wb-count" data-state="checking">Checking', ops)
+        self.assertIn("fetch('/board/api/items'", ops)
+        self.assertIn("data.queue_status.ok!==true", ops)
+        self.assertIn("Can’t reach King · queue status not confirmed", ops)
+        self.assertIn("Live · No open jobs", ops)
 
     def test_execution_handoff_uses_existing_private_surfaces(self):
         for href in ("/board/talk", "/board/", "/king/owner_jobs.html", "/board/owner"):

@@ -136,8 +136,15 @@
     border-radius: 10px; padding: 13px 15px;
   }
   .wb-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); flex: none; }
+  .wb-dot.down { background: #d95858; }
   .wb-text { font-size: 13px; flex: 1; }
   .wb-time { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); }
+  .wb-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 8px; }
+  .wb-summary-card { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; }
+  .wb-summary-card strong { display: block; color: var(--ink-faint); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .wb-summary-card a { color: var(--ink); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+  .wb-summary-card span { color: var(--ink-faint); display: block; font-size: 10px; margin-top: 4px; }
+  @media(max-width:560px) { .wb-summary { grid-template-columns: 1fr; } }
 
   /* ── footer ── */
   .foot {
@@ -164,9 +171,9 @@
   <div class="sect">System Status</div>
   <div class="status-row">
     <div class="stat">
-      <div class="stat-n ok" id="wb-count">0</div>
+      <div class="stat-n" id="wb-count" data-state="checking">Checking</div>
       <div class="stat-l">Open workboard jobs</div>
-      <div class="stat-sub" id="wb-time">batch-closed 2026-07-08</div>
+      <div class="stat-sub" id="wb-time">Waiting for live Work Board data</div>
     </div>
     <div class="stat">
       <div class="stat-n ok">21</div>
@@ -246,9 +253,14 @@
 
   <div class="sect">Workboard Log</div>
   <div class="wb-row">
-    <div class="wb-dot"></div>
-    <div class="wb-text">No open jobs — log is clean</div>
-    <div class="wb-time" id="wb-stamp">2026-07-08 02:30 UTC</div>
+    <div class="wb-dot" id="wb-dot"></div>
+    <div class="wb-text" id="wb-live-state" role="status">Checking the Work Board…</div>
+    <div class="wb-time" id="wb-stamp">checking…</div>
+  </div>
+  <div class="wb-summary" aria-label="Live work summary">
+    <div class="wb-summary-card"><strong>Running now</strong><div id="wb-running">Checking…</div></div>
+    <div class="wb-summary-card"><strong>Needs you</strong><div id="wb-needs">Checking…</div></div>
+    <div class="wb-summary-card"><strong>Recent receipts</strong><div id="wb-receipts">Checking…</div></div>
   </div>
 
   <div class="sect">Quick Tools</div>
@@ -320,6 +332,46 @@
       hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
     });
   }
+})();
+(function() {
+  var terminal = {done:1, completed:1, verified:1, archived:1, canceled:1, cancelled:1, closed:1};
+  function timeOf(item) { var n=Number(item.owner_decided_at||item.verified_at||item.receipt_at||item.done_at||item.updated_at||item.plain_ts||item.ts||item.started_at||0); return n>1e12?n/1000:n; }
+  function empty(id, text) { var n=document.getElementById(id); n.textContent=text; }
+  function fill(id, rows, label, emptyText) {
+    var node=document.getElementById(id); node.replaceChildren();
+    if (!rows.length) { node.textContent=emptyText; return; }
+    var item=rows[0], a=document.createElement('a');
+    a.href='/board/approvals/work?item='+encodeURIComponent(String(item.id||''));
+    a.textContent=item.title||item.plain||'Untitled work';
+    a.setAttribute('aria-label',label+': '+a.textContent); node.appendChild(a);
+    var meta=document.createElement('span'); var owner=item.for_crew||item.assignee||item.assigned_to||item.owner||item.passed_to||item.qlane||item.lane||'Naga'; var at=timeOf(item);
+    meta.textContent=owner+(item.status?' · '+item.status:'')+(at?' · '+new Date(at*1000).toLocaleString():''); node.appendChild(meta);
+  }
+  fetch('/board/api/items',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(data){
+    if(!data||!Array.isArray(data.items)||!data.queue_status||data.queue_status.ok!==true)throw Error('Work Board queue was not confirmed');
+    var items=data.items.filter(function(i){return i&&typeof i==='object';});
+    var open=items.filter(function(i){return !terminal[String(i.status||'').toLowerCase()];});
+    var running=items.filter(function(i){return i.working_live===true&&i.working_stale!==true;});
+    var needs=items.filter(function(i){var s=String(i.status||'').toLowerCase();return ['awaiting_owner','needs_verify'].indexOf(s)>=0||i.owner_action_required===true;});
+    var receipts=items.filter(function(i){var s=String(i.status||'').toLowerCase();return ['done','completed','verified','failed'].indexOf(s)>=0&&!!(i.receipt_at||i.verified_at||i.done_at||i.result_summary||i.verification_evidence||i.evidence_status);}).sort(function(a,b){return timeOf(b)-timeOf(a);});
+    var now=new Date(Number(data.queue_status.generated_at)||Date.now());
+    document.getElementById('wb-count').textContent=String(open.length);
+    document.getElementById('wb-count').className='stat-n '+(open.length?'':'ok');
+    document.getElementById('wb-time').textContent='Live · updated '+now.toLocaleString();
+    document.getElementById('wb-live-state').textContent=open.length?('Live · '+open.length+' open jobs · '+running.length+' running · '+needs.length+' need you'):'Live · No open jobs';
+    document.getElementById('wb-stamp').textContent=now.toLocaleString();
+    fill('wb-running',running,'Running now','No work is running.');
+    fill('wb-needs',needs,'Needs you','Nothing needs your attention.');
+    fill('wb-receipts',receipts,'Recent receipt','No recent receipts.');
+  }).catch(function(){
+    document.getElementById('wb-count').textContent='?';
+    document.getElementById('wb-count').className='stat-n';
+    document.getElementById('wb-time').textContent='Queue data unavailable';
+    document.getElementById('wb-live-state').textContent='Can’t reach King · queue status not confirmed';
+    document.getElementById('wb-dot').classList.add('down');
+    document.getElementById('wb-stamp').textContent='last check failed';
+    ['wb-running','wb-needs','wb-receipts'].forEach(function(id){empty(id,'Can’t reach King');});
+  });
 })();
 </script>
 <script src="../govos-shell.js" defer></script>
