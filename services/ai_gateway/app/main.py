@@ -92,6 +92,7 @@ DOCUMENTS_SERVICE_URL = os.environ.get("DOCUMENTS_SERVICE_URL", "http://document
 STUDIO_ASSETS_SERVICE_URL = os.environ.get(
     "STUDIO_ASSETS_SERVICE_URL", "http://host.docker.internal:8108"
 ).rstrip("/")
+TENANT_SERVICE_URL = os.environ.get("TENANT_SERVICE_URL", "http://tenant:8102").rstrip("/")
 
 # Risk classes that create a pending action rather than executing immediately.
 APPROVAL_REQUIRED_CLASSES = {
@@ -322,7 +323,10 @@ _CLAUDE_TOOLS = {"claude_code.review", "claude_code.status"}
 _OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
 _DOCUMENT_READ_TOOLS = {"documents.get"}
 _ASSET_READ_TOOLS = {"assets.list", "assets.get"}
-_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS | _ASSET_READ_TOOLS
+_CIVIC_CASE_READ_TOOLS = {"civic.get_case"}
+_BUILTIN_TOOLS = (
+    _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS | _ASSET_READ_TOOLS | _CIVIC_CASE_READ_TOOLS
+)
 
 
 def _tool_execution_view(tool: dict) -> dict:
@@ -340,6 +344,10 @@ def _tool_execution_view(tool: dict) -> dict:
         path = "gateway_builtin"
         configured = bool(STUDIO_ASSETS_SERVICE_URL)
         reason = None if configured else "Studio Assets service URL is not configured."
+    elif tool_id in _CIVIC_CASE_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(TENANT_SERVICE_URL)
+        reason = None if configured else "Tenant service URL is not configured."
     elif tool_id in _CLAUDE_TOOLS:
         path = "gateway_builtin"
         configured = len(CLAUDE_BRIDGE_TOKEN) >= 64
@@ -526,6 +534,32 @@ def _call_asset_read(tool_id: str, parameters: dict, role: str | None) -> dict:
         raise HTTPException(status_code=503, detail="Studio Assets service is unavailable") from exc
 
 
+def _call_civic_case_read(tool_id: str, parameters: dict, authorization: str | None) -> dict:
+    """Read one Civic case through the Tenant service's scope and tenant guards."""
+    if tool_id != "civic.get_case":
+        raise HTTPException(status_code=404, detail="Unsupported Civic read tool")
+    case_id = str(parameters.get("id", "")).strip()
+    if not case_id:
+        raise HTTPException(status_code=422, detail="Case id is required")
+    if not authorization:
+        raise HTTPException(status_code=401, detail="Authenticated case access is required")
+    target = f"{TENANT_SERVICE_URL}/api/v2/cases/{quote(case_id, safe='')}"
+    try:
+        with request.urlopen(
+            request.Request(target, method="GET", headers={"Authorization": authorization}),
+            timeout=REQUEST_TIMEOUT,
+        ) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("case response must be a JSON object")
+        return result
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Tenant service rejected the case read") from exc
+    except Exception as exc:
+        _log.exception("Tenant service unavailable for case read")
+        raise HTTPException(status_code=503, detail="Tenant service is unavailable") from exc
+
+
 def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
     """Call the configured trusted executor; fail closed when unavailable."""
     if tool["tool_id"] in _CLAUDE_TOOLS:
@@ -536,6 +570,8 @@ def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **co
         return _call_document_read(tool["tool_id"], parameters, authorization)
     if tool["tool_id"] in _ASSET_READ_TOOLS:
         return _call_asset_read(tool["tool_id"], parameters, context.get("role"))
+    if tool["tool_id"] in _CIVIC_CASE_READ_TOOLS:
+        return _call_civic_case_read(tool["tool_id"], parameters, authorization)
     if not TOOL_EXECUTOR_URL:
         raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
     payload = {
