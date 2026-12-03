@@ -50,15 +50,16 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(catalog["ops.status"]["execution"]["path"], "gateway_builtin")
         self.assertTrue(catalog["ops.status"]["execution"]["configured"])
         self.assertEqual(catalog["assets.list"]["execution"]["required_role"], "Owner")
+        self.assertEqual(catalog["studio.get_project"]["execution"]["required_role"], "Owner")
         self.assertFalse(catalog["assets.list"]["execution"]["requires_owner_approval"])
         self.assertEqual(catalog["civic.search"]["execution"]["path"], "none")
         self.assertFalse(catalog["civic.search"]["execution"]["configured"])
         self.assertEqual(catalog["civic.search"]["execution"]["readiness_scope"], "gateway_configuration")
         self.assertTrue(catalog["civic.delete_case"]["execution"]["requires_owner_approval"])
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 6)
+        self.assertEqual(summary["gateway_builtin"], 7)
         self.assertEqual(summary["trusted_executor"], 0)
-        self.assertEqual(summary["fail_closed"], response.json()["total"] - 6)
+        self.assertEqual(summary["fail_closed"], response.json()["total"] - 7)
         self.assertIn("does not verify target-service health", summary["scope"])
 
     def test_tool_catalog_marks_configured_trusted_executor_as_configuration_only(self):
@@ -69,8 +70,8 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertGreater(response.json()["total"], 0)
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 7)
-        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 7)
+        self.assertEqual(summary["gateway_builtin"], 8)
+        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 8)
         self.assertTrue(all(tool["execution"]["configured"] for tool in response.json()["tools"]))
         self.assertTrue(all(tool["execution"]["readiness_scope"] == "configuration_only" for tool in response.json()["tools"]))
 
@@ -189,6 +190,32 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         call = urlopen.call_args.args[0]
         self.assertEqual(call.full_url, "http://tenant:8102/api/v2/cases/case%2F1")
         self.assertEqual(call.get_header("Authorization"), "Bearer tenant-user")
+
+    def test_studio_project_read_is_owner_only_and_returns_path_free_summary(self):
+        response_body = json.dumps({
+            "id": "film_12stones", "name": "12 Stones", "kind": "film", "status": "forming",
+            "open_job_count": 2, "open_job_ids": ["job-1", "job-2"],
+            "project_path": "C:\\private\\12stones", "secret": "not-for-tool-output",
+        }).encode("utf-8")
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return response_body
+
+        with patch.object(self.module.request, "urlopen", return_value=Response()) as urlopen:
+            result = self.module._call_studio_project_read(
+                "studio.get_project", {"id": "film_12stones"}, "Owner"
+            )
+        self.assertEqual(result["open_job_count"], 2)
+        self.assertNotIn("project_path", result)
+        self.assertNotIn("secret", result)
+        self.assertEqual(urlopen.call_args.args[0].full_url,
+                         "http://host.docker.internal:8108/api/v2/projects/film_12stones")
+
+        with self.assertRaises(self.module.HTTPException) as denied:
+            self.module._call_studio_project_read("studio.get_project", {"id": "film_12stones"}, "Partner")
+        self.assertEqual(denied.exception.status_code, 403)
 
     def test_builtin_claude_status_does_not_require_generic_executor(self):
         self.module.TOOL_EXECUTOR_URL = ""
