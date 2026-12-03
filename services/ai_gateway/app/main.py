@@ -324,8 +324,10 @@ _OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
 _DOCUMENT_READ_TOOLS = {"documents.get"}
 _ASSET_READ_TOOLS = {"assets.list", "assets.get"}
 _CIVIC_CASE_READ_TOOLS = {"civic.get_case"}
+_STUDIO_PROJECT_READ_TOOLS = {"studio.get_project"}
 _BUILTIN_TOOLS = (
-    _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS | _ASSET_READ_TOOLS | _CIVIC_CASE_READ_TOOLS
+    _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS | _ASSET_READ_TOOLS |
+    _CIVIC_CASE_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS
 )
 
 
@@ -348,6 +350,10 @@ def _tool_execution_view(tool: dict) -> dict:
         path = "gateway_builtin"
         configured = bool(TENANT_SERVICE_URL)
         reason = None if configured else "Tenant service URL is not configured."
+    elif tool_id in _STUDIO_PROJECT_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(STUDIO_ASSETS_SERVICE_URL)
+        reason = None if configured else "Studio Assets service URL is not configured."
     elif tool_id in _CLAUDE_TOOLS:
         path = "gateway_builtin"
         configured = len(CLAUDE_BRIDGE_TOKEN) >= 64
@@ -366,7 +372,7 @@ def _tool_execution_view(tool: dict) -> dict:
         "configured": configured,
         "readiness_scope": "configuration_only" if configured else "gateway_configuration",
         "reason": reason,
-        "required_role": "Owner" if tool_id in _ASSET_READ_TOOLS else None,
+        "required_role": "Owner" if tool_id in (_ASSET_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS) else None,
         "requires_owner_approval": tool.get("risk_class") in APPROVAL_REQUIRED_CLASSES,
     }
 
@@ -560,6 +566,31 @@ def _call_civic_case_read(tool_id: str, parameters: dict, authorization: str | N
         raise HTTPException(status_code=503, detail="Tenant service is unavailable") from exc
 
 
+def _call_studio_project_read(tool_id: str, parameters: dict, role: str | None) -> dict:
+    """Read a path-free project status through the loopback Studio Assets API for Owner only."""
+    if role != "Owner":
+        raise HTTPException(status_code=403, detail="Owner role is required for Studio project status")
+    if tool_id != "studio.get_project":
+        raise HTTPException(status_code=404, detail="Unsupported Studio project read tool")
+    project_id = str(parameters.get("id", "")).strip()
+    if not project_id:
+        raise HTTPException(status_code=422, detail="Project id is required")
+    target = f"{STUDIO_ASSETS_SERVICE_URL}/api/v2/projects/{quote(project_id, safe='')}"
+    allowed = ("id", "name", "kind", "quadrant", "render_register", "status",
+               "open_job_count", "open_job_ids")
+    try:
+        with request.urlopen(request.Request(target, method="GET"), timeout=max(REQUEST_TIMEOUT, 5)) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("project response must be a JSON object")
+        return {key: result[key] for key in allowed if key in result}
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Studio Assets service rejected the project read") from exc
+    except Exception as exc:
+        _log.exception("Studio Assets service unavailable for project read")
+        raise HTTPException(status_code=503, detail="Studio Assets service is unavailable") from exc
+
+
 def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
     """Call the configured trusted executor; fail closed when unavailable."""
     if tool["tool_id"] in _CLAUDE_TOOLS:
@@ -572,6 +603,8 @@ def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **co
         return _call_asset_read(tool["tool_id"], parameters, context.get("role"))
     if tool["tool_id"] in _CIVIC_CASE_READ_TOOLS:
         return _call_civic_case_read(tool["tool_id"], parameters, authorization)
+    if tool["tool_id"] in _STUDIO_PROJECT_READ_TOOLS:
+        return _call_studio_project_read(tool["tool_id"], parameters, context.get("role"))
     if not TOOL_EXECUTOR_URL:
         raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
     payload = {
