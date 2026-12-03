@@ -4,12 +4,14 @@
 Run this to start your complete self-hosted deployment system.
 """
 
-import subprocess
 import os
+import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
-REPO_PATH = Path("C:/Users/12sgi/actions-runner/_work/12sgi-king/12sgi-king")
+REPO_PATH = Path(__file__).resolve().parent
 os.chdir(REPO_PATH)
 
 print("=" * 70)
@@ -22,21 +24,21 @@ print("✓ Checking prerequisites...")
 try:
     subprocess.run(["docker", "--version"], capture_output=True, check=True)
     print("  ✓ Docker installed")
-except:
+except (OSError, subprocess.SubprocessError):
     print("  ❌ Docker not found")
     sys.exit(1)
 
 try:
     subprocess.run(["git", "--version"], capture_output=True, check=True)
     print("  ✓ Git installed")
-except:
+except (OSError, subprocess.SubprocessError):
     print("  ❌ Git not found")
     sys.exit(1)
 
 try:
     subprocess.run(["python", "--version"], capture_output=True, check=True)
     print("  ✓ Python installed")
-except:
+except (OSError, subprocess.SubprocessError):
     print("  ❌ Python not found")
     sys.exit(1)
 
@@ -54,6 +56,7 @@ print("  Command: python local_ci_cd_server.py")
 print("  Purpose: Webhook receiver, deployment orchestrator")
 print("  Listens: 127.0.0.1:9000/webhook (local only; GitHub cannot reach it directly)")
 print("  Safety: deployment refuses to run while Studio production pause is active or unknown")
+print("  Status: no webhook relay is included; push-triggered deploy is not configured by this script")
 print("  Logs: logs/ci-cd/*.log")
 print()
 
@@ -70,16 +73,13 @@ print("=" * 70)
 print()
 print("1. This script will open TWO new terminal windows")
 print("2. Keep BOTH windows open - they run continuously")
-print("3. When you git push to main, deployment starts automatically")
+print("3. Push-triggered deployment needs a separately configured local relay")
 print("4. Check logs: cat logs/ci-cd/deployments.jsonl")
 print()
 
 input("Press ENTER to continue...")
 
 # Start services in new terminals
-import threading
-import time
-
 def start_cicd_server():
     """Start CI/CD server in new terminal."""
     if sys.platform == "win32":
