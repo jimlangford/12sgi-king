@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Local AI Gateway Work Board reads — 2026-12-03
+
+- BRANCH: `codex/gateway-workboard-read`, based on current `main` at `d35d5874`.
+- CHANGED: added Owner-only, paginated, field-allowlisted `workboard.list` and `workboard.get` built-ins against the fixed local Work Board read endpoint. Card bodies, raw proof, and arbitrary paths are omitted. Work Board create/update/resolve/approve/reject remain fail-closed without the trusted executor.
+- VERIFY: 33 focused Gateway execution and policy tests passed; Ruff, Python compile, registry JSON parse, and `git diff --check` passed. The deployed Gateway container can reach the local Work Board API (91 items, 29 lanes). The deployed Gateway remains at `7860aebf`; no Owner credential or authenticated live invocation was used.
+- PRESERVED: production pause remains active. No queue writes, approvals, renders, deployment, or publishing were performed. The broad registry linter still reports all 123 existing entries as missing `service`; this repository-wide baseline is separate from the Gateway tests.
+- NEXT: review and merge only after branch checks, then deploy through the paused local release gate when the owner’s engineering gate permits it; verify the authenticated Owner invocation with an existing Owner session. Do not mint a token or enable Work Board writes in this change.
+
 ## Private King shared-asset fix and recovery checkpoint — 2026-12-02
 
 - MAIN. PR #474 merged as `b26f859d`; `build_site.py` now rebases shared assets to the private `/king/` mount depth through a tested idempotent helper.
