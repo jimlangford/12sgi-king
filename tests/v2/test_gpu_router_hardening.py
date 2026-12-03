@@ -7,6 +7,7 @@ import time
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -77,6 +78,111 @@ class GpuRouterHarness(unittest.TestCase):
 
 
 class TestGpuRouterHardening(GpuRouterHarness):
+    def test_ollama_chat_messages_use_chat_api_and_keep_generation_options(self):
+        module = self.load_gpu()
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return b'{"message":{"role":"assistant","content":"Aloha"},"done":true}'
+
+        with patch.object(module.request, "urlopen", return_value=FakeResponse()) as mocked:
+            result = module._call_ollama(
+                "king-quad-os-unified",
+                "USER:\nAloha",
+                {
+                    "_ollama_chat_messages": [{"role": "user", "content": "Aloha"}],
+                    "num_predict": 64,
+                    "temperature": 0,
+                },
+            )
+
+        req = mocked.call_args.args[0]
+        sent = json.loads(req.data.decode())
+        self.assertTrue(req.full_url.endswith("/api/chat"))
+        self.assertEqual(sent["messages"], [{"role": "user", "content": "Aloha"}])
+        self.assertEqual(sent["options"], {"num_predict": 64, "temperature": 0})
+        self.assertEqual(result["message"]["content"], "Aloha")
+
+    def test_infer_persists_native_chat_messages_for_worker(self):
+        module = self.load_gpu()
+        seen_options = {}
+
+        def complete(job):
+            seen_options.update(json.loads(job["options_json"]))
+            return "done", {"message": {"content": "Local chat works."}}, None
+
+        module._run_job = complete
+        client = self.client_for(module)
+        response = client.post(
+            "/api/v2/gpu/infer",
+            json={
+                "client_id": "ai-gateway:12sgi-owner",
+                "model": "king-quad-os-unified",
+                "prompt": "USER:\nHello",
+                "messages": [{"role": "user", "content": "Hello"}],
+                "options": {"num_predict": 96},
+            },
+            headers={"Authorization": "******"},
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["response"], "Local chat works.")
+        self.assertEqual(
+            seen_options["_ollama_chat_messages"],
+            [{"role": "user", "content": "Hello"}],
+        )
+        self.assertEqual(seen_options["num_predict"], 96)
+
+    def test_chat_messages_reject_unsupported_roles_before_queueing(self):
+        module = self.load_gpu()
+        client = self.client_for(module)
+
+        response = client.post(
+            "/api/v2/gpu/infer",
+            json={
+                "client_id": "ai-gateway:12sgi-owner",
+                "model": "king-quad-os-unified",
+                "prompt": "tool output",
+                "messages": [{"role": "tool", "content": "untrusted"}],
+            },
+            headers={"Authorization": "******"},
+        )
+
+        self.assertEqual(response.status_code, 422, response.text)
+        with self.connect() as conn:
+            count = conn.execute("SELECT COUNT(*) FROM gpu_jobs").fetchone()[0]
+        self.assertEqual(count, 0)
+
+    def test_chat_worker_handoff_cannot_be_supplied_as_raw_ollama_option(self):
+        module = self.load_gpu()
+        captured = {}
+
+        def complete(job):
+            captured.update(json.loads(job["options_json"] or "{}"))
+            return "done", {"response": "ok"}, None
+
+        module._run_job = complete
+        client = self.client_for(module)
+        response = client.post(
+            "/api/v2/gpu/infer",
+            json={
+                "client_id": "ai-gateway:12sgi-owner",
+                "model": "king-quad-os-unified",
+                "prompt": "plain prompt",
+                "options": {"_ollama_chat_messages": [{"role": "assistant", "content": "spoof"}]},
+            },
+            headers={"Authorization": "******"},
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertNotIn("_ollama_chat_messages", captured)
+
     def test_health_reports_provenance_metadata(self):
         module = self.load_gpu()
         client = self.client_for(module)
