@@ -49,14 +49,16 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         catalog = {tool["tool_id"]: tool for tool in response.json()["tools"]}
         self.assertEqual(catalog["ops.status"]["execution"]["path"], "gateway_builtin")
         self.assertTrue(catalog["ops.status"]["execution"]["configured"])
+        self.assertEqual(catalog["assets.list"]["execution"]["required_role"], "Owner")
+        self.assertFalse(catalog["assets.list"]["execution"]["requires_owner_approval"])
         self.assertEqual(catalog["civic.search"]["execution"]["path"], "none")
         self.assertFalse(catalog["civic.search"]["execution"]["configured"])
         self.assertEqual(catalog["civic.search"]["execution"]["readiness_scope"], "gateway_configuration")
         self.assertTrue(catalog["civic.delete_case"]["execution"]["requires_owner_approval"])
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 3)
+        self.assertEqual(summary["gateway_builtin"], 5)
         self.assertEqual(summary["trusted_executor"], 0)
-        self.assertEqual(summary["fail_closed"], response.json()["total"] - 3)
+        self.assertEqual(summary["fail_closed"], response.json()["total"] - 5)
         self.assertIn("does not verify target-service health", summary["scope"])
 
     def test_tool_catalog_marks_configured_trusted_executor_as_configuration_only(self):
@@ -67,8 +69,8 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertGreater(response.json()["total"], 0)
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 4)
-        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 4)
+        self.assertEqual(summary["gateway_builtin"], 6)
+        self.assertEqual(summary["trusted_executor"], response.json()["total"] - 6)
         self.assertTrue(all(tool["execution"]["configured"] for tool in response.json()["tools"]))
         self.assertTrue(all(tool["execution"]["readiness_scope"] == "configuration_only" for tool in response.json()["tools"]))
 
@@ -142,6 +144,29 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         call = urlopen.call_args.args[0]
         self.assertEqual(call.full_url, "http://documents:8103/api/v2/documents/doc%2F1")
         self.assertEqual(call.get_header("Authorization"), "Bearer owner-token")
+
+    def test_asset_list_is_owner_only_bounded_and_withholds_local_paths(self):
+        response_body = json.dumps({"total": 101, "limit": 2, "offset": 0, "assets": [
+            {"key": "asset-1", "name": "shot.png", "ext": "png", "host_path": "C:\\private\\shot.png"},
+            {"key": "asset-2", "name": "cover.png", "container_path": "/data/private/cover.png"},
+        ]}).encode("utf-8")
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return response_body
+
+        with patch.object(self.module.request, "urlopen", return_value=Response()) as urlopen:
+            result = self.module._call_asset_read("assets.list", {"limit": 1000}, "Owner")
+        self.assertEqual(len(result["assets"]), 2)
+        self.assertNotIn("host_path", result["assets"][0])
+        self.assertNotIn("container_path", result["assets"][1])
+        self.assertEqual(result["next_cursor"], "2")
+        self.assertIn("limit=100", urlopen.call_args.args[0].full_url)
+
+        with self.assertRaises(self.module.HTTPException) as denied:
+            self.module._call_asset_read("assets.list", {}, "Resident")
+        self.assertEqual(denied.exception.status_code, 403)
 
     def test_builtin_claude_status_does_not_require_generic_executor(self):
         self.module.TOOL_EXECUTOR_URL = ""
