@@ -152,6 +152,7 @@
     clearVictoryAck();
     closePanel();
     hideOverlay('#victory');
+    hideOverride();
     save();
     renderAll();
   }
@@ -212,7 +213,7 @@
       var head = el('header');
       head.appendChild(el('h2', null, zone));
       head.appendChild(el('span', 'desc', ZONE_DESC[zone]));
-      var roll = el('span', 'roll mono', '—');
+      var roll = el('span', 'roll', '—');
       roll.id = 'roll-' + zone;
       roll.title = 'planted/total · lbs/day (hewa at 50%) · jobs — live zone roll-up from the calculator';
       head.appendChild(roll);
@@ -304,6 +305,24 @@
       wrap.appendChild(d);
     }
   }
+  // The engine's score() is unbounded (annual revenue + jobs×10000 + resilience), so a bare "HEALTH 0" says
+  // nothing. The bar shows the score against the score of a fully planted, all-pono ahupuaʻa (computed once
+  // from the same engine, never re-implemented) — empty at the start, full when the land is whole.
+  function healthCeiling() {
+    if (S.ceiling != null) return S.ceiling;
+    var ceil = 0;
+    try {
+      var planted = {};
+      S.nodes.forEach(function (n) {
+        var c = S.cardByNode[n.id];
+        if (c && c.is_joker) return;          // jokers are never planted
+        planted[n.id] = { pono: true };
+      });
+      ceil = Number(SageEngine.score({ planted: planted, _nodeById: S.nodeById })) || 0;
+    } catch (e) { ceil = 0; }
+    S.ceiling = ceil;
+    return ceil;
+  }
   function renderTop() {
     var st = S.state;
     var dots = $('#moondots').children;
@@ -311,25 +330,40 @@
       dots[i].className = 'dot' + (i + 1 === st.moon ? ' cur' : (i + 1 < st.moon ? ' past' : ''));
     }
     var pl = playsLeft();
-    $('#moonlabel').textContent = 'moon ' + st.moon + ' of 13 · cycle ' + (st.cycle || 0) +
-      (pl != null ? ' · plays ' + pl : '');
+    $('#moonlabel').textContent = st.moon + ' of 13';
+    $('#mooncell').title = 'moon ' + st.moon + ' of 13 · cycle ' + (st.cycle || 0) +
+      ' — plant each card within one moon of its own';
+    $('#playsval').textContent = pl != null ? String(pl) : '—';
     var used = Number(st.waterUsed) || 0;
     var cap = Number(st.waterCapacity) || 0;
     var pct = cap > 0 ? Math.min(100, (used / cap) * 100) : 0;
     var fill = $('#wfill');
     fill.style.width = pct + '%';
     fill.classList.toggle('tight', pct > 85);
-    $('#wtext').textContent = num1(used) + ' / ' + num1(cap) + ' gal/day';
+    $('#wtext').textContent = num1(used) + ' of ' + num1(cap) + ' gal/day';
     var sn = st.season || {};
     $('#seasonstats').textContent =
       money(sn.revenue) + ' rev · ' + money(sn.gwt) + ' gwt · ' + num1(sn.jobs) + ' jobs';
     var sc = 0;
     try { sc = SageEngine.score(st); } catch (e) { sc = 0; }
-    $('#score').textContent = (Number(sc) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    sc = Number(sc) || 0;
+    var ceil = healthCeiling();
+    var hp = ceil > 0 ? Math.max(0, Math.min(100, (sc / ceil) * 100)) : 0;
+    $('#hfill').style.width = hp + '%';
+    $('#hbar').setAttribute('aria-valuenow', String(Math.round(hp)));
+    $('#score').textContent = Math.round(hp) + '%';
+    $('#healthcell').title = 'ahupuaʻa health — score ' + sc.toLocaleString('en-US', { maximumFractionDigits: 0 }) +
+      ' of ' + Math.round(ceil).toLocaleString('en-US') + ' for a fully pono ahupuaʻa. No hard loss; this is the score.';
     $('#wonmark').hidden = !st.won;
     $('#seedval').textContent = String(st.seed != null ? st.seed : '—');
-    $('#crisis-banner').hidden = !st.crisisArmed;
   }
+
+  // ---------- Override banner: only when an Override actually fires ----------
+  function showOverride(text) {
+    $('#crisis-text').textContent = text;
+    $('#crisis-banner').hidden = false;
+  }
+  function hideOverride() { $('#crisis-banner').hidden = true; }
 
   // ---------- hand ----------
   function rankLabel(card) {
@@ -374,6 +408,21 @@
     });
     $('#deckcount').textContent =
       'deck ' + ((S.state.deck || []).length) + ' · discard ' + ((S.state.discard || []).length);
+    // plain-language next step + a swipe cue while more cards sit off-screen
+    var selCard = S.selected && S.cardByName[S.selected];
+    var hint = selCard
+      ? 'Now tap N' + pad2(selCard.node) + ' above to plant it'
+      : 'Your hand — tap a card, then its node, to plant';
+    var more = hand.scrollWidth > hand.clientWidth + 2;
+    hand.classList.toggle('overflowing', more);
+    hand.classList.toggle('at-end', !more);
+    if (more && !selCard) hint = 'Your hand — swipe for all ' + entries.length + ' cards →';
+    $('#handhint').textContent = hint;
+  }
+  function onHandScroll() {
+    var hand = $('#hand');
+    var atEnd = hand.scrollLeft + hand.clientWidth >= hand.scrollWidth - 4;
+    hand.classList.toggle('at-end', atEnd);
   }
 
   // ---------- log drawer ----------
@@ -493,10 +542,31 @@
   }
   function doEndMoon() {
     if (!S.state) return;
-    try { SageEngine.endMoon(S.state); }
+    var res;
+    try { res = SageEngine.endMoon(S.state); }
     catch (e) { toast('engine error — ' + e.message, 'warn'); return; }
     pluck(329.63);
-    toast('moon ended — production booked, hand refilled');
+    var events = (res && res.events) || [];
+    var fell = null, held = null, drew = false;
+    events.forEach(function (ev) {
+      if (!ev || typeof ev !== 'object') return;
+      if (ev.type === 'override') fell = ev;
+      else if (ev.type === 'override_held') held = ev;
+      else if (ev.type === 'crisis') drew = true;
+    });
+    if (fell) {
+      // an Override actually triggered: say what happened, in plain words, and let the player dismiss it
+      showOverride('★ Override — your resilience was ' + num1(fell.resilience) + ', below the ' +
+        num1(fell.threshold) + ' needed, so the weakest planted node (N' + pad2(fell.node) +
+        ') fell. Replant it to rebuild.');
+      toast('moon ended — the Override took N' + pad2(fell.node), 'warn');
+    } else if (held && !held.empty) {
+      toast('Override held — your resilience (' + num1(held.resilience) + ') met the ' + num1(held.threshold) + ' needed', 'gold');
+    } else if (drew) {
+      toast('moon ended — the Override card is in your hand: keep your planted nodes strong, it resolves at the end of this moon', 'warn');
+    } else {
+      toast('moon ended — production booked, hand refilled');
+    }
     afterAction();
   }
 
@@ -675,7 +745,7 @@
   // ---------- export KPIs ----------
   function exportKpis() {
     var payload = engineKpisPlanted();
-    if (!payload) { toast('export failed — engine could not build the KPI payload', 'warn'); return; }
+    if (!payload) { toast('Could not build the season report — the engine returned nothing', 'warn'); return; }
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -684,7 +754,7 @@
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    toast('exported sage_kpis_game.json — projections, assumptions stated', 'gold');
+    toast('Season report saved (sage_kpis_game.json) — projections, assumptions stated', 'gold');
   }
 
   // ---------- victory ----------
@@ -747,13 +817,13 @@
     }
 
     var row = el('div', 'btnrow');
-    var keep = el('button', 'btn gold', 'keep playing (mālama mode)');
+    var keep = el('button', 'btn gold', 'Keep playing (mālama mode)');
     keep.title = 'endless stewardship — the cycle keeps turning';
     keep.addEventListener('click', dismissVictory);
-    var exp = el('button', 'btn', '⬡ export KPIs');
+    var exp = el('button', 'btn', 'Export season report');
     exp.title = 'feeds grant_generate.py — projections, assumptions stated';
     exp.addEventListener('click', exportKpis);
-    var ng = el('button', 'btn', 'new game');
+    var ng = el('button', 'btn', 'New game');
     ng.title = 'fresh shuffle, fresh season';
     ng.addEventListener('click', function () { dismissVictory(); newGameFlow(true); });
     row.appendChild(keep); row.appendChild(exp); row.appendChild(ng);
@@ -782,7 +852,7 @@
     var dpm = S.rules.discards_per_moon != null ? S.rules.discards_per_moon : 1;
     COACH_STEPS[0].b = 'You steward one ahupuaʻa — mountain to sea — across a 13-moon kaulana mahina cycle. Each card is a real restoration node with real practices and real funding pathways. Play a card to plant (kanu) its ground. Up to ' + plays + ' plays per moon, plus ' + dpm + ' free discard' + (dpm === 1 ? '' : 's') + ' when the hand is stuck.';
     COACH_STEPS[2].b = 'The ahupuaʻa starts with ' + base + ' gal/day. Kula and Makai plantings draw water — Mauka plants draw none (upland forest catches rain) and each adds +' + bonus + ' gal/day of watershed capacity. Plant the uplands first; the rest follows. Watch the 💧 bar.';
-    var waterEl = document.querySelector('#topbar .water');
+    var waterEl = document.querySelector('.waterline');
     if (waterEl) {
       waterEl.title = 'ahupuaʻa water budget — Kula and Makai plantings draw from it; Mauka plants draw none (upland forest catches rain) and each adds +' + bonus + ' gal/day of watershed capacity';
     }
@@ -823,6 +893,7 @@
   }
   function dismissCoach() {
     $('#coach').hidden = true;
+    $('#welcome').hidden = true;
     try { localStorage.setItem(COACH_KEY, 'done'); } catch (e) { }
   }
 
@@ -864,17 +935,17 @@
     var btn = $('#btn-new');
     if (!force && !newArmed) {
       newArmed = true;
-      btn.textContent = 'sure? click again';
+      btn.textContent = 'Tap again to confirm';
       btn.classList.add('armed');
       setTimeout(function () {
         newArmed = false;
-        btn.textContent = 'new game';
+        btn.textContent = 'New game';
         btn.classList.remove('armed');
       }, 3000);
       return;
     }
     newArmed = false;
-    btn.textContent = 'new game';
+    btn.textContent = 'New game';
     btn.classList.remove('armed');
     try { localStorage.removeItem(SAVE_KEY); } catch (e) { }
     var params = new URLSearchParams(location.search);
@@ -886,7 +957,8 @@
   // ---------- sound toggle ----------
   function applySoundButton() {
     var b = $('#btn-sound');
-    b.textContent = S.muted ? '🔇' : '🔊';
+    b.textContent = S.muted ? 'Sound: off' : 'Sound: on';
+    b.setAttribute('aria-pressed', S.muted ? 'false' : 'true');
     b.title = S.muted
       ? 'sound off — click for a small pluck on planting'
       : 'sound on — a small WebAudio pluck on plant and mālama. click to mute';
@@ -982,10 +1054,11 @@
       // selftest path
       if (params.get('selftest') === '1') runSelftest();
 
-      // first-run coach
+      // first visit: one calm welcome line with a "How to play" button — never the 4-step modal wall.
+      // Dismissing (either button, or finishing the coach) is remembered in COACH_KEY.
       var seen = null;
       try { seen = localStorage.getItem(COACH_KEY); } catch (e) { }
-      if (seen !== 'done') showCoach();
+      if (seen !== 'done') $('#welcome').hidden = false;
     }).catch(function (e) {
       fatal('data missing — ' + e.message,
         'fix: serve from app/sage with any static server (e.g. python -m http.server) — fetch() cannot read data/*.json over file://.');
@@ -1000,6 +1073,11 @@
     $('#btn-sound').addEventListener('click', toggleSound);
     $('#btn-log').addEventListener('click', function () { $('#logdrawer').classList.toggle('open'); });
     $('#btn-help').addEventListener('click', showCoach);
+    $('#welcome-how').addEventListener('click', showCoach);
+    $('#welcome-x').addEventListener('click', dismissCoach);
+    $('#crisis-dismiss').addEventListener('click', hideOverride);
+    $('#hand').addEventListener('scroll', onHandScroll, { passive: true });
+    window.addEventListener('resize', function () { if (S.state) renderHand(); });
     $('#log-close').addEventListener('click', function () { $('#logdrawer').classList.remove('open'); });
     $('#panel-close').addEventListener('click', closePanel);
     $('#scrim').addEventListener('click', closePanel);

@@ -1,133 +1,83 @@
 <!doctype html>
+<!-- standalone-aurora: ElementLotus "Night Ocean" game page. build_site.py leaves this file's palette and chrome alone. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weiqi · Go · TribeGameStudios</title>
-<meta name="description" content="Weiqi (Go) — 9×9 board, full rules: capture/suicide/superko, Chinese area scoring, 7.5 komi. TribeGameStudios · 12sgi. Offered to China as a cultural bridge.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ccircle%20cx='50'%20cy='50'%20r='38'%20fill='none'%20stroke='%23e3ad33'%20stroke-width='9'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='16'%20fill='%23e3ad33'/%3E%3C/svg%3E">
+<title>Weiqi · Go · ElementLotus Games</title>
+<meta name="description" content="Weiqi (Go) — 9×9 board, full rules: capture/suicide/superko, Chinese area scoring, 7.5 komi. ElementLotus Games · 12sgi. Offered to China as a cultural bridge.">
+<meta name="theme-color" content="#081426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ccircle%20cx='50'%20cy='50'%20r='38'%20fill='none'%20stroke='%23e8b64c'%20stroke-width='9'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='16'%20fill='%23e8b64c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="elotus_chrome.css">
 <style>
-/* Weiqi · 12sgi-design canon — warm volcanic + gold. Zero external deps. */
-:root{
-  --bg:#161209; --s1:#231d10; --s2:#2e2716; --s3:#3e351f; --line:#5a4f33;
-  --gold:#e3ad33; --gold-hi:#f4c95d;
-  --ink:#f7f1e3; --ink-2:#d8cdb0; --ink-3:#ab9e7f;
-  --board-bg:#3a2f10; --board-line:#6b5825;
-  --star-pt:#7a6433;
-  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+/* Weiqi · page-specific only. Everything shared (strip, buttons, stats, waves) lives in elotus_chrome.css. */
+.k-wrap{max-width:560px;margin:0 auto}
+.board-box{display:flex;justify-content:center}
+canvas#board{
+  display:block;touch-action:none;cursor:pointer;
+  width:min(100%, 62vh, 480px);height:auto;aspect-ratio:1/1;
+  border-radius:10px;border:1px solid var(--hair2);
+  box-shadow:0 0 38px rgba(245,214,123,.14),0 8px 26px rgba(0,0,0,.45);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45}
-
-header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--s1)}
-.hexmark{font-size:22px;color:var(--gold)}
-.wordmark strong{font-size:17px;font-weight:700;color:var(--gold)}
-.wordmark .sub{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;margin-left:8px}
-.back-link{font-size:12px;color:var(--gold);text-decoration:none;margin-left:auto}
-.back-link:hover{text-decoration:underline}
-
-.layout{display:flex;gap:16px;padding:16px;max-width:960px;margin:0 auto;flex-wrap:wrap}
-.board-col{flex:0 0 auto}
-.side-col{flex:1 1 200px;display:flex;flex-direction:column;gap:12px;min-width:180px}
-
-canvas{display:block;cursor:pointer;touch-action:none;border-radius:4px}
-
-.panel{background:var(--s1);border:1px solid var(--line);border-radius:9px;padding:14px}
-.panel h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);margin-bottom:8px}
-.turn-row{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
-.stone-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
-.stone-dot.black{background:#111}
-.stone-dot.white{background:#ddd}
-.msg{font-size:12px;color:var(--ink-2);margin-top:6px;min-height:32px}
-
-.score-row{display:flex;gap:16px;font-size:13px}
-.score-val{font-weight:700;color:var(--gold);font-size:15px}
-
-.btn{padding:7px 14px;border-radius:6px;font-size:12px;font-weight:600;
-  letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
-  border:1px solid var(--line);background:var(--s2);color:var(--ink);transition:border-color 120ms}
-.btn:hover{border-color:var(--gold);color:var(--gold)}
-.btn.gold{background:var(--gold);color:#161209;border-color:var(--gold)}
-.btn.gold:hover{background:var(--gold-hi)}
-.btn:disabled{opacity:.4;cursor:default}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-
-.rules-panel{background:var(--s1);border:1px solid var(--line);border-radius:9px;
-  padding:14px;font-size:12px;color:var(--ink-2);line-height:1.5}
-.rules-panel h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);margin-bottom:6px}
-.rules-panel p{margin-bottom:6px}
-.rules-panel strong{color:var(--gold)}
-
-#result-banner{
-  display:none;padding:10px 20px;text-align:center;
-  background:var(--s2);border-bottom:1px solid var(--gold);
-  font-size:14px;font-weight:600;color:var(--gold);letter-spacing:.04em;
-}
+#result-banner{display:none}
 </style>
-<link rel="stylesheet" href="../govos.css">
 </head>
-<body>
+<body class="el-page">
 
-<header>
-  <span class="hexmark">⊙</span>
-  <div class="wordmark">
-    <strong>Weiqi</strong>
-    <span class="sub">Go · offered to China</span>
-  </div>
-  <a class="back-link" href="index.html">← Games hub</a>
+<header class="el-strip" data-game="weiqi">
+  <div class="el-left"><span class="el-mark" aria-hidden="true"></span><span class="el-po" id="el-po" aria-label="Tonight's moon night"></span></div>
+  <h1 class="el-title">Weiqi</h1>
+  <a class="el-back" href="lobby.html">← Lobby</a>
+  <div class="el-match" id="el-match" hidden></div>
 </header>
 
-<div id="result-banner"></div>
+<main class="el-main">
+  <div class="k-wrap">
+    <p class="el-eyebrow">Go · offered to China</p>
 
-<div class="layout">
-  <div class="board-col">
-    <canvas id="board" width="360" height="360"></canvas>
-  </div>
-  <div class="side-col">
+    <div id="result-banner" class="el-banner" role="status"></div>
 
-    <div class="panel">
-      <h3>Turn</h3>
-      <div class="turn-row">
-        <div id="turn-dot" class="stone-dot black"></div>
-        <span id="turn-label">Black to play</span>
-      </div>
-      <div id="msg" class="msg">Click any intersection to place a stone.</div>
-    </div>
-
-    <div class="panel">
-      <h3>Captures (prisoners)</h3>
-      <div class="score-row">
-        <div>
-          <div class="stone-dot black" style="display:inline-block;vertical-align:middle;margin-right:5px"></div>
-          Black captured: <span id="cap-black" class="score-val">0</span>
-        </div>
-        <div>
-          <div class="stone-dot white" style="display:inline-block;vertical-align:middle;margin-right:5px"></div>
-          White captured: <span id="cap-white" class="score-val">0</span>
-        </div>
+    <div class="el-status" role="status" aria-live="polite">
+      <span id="turn-dot" class="el-stone" aria-hidden="true"></span>
+      <div class="grow">
+        <div class="t" id="turn-label">Black’s turn — tap an intersection</div>
+        <div class="m" id="msg">Tap where you want your stone, or Pass.</div>
       </div>
     </div>
 
-    <div class="btn-row">
-      <button class="btn gold" id="btn-new">New game</button>
-      <button class="btn" id="btn-pass">Pass</button>
-      <button class="btn" id="btn-score">Score game</button>
-      <button class="btn" id="btn-rules-toggle">Rules</button>
+    <div class="el-stage">
+      <div class="board-box">
+        <canvas id="board" width="360" height="360" role="img" aria-label="Weiqi board, 9 by 9 intersections. Tap an intersection to place a stone."></canvas>
+      </div>
     </div>
 
-    <div class="rules-panel" id="rules-panel" hidden>
-      <h3>Weiqi rules (5/5 verified)</h3>
+    <div class="el-stats">
+      <div class="el-stat"><div class="k"><span class="el-stone sm" aria-hidden="true"></span>Black took</div><div class="v" id="cap-black">0</div></div>
+      <div class="el-stat"><div class="k"><span class="el-stone sm white" aria-hidden="true"></span>White took</div><div class="v" id="cap-white">0</div></div>
+      <div class="el-stat"><div class="k">White komi</div><div class="v">7.5</div></div>
+    </div>
+
+    <div class="el-actions">
+      <button class="el-btn" id="btn-new" type="button">New game</button>
+      <button class="el-btn ghost" id="btn-pass" type="button">Pass</button>
+      <button class="el-btn ghost" id="btn-score" type="button">Score game</button>
+      <button class="el-btn ghost" id="btn-rules-toggle" type="button" aria-expanded="false" aria-controls="rules-panel">Rules</button>
+    </div>
+
+    <section class="el-panel el-rules" id="rules-panel" hidden>
+      <h2>Weiqi rules</h2>
       <p><strong>Board:</strong> 9×9, intersections. Black plays first.</p>
       <p><strong>Place:</strong> Place a stone of your color on any empty intersection.</p>
       <p><strong>Capture:</strong> A stone (or group) with no liberties (empty adjacent intersections) is captured and removed.</p>
       <p><strong>Suicide rule:</strong> You may not place a stone that has no liberties after placement — unless doing so captures opponent stones first.</p>
       <p><strong>Ko:</strong> You may not recreate the immediately previous board position (simple ko). <strong>Superko</strong> enforced: no position may repeat at all.</p>
       <p><strong>Pass:</strong> A player may pass their turn. Two consecutive passes end the game.</p>
-      <p><strong>Scoring:</strong> Chinese area scoring = stones on board + surrounded empty territory. <strong>Komi 7.5</strong> added to White's score to compensate first-mover advantage.</p>
-    </div>
-
+      <p><strong>Scoring:</strong> Chinese area scoring = stones on board + surrounded empty territory. <strong>Komi 7.5</strong> added to White’s score to compensate first-mover advantage.</p>
+    </section>
   </div>
-</div>
+</main>
+
+<div class="el-waves" aria-hidden="true"></div>
 
 <script>
 /* Weiqi/Go engine — 9×9, full rules.
@@ -268,11 +218,14 @@ function scoreBoard(){
 function xy(r,c){ return {x:MARGIN+c*STEP, y:MARGIN+r*STEP}; }
 
 function render(){
-  ctx.fillStyle='#3a2f10';
+  // deep navy-teal board, fine gold hairlines (Night Ocean)
+  var bg=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  bg.addColorStop(0,'#0e3550'); bg.addColorStop(1,'#0a2240');
+  ctx.fillStyle=bg;
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
   // grid
-  ctx.strokeStyle='#6b5825'; ctx.lineWidth=.8;
+  ctx.strokeStyle='rgba(232,182,76,0.55)'; ctx.lineWidth=.9;
   for(var i=0;i<N;i++){
     var s0=xy(0,i), s1=xy(N-1,i);
     ctx.beginPath(); ctx.moveTo(s0.x,s0.y); ctx.lineTo(s1.x,s1.y); ctx.stroke();
@@ -283,7 +236,7 @@ function render(){
   // star points
   STARS.forEach(function(s){
     var p=xy(s[0],s[1]);
-    ctx.beginPath(); ctx.arc(p.x,p.y,3,0,2*Math.PI); ctx.fillStyle='#7a6433'; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x,p.y,3.2,0,2*Math.PI); ctx.fillStyle='#f5d67b'; ctx.fill();
   });
 
   // stones
@@ -293,13 +246,16 @@ function render(){
       var pt=xy(r,c); var rad=STEP*.44;
       // shadow
       ctx.beginPath(); ctx.arc(pt.x+1.5,pt.y+1.5,rad,0,2*Math.PI);
-      ctx.fillStyle='rgba(0,0,0,0.4)'; ctx.fill();
+      ctx.fillStyle='rgba(0,0,0,0.45)'; ctx.fill();
       // body
       ctx.beginPath(); ctx.arc(pt.x,pt.y,rad,0,2*Math.PI);
       var grad=ctx.createRadialGradient(pt.x-rad*.3,pt.y-rad*.3,rad*.05,pt.x,pt.y,rad);
-      if(p===BK){ grad.addColorStop(0,'#444'); grad.addColorStop(1,'#0a0a0a'); }
-      else       { grad.addColorStop(0,'#f4ede0'); grad.addColorStop(1,'#aaa090'); }
+      if(p===BK){ grad.addColorStop(0,'#5a5a5a'); grad.addColorStop(0.4,'#1f1f1f'); grad.addColorStop(1,'#050505'); }
+      else       { grad.addColorStop(0,'#fffaf0'); grad.addColorStop(0.6,'#ece4d0'); grad.addColorStop(1,'#b9af98'); }
       ctx.fillStyle=grad; ctx.fill();
+      // subtle gloss
+      ctx.beginPath(); ctx.arc(pt.x-rad*.32,pt.y-rad*.36,rad*.26,0,2*Math.PI);
+      ctx.fillStyle=(p===BK)?'rgba(255,255,255,0.16)':'rgba(255,255,255,0.5)'; ctx.fill();
     }
   }
 }
@@ -339,7 +295,7 @@ canvas.addEventListener('click',function(e){
 function placeStone(r,c){
   var res=tryPlace(r,c,turn);
   if(!res.ok){
-    var msgs={occupied:'That intersection is occupied.',suicide:'Suicide move — your group would have no liberties.',superko:'That position already occurred (superko rule).'};
+    var msgs={occupied:'That spot is taken — pick an empty intersection.',suicide:'Not allowed: that stone would have no liberties (no empty neighbors).',superko:'Not allowed: that would repeat an earlier position (superko rule).'};
     document.getElementById('msg').textContent=msgs[res.reason]||'Illegal move.';
     return;
   }
@@ -348,6 +304,7 @@ function placeStone(r,c){
   if(turn===BK) capBlack+=res.captured; else capWhite+=res.captured;
   consPassCount=0;
   turn=3-turn;
+  document.getElementById('msg').textContent='';   // clear any earlier "not allowed" line; updateUI refills it
   updateUI(); render();
 }
 
@@ -358,8 +315,8 @@ document.getElementById('btn-pass').addEventListener('click',function(){
   consPassCount++;
   if(consPassCount>=2){ endGame(); return; }
   turn=3-turn;
-  document.getElementById('msg').textContent=(turn===BK?'Black':'White')+' to play. ('+consPassCount+' consecutive pass)';
   updateUI(); render();
+  document.getElementById('msg').textContent=(turn===BK?'White':'Black')+' passed. If you pass too, the game ends and is scored.';
 });
 
 function endGame(){
@@ -368,8 +325,8 @@ function endGame(){
   var banner=document.getElementById('result-banner');
   banner.style.display='block';
   var winner=s.black>s.white?'Black':'White';
-  banner.textContent='Game over · Black: '+s.black.toFixed(1)+' · White: '+s.white.toFixed(1)+' (incl. '+KOMI+' komi) · '+winner+' wins';
-  document.getElementById('turn-label').textContent='Game over · '+winner+' wins';
+  banner.textContent='Game over · Black '+s.black.toFixed(1)+' · White '+s.white.toFixed(1)+' (incl. '+KOMI+' komi) · '+winner+' wins';
+  document.getElementById('turn-label').textContent='Game over — '+winner+' wins';
   document.getElementById('msg').textContent='Chinese area scoring: stones on board + empty territory. White gets '+KOMI+' komi.';
   document.getElementById('cap-black').textContent=capBlack;
   document.getElementById('cap-white').textContent=capWhite;
@@ -378,7 +335,7 @@ function endGame(){
 /* ── score button ── */
 document.getElementById('btn-score').addEventListener('click',function(){
   var s=scoreBoard();
-  document.getElementById('msg').textContent='Current area score — Black: '+s.black.toFixed(1)+' White: '+s.white.toFixed(1)+' (incl. '+KOMI+' komi). Pass twice to end.';
+  document.getElementById('msg').textContent='Score right now — Black '+s.black.toFixed(1)+', White '+s.white.toFixed(1)+' (incl. '+KOMI+' komi). Both players pass to end the game.';
 });
 
 /* ── new game ── */
@@ -386,6 +343,7 @@ function initGame(){
   board=new Array(N*N).fill(EM);
   history=[]; capBlack=0; capWhite=0; consPassCount=0; turn=BK; gameOver=false;
   document.getElementById('result-banner').style.display='none';
+  document.getElementById('msg').textContent='';
   updateUI(); render();
 }
 
@@ -393,10 +351,10 @@ function updateUI(){
   document.getElementById('cap-black').textContent=capBlack;
   document.getElementById('cap-white').textContent=capWhite;
   if(gameOver) return;
-  document.getElementById('turn-dot').className='stone-dot '+(turn===BK?'black':'white');
-  document.getElementById('turn-label').textContent=(turn===BK?'Black':'White')+' to play';
-  if(!document.getElementById('msg').textContent || document.getElementById('msg').textContent.indexOf('Illegal')>=0 || document.getElementById('msg').textContent.indexOf('area score')>=0)
-    document.getElementById('msg').textContent='Click an intersection to place a stone, or Pass.';
+  document.getElementById('turn-dot').className='el-stone'+(turn===BK?'':' white');   // an actual black / cream stone
+  document.getElementById('turn-label').textContent=(turn===BK?'Black':'White')+'’s turn — tap an intersection';
+  if(!document.getElementById('msg').textContent || document.getElementById('msg').textContent.indexOf('Illegal')>=0 || document.getElementById('msg').textContent.indexOf('Score right now')>=0)
+    document.getElementById('msg').textContent='Tap where you want your stone, or Pass.';
 }
 
 document.getElementById('btn-new').addEventListener('click',initGame);
@@ -404,13 +362,14 @@ document.getElementById('btn-rules-toggle').addEventListener('click',function(){
   var p=document.getElementById('rules-panel');
   p.hidden=!p.hidden;
   this.textContent=p.hidden?'Rules':'Hide rules';
+  this.setAttribute('aria-expanded', p.hidden?'false':'true');
 });
 
 initGame();
 
 })();
 </script>
-<script src="../govos-shell.js" defer></script>
+<script src="elotus_chrome.js" defer></script>
 
 <script src="circle_core.js"></script>
 <script>

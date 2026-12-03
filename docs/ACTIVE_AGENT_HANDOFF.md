@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## Game pages Night Ocean pass (Konane, Weiqi, Mahjong, SAGE) — 2026-12-03
+
+- CHANGED: the four web game pages now share one slim ElementLotus strip (lotus mark, tonight's pō chip, game name, `← Lobby`) and the lobby's Night Ocean look (navy gradient, gold hairlines, glow, seigaiha wave strip). The govOS header and recolor no longer reach them: each page and its CSS carry the `standalone-aurora` marker and are listed in `build_site.py` `standalone_public`. New shared files: `game_studio/elotus_chrome.css` and `elotus_chrome.js` (the build now asserts both ship).
+- KONANE: no blue strip artifact, one-line eyebrow and back link, real stone turn indicator, plain-language status, controls reachable by normal scrolling. WEIQI/MAHJONG: shared chrome only, plus the same defect classes fixed the same way (monospace stats, Mahjong's ~980px horizontal overflow, stale "occupied" message).
+- SAGE: tutorial collapsed to a one-line first-visit welcome with `How to play`; board first with the hand tray overlaid and a swipe cue; one slim stats bar with a gold health bar (score ÷ all-pono ceiling); `Export season report`; labeled Sound/Log/Help; the maroon Override banner shows only when `endMoon` reports an Override, with a plain-language line and Dismiss; N53/N54 chips no longer show clipped dashed ticks.
+- `?match=CODE` shows `Table CODE` in the strip, and `Table CODE · vs <opponent>` for a real code the guest holds. Display only: the match wiring and `sage-points-reporting-spec.md` stay separate.
+- PRESERVED: `circle_core.js` is byte-identical (the chip/panel are restyled in CSS only), Circle API endpoints, auth contracts, scoring and rates, pricing/entitlements, the lobby, and FB bundle builds.
+- VERIFY: 44/44 phone-width (393px) Playwright acceptance checks pass; the real axe scan over the sanitized public build reports 0 findings on all four pages, so their baseline entries in `tools/a11y/baseline.json` are pruned; `tests/test_game_pages_chrome.py` passes 9/9. Four `test_local_validation`/`test_ci_checks` failures also occur on clean `main` (Windows environment) and are unrelated.
+- NEXT: production pause stays active, so no deploy. Design follow-up: Mahjong tiles render small (~29×38px) at phone width because the board is natively ~980px wide.
+
 ## Local AI repository-identity and candidate staging checkpoint — 2026-12-03
 
 - STUDIO FIX: commit `2482bf0` labels `jimlangford/12sgi-king` main separately from the private Studio worktree hash in each Local AI recovery context. It is pushed to the local Studio bare mirror; the local checkpoint now includes the explicit King main repository name.

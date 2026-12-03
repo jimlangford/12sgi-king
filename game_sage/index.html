@@ -1,58 +1,76 @@
 <!doctype html>
+<!-- standalone-aurora: ElementLotus "Night Ocean" game page. build_site.py leaves this file's palette and chrome alone. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAGE · the ahupuaʻa game</title>
-<meta name="description" content="SAGE · the ahupuaʻa game — steward one ahupuaʻa across the 13-moon kaulana mahina cycle. Real practices, real funding pathways. TribeGameStudios · 12sgi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cpolygon%20points='50,7%2088,28.5%2088,71.5%2050,93%2012,71.5%2012,28.5'%20fill='none'%20stroke='%23e3ad33'%20stroke-width='9'/%3E%3C/svg%3E">
+<meta name="description" content="SAGE · the ahupuaʻa game — steward one ahupuaʻa across the 13-moon kaulana mahina cycle. Real practices, real funding pathways. ElementLotus Games · 12sgi.">
+<meta name="theme-color" content="#081426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cpolygon%20points='50,7%2088,28.5%2088,71.5%2050,93%2012,71.5%2012,28.5'%20fill='none'%20stroke='%23e8b64c'%20stroke-width='9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../games/elotus_chrome.css">
 <link rel="stylesheet" href="css/sage.css">
-<link rel="stylesheet" href="../govos.css">
 </head>
-<body>
+<body class="el-page sage-page">
 
 <div id="selftest-banner" hidden></div>
 
-<header id="topbar">
-  <div class="brand" title="SAGE · the ahupuaʻa game — TribeGameStudios · 12sgi">
-    <span class="hexmark">⬡</span>
-    <div class="wordmark"><strong>SAGE</strong><span class="sub">the ahupuaʻa game</span></div>
-    <span class="studio eyebrow">TribeGameStudios · 12sgi</span>
-  </div>
-
-  <div class="moonwrap" title="the 13-moon kaulana mahina cycle — plant each card within one moon of its own">
-    <div id="moondots"></div>
-    <span id="moonlabel" class="mono">moon — of 13</span>
-  </div>
-
-  <div class="water" title="ahupuaʻa water budget — Kula and Makai plantings draw from it; Mauka plants draw none (upland forest catches rain) and each adds +400 gal/day of watershed capacity">
-    <span class="wicon">💧</span>
-    <div class="wbar"><div id="wfill"></div></div>
-    <span id="wtext" class="mono">— / — gal/day</span>
-  </div>
-
-  <div class="season mono" id="seasonstats" title="season totals — production books at each end of moon">$0 rev · $0 gwt · 0 jobs</div>
-
-  <div class="health" title="ahupuaʻa health — annual revenue + jobs×10000 + resilience of planted pono nodes. no hard loss; this is the score">
-    <span class="eyebrow">health</span>
-    <span id="score" class="mono">0</span>
-    <span id="wonmark" hidden title="aloha as completion — synergy achieved">✓</span>
-  </div>
-
-  <div class="seed eyebrow" title="deterministic shuffle — same seed, same game. set ?seed= in the URL to replay one">seed <span id="seedval" class="mono">—</span></div>
-
-  <div class="actions">
-    <button id="btn-end" class="btn gold" title="end this moon — planted nodes produce one moon of KPIs, hand refills to 7. key: E">end moon ▶</button>
-    <button id="btn-export" class="btn" title="feeds grant_generate.py — projections, assumptions stated">⬡ export KPIs</button>
-    <button id="btn-new" class="btn" title="fresh shuffle, fresh season — your current save is discarded (asks twice)">new game</button>
-    <button id="btn-sound" class="btn icon" title="sound — a small pluck on planting">🔇</button>
-    <button id="btn-log" class="btn icon" title="event log — every move, dispatch-style">▤</button>
-    <button id="btn-help" class="btn icon" title="how to play — the 4-step coach">?</button>
-  </div>
+<header class="el-strip" data-game="sage">
+  <div class="el-left"><span class="el-mark" aria-hidden="true"></span><span class="el-po" id="el-po" aria-label="Tonight's moon night"></span></div>
+  <h1 class="el-title">SAGE</h1>
+  <a class="el-back" href="../games/lobby.html">← Lobby</a>
+  <div class="el-match" id="el-match" hidden></div>
 </header>
 
-<div id="crisis-banner" hidden title="the Override joker was drawn — at the end of this moon, total resilience of planted pono nodes must hold or the weakest planted node reverts">
-  ★ Override — the system remembers. Resilience holds or the weakest falls.
+<!-- one slim bar: moon · plays · health (a gold bar, not a number wall) -->
+<section id="statsbar" aria-label="Season status">
+  <div class="sb" id="mooncell" title="the 13-moon kaulana mahina cycle — plant each card within one moon of its own">
+    <span class="k">Moon</span>
+    <span id="moonlabel" class="v">— of 13</span>
+    <div id="moondots" aria-hidden="true"></div>
+  </div>
+  <div class="sb">
+    <span class="k">Plays left</span>
+    <span id="playsval" class="v">—</span>
+  </div>
+  <div class="sb health" id="healthcell" title="ahupuaʻa health — the more pono nodes you plant, the fuller the bar. No hard loss; this is the score.">
+    <span class="k">Health <span id="wonmark" hidden title="aloha as completion — synergy achieved">✓</span></span>
+    <div class="hbar" role="progressbar" aria-label="Ahupuaʻa health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hbar"><div id="hfill"></div></div>
+    <span id="score" class="v">0%</span>
+  </div>
+</section>
+
+<section class="waterline" aria-label="Water and season" title="ahupuaʻa water budget — Kula and Makai plantings draw from it; Mauka plants draw none (upland forest catches rain) and each adds +400 gal/day of watershed capacity">
+  <span class="wicon" aria-hidden="true">💧</span>
+  <span class="k">Water</span>
+  <div class="wbar"><div id="wfill"></div></div>
+  <span id="wtext">— / — gal/day</span>
+  <span class="season" id="seasonstats" title="season totals — production books at each end of moon">$0 rev · $0 gwt · 0 jobs</span>
+  <span class="seed" title="deterministic shuffle — same seed, same game. set ?seed= in the URL to replay one">seed <span id="seedval">—</span></span>
+  <span id="deckcount" title="cards left to draw · cards in the discard pile">deck — · discard —</span>
+</section>
+
+<nav id="toolbar" aria-label="Game controls">
+  <button id="btn-sound" class="btn" type="button" title="sound — a small pluck on planting">Sound</button>
+  <button id="btn-log" class="btn" type="button" title="event log — every move, dispatch-style">Log</button>
+  <button id="btn-help" class="btn" type="button" title="how to play — the 4-step coach">Help</button>
+  <button id="btn-export" class="btn" type="button" title="saves your season's projections as a report — assumptions stated">Export season report</button>
+  <button id="btn-new" class="btn" type="button" title="fresh shuffle, fresh season — your current save is discarded (asks twice)">New game</button>
+</nav>
+
+<!-- first visit only: one calm line instead of a tutorial wall. Dismissal is remembered. -->
+<div id="welcome" role="region" aria-label="Welcome" hidden>
+  <span class="wtxt" title="Plant each card on its moon and watch the land come alive.">Welcome, kahu</span>
+  <span class="wbtns">
+    <button id="welcome-how" class="btn gold" type="button">How to play</button>
+    <button id="welcome-x" class="btn" type="button">Got it</button>
+  </span>
+</div>
+
+<!-- shown only when an Override actually fires at the end of a moon -->
+<div id="crisis-banner" role="alert" hidden>
+  <span id="crisis-text">★ Override</span>
+  <button id="crisis-dismiss" class="btn" type="button">Dismiss</button>
 </div>
 
 <main id="main">
@@ -62,43 +80,44 @@
       <header>
         <h2>Universal</h2>
         <span class="desc">the whole ahupuaʻa</span>
-        <span id="uroll" class="roll mono">—</span>
+        <span id="uroll" class="roll">—</span>
       </header>
       <div class="chips" id="uchips"></div>
     </aside>
   </div>
+  <div class="el-waves" aria-hidden="true"></div>
 </main>
 
 <footer id="dock">
   <div class="dockhead">
-    <span class="eyebrow">your hand · press 1–7 to select · click a card, then its node, to plant (kanu)</span>
-    <span id="deckcount" class="mono">deck — · discard —</span>
+    <span id="handhint" class="handhint">Your hand — tap a card, then its node, to plant</span>
+    <button id="btn-end" class="btn gold" type="button" title="end this moon — planted nodes produce one moon of KPIs, hand refills to 7. key: E">End moon ▶</button>
   </div>
   <div id="hand"></div>
 </footer>
 
-<div id="toast" class="mono" hidden></div>
+<div id="toast" hidden></div>
 
 <aside id="logdrawer" aria-label="event log">
   <header>
     <span class="eyebrow">event log · dispatch-style</span>
-    <button id="log-close" class="btn icon" title="close the log (Esc)">✕</button>
+    <button id="log-close" class="btn" type="button" title="close the log (Esc)">Close</button>
   </header>
   <div id="loglist"></div>
 </aside>
 
 <div id="scrim" hidden></div>
 <aside id="panel" role="dialog" aria-label="node detail" hidden>
-  <button id="panel-close" class="btn icon" title="close (Esc)">✕</button>
+  <button id="panel-close" class="btn" type="button" title="close (Esc)">Close</button>
   <div id="panel-body"></div>
 </aside>
 
 <div id="coach" class="overlay" hidden></div>
 <div id="victory" class="overlay" hidden></div>
-<div id="fatal" class="overlay" hidden></div>
+<div id="fatal" class="overlay" role="alertdialog" aria-label="Something went wrong" hidden></div>
 
 <script src="js/sage_engine.js"></script>
 <script src="js/sage_ui.js"></script>
-<script src="../govos-shell.js" defer></script>
+<script src="../games/elotus_chrome.js" defer></script>
 </body>
 </html>
