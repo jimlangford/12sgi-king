@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Local AI source-aware recovery context — 2026-12-03
+
+- STUDIO FIX: commit `32d6841` updates Local AI request context to prioritize the current structured runtime provenance and release gate, exclude noisy dirty-file paths, and label stale shared checkpoints. The commit is mirrored in the local Studio bare mirror.
+- VERIFY: 14 focused Studio tests pass; Ruff, compile, and diff checks pass. `one_system.py fixed` recorded the behavior and rebuilt 45 local models. A direct `ollama:king-reason` response correctly reported main `9340a4e5`, `ai-gateway` as the only clean-main service, `gpu-router` from the Codex worktree, 11 services from the dirty canonical checkout, and `release_ready=false`.
+- LIVE: all 13 default Compose services run, but the independence audit fails because runtime source roots are mixed; nine versioned API hashes differ from main. Production pause is active. No deployment or restart occurred; no Owner-authenticated Work Board read has been verified.
+- COORDINATION: the fresh structured state is saved at `config/ai_shared_work_state.json` and the canonical Studio dispatch bus. This handoff and feed are shared GitHub context for Local AI, Claude Code, Codex, and Copilot; they do not send direct chat notifications.
+- NEXT: keep production paused; complete source-preserving recovery engineering, then verify every service source/revision/health and an existing Owner-authenticated Work Board read before the release gate can pass.
+
 ## Local full-stack deploy readiness gate — 2026-12-03
 
 - STUDIO FIX: commit `39f97bd` extends the local deploy helper to probe AI Gateway readiness, verify build commits for versioned APIs, inspect all default Compose services for running/healthy state, and copy console pages only after every readiness gate passes.
