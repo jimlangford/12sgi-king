@@ -529,12 +529,25 @@ def _gpu_infer(
     profile_id: str,
     messages: list[dict],
     model: str | None = None,
+    max_tokens: int | None = None,
+    temperature: float | None = None,
 ) -> dict:
-    """Forward a chat request to GPU Router and return the raw response."""
+    """Forward a chat request through GPU Router's queued Ollama chat lane."""
+    prompt = "\n\n".join(
+        f"{message.get('role', 'user').upper()}:\n{message.get('content', '')}"
+        for message in messages
+    )
+    options = {}
+    if max_tokens is not None:
+        options["num_predict"] = max_tokens
+    if temperature is not None:
+        options["temperature"] = temperature
     payload = json.dumps(
         {
             "model": model or "llama3",
+            "prompt": prompt,
             "messages": messages,
+            "options": options,
             "client_id": f"ai-gateway:{profile_id}",
             "job_type": "ollama",
         }
@@ -831,6 +844,8 @@ async def chat_completions(
             profile_id=profile_id,
             messages=messages,
             model=base_model,
+            max_tokens=body.max_tokens,
+            temperature=body.temperature,
         )
     except HTTPException:
         raise
@@ -839,7 +854,13 @@ async def chat_completions(
 
     # Normalize GPU Router response to OpenAI format.
     completion_id = f"chatcmpl-{uuid4().hex[:12]}"
-    response_text = gpu_resp.get("response") or gpu_resp.get("content") or ""
+    response_message = gpu_resp.get("message") or {}
+    response_text = (
+        gpu_resp.get("response")
+        or gpu_resp.get("content")
+        or response_message.get("content")
+        or ""
+    )
     usage = gpu_resp.get("usage") or {}
 
     result: dict[str, Any] = {
