@@ -261,6 +261,23 @@ class WebhookTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_production_pause_blocks_before_git_or_compose_work(self):
+        pipeline = ci.DeploymentPipeline(ROOT)
+        with patch.object(ci, "production_pause_status", return_value=(True, "owner pause")), \
+             patch.object(pipeline, "_git_pull") as pull, \
+             patch.object(pipeline, "_preflight") as preflight:
+            self.assertFalse(pipeline.run("a" * 40))
+        pull.assert_not_called()
+        preflight.assert_not_called()
+
+    def test_missing_authoritative_pause_source_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+            os.environ, {"QUADOS_STUDIO_ROOT": directory}
+        ):
+            blocked, reason = ci.production_pause_status()
+        self.assertTrue(blocked)
+        self.assertIn("unavailable", reason)
+
     def test_test_and_health_exceptions_fail_closed(self):
         pipeline = ci.DeploymentPipeline(ROOT)
         with patch.object(ci.subprocess, "run", side_effect=subprocess.TimeoutExpired("test", 1)):
@@ -281,7 +298,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_local_deployment_does_not_pull(self):
         pipeline = ci.DeploymentPipeline(ROOT)
-        with patch.object(pipeline, "_git_pull") as pull, patch.object(
+        with patch.object(ci, "production_pause_status", return_value=(False, "test clear")), \
+             patch.object(pipeline, "_git_pull") as pull, patch.object(
             pipeline, "_preflight", return_value=False
         ):
             self.assertFalse(pipeline.run("a" * 40, update_code=False))

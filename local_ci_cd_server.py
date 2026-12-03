@@ -42,6 +42,28 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
+def production_pause_status():
+    """Return (blocked, reason) from the authoritative Studio pause flag.
+
+    Missing or unlocatable pause state fails closed so this helper cannot deploy
+    around the local AI's production pause.
+    """
+    configured = os.environ.get("QUADOS_STUDIO_ROOT", "").strip()
+    roots = [Path(configured)] if configured else [
+        Path.home() / "Documents" / "Claude" / "Projects" / "Video System elementLOTUS"
+    ]
+    for root in roots:
+        root = root.expanduser()
+        if not (root / "docs" / "ONE_SYSTEM.md").is_file():
+            continue
+        flag = root / "config" / "production_pause.flag"
+        if flag.exists():
+            return True, f"production pause active at {flag}"
+        return False, f"production pause clear at {flag}"
+    return True, "authoritative Studio production-pause source unavailable; refusing deployment"
+
+
 class DeploymentPipeline:
     """Main CI/CD pipeline orchestrator."""
     
@@ -57,6 +79,11 @@ class DeploymentPipeline:
     def run(self, commit_sha: str, branch: str = "main", update_code: bool = True):
         """Execute full deployment pipeline."""
         logger.info(f"🚀 Starting deployment pipeline: {commit_sha[:7]} on {branch}")
+
+        blocked, reason = production_pause_status()
+        if blocked:
+            logger.warning("Deployment held: %s", reason)
+            return False
         
         if not self._deploy_lock.acquire(blocking=False):
             logger.warning("⏳ Deployment already in progress, skipping")
