@@ -796,3 +796,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
   path are verified. No service was restarted and no jobs were interrupted.
 - Shared AI change feed entry added for Local AI, Claude Code, Codex, and GitHub
   Copilot. It is shared-file visibility, not a direct external chat notification.
+
+## Work Board owner dashboard — 2026-12-02
+
+- Branch: `codex/king-live-workboard-dashboard`, based on current `main` at `d3647fd8`.
+- Scope: private King `/king/go.html`, `/king/go/local-ai.html`, and `/king/ops_board.html` source/build output. Civic routes and public WordPress remain unchanged.
+- CHANGED: make `/board/` the single Live Work front door; show Running now, Needs you, and Recent receipts with title, handler, last change, and evidence links. Queue freshness is asserted only after `/board/api/items` returns `queue_status.ok=true`; failures show last known data or “Can’t reach King.”
+- VERIFY: `python -m unittest tests.test_local_ai_dashboard -v` passed 11 tests; `git diff --check` passed; `python build_site.py` generated `king/ops_board.html` with live queue validation; live private Work Board API answered HTTP 200. Production remains paused.
+- LIMIT: physical iPhone Safari and this branch’s deployed dashboard routes are not yet verified.
+- NEXT: push the branch, open a PR, merge through repository policy, then confirm the private deployment workflow and check all three live routes on King.

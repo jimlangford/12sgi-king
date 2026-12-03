@@ -76,6 +76,17 @@
     .status-value[data-state="up"] { color: var(--green); }
     .status-value[data-state="down"] { color: var(--red); }
     .status-note { color: var(--faint); font-size: .84rem; margin-top: 3px; }
+    .work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+    .work-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: rgba(13,33,54,.88); }
+    .work-card h3 { margin: 0 0 10px; font-size: .94rem; }
+    .work-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .work-card li { border-top: 1px solid var(--line); padding-top: 9px; }
+    .work-card li:first-child { border-top: 0; padding-top: 0; }
+    .work-card a { color: var(--text); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+    .work-card a:hover,.work-card a:focus-visible { color: var(--cyan); text-decoration: underline; }
+    .work-meta { color: var(--faint); font-size: .8rem; margin-top: 4px; }
+    .work-empty { color: var(--muted); font-size: .9rem; }
+    .work-updated { color: var(--faint); font: .8rem var(--mono); margin: 0 0 8px; }
     .toolbar {
       position: sticky; top: 8px; z-index: 10; display: grid; grid-template-columns: minmax(220px, 1fr) auto; gap: 10px;
       padding: 10px; margin: 18px 0; border: 1px solid var(--line); border-radius: 15px;
@@ -120,6 +131,7 @@
       .topbar { align-items: flex-start; }
       .hero { padding: 20px; border-radius: 16px; }
       .status-grid, .function-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
       .section-head { align-items: flex-start; }
     }
     @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
@@ -161,11 +173,13 @@
     </section>
 
     <section class="section" aria-labelledby="work-receipts-title">
-      <h2 id="work-receipts-title">Workboard execution status</h2>
-      <p>Reported job states are not proof of successful execution. Open the Work Board for evidence and approvals.</p>
-      <button class="filter" id="refreshWork" type="button">Refresh work status</button>
-      <p id="workReceiptStatus" role="status">Waiting for Work Board.</p>
-      <ul id="workReceipts"></ul>
+      <div class="section-head"><div><h2 id="work-receipts-title">Live work with Naga</h2><p>Live queue state, owner decisions, and recent receipts.</p></div><button class="filter" id="refreshWork" type="button">Refresh</button></div>
+      <p id="workReceiptStatus" class="work-updated" role="status">Checking the Work Board…</p>
+      <div class="work-grid">
+        <section class="work-card" aria-labelledby="runningWorkTitle"><h3 id="runningWorkTitle">Running now</h3><ul id="runningWork"><li class="work-empty">Checking…</li></ul></section>
+        <section class="work-card" aria-labelledby="needsWorkTitle"><h3 id="needsWorkTitle">Needs you</h3><ul id="needsWork"><li class="work-empty">Checking…</li></ul></section>
+        <section class="work-card" aria-labelledby="receiptWorkTitle"><h3 id="receiptWorkTitle">Recent receipts</h3><ul id="receiptWork"><li class="work-empty">Checking…</li></ul></section>
+      </div>
       <div class="filters" aria-label="Existing execution and review surfaces">
         <a class="back" href="/board/talk">Request work through Local AI</a>
         <a class="back" href="/board/">Open Work Board</a>
@@ -219,28 +233,76 @@
       function refreshWork() {
         var button = document.getElementById('refreshWork');
         var status = document.getElementById('workReceiptStatus');
-        var list = document.getElementById('workReceipts');
         if (button.disabled) return;
         button.disabled = true;
-        list.replaceChildren();
         status.textContent = 'Reading Work Board…';
         requestJson('/board/api/items', 20000).then(function (data) {
-          if (!data || !Array.isArray(data.items)) throw new Error('Invalid Work Board response');
+          if (!data || !Array.isArray(data.items) || !data.queue_status || data.queue_status.ok !== true) throw new Error('Work Board queue was not confirmed');
           var items = data.items.filter(function (item) { return item && typeof item === 'object'; });
-          var queued = items.filter(function (item) { return item.status === 'queued'; }).length;
-          setStatus('Work', 'up', queued + ' queued', 'Read from the Work Board');
-          items.slice(0, 20).forEach(function (item) {
+          renderWork(items, Number(data.queue_status.generated_at) || Date.now(), false);
+        }).catch(function () {
+          var cached = null;
+          try { cached = JSON.parse(sessionStorage.getItem('king-work-summary') || 'null'); } catch (error) {}
+          if (cached && Array.isArray(cached.items)) renderWork(cached.items, cached.updated, true);
+          else {
+            setStatus('Work', 'down', 'Can’t reach King', 'Work Board did not return current queue data');
+            status.textContent = 'Can’t reach King · no current queue data';
+            ['runningWork','needsWork','receiptWork'].forEach(function (id) { showWorkEmpty(id, 'Can’t reach King'); });
+          }
+        }).finally(function () { button.disabled = false; });
+      }
+
+      function workStamp(item) {
+        var value = Number(item.owner_decided_at || item.verified_at || item.receipt_at || item.done_at || item.updated_at || item.plain_ts || item.ts || item.started_at || 0);
+        return value > 1e12 ? value / 1000 : value;
+      }
+
+      function showWorkEmpty(id, message) {
+        var list = document.getElementById(id);
+        list.replaceChildren();
+        var row = document.createElement('li');
+        row.className = 'work-empty';
+        row.textContent = message;
+        list.appendChild(row);
+      }
+
+      function renderWork(items, updated, stale) {
+        var terminal = { done: true, completed: true, verified: true, archived: true, canceled: true, cancelled: true, closed: true };
+        var running = items.filter(function (item) { return item.working_live === true && item.working_stale !== true; });
+        var needs = items.filter(function (item) { var state = String(item.status || '').toLowerCase(); return ['awaiting_owner','needs_verify'].indexOf(state) >= 0 || item.owner_action_required === true; });
+        var receipts = items.filter(function (item) {
+          var state = String(item.status || '').toLowerCase();
+          return ['done','completed','verified','failed'].indexOf(state) >= 0 && !!(item.receipt_at || item.verified_at || item.done_at || item.result_summary || item.verification_evidence || item.evidence_status);
+        }).sort(function (a, b) { return workStamp(b) - workStamp(a); }).slice(0, 4);
+        function fill(id, rows, emptyText, label) {
+          if (!rows.length) { showWorkEmpty(id, emptyText); return; }
+          var list = document.getElementById(id); list.replaceChildren();
+          rows.forEach(function (item) {
             var row = document.createElement('li');
-            var id = typeof item.id === 'string' || typeof item.id === 'number' ? String(item.id) : 'ID unavailable';
-            var state = typeof item.status === 'string' ? item.status : 'Unknown state';
-            row.textContent = id + ' — ' + state;
+            var link = document.createElement('a');
+            link.href = '/board/approvals/work?item=' + encodeURIComponent(String(item.id || ''));
+            link.textContent = item.title || item.plain || 'Untitled work';
+            link.setAttribute('aria-label', label + ': ' + link.textContent);
+            row.appendChild(link);
+            var meta = document.createElement('div'); meta.className = 'work-meta';
+            var owner = item.for_crew || item.assignee || item.assigned_to || item.owner || item.passed_to || item.qlane || item.lane || 'Naga';
+            var at = workStamp(item);
+            meta.textContent = owner + (item.status ? ' · ' + item.status : '') + (at ? ' · ' + new Date(at * 1000).toLocaleString() : '');
+            row.appendChild(meta);
+            if (item.result_summary) { var result = document.createElement('div'); result.className = 'work-meta'; result.textContent = item.result_summary; row.appendChild(result); }
             list.appendChild(row);
           });
-          status.textContent = items.length + ' reported jobs; showing up to 20 in source order. Completion evidence is not verified here.';
-        }).catch(function () {
-          setStatus('Work', 'down', 'Not confirmed', 'Open Work Board for diagnosis');
-          status.textContent = 'Work Board unavailable or invalid response. No execution evidence confirmed.';
-        }).finally(function () { button.disabled = false; });
+        }
+        fill('runningWork', running.slice(0, 4), 'No work is running.', 'Running work');
+        fill('needsWork', needs.slice(0, 4), 'Nothing needs your attention.', 'Needs you');
+        fill('receiptWork', receipts, 'No recent receipts.', 'Recent receipt');
+        var openCount = items.filter(function (item) { return !terminal[String(item.status || '').toLowerCase()]; }).length;
+        var when = new Date(updated).toLocaleString();
+        status.textContent = (stale ? 'Showing last known data · updated at ' : 'Live · updated at ') + when;
+        setStatus('Work', stale ? 'down' : 'up', stale ? 'Last known data' : (openCount ? openCount + ' open' : 'No open jobs'), stale ? 'Work Board is unreachable' : 'Queue response verified · ' + when);
+        if (!stale) {
+          try { sessionStorage.setItem('king-work-summary', JSON.stringify({ updated: updated, items: items })); } catch (error) {}
+        }
       }
 
       function probeStatus() {

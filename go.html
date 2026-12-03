@@ -41,6 +41,16 @@
          background:var(--panel);border:1px solid var(--line);margin-bottom:13px;color:var(--ink-dim)}
  .dot{width:9px;height:9px;border-radius:50%;background:var(--warn);animation:pulse 1.2s infinite}
  .dot.up{background:var(--ok);animation:none}.dot.down{background:var(--err);animation:none}
+ .work-home{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+ .work-home h2{font-size:15px;margin:0}.work-home .fresh{font:11px var(--mono);color:var(--ink-dim)}
+ .work-home-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+ .work-home-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+ .work-home-card h3{font-size:11px;margin:0 0 6px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em}
+ .work-home-card a{display:block;color:var(--ink);text-decoration:none;font-size:12px;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+ .work-home-card a:hover{text-decoration:underline;color:var(--accent-2)}
+ .work-home-card .meta{font-size:10px;color:var(--ink-faint);margin-top:4px}
+ .work-home-card .empty{font-size:12px;color:var(--ink-dim)}
+ @media(max-width:560px){.work-home-grid{grid-template-columns:1fr;gap:6px}.work-home-card{padding:8px 10px}.work-home-card h3{display:inline-block;width:106px;margin:0 7px 0 0}.work-home-card a{display:inline;font-size:12px}.work-home-card .meta{margin:3px 0 0 113px}}
  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
  
  /* NEW: Left column — Quick Actions + Quadrants */
@@ -115,20 +125,30 @@
     <div><div class="brand">12 Stones Global</div><div class="syslabel">Local AI · QUAD OS control</div></div>
   </div>
   <nav class="main-nav" aria-label="Quadcast OS sections">
-    <a href="#overview">Overview</a>
-    <a href="#systems">Owner tools</a>
+    <a href="#live-work">Live work</a>
+    <a href="#systems">System</a>
+    <a href="go/local-ai.html">Local AI</a>
     <a href="#civic">Civic</a>
     <a href="#operations">Operations</a>
     <a href="#access">All links</a>
   </nav>
     <p class="sub">Your Local AI is the primary operating system. Civic, Studio, corporate, knowledge and machine functions stay under one owner-controlled local authority; paid and cloud services are optional bridges.</p>
 
-  <div class="status" id="status"><span class="dot" id="dot"></span><span id="stext">checking the live system…</span></div>
+  <div class="status" id="status"><span class="dot" id="dot"></span><span id="stext">checking Work Board…</span></div>
 
-  <a class="ai-home" href="go/local-ai.html">
-    <div><strong>Open Local AI Control Center</strong><span>Every function, organized by Local AI, Work, Civic, Studio, Corporate, Knowledge and System.</span></div>
-    <b>LOCAL PRIMARY</b>
+  <a class="ai-home" href="/board/" id="liveWorkPrimary">
+    <div><strong>Live Work with Naga</strong><span>One front door for current work, owner decisions, and proof.</span></div>
+    <b>OPEN WORK BOARD →</b>
   </a>
+  <section id="live-work" class="work-home" aria-label="Live Work overview">
+    <h2>What’s happening now</h2><span class="fresh" id="workFreshness" role="status">Checking the Work Board…</span>
+  </section>
+  <div class="work-home-grid">
+    <section class="work-home-card" aria-labelledby="running-title"><h3 id="running-title">Running now</h3><div id="workRunning" class="empty">Checking…</div></section>
+    <section class="work-home-card" aria-labelledby="needs-title"><h3 id="needs-title">Needs you</h3><div id="workNeedsYou" class="empty">Checking…</div></section>
+    <section class="work-home-card" aria-labelledby="receipts-title"><h3 id="receipts-title">Recent receipts</h3><div id="workReceipts" class="empty">Checking…</div></section>
+  </div>
+  <a href="go/local-ai.html" style="grid-column:1/-1;margin:-2px 0 12px;font-size:12px">Open Local AI Control Center →</a>
 
   <!-- LEFT COLUMN: Quick Actions + Quadrants + Civic -->
   <div class="col-left" id="overview">
@@ -167,7 +187,7 @@
         <div class="qb">Live events. <span class="tag mir">public</span></div></a>
     </div>
 
-    <div class="sect" id="systems">Owner tools</div>
+    <div class="sect" id="systems">System tools</div>
     <div class="console-grid">
       <a class="card dim" id="goDocker" href="/king/go/docker.html">
         <div style="font-size:20px;margin-bottom:4px">🐳</div>
@@ -235,8 +255,6 @@
     <div class="sect" id="operations">Live system</div>
     <div class="live-section">
       <a class="card dim" id="liveStudio" href="https://king.tail760750.ts.net/"><span class="tag live">live</span><div class="t">Element Lotus Studio</div><div class="b">Full production controls</div></a>
-      <a class="card dim" id="liveKing" href="https://king.tail760750.ts.net/king/"><span class="tag live">live</span><div class="t">Naga (live)</div><div class="b">All surfaces · owner ops</div></a>
-      <a class="card dim" id="liveBoard" href="https://king.tail760750.ts.net/board"><span class="tag live">live</span><div class="t">Work Board</div><div class="b">Command center · all lanes</div></a>
       <a class="card dim" id="liveStatus" href="https://king.tail760750.ts.net/king/system_status.html"><span class="tag live">live</span><div class="t">System status</div><div class="b">Real-time self-heal · GPU/CPU/VRAM</div></a>
     </div>
 
@@ -244,7 +262,6 @@
          AURORA-GOLD v3 backend. Private links; the public build sanitizer strips ts.net hosts as usual. -->
     <div class="sect">Operations &amp; coordination</div>
     <div class="live-section">
-      <a class="card dim" id="beBoard" href="https://king.tail760750.ts.net/board/"><span class="tag live">backend</span><div class="t">♛ Work Board</div><div class="b">Flow · health · robots — one queue, every lane</div></a>
       <a class="card dim" id="beOwner" href="https://king.tail760750.ts.net/board/owner"><span class="tag live">backend</span><div class="t">Owner actions</div><div class="b">One-tap approvals · can't-fix-unattended items</div></a>
       <a class="card dim" id="beCorporate" href="https://king.tail760750.ts.net/board/corporate"><span class="tag live">backend</span><div class="t">Corporate register</div><div class="b">Entity register · governance — owner-only</div></a>
       <a class="card dim" id="beConsole" href="https://king.tail760750.ts.net/board/console/"><span class="tag live">backend</span><div class="t">King Console</div><div class="b">Lanes · timeline · civic board · gallery · voices</div></a>
@@ -304,20 +321,31 @@
 </div>
 
 <script>
- var LIVE="https://king.tail760750.ts.net/king/";
  var BRIDGE_API="https://king.tail760750.ts.net/king/api/v2";
  var INTERNAL_TOKEN="dev-internal-token";
- function setState(up){
+ function setState(up,message){
    var dot=document.getElementById('dot'), st=document.getElementById('stext');
-   if(up){ dot.className='dot up'; st.textContent='live system online — studio surfaces open for full control';
-     ['liveStudio','liveKing','liveStatus','liveBoard','qMV','qFilm','qGame','dashLink','goDocker','goOllama','goLlmWatch','goComfyui','goGithub','goSystem','goLogs','goGordon'].forEach(function(id){var e=document.getElementById(id);if(e){e.classList.remove('dim');e.classList.remove('ghost');}});
-   } else { dot.className='dot down'; st.textContent='live system offline (server/Tailscale off) — civic mirror is always on'; }
+   if(up){ dot.className='dot up'; st.textContent=message||'Live · Work Board answered';
+     ['liveStudio','liveStatus','qMV','qFilm','qGame','dashLink','goDocker','goOllama','goLlmWatch','goComfyui','goGithub','goSystem','goLogs','goGordon'].forEach(function(id){var e=document.getElementById(id);if(e){e.classList.remove('dim');e.classList.remove('ghost');}});
+   } else { dot.className='dot down'; st.textContent=message||'Can’t reach King · Work Board status unavailable'; }
  }
- (function(){ var done=false, ctl=new AbortController();
-   var t=setTimeout(function(){ if(!done){done=true; ctl.abort(); setState(false);} }, 3000);
-   fetch(LIVE,{mode:'no-cors',cache:'no-store',signal:ctl.signal})
-     .then(function(){ if(!done){done=true; clearTimeout(t); setState(true);} })
-     .catch(function(){ if(!done){done=true; clearTimeout(t); setState(false);} });
+ (function(){
+   var terminal={done:1,completed:1,verified:1,archived:1,canceled:1,cancelled:1,closed:1};
+   function stamp(i){var n=Number(i.owner_decided_at||i.verified_at||i.receipt_at||i.done_at||i.updated_at||i.plain_ts||i.ts||i.started_at||0);return n>1e12?n/1000:n;}
+   function proofLink(i){return '/board/approvals/work?item='+encodeURIComponent(String(i.id||''));}
+   function fill(node,item,label){node.textContent='';var a=document.createElement('a');a.href=proofLink(item);a.textContent=item.title||item.plain||'Untitled work';a.setAttribute('aria-label',label+': '+a.textContent);node.appendChild(a);var meta=document.createElement('div');meta.className='meta';var who=item.for_crew||item.assignee||item.assigned_to||item.owner||item.passed_to||item.qlane||item.lane||'Naga';var at=stamp(item);meta.textContent=who+(item.status?' · '+item.status:'')+(at?' · '+new Date(at*1000).toLocaleString():'');node.appendChild(meta);}
+   function render(items,updated,stale){
+     var running=items.filter(function(i){return i.working_live===true&&i.working_stale!==true;});
+     var needs=items.filter(function(i){var s=String(i.status||'').toLowerCase();return ['awaiting_owner','needs_verify'].indexOf(s)>=0||i.owner_action_required===true;});
+     var receipts=items.filter(function(i){var s=String(i.status||'').toLowerCase();return ['done','completed','verified','failed'].indexOf(s)>=0&&!!(i.receipt_at||i.verified_at||i.done_at||i.result_summary||i.verification_evidence||i.evidence_status);}).sort(function(a,b){return stamp(b)-stamp(a);});
+     [['workRunning',running,'No work is running.'],['workNeedsYou',needs,'Nothing needs your attention.'],['workReceipts',receipts,'No recent receipts.']].forEach(function(row){var n=document.getElementById(row[0]);n.textContent='';if(!row[1].length){n.className='empty';n.textContent=row[2];return;}n.className='';fill(n,row[1][0],row[0]);});
+     var freshness=document.getElementById('workFreshness');freshness.textContent=(stale?'Showing last known data · updated at ':'Live · updated at ')+new Date(updated).toLocaleString();
+     var open=items.filter(function(i){return !terminal[String(i.status||'').toLowerCase()];}).length;
+     setState(!stale,(stale?'Showing last known data · updated at ':'Live · updated at ')+new Date(updated).toLocaleString()+' · '+(open?open+' open jobs':'No open jobs'));
+     try{sessionStorage.setItem('king-work-summary',JSON.stringify({updated:updated,items:items.map(function(i){return {id:i.id,title:i.title,plain:i.plain,status:i.status,working_live:i.working_live,working_stale:i.working_stale,owner:i.owner,assignee:i.assignee,assigned_to:i.assigned_to,for_crew:i.for_crew,passed_to:i.passed_to,qlane:i.qlane,lane:i.lane,owner_decided_at:i.owner_decided_at,receipt_at:i.receipt_at,verified_at:i.verified_at,done_at:i.done_at,updated_at:i.updated_at,plain_ts:i.plain_ts,ts:i.ts,started_at:i.started_at,result_summary:i.result_summary,receipt:i.receipt,verification_evidence:i.verification_evidence,evidence_status:i.evidence_status,owner_action_required:i.owner_action_required};})}));}catch(e){}
+   }
+   var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},8000);
+   fetch('/board/api/items',{cache:'no-store',signal:ctl.signal}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(d){if(!d||!Array.isArray(d.items)||!d.queue_status||d.queue_status.ok!==true)throw Error('Work Board queue was not confirmed');render(d.items,Number(d.queue_status.generated_at)||Date.now(),false);}).catch(function(){var cached=null;try{cached=JSON.parse(sessionStorage.getItem('king-work-summary')||'null');}catch(e){}if(cached&&Array.isArray(cached.items)){render(cached.items,cached.updated,true);}else{setState(false,'Can’t reach King · Work Board status unavailable');['workRunning','workNeedsYou','workReceipts'].forEach(function(id){var n=document.getElementById(id);n.className='empty';n.textContent='Can’t reach King';});document.getElementById('workFreshness').textContent='Can’t reach King · no current queue data';}}).finally(function(){clearTimeout(timer);});
  })();
  (function(){
    fetch('https://king.tail760750.ts.net/king/quadrant_progress.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
