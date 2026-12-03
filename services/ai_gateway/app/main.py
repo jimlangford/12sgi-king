@@ -35,7 +35,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib import error, request
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from uuid import uuid4
 
 try:
@@ -89,6 +89,9 @@ SYSTEM_HEALTH_URL = os.environ.get(
     "SYSTEM_HEALTH_URL", "http://health:8000/api/v1/ready"
 ).rstrip("/")
 DOCUMENTS_SERVICE_URL = os.environ.get("DOCUMENTS_SERVICE_URL", "http://documents:8103").rstrip("/")
+STUDIO_ASSETS_SERVICE_URL = os.environ.get(
+    "STUDIO_ASSETS_SERVICE_URL", "http://host.docker.internal:8108"
+).rstrip("/")
 
 # Risk classes that create a pending action rather than executing immediately.
 APPROVAL_REQUIRED_CLASSES = {
@@ -318,7 +321,8 @@ def _get_tool(tool_id: str) -> dict | None:
 _CLAUDE_TOOLS = {"claude_code.review", "claude_code.status"}
 _OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
 _DOCUMENT_READ_TOOLS = {"documents.get"}
-_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS
+_ASSET_READ_TOOLS = {"assets.list", "assets.get"}
+_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS | _ASSET_READ_TOOLS
 
 
 def _tool_execution_view(tool: dict) -> dict:
@@ -332,6 +336,10 @@ def _tool_execution_view(tool: dict) -> dict:
         path = "gateway_builtin"
         configured = bool(DOCUMENTS_SERVICE_URL)
         reason = None if configured else "Documents service URL is not configured."
+    elif tool_id in _ASSET_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(STUDIO_ASSETS_SERVICE_URL)
+        reason = None if configured else "Studio Assets service URL is not configured."
     elif tool_id in _CLAUDE_TOOLS:
         path = "gateway_builtin"
         configured = len(CLAUDE_BRIDGE_TOKEN) >= 64
@@ -350,6 +358,7 @@ def _tool_execution_view(tool: dict) -> dict:
         "configured": configured,
         "readiness_scope": "configuration_only" if configured else "gateway_configuration",
         "reason": reason,
+        "required_role": "Owner" if tool_id in _ASSET_READ_TOOLS else None,
         "requires_owner_approval": tool.get("risk_class") in APPROVAL_REQUIRED_CLASSES,
     }
 
@@ -461,6 +470,62 @@ def _call_document_read(tool_id: str, parameters: dict, authorization: str | Non
         raise HTTPException(status_code=503, detail="Documents service is unavailable") from exc
 
 
+def _asset_summary(asset: dict) -> dict:
+    """Return useful catalog metadata while withholding host and container paths."""
+    allowed = ("key", "label", "name", "ext", "size", "mtime", "tenant",
+               "character_id", "style_id", "has_thumb")
+    return {key: asset[key] for key in allowed if key in asset}
+
+
+def _call_asset_read(tool_id: str, parameters: dict, role: str | None) -> dict:
+    """Expose only bounded, path-free asset metadata to an authenticated Owner."""
+    if role != "Owner":
+        raise HTTPException(status_code=403, detail="Owner role is required for the global asset catalog")
+    if tool_id == "assets.list":
+        raw_cursor = str(parameters.get("cursor", "0")).strip() or "0"
+        if not raw_cursor.isdecimal():
+            raise HTTPException(status_code=422, detail="Asset cursor must be a non-negative offset")
+        offset = int(raw_cursor)
+        raw_limit = parameters.get("limit", 100)
+        if isinstance(raw_limit, bool) or not isinstance(raw_limit, int) or raw_limit < 1:
+            raise HTTPException(status_code=422, detail="Asset limit must be a positive integer")
+        limit = min(raw_limit, 100)
+        query = urlencode({"limit": limit, "offset": offset})
+        target = f"{STUDIO_ASSETS_SERVICE_URL}/api/v2/assets?{query}"
+    elif tool_id == "assets.get":
+        asset_id = str(parameters.get("id", "")).strip()
+        if not asset_id:
+            raise HTTPException(status_code=422, detail="Asset id is required")
+        target = f"{STUDIO_ASSETS_SERVICE_URL}/api/v2/assets/{quote(asset_id, safe='')}"
+        limit = offset = None
+    else:
+        raise HTTPException(status_code=404, detail="Unsupported asset read tool")
+
+    try:
+        with request.urlopen(request.Request(target, method="GET"), timeout=max(REQUEST_TIMEOUT, 5)) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("asset response must be a JSON object")
+        if tool_id == "assets.get":
+            return _asset_summary(payload)
+        assets = payload.get("assets")
+        total = payload.get("total")
+        if not isinstance(assets, list) or not isinstance(total, int):
+            raise ValueError("asset list response has an invalid shape")
+        next_offset = offset + len(assets)
+        return {
+            "total": total,
+            "limit": limit,
+            "assets": [_asset_summary(row) for row in assets if isinstance(row, dict)],
+            "next_cursor": str(next_offset) if next_offset < total else None,
+        }
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Studio Assets service rejected the read") from exc
+    except Exception as exc:
+        _log.exception("Studio Assets service unavailable")
+        raise HTTPException(status_code=503, detail="Studio Assets service is unavailable") from exc
+
+
 def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
     """Call the configured trusted executor; fail closed when unavailable."""
     if tool["tool_id"] in _CLAUDE_TOOLS:
@@ -469,6 +534,8 @@ def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **co
         return _call_system_health(tool["tool_id"])
     if tool["tool_id"] in _DOCUMENT_READ_TOOLS:
         return _call_document_read(tool["tool_id"], parameters, authorization)
+    if tool["tool_id"] in _ASSET_READ_TOOLS:
+        return _call_asset_read(tool["tool_id"], parameters, context.get("role"))
     if not TOOL_EXECUTOR_URL:
         raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
     payload = {
@@ -1168,7 +1235,7 @@ async def invoke_tool(
         }
 
     result = _dispatch_tool(
-        tool, clean_params, authorization, actor=actor, tenant_id=tenant_id,
+        tool, clean_params, authorization, actor=actor, role=role, tenant_id=tenant_id,
         project_id=project_id, correlation_id=correlation_id,
     )
     _emit_audit_event(
