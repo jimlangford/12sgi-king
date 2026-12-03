@@ -812,3 +812,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - GitHub reports `deploy-v2-king-server.yml` is `disabled_manually`, so workflow dispatch was unavailable. Applied the workflow's exact three-file HTML copy to the configured `king-local` directory with rollback backups at `C:\Users\12sgi\AppData\Local\king-extract\deploy\king-local\rollback-20261202-...`.
 - Live verification: `/king/go.html`, `/king/go/local-ai.html`, and `/king/board.html` returned HTTP 200 and contain the expected summary/navigation scripts. `/board/api/items` returned HTTP 200, `queue_status.ok=true`, and 91 items. `/board/api/render-live` returned HTTP 200 with `render_paused=true`, `production_paused=true`, and `stuck=0`.
 - Physical iPhone Safari interaction remains unverified. GitHub's private deploy workflow remains disabled; do not claim it ran.
+
+## Local AI Gateway execution visibility — 2026-12-03
+
+- CODE: PR #462 merged to `main` as `904803bd`. The authenticated tool catalog reports each tool's Gateway built-in/trusted-executor/no-route binding, whether required Gateway configuration exists, and whether Owner approval is required. Its summary explicitly says configuration status does not prove target health or authorize a call.
+- LIVE: the `ai-gateway` container was rebuilt from clean `main` and is healthy. `/api/v2/ready` reports `ready`, commit `904803bd`, and ready auth/GPU Router dependencies. The unauthenticated catalog returns 401.
+- COVERAGE: the running image has 123 registered tools; four have Gateway built-in paths and 119 fail closed because no trusted executor is configured. No Owner credential was used to query the protected catalog.
+- VERIFY: 26 focused Gateway execution/policy tests passed; GitHub CI, lint, secret scan, and all accessibility shards passed. The fix was recorded with `one_system.py fixed` and shared to local models. Owner production pause remains active; ComfyUI is idle-down because render queues are empty.
+- COLLABORATION: a read-only Claude review is queued in the `audit-quad-os` inbox; the authenticated result is still pending. A shared AI change-feed notice is prepared for Local AI, Claude Code, Codex, and Copilot.
+- NEXT: review the current Claude findings and design allowlisted per-domain executor coverage. Keep invocation fail-closed and production paused; never add a generic unauthenticated proxy.
