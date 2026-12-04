@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Self-hosted runner checkout recovery — 2026-12-04
+
+- INSPECTED: the last private V2 deploy stopped during checkout because the self-hosted Windows runner could not create `main` while an owner worktree already used that branch. The current checkout is clean on GitHub `main`; GitHub Pages builds are passing.
+- CHANGED: both private deployment workflows now request the exact triggering commit in detached checkout mode and disable persisted checkout credentials. The V2 deploy's pause-gate checkout receives the same treatment.
+- PRESERVED: no owner worktree or local file was changed. The Studio production pause check remains fail-closed; this Linux workspace cannot access the canonical Studio config on the runner.
+- VERIFY: both workflow files parse as YAML; assertions confirm the expected detached-ref and credential settings; `git diff --check` passes. `actionlint` is unavailable here. No backend deployment has run yet.
+- NEXT: push this fix to `main`; the self-hosted workflow will evaluate the owner-side pause gate and deploy only if it is clear. Verify the backend services and public front end separately.
+
 ## Public civic explainer front door — 2026-12-03
 
 - INSPECTED: live `https://12sgi.com/agenda_explainer.html` has current shareable fact cards with Share Graphic, Save Card, and Copy Caption; its current Maui list contains Dec 3, 4, and 8, not the past Dec 2 meeting. The homepage's “Browse explainers” card instead linked to `maui_explainers.html`, whose served build still showed Dec 2 although the current local source filters it out.

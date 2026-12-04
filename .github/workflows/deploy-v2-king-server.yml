@@ -76,6 +76,9 @@ jobs:
     steps:
       - name: Checkout pause gate
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Read the canonical Studio pause flag
         id: pause
@@ -121,6 +124,9 @@ jobs:
       # ── 1. Checkout ────────────────────────────────────────────────────────────
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Set deployment provenance environment
         shell: pwsh
