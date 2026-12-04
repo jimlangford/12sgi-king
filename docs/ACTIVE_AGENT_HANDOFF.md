@@ -4,9 +4,11 @@
 
 - INSPECTED: the last private V2 deploy stopped during checkout because the self-hosted Windows runner could not create `main` while an owner worktree already used that branch. The current checkout is clean on GitHub `main`; GitHub Pages builds are passing.
 - CHANGED: both private deployment workflows now request the exact triggering commit in detached checkout mode and disable persisted checkout credentials. The V2 deploy's pause-gate checkout receives the same treatment.
-- PRESERVED: no owner worktree or local file was changed. The Studio production pause check remains fail-closed; this Linux workspace cannot access the canonical Studio config on the runner.
-- VERIFY: both workflow files parse as YAML; assertions confirm the expected detached-ref and credential settings; `git diff --check` passes. `actionlint` is unavailable here. No backend deployment has run yet.
-- NEXT: push this fix to `main`; the self-hosted workflow will evaluate the owner-side pause gate and deploy only if it is clear. Verify the backend services and public front end separately.
+- PRESERVED: no owner worktree or local file was changed. The owner-side production pause gate ran successfully and allowed the private V2 deployment; no gate bypass was used.
+- VERIFY: both workflow files parse as YAML; detached-ref assertions and `git diff --check` pass. Commit `7f1b357` is on `main`; private deploy run `47443136515` completed successfully, including contract tests, Compose validation, deployment, and all eight versioned API readiness/provenance checks. GitHub Pages reports a successful build at commit `817016f`. This workspace could not resolve public/Tailscale DNS for an external browser check.
+- PARTIAL: separate V2 node run `47443633812` found that stack stopped. Its workflow deliberately skipped cold start, and `/health` was unreachable; do not treat that private node as deployed.
+- LINKS: public Pages build is at `https://jimlangford.github.io/12sgi-king/`; the documented private Tailscale front door is `https://king.tail760750.ts.net`. Access to the latter requires an authorized tailnet device and still needs an external check. `https://12sgi.com/` DNS could not be resolved from this workspace.
+- NEXT: on the owner machine, start the V2 node using its existing owner-local procedure, then verify `12sgi-v2:8088/health` and the private front door from an authorized tailnet device. Confirm `12sgi.com` independently from a public network.
 
 ## Public civic explainer front door — 2026-12-03
 
