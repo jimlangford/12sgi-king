@@ -27,6 +27,26 @@ try:
     import civic_shell as _civic_shell  # vendored at repo root for CI (build-mirror; source = project tools/kilo-aupuni)
 except Exception:
     _civic_shell = None
+# stale_page_decisions = the owner's approve/decline per page that has no working source (approvals page, 2026-12-03):
+# an approved "not currently updating" label, or a retired page replaced by a note pointing to its successor.
+# Nothing changes until the owner approves; CI (no project tree) builds exactly as before.
+try:
+    import stale_page_decisions as _spd
+except Exception:
+    _spd = None
+
+
+def apply_page_decision(html, page):
+    """The owner's approved label or retirement for one public page; the page unchanged when none applies."""
+    if not _spd:
+        return html
+    try:
+        to = _spd.successor(page)
+        return _spd.redirect_html(page, to) if to else _spd.label_html(html, page)
+    except Exception:
+        return html
+
+
 sys.path.insert(0, os.path.join(PROJECT, "tools", "ops"))
 try:
     import blog_engine as _blog_engine
@@ -1261,6 +1281,7 @@ def main():
                 html = add_narrative(html, flat)       # plain-words door-in for the everyday person
                 html = add_records_cta(html, flat)     # request-the-record banner where data is thin/pending
                 html = add_olelo_notice(html)          # visible ʻŌlelo community-review posture
+                html = apply_page_decision(html, flat)  # owner-approved "not updating" label / retirement
                 with open(os.path.join(SITE, flat), "w", encoding="utf-8", newline="\n") as f:
                     f.write(html)
                 present.append((flat, name, blurb))
@@ -1289,6 +1310,7 @@ def main():
                     _h = add_narrative(_h, rel)
                     _h = add_records_cta(_h, rel)
                     _h = add_olelo_notice(_h)
+                _h = apply_page_decision(_h, rel)      # owner-approved "not updating" label / retirement
                 with open(os.path.join(SITE, rel), "w", encoding="utf-8", newline="\n") as f:
                     f.write(_h)
     with _lane("data_files"):
@@ -1311,7 +1333,10 @@ def main():
         _lege = mauios_src(os.path.join("lege", "legislator_scorecard.html"))
         if os.path.exists(_lege):
             os.makedirs(os.path.join(SITE, "lege"), exist_ok=True)
-            shutil.copy(_lege, os.path.join(SITE, "lege", "legislator_scorecard.html"))
+            with open(_lege, encoding="utf-8", errors="replace") as f:
+                _lh = apply_page_decision(f.read(), "lege/legislator_scorecard.html")
+            with open(os.path.join(SITE, "lege", "legislator_scorecard.html"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(_lh)
 
     with _lane("open_data_catalog"):
         # [open-data] DCAT catalog (data.json) + a human Open Data front door (datasets.html). Indexes ONLY
