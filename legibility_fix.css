@@ -147,3 +147,19 @@ section, .section, .surface{ color:var(--leg-ink); }
 .govos-olelo-foot, .sgi-copyright, footer.cs-foot{ background:#0b1b33 !important; color:#cfe0f5 !important; }
 .govos-olelo-foot a, .sgi-copyright a, footer.cs-foot a{ color:#b9dcff !important; }
 .govos-olelo-foot a, .sgi-copyright a, footer.cs-foot a, .govos-narrative a{ text-decoration:underline !important; }
+
+/* ===== PHONE FIT (iOS audit 2026-12-04, Safari engine) =====
+   Public pages scrolled sideways on an iPhone: nowrap status badges (accountability_record, +226px),
+   donor KPI rows that cannot wrap (donors/*.html, +49px), a flex <body> that put the footer beside the
+   content (404.html, +100px), and wide tables. Phone width only; desktop is unchanged. */
+@media (max-width:600px){
+  .badge, .when, .tag, .pill, .chip{ white-space:normal !important; max-width:100%; }
+  .kpi{ flex-wrap:wrap; }
+  .kpi > div{ min-width:0; }
+  body{ flex-wrap:wrap; }
+  footer.cs-foot, .sgi-copyright, .govos-olelo-foot{ flex:0 0 100%; box-sizing:border-box; max-width:100%; }
+  table{ display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  body *{ overflow-wrap:anywhere; }
+  img, video, svg, canvas, iframe{ max-width:100%; height:auto; }
+  pre{ max-width:100%; overflow-x:auto; }
+}
