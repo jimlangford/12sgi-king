@@ -27,6 +27,26 @@ try:
     import civic_shell as _civic_shell  # vendored at repo root for CI (build-mirror; source = project tools/kilo-aupuni)
 except Exception:
     _civic_shell = None
+# stale_page_decisions = the owner's approve/decline per page that has no working source (approvals page, 2026-12-03):
+# an approved "not currently updating" label, or a retired page replaced by a note pointing to its successor.
+# Nothing changes until the owner approves; CI (no project tree) builds exactly as before.
+try:
+    import stale_page_decisions as _spd
+except Exception:
+    _spd = None
+
+
+def apply_page_decision(html, page):
+    """The owner's approved label or retirement for one public page; the page unchanged when none applies."""
+    if not _spd:
+        return html
+    try:
+        to = _spd.successor(page)
+        return _spd.redirect_html(page, to) if to else _spd.label_html(html, page)
+    except Exception:
+        return html
+
+
 sys.path.insert(0, os.path.join(PROJECT, "tools", "ops"))
 try:
     import blog_engine as _blog_engine
@@ -144,7 +164,7 @@ PAGES = [
     ("officials_scorecard.html",         "Maui Officials Scorecard",     "Council votes + recusals from the minutes."),
     ("bill_audit_trail.html",            "Bill Audit Trail",             "Every measure from the committee vote to the floor vote, with the campaign money on file for each member who voted and County vendors who also gave to them."),
     ("meeting_money.html",               "Money by Meeting",             "Upcoming Maui meetings bill by bill: votes so far, campaign money on file, related County contracts and federal subcontracts, with every contract and subaward on file. Public records, framed as questions."),
-    ("maui_explainers.html",             "Maui: Coming Up",              "Short videos on each upcoming County meeting in plain words, from the official public record, with how to testify and the money behind each meeting."),
+    ("maui_explainers.html",             "Maui Meeting Videos",           "Video explainers for Maui County meetings, with official source links and captions."),
     ("committee_votes_maui.html",        "Maui Committee Votes",         "How each Council member voted in committee, read from the Committee Reports in the County's agenda packets."),
     ("candidates_2026_maui.html",        "2026 Candidates & Their Money", "Everyone who filed for Mayor + all 9 Council seats by the June 2 2026 deadline, set beside the campaign money on file for each (real-estate slice flagged). Sourced to the County Clerk filing list + HICSC; 'no money on file' usually means the report isn't posted yet, not that none was raised."),
     ("council_votes_maui.html",          "Council Votes - Nay Narratives","Every Maui Council split vote + the dissenter's own recorded words, beside the campaign money behind each seat. Public records, framed as questions."),
@@ -345,7 +365,7 @@ NAV_LABEL = {
     "great_mahele_overlay.html": "The Great Mahele on the Map",
     "maui_contract_awards.html": "Contract Awards",
     "meeting_money.html": "Money by Meeting",
-    "maui_explainers.html": "Maui: Coming Up",
+    "maui_explainers.html": "Maui Meeting Videos",
     "lobby_money_watch.html": "Lobby + Money",
     "officials_scorecard.html": "Officials Scorecard",
     "lege_legislator_scorecard.html": "Legislator Scorecard",
@@ -720,16 +740,18 @@ def ensure_main(html):
 
 COMING_UP = (
     '<section style="padding-top:0" aria-labelledby="coming-up"><h2 id="coming-up">Coming up in Maui</h2><div class="grid3">'
-    '<div class="card watch"><h3>Watch before you testify</h3><div class="m">A short video for each upcoming County meeting, in '
-    'plain words, from the official public record.</div><a class="go" href="maui_explainers.html">Watch the meetings -&gt;</a></div>'
+    '<div class="card watch"><h3>Share the current explainers</h3><div class="m">Browse current meetings, '
+    'share a sourced fact card, or save it as an image.</div><a class="go" href="agenda_explainer.html">Browse &amp; share explainers &rarr;</a>'
+    '<p><a href="maui_explainers.html">Watch Maui meeting videos</a></p></div>'
     '<div class="card watch"><h3>The money, bill by bill</h3><div class="m">Campaign money on file, related County contracts and '
     'subcontracts, and votes so far for each bill coming up.</div><a class="go" href="meeting_money.html">Follow the money -&gt;</a>'
     '</div></div></section>\n  ')
 
 
 def add_coming_up(front, site):
-    """Put the upcoming-meetings entry first on the front page, only when both pages were built (never a dead link)."""
-    if all(os.path.exists(os.path.join(site, p)) for p in ("maui_explainers.html", "meeting_money.html")):
+    """Put current shareable explainers first, only when every linked destination was built."""
+    if all(os.path.exists(os.path.join(site, p)) for p in
+           ("agenda_explainer.html", "maui_explainers.html", "meeting_money.html")):
         return front.replace("<section", COMING_UP + "<section", 1)
     return front
 
@@ -1072,6 +1094,7 @@ def recolor_tree(root):
     .html (+ .css recolor). Skips .js/.json (no logic touched). Same pass for public site/ and (via king_recolor)
     the private King — one concept, all access points. The heal improves each page toward the standard each run."""
     n = 0
+    standalone_public = ("index.html", "education.html", os.path.join("games", "lobby.html"))
     for dp, _dn, fns in os.walk(root):
         for fn in fns:
             ext = fn.rsplit(".", 1)[-1].lower()
@@ -1079,7 +1102,10 @@ def recolor_tree(root):
                 continue
             p = os.path.join(dp, fn)
             try:
-                t = open(p, encoding="utf-8", errors="ignore").read()
+                with open(p, encoding="utf-8", errors="ignore") as source:
+                    t = source.read()
+                if os.path.relpath(p, root) in standalone_public and "standalone-aurora" in t[:400]:
+                    continue  # These entry points supply their own navigation and styles.
                 # AURORA-KEEP (Jimmy 2026-07-16 "go.html -> aurora-gold"): a page that declares its own
                 # AURORA·GOLD palette opts OUT of the Yale-blue recolor + civic-chrome footer, but — unlike
                 # standalone-aurora — STILL receives the shared govos shell (nav/js) it depends on. Mobile-heal
@@ -1094,7 +1120,8 @@ def recolor_tree(root):
                         r = unify_font(r)   # match the home page: flat civic pages -> Segoe sans (King ceremonial register keeps its serif)
                         r = ensure_civic_chrome(r)   # unify look to the home page: civic_shell tokens + shared footer (gn- nav stays)
                 if r != t:
-                    open(p, "w", encoding="utf-8", newline="\n").write(r)
+                    with open(p, "w", encoding="utf-8", newline="\n") as output:
+                        output.write(r)
                     n += 1
             except Exception:
                 pass
@@ -1254,6 +1281,7 @@ def main():
                 html = add_narrative(html, flat)       # plain-words door-in for the everyday person
                 html = add_records_cta(html, flat)     # request-the-record banner where data is thin/pending
                 html = add_olelo_notice(html)          # visible ʻŌlelo community-review posture
+                html = apply_page_decision(html, flat)  # owner-approved "not updating" label / retirement
                 with open(os.path.join(SITE, flat), "w", encoding="utf-8", newline="\n") as f:
                     f.write(html)
                 present.append((flat, name, blurb))
@@ -1282,6 +1310,7 @@ def main():
                     _h = add_narrative(_h, rel)
                     _h = add_records_cta(_h, rel)
                     _h = add_olelo_notice(_h)
+                _h = apply_page_decision(_h, rel)      # owner-approved "not updating" label / retirement
                 with open(os.path.join(SITE, rel), "w", encoding="utf-8", newline="\n") as f:
                     f.write(_h)
     with _lane("data_files"):
@@ -1304,7 +1333,10 @@ def main():
         _lege = mauios_src(os.path.join("lege", "legislator_scorecard.html"))
         if os.path.exists(_lege):
             os.makedirs(os.path.join(SITE, "lege"), exist_ok=True)
-            shutil.copy(_lege, os.path.join(SITE, "lege", "legislator_scorecard.html"))
+            with open(_lege, encoding="utf-8", errors="replace") as f:
+                _lh = apply_page_decision(f.read(), "lege/legislator_scorecard.html")
+            with open(os.path.join(SITE, "lege", "legislator_scorecard.html"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(_lh)
 
     with _lane("open_data_catalog"):
         # [open-data] DCAT catalog (data.json) + a human Open Data front door (datasets.html). Indexes ONLY
@@ -1501,6 +1533,8 @@ def main():
             shutil.copytree(_ghsrc, _ghdst, dirs_exist_ok=True)
             _gh_files = [f for f in os.listdir(_ghsrc) if f.endswith(".html")]
             print("  + games/: TribeGameStudios hub (%d HTML games, static, always-up)" % len(_gh_files))
+        if not os.path.isfile(os.path.join(SITE, "games", "lobby.html")):
+            raise RuntimeError("games/lobby.html missing from the build; multiplayer invite links would fail")
 
     with _lane("king_public_system"):
         # [king-system] publish the public King System shell at /king/
@@ -1882,30 +1916,21 @@ Sources are linked on every page.</div>
         # hub), and the private launcher at /go.html are all still untouched.
         _edu_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "education.html")
         _studio_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "element_lotus_public", "index.html")
-        _govos_fallback = os.path.join(SITE, "king", "govos_signup.html")
-        _go_built = os.path.join(SITE, "go.html")
         if os.path.exists(_studio_root):
             shutil.copy(_studio_root, os.path.join(SITE, "studio.html"))
             print("  + studio.html: former front-door shell, preserved at a stable URL")
-        _idx_src = _edu_root if os.path.exists(_edu_root) else (
-            _studio_root if os.path.exists(_studio_root) else (
-                _govos_fallback if os.path.exists(_govos_fallback) else _go_built))
-        if os.path.exists(_idx_src):
-            _front = open(_idx_src, encoding="utf-8", errors="replace").read()
-            if _idx_src == _edu_root:
-                # LINK FIX (2026-07-16): education.html is authored at the REPO ROOT (links prefixed
-                # `site/…` so they resolve there), but it is deployed FROM site/ AS the root index — so
-                # every `site/…` nav link 404s on 12sgi.com. Strip the prefix on href/src only; the
-                # target pages are siblings in the deployed root. Source stays untouched.
-                for _a in ('href="site/', "href='site/", 'src="site/', "src='site/"):
-                    _front = _front.replace(_a, _a[:-5])   # drop the trailing "site/"
-                _front = add_coming_up(_front, SITE)
-            with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n") as _f:
-                _f.write(_front)
-            if _idx_src == _edu_root:
-                with open(os.path.join(SITE, "education.html"), "w", encoding="utf-8", newline="\n") as _f:
+        if os.path.isfile(_edu_root):
+            with open(_edu_root, encoding="utf-8") as _f:
+                _front = _f.read()
+            for _a in ('href="site/', "href='site/", 'src="site/', "src='site/"):
+                _front = _front.replace(_a, _a[:-5])
+            _front = add_coming_up(_front, SITE)
+            for _page in ("index.html", "education.html"):
+                with open(os.path.join(SITE, _page), "w", encoding="utf-8", newline="\n") as _f:
                     _f.write(_front)
-            print("  + index.html = %s (public front door: civic education leads; go.html stays the private launcher)" % os.path.basename(_idx_src))
+            print("  + index.html and education.html: 12 Stones Global front door")
+        else:
+            print("  ! education.html source missing; retaining the public civic hub at index.html")
     with _lane("cname"):
         # GitHub Pages custom domain for the public mirror / interactive artifacts at 12sgi.com.
         # The CNAME file in the deployed artifact tells GitHub Pages the custom domain. Written every build
@@ -2115,6 +2140,16 @@ Sources are linked on every page.</div>
                     print("  + " + (_kline[-1] if _kline else "king_recolor: ran, no output"))
                 except Exception as _kre:
                     print("  ! king_recolor FAILED: %s" % str(_kre)[:120])
+            # [UX audit 2026-12-02] the civic templates and owner pages are written for the PUBLIC tree's depth
+            # (../../../../govos-shell.js), but sit one folder shallower in king-local, so the script was
+            # requested from the host root (404 on 31 pages). Re-base the shared-asset paths to real depth.
+            # Idempotent; the public site/ copy is untouched. See private_asset_depth.py.
+            try:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import private_asset_depth as _pad
+                print("  + king-local shared-asset depth fix: %d page(s) re-based" % _pad.rebase_tree(KLOCAL))
+            except Exception as _pade:
+                print("  ! king-local shared-asset depth fix skipped: %s" % str(_pade)[:120])
 
     with _lane("public_api_sanitize"):
         # [build-aware API base] The generator bakes VBASE="/api" (same-origin = the PRIVATE King mirror on the

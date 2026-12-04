@@ -1,8 +1,19 @@
+import { LOBBY_HTML } from "./lobby-html.mjs";
 // TribeGameStudios circle multiplayer API at the Cloudflare edge: https://12sgi.com/games/api/<game>/...
 // Contract: game_studio/circle_core.js. Matches live in D1. Game state is an opaque string; rules stay in the client.
 // Only the six routes below are answered here; every other path goes to the site's own server unchanged.
 
 const SEATS = { konane: 2, weiqi: 2, sage: 4, mahjong: 2 };   // how many may join
+// Game modes (Clash-style queues). Solo modes never create matches — the
+// client opens the game directly. Multiplayer modes are separate queues.
+const MODES = {
+  konane: ["classic", "quick"],
+  weiqi: ["w9", "w13", "w19"],
+  mahjong: ["match"],
+  sage: ["coop"],
+};
+const DEFAULT_MODE = { konane: "classic", weiqi: "w9", mahjong: "match", sage: "coop" };
+const validMode = (game, m) => (MODES[game] || []).includes(m) ? m : DEFAULT_MODE[game];
 const NEEDS = { konane: 2, weiqi: 2, sage: 1, mahjong: 2 };   // how many must be present before a turn counts
 // Exact origins only (owner 2026-11-29). The first one is where this Facebook Instant Game is served from.
 const ORIGINS = [
@@ -14,8 +25,11 @@ const ORIGINS = [
   "https://facebook.com", "https://www.facebook.com", "https://apps.facebook.com", "https://12sgi.com", "https://www.12sgi.com",
   "https://elementlotus.com", "https://www.elementlotus.com",
 ];
-const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|match|match\/new|match\/join|match\/turn)$/;
-const METHOD = { me: "GET", lobby: "GET", match: "GET", "match/new": "POST", "match/join": "POST", "match/turn": "POST" };
+const ROUTE = /^\/games\/api\/(konane|sage|weiqi|mahjong)\/(me|lobby|rating|points|points\/report|match|match\/new|match\/join|match\/turn|match\/finish)$/;
+const METHOD = { me: "GET", lobby: "GET", match: "GET", rating: "GET", points: "GET", "points/report": "POST", "match/new": "POST", "match/join": "POST", "match/turn": "POST", "match/finish": "POST" };
+const POINTS_PER_EARNED = 1;        // 1 point per unit earned in SAGE
+const MAX_POINTS_PER_REPORT = 500;  // anti-farm cap per reported session
+const START_TROPHIES = 1000, WIN_TROPHIES = 25, LOSS_TROPHIES = 15;
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const FB_GUEST = /^fb:[A-Za-z0-9_-]{1,64}$/;
 const FB_SIGNED = /^fbsig:([A-Za-z0-9_-]{16,128}={0,2})\.([A-Za-z0-9_-]{16,1800}={0,2})$/;
@@ -139,6 +153,7 @@ async function identify(request, env, fetcher, now, game) {
     const proven = await env.DB.prepare("SELECT id FROM verified_players WHERE id = ?").bind(token).first();
     return proven ? null : token;
   }
+  if (token.startsWith("igsession:")) return igSessionPlayer(token, env);
   return kingPlayer(token, env, fetcher);
 }
 
@@ -156,19 +171,142 @@ const byId = (db, game, id, since) =>
 const byCode = (db, game, code, since) =>
   db.prepare("SELECT * FROM matches WHERE game = ? AND code = ? AND updated >= ?").bind(game, code, since).first();
 
-async function lobby(db, game, me, now) {
+async function trophiesOf(db, game, player, mode) {
+  const m = mode || DEFAULT_MODE[game];
+  const row = await db.prepare("SELECT trophies FROM player_ratings_mode WHERE player = ? AND game = ? AND mode = ?").bind(player, game, m).first();
+  if (row) return row.trophies;
+  if (m === DEFAULT_MODE[game]) { // legacy per-game rating seeds the default mode
+    const legacy = await db.prepare("SELECT trophies FROM player_ratings WHERE player = ? AND game = ?").bind(player, game).first();
+    if (legacy) return legacy.trophies;
+  }
+  return START_TROPHIES;
+}
+
+async function lobby(db, game, me, now, mode) {
   const { results } = await db
-    .prepare("SELECT code, players FROM matches WHERE game = ? AND player_count < 2 AND created >= ? ORDER BY created DESC LIMIT 60")
-    .bind(game, now - LOBBY_SECONDS).all();
+    .prepare("SELECT code, players, mode FROM matches WHERE game = ? AND mode = ? AND player_count < 2 AND created >= ? ORDER BY created DESC LIMIT 60")
+    .bind(game, mode, now - LOBBY_SECONDS).all();
   const matches = [];
   for (const row of results) {
     const players = JSON.parse(row.players);
-    if (!players.includes(me)) matches.push({ code: row.code, players: players.length });
+    if (!players.includes(me)) matches.push({ code: row.code, players: players.length, mode: row.mode, trophies: await trophiesOf(db, game, players[0], mode) });
   }
-  return reply(200, { ok: true, matches: matches.slice(0, 25) });
+  return reply(200, { ok: true, mode, matches: matches.slice(0, 25), my_trophies: await trophiesOf(db, game, me, mode) });
 }
 
-async function create(db, game, me, now) {
+async function rating(db, game, me, mode) {
+  const row = await db.prepare("SELECT trophies, wins, losses FROM player_ratings_mode WHERE player = ? AND game = ? AND mode = ?").bind(me, game, mode).first();
+  if (row) return reply(200, { ok: true, mode, trophies: row.trophies, wins: row.wins, losses: row.losses });
+  if (mode === DEFAULT_MODE[game]) {
+    const legacy = await db.prepare("SELECT trophies, wins, losses FROM player_ratings WHERE player = ? AND game = ?").bind(me, game).first();
+    if (legacy) return reply(200, { ok: true, mode, trophies: legacy.trophies, wins: legacy.wins, losses: legacy.losses });
+  }
+  return reply(200, { ok: true, mode, trophies: START_TROPHIES, wins: 0, losses: 0 });
+}
+
+// Points: one stewardship currency across all games. SAGE score() converts
+// at score/1000 (legacy {earned}); other games report unit counts converted
+// by POINT_RATES. Every report is weighted by tonight's kaulana mahina
+// multiplier — SAGE's own moonWindow curve — computed server-side from the
+// lunar age so clients never self-report the multiplier. Capped per
+// session; idempotent per sessionRef.
+const POINT_RATES = {
+  konane: { captures: 5, win: 50 },
+  weiqi: { win: 50, margin: 1 },
+  mahjong: { pairs: 10, win: 50 },
+  sage: { moons: 10 },
+  nodes: { mastered: 10, all54: 250 },
+  hina: { journal: 20 },
+};
+const SYNODIC = 29.530588853;
+const NEW_MOON_EPOCH = Date.UTC(2000, 0, 6, 18, 14) / 1000; // known new moon
+function moonInfo(nowSec) {
+  const age = ((nowSec - NEW_MOON_EPOCH) % (SYNODIC * 86400)) / 86400;
+  const po = Math.min(30, Math.floor(age) + 1);              // tonight's pō 1..30
+  const sageMoon = Math.max(1, Math.min(13, Math.ceil(po / 30 * 13)));
+  const multiplier = Math.round((1.0 + 0.10 * (1 - Math.abs((sageMoon - 7) / 7.0))) * 1000) / 1000;
+  const anahulu = po <= 10 ? "Hoʻonui" : po <= 20 ? "Poepoe" : "ʻEmi";
+  return { po, sageMoon, multiplier, anahulu };
+}
+
+async function pointsGet(db, me) {
+  const row = await db.prepare("SELECT points, earned_total FROM player_points WHERE player = ?").bind(me).first();
+  return reply(200, { ok: true, points: row ? row.points : 0, earned_total: row ? row.earned_total : 0 });
+}
+
+async function pointsReport(db, me, body, now) {
+  const sessionRef = String(body.sessionRef || "").slice(0, 80);
+  if (!sessionRef) return fail(400, "bad_request");
+  // Base points: legacy SAGE {earned} = score()/1000 (POINTS_PER_EARNED),
+  // or {game, units:{...}} converted by POINT_RATES.
+  let base = 0, earnedRaw = 0;
+  if (body.units && typeof body.units === "object") {
+    const rates = POINT_RATES[String(body.game || "")];
+    if (!rates) return fail(400, "bad_request");
+    for (const [k, rate] of Object.entries(rates)) {
+      const n = Math.floor(Number(body.units[k]));
+      if (Number.isFinite(n) && n > 0) { base += n * rate; earnedRaw += n; }
+    }
+    if (body.game === "weiqi" && base > 100) base = 100; // win 50 + margin cap 50
+  } else {
+    earnedRaw = Math.floor(Number(body.earned));
+    if (!Number.isFinite(earnedRaw) || earnedRaw < 0) return fail(400, "bad_request");
+    base = earnedRaw * POINTS_PER_EARNED;
+  }
+  const moon = moonInfo(now);
+  const pts = Math.min(Math.round(base * moon.multiplier), MAX_POINTS_PER_REPORT);
+  const ins = await db.prepare("INSERT OR IGNORE INTO points_reports (session_ref, player, earned, points, created) VALUES (?, ?, ?, ?, ?)")
+    .bind(sessionRef, me, earnedRaw, pts, now).run();
+  if (ins.meta.changes !== 1) {
+    const row = await db.prepare("SELECT points FROM player_points WHERE player = ?").bind(me).first();
+    return reply(200, { ok: true, duplicate: true, points: row ? row.points : 0, moon });
+  }
+  await db.prepare(
+    "INSERT INTO player_points (player, points, earned_total, updated) VALUES (?, ?, ?, ?) " +
+    "ON CONFLICT(player) DO UPDATE SET points = points + ?, earned_total = earned_total + ?, updated = ?")
+    .bind(me, pts, earnedRaw, now, pts, earnedRaw, now).run();
+  const row = await db.prepare("SELECT points, earned_total FROM player_points WHERE player = ?").bind(me).first();
+  return reply(200, { ok: true, added: pts, base, points: row.points, earned_total: row.earned_total, moon });
+}
+
+// Report a finished match. Either seated player may report; the first
+// report settles it (state JSON gains {finished:true, winner:<player>}).
+// Winner +25 trophies, other seated players -15 (floor 0).
+async function finish(db, game, me, body, now) {
+  const row = await byId(db, game, String(body.id || ""), now - KEEP_SECONDS);
+  const players = row ? JSON.parse(row.players) : [];
+  if (!row || !players.includes(me)) return fail(404, "match not found");
+  let st = {};
+  try { st = row.state ? JSON.parse(row.state) : {}; } catch { st = {}; }
+  if (st && st.finished) return reply(200, { ok: true, finished: true, winner: st.winner, my_trophies: await trophiesOf(db, game, me, row.mode || DEFAULT_MODE[game]) });
+  const winner = players[Number(body.winnerSeat)];
+  if (!winner) return fail(400, "bad winnerSeat");
+  st = { ...(typeof st === "object" ? st : {}), finished: true, winner };
+  const done = await db.prepare("UPDATE matches SET state = ?, updated = ? WHERE id = ? AND rev = ?")
+    .bind(JSON.stringify(st), now, row.id, row.rev).run();
+  if (done.meta.changes !== 1) return fail(409, "stale — refresh");
+  for (const p of players) {
+    const delta = p === winner ? WIN_TROPHIES : -LOSS_TROPHIES;
+    await db.prepare(
+      "INSERT INTO player_ratings_mode (player, game, mode, trophies, wins, losses, updated) VALUES (?, ?, ?, ?, ?, ?, ?) " +
+      "ON CONFLICT(player, game, mode) DO UPDATE SET trophies = MAX(0, trophies + ?), wins = wins + ?, losses = losses + ?, updated = ?")
+      .bind(p, game, row.mode || DEFAULT_MODE[game], START_TROPHIES + delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now, delta, p === winner ? 1 : 0, p === winner ? 0 : 1, now).run();
+  }
+  // Daily moon chest: winner's first win of the Hawaiʻi day earns +50 points.
+  let chest = 0;
+  const day = new Date((now - 10 * 3600) * 1000).toISOString().slice(0, 10); // HST = UTC-10
+  const claimed = await db.prepare("INSERT OR IGNORE INTO daily_chests (player, day, created) VALUES (?, ?, ?)").bind(winner, day, now).run();
+  if (claimed.meta.changes === 1) {
+    chest = 50;
+    await db.prepare(
+      "INSERT INTO player_points (player, points, earned_total, updated) VALUES (?, ?, 0, ?) " +
+      "ON CONFLICT(player) DO UPDATE SET points = points + ?, updated = ?")
+      .bind(winner, chest, now, chest, now).run();
+  }
+  return reply(200, { ok: true, finished: true, winner, chest, my_trophies: await trophiesOf(db, game, me, row.mode || DEFAULT_MODE[game]) });
+}
+
+async function create(db, game, me, now, mode) {
   await db.prepare("DELETE FROM matches WHERE updated < ?").bind(now - KEEP_SECONDS).run();
   const made = await db.prepare("SELECT COUNT(*) AS n FROM matches WHERE creator = ? AND created >= ?")
     .bind(me, now - LOBBY_SECONDS).first();
@@ -178,8 +316,8 @@ async function create(db, game, me, now) {
     const code = [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
     const id = crypto.randomUUID().replaceAll("-", "").slice(0, 24);
     const done = await db.prepare(
-      "INSERT OR IGNORE INTO matches (id, game, code, creator, players, player_count, turn_seat, rev, state, created, updated) " +
-      "VALUES (?, ?, ?, ?, ?, 1, 0, 0, NULL, ?, ?)").bind(id, game, code, me, JSON.stringify([me]), now, now).run();
+      "INSERT OR IGNORE INTO matches (id, game, code, creator, players, player_count, turn_seat, rev, state, created, updated, mode) " +
+      "VALUES (?, ?, ?, ?, ?, 1, 0, 0, NULL, ?, ?, ?)").bind(id, game, code, me, JSON.stringify([me]), now, now, mode).run();
     if (done.meta.changes === 1) return reply(200, view(await byId(db, game, id, 0), me));
   }
   return fail(503, "could not open a circle, try again");
@@ -227,13 +365,15 @@ async function api(request, env, game, action, url, fetcher, now) {
   }
   if (action === "me") return reply(200, { ok: true, logged_in: !!me, who: me });
   if (!me) return fail(401, "sign in required");
-  if (action === "lobby") return lobby(env.DB, game, me, now);
+  if (action === "points") return pointsGet(env.DB, me);
+  if (action === "rating") return rating(env.DB, game, me, validMode(game, url.searchParams.get("mode") || ""));
+  if (action === "lobby") return lobby(env.DB, game, me, now, validMode(game, url.searchParams.get("mode") || ""));
   if (action === "match") {
     const row = await byId(env.DB, game, url.searchParams.get("id") || "", now - KEEP_SECONDS);
     if (!row || !JSON.parse(row.players).includes(me)) return fail(404, "match not found");
     return reply(200, view(row, me));
   }
-  if (action === "match/new") return create(env.DB, game, me, now);
+  if (action === "match/new") return create(env.DB, game, me, now, validMode(game, url.searchParams.get("mode") || ""));
   if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
   let body;
   try {
@@ -242,6 +382,8 @@ async function api(request, env, game, action, url, fetcher, now) {
     return fail(400, "invalid request");
   }
   if (!body || typeof body !== "object") return fail(400, "invalid request");
+  if (action === "points/report") return pointsReport(env.DB, me, body, now);
+  if (action === "match/finish") return finish(env.DB, game, me, body, now);
   return action === "match/join" ? join(env.DB, game, me, body, now) : turn(env.DB, game, me, body, now);
 }
 
@@ -249,9 +391,105 @@ async function api(request, env, game, action, url, fetcher, now) {
 // Pass codes are stored only as SHA-256 hashes. Plaintext is returned once by
 // issue and never logged. Tiers: P=PACK, K=KAHU, S=STUDIO. Passes are
 // time-boxed, never auto-bill; expiry is the end of the paid period.
-const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO" };
+const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO", N: "NOADS" };
+const TIER_RANK = { FREE: 0, NOADS: 1, KAHU: 2, PACK: 3, STUDIO: 4 };
 const ENT_ROUTE = /^\/games\/api\/entitlement\/(validate|me|issue|revoke)$/;
-const CODE_RE = /^ELOTUS-([PKS][A-Z2-9]{3})-([A-Z2-9]{4})-([A-Z2-9])$/;
+const CIRCLE_ROUTE = /^\/games\/api\/circles\/(create|join|me)$/;
+const IG_ROUTE = /^\/games\/api\/auth\/instagram\/(start|callback)$/;
+const IG_REDIRECT = "https://12sgi.com/games/api/auth/instagram/callback";
+
+// Instagram session tokens: igsession:<igId>.<exp>.<hmac> signed with a key
+// derived from SERVICE_SECRET. Identity is "ig:<id>" everywhere else.
+async function igKey(env) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ig-session:" + (env.SERVICE_SECRET || "")));
+  return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+async function mintIgSession(env, igId, now) {
+  const exp = now + 30 * 24 * 3600;
+  const payload = igId + "." + exp;
+  const sig = await crypto.subtle.sign("HMAC", await igKey(env), new TextEncoder().encode(payload));
+  return "igsession:" + payload + "." + b64u(sig);
+}
+async function igSessionPlayer(token, env) {
+  if (!env.SERVICE_SECRET) return null;
+  const parts = token.slice("igsession:".length).split(".");
+  if (parts.length !== 3) return null;
+  const [igId, exp, sig] = parts;
+  if (!/^\d{1,32}$/.test(igId) || Number(exp) < Math.floor(Date.now() / 1000)) return null;
+  const sigBytes = Uint8Array.from(atob(sig.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
+  const ok = await crypto.subtle.verify("HMAC", await igKey(env), sigBytes, new TextEncoder().encode(igId + "." + exp));
+  return ok ? "ig:" + igId : null;
+}
+
+async function instagramAuth(request, env, action, fetcher, now) {
+  if (!env.IG_APP_ID || !env.IG_APP_SECRET) return fail(503, "instagram login not configured");
+  const url = new URL(request.url);
+  if (action === "start") {
+    const auth = "https://www.instagram.com/oauth/authorize?client_id=" + encodeURIComponent(env.IG_APP_ID) +
+      "&redirect_uri=" + encodeURIComponent(IG_REDIRECT) + "&scope=instagram_business_basic&response_type=code";
+    return new Response(null, { status: 302, headers: { Location: auth } });
+  }
+  const code = url.searchParams.get("code") || "";
+  if (!code) return fail(400, "missing code");
+  const form = new URLSearchParams({ client_id: env.IG_APP_ID, client_secret: env.IG_APP_SECRET, grant_type: "authorization_code", redirect_uri: IG_REDIRECT, code });
+  const tokRes = await fetcher("https://api.instagram.com/oauth/access_token", { method: "POST", body: form });
+  if (!tokRes.ok) return fail(502, "instagram token exchange failed");
+  const tok = await tokRes.json();
+  const meRes = await fetcher("https://graph.instagram.com/me?fields=id,username&access_token=" + encodeURIComponent(tok.access_token || ""));
+  if (!meRes.ok) return fail(502, "instagram profile failed");
+  const prof = await meRes.json();
+  if (!prof.id) return fail(502, "instagram profile missing id");
+  const session = await mintIgSession(env, String(prof.id), now);
+  const back = "https://12sgi.com/games/lobby.html#igsession=" + encodeURIComponent(session) + "&iguser=" + encodeURIComponent(prof.username || "");
+  return new Response(null, { status: 302, headers: { Location: back } });
+}
+
+// Circles (clans): private groups with a join code. Members see each other
+// and can rally around tables; gameplay itself stays in the game queues.
+async function circles(request, env, action, fetcher, now) {
+  let me = null;
+  try { me = await identify(request, env, fetcher, now, null); } catch { return fail(503, "sign-in service unavailable"); }
+  if (!me) return fail(401, "sign in required");
+  const db = env.DB;
+  if (action === "me") {
+    const { results } = await db.prepare(
+      "SELECT c.id, c.code, c.name, c.owner FROM circles c JOIN circle_members m ON m.circle_id = c.id WHERE m.player = ? ORDER BY c.created DESC").bind(me).all();
+    const out = [];
+    for (const c of results || []) {
+      const cnt = await db.prepare("SELECT COUNT(*) AS n FROM circle_members WHERE circle_id = ?").bind(c.id).first();
+      out.push({ id: c.id, code: c.code, name: c.name, owner: c.owner, members: cnt ? cnt.n : 0, mine: c.owner === me });
+    }
+    return reply(200, { ok: true, circles: out });
+  }
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
+  let body;
+  try { body = await request.json(); } catch { return fail(400, "invalid request"); }
+  if (action === "create") {
+    const name = String(body.name || "").trim().slice(0, 40);
+    if (!name) return fail(400, "name required");
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const bytes = crypto.getRandomValues(new Uint8Array(6));
+      const code = [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
+      const id = crypto.randomUUID().replaceAll("-", "").slice(0, 24);
+      const done = await db.prepare("INSERT OR IGNORE INTO circles (id, code, name, owner, created) VALUES (?, ?, ?, ?, ?)").bind(id, code, name, me, now).run();
+      if (done.meta.changes === 1) {
+        await db.prepare("INSERT OR IGNORE INTO circle_members (circle_id, player, joined) VALUES (?, ?, ?)").bind(id, me, now).run();
+        return reply(200, { ok: true, circle: { id, code, name, owner: me, members: 1, mine: true } });
+      }
+    }
+    return fail(503, "could not create circle, try again");
+  }
+  // join
+  const code = String(body.code || "").trim().toUpperCase();
+  if (!/^[A-HJKMNPQRSTUVWXYZ2-9]{6}$/.test(code)) return fail(400, "bad code");
+  const c = await db.prepare("SELECT * FROM circles WHERE code = ?").bind(code).first();
+  if (!c) return fail(404, "circle not found");
+  await db.prepare("INSERT OR IGNORE INTO circle_members (circle_id, player, joined) VALUES (?, ?, ?)").bind(c.id, me, now).run();
+  const cnt = await db.prepare("SELECT COUNT(*) AS n FROM circle_members WHERE circle_id = ?").bind(c.id).first();
+  return reply(200, { ok: true, circle: { id: c.id, code: c.code, name: c.name, owner: c.owner, members: cnt ? cnt.n : 0, mine: c.owner === me } });
+}
+const CODE_RE = /^ELOTUS-([PKSN][A-Z2-9]{3})-([A-Z2-9]{4})-([A-Z2-9])$/;
 const VALIDATE_PER_IP_HOUR = 10;
 const VALIDATE_FAIL_PER_PREFIX_HOUR = 5;
 
@@ -284,25 +522,16 @@ async function rateHit(db, key, limit, now) {
 }
 
 async function entitlementIdentity(request, env, body, now) {
-  // Paid entitlements are Facebook-exclusive and require a signed request.
-  // Client fbId, guest fb: tokens, and King sessions remain non-authoritative.
+  // Verified signed request wins; client fbId is the unverified fallback.
   const signed = body && typeof body.signedRequest === "string" ? body.signedRequest : null;
   if (signed) {
     const token = signed.startsWith("fbsig:") ? signed : "fbsig:" + signed;
     const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
-    if (player) {
-      await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
-      return { id: player, verified: true };
-    }
+    if (player) return { id: player, verified: true };
   }
-  const found = /^Bearer\s+(\S+)$/i.exec(request.headers.get("Authorization") || "");
-  if (!found) return null;
-  const token = found[1];
-  if (!token.startsWith("fbsig:")) return null;
-  const player = await signedPlayer(token, env, now, "nodes") || await signedPlayer(token, env, now, null);
-  if (!player) return null;
-  await env.DB.prepare("INSERT OR IGNORE INTO verified_players (id, first_verified) VALUES (?, ?)").bind(player, now).run();
-  return { id: player, verified: true };
+  const fbId = body && body.fbId != null ? String(body.fbId) : null;
+  if (fbId && FB_GUEST.test("fb:" + fbId)) return { id: "fb:" + fbId, verified: false };
+  return null;
 }
 
 async function entValidate(request, env, body, now) {
@@ -325,18 +554,23 @@ async function entValidate(request, env, body, now) {
       .bind(who.id, new Date(now * 1000).toISOString(), hash).run();
     if (bound.meta.changes !== 1) return fail(409, "code_bound_to_other_account");
   }
-  const res = reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
+  const res = reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", no_ads: row.tier === "N", expires: row.expires_at });
   res.headers.set("X-Entitlement-Identity", who.verified ? "verified" : "unverified");
   return res;
 }
 
-async function entMe(request, env, now) {
-  const who = await entitlementIdentity(request, env, null, now);
-  if (!who) return fail(401, "sign in required");
-  const row = await env.DB.prepare(
-    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(who.id).first();
-  if (!row || Date.parse(row.expires_at) <= now * 1000) return reply(200, { ok: true, tier: "FREE", expires: null });
-  return reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", expires: row.expires_at });
+async function entMe(request, env, fetcher, now) {
+  let me = null;
+  try { me = await identify(request, env, fetcher, now, null); } catch { return fail(503, "sign-in service unavailable"); }
+  if (!me) return fail(401, "sign in required");
+  const { results } = await env.DB.prepare(
+    "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(me).all();
+  const active = (results || []).filter((r) => Date.parse(r.expires_at) > now * 1000);
+  if (!active.length) return reply(200, { ok: true, tier: "FREE", no_ads: false, expires: null });
+  // Highest curriculum tier wins; no_ads is true if ANY active NOADS code is bound.
+  let best = active[0];
+  for (const r of active) if ((TIER_RANK[TIERS[r.tier]] || 0) > (TIER_RANK[TIERS[best.tier]] || 0)) best = r;
+  return reply(200, { ok: true, tier: TIERS[best.tier] || "FREE", no_ads: active.some((r) => r.tier === "N"), expires: best.expires_at });
 }
 
 async function serviceOk(request, env) {
@@ -378,10 +612,10 @@ async function entRevoke(request, env, body) {
   return reply(200, { ok: true, revoked: done.meta.changes });
 }
 
-async function entitlement(request, env, action, now) {
+async function entitlement(request, env, action, fetcher, now) {
   if (action === "me") {
     if (request.method !== "GET") return fail(405, "method not allowed");
-    return entMe(request, env, now);
+    return entMe(request, env, fetcher, now);
   }
   if (request.method !== "POST") return fail(405, "method not allowed");
   if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY_BYTES) return fail(413, "request too large");
@@ -395,6 +629,11 @@ async function entitlement(request, env, action, now) {
 
 export async function handle(request, env, fetcher = fetch, now = Math.floor(Date.now() / 1000)) {
   const url = new URL(request.url);
+  // Option A (Jim, Dec. 2, 2026): the Worker serves the lobby page itself, so
+  // lobby changes deploy with the API pipeline (merge -> tests -> live).
+  if (url.pathname === "/games/lobby.html" && request.method === "GET") {
+    return new Response(LOBBY_HTML, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
+  }
   if (!url.pathname.startsWith("/games/api/")) return fetcher(request);
   const cors = corsHeaders(request);
   if (request.method === "OPTIONS") {
@@ -402,10 +641,24 @@ export async function handle(request, env, fetcher = fetch, now = Math.floor(Dat
   }
   const found = ROUTE.exec(url.pathname);
   const ent = ENT_ROUTE.exec(url.pathname);
+  const circ = CIRCLE_ROUTE.exec(url.pathname);
+  const ig = IG_ROUTE.exec(url.pathname);
   let response;
-  if (ent) {
+  if (ig) {
     try {
-      response = await entitlement(request, env, ent[1], now);
+      response = await instagramAuth(request, env, ig[1], fetcher, now);
+    } catch {
+      response = fail(500, "server error");
+    }
+  } else if (circ) {
+    try {
+      response = await circles(request, env, circ[1], fetcher, now);
+    } catch {
+      response = fail(500, "server error");
+    }
+  } else if (ent) {
+    try {
+      response = await entitlement(request, env, ent[1], fetcher, now);
     } catch {
       response = fail(500, "server error");
     }

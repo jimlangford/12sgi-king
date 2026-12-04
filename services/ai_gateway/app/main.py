@@ -35,7 +35,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib import error, request
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from uuid import uuid4
 
 try:
@@ -88,6 +88,14 @@ CLAUDE_BRIDGE_TOKEN = os.environ.get("CLAUDE_CODE_BRIDGE_TOKEN", "").strip()
 SYSTEM_HEALTH_URL = os.environ.get(
     "SYSTEM_HEALTH_URL", "http://health:8000/api/v1/ready"
 ).rstrip("/")
+DOCUMENTS_SERVICE_URL = os.environ.get("DOCUMENTS_SERVICE_URL", "http://documents:8103").rstrip("/")
+STUDIO_ASSETS_SERVICE_URL = os.environ.get(
+    "STUDIO_ASSETS_SERVICE_URL", "http://host.docker.internal:8108"
+).rstrip("/")
+WORKBOARD_API_URL = os.environ.get(
+    "WORKBOARD_API_URL", "http://host.docker.internal:8782"
+).rstrip("/")
+TENANT_SERVICE_URL = os.environ.get("TENANT_SERVICE_URL", "http://tenant:8102").rstrip("/")
 
 # Risk classes that create a pending action rather than executing immediately.
 APPROVAL_REQUIRED_CLASSES = {
@@ -316,7 +324,65 @@ def _get_tool(tool_id: str) -> dict | None:
 
 _CLAUDE_TOOLS = {"claude_code.review", "claude_code.status"}
 _OPS_HEALTH_TOOLS = {"ops.status", "ops.list_services"}
-_BUILTIN_TOOLS = _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS
+_DOCUMENT_READ_TOOLS = {"documents.get"}
+_ASSET_READ_TOOLS = {"assets.list", "assets.get"}
+_CIVIC_CASE_READ_TOOLS = {"civic.get_case"}
+_STUDIO_PROJECT_READ_TOOLS = {"studio.get_project"}
+_WORKBOARD_READ_TOOLS = {"workboard.list", "workboard.get"}
+_BUILTIN_TOOLS = (
+    _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS | _ASSET_READ_TOOLS |
+    _CIVIC_CASE_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS | _WORKBOARD_READ_TOOLS
+)
+
+
+def _tool_execution_view(tool: dict) -> dict:
+    """Describe the configured dispatch path without claiming target health."""
+    tool_id = str(tool.get("tool_id", ""))
+    if tool_id in _OPS_HEALTH_TOOLS:
+        path = "gateway_builtin"
+        configured = True
+        reason = None
+    elif tool_id in _DOCUMENT_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(DOCUMENTS_SERVICE_URL)
+        reason = None if configured else "Documents service URL is not configured."
+    elif tool_id in _ASSET_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(STUDIO_ASSETS_SERVICE_URL)
+        reason = None if configured else "Studio Assets service URL is not configured."
+    elif tool_id in _CIVIC_CASE_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(TENANT_SERVICE_URL)
+        reason = None if configured else "Tenant service URL is not configured."
+    elif tool_id in _STUDIO_PROJECT_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(STUDIO_ASSETS_SERVICE_URL)
+        reason = None if configured else "Studio Assets service URL is not configured."
+    elif tool_id in _WORKBOARD_READ_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(WORKBOARD_API_URL)
+        reason = None if configured else "Work Board API URL is not configured."
+    elif tool_id in _CLAUDE_TOOLS:
+        path = "gateway_builtin"
+        configured = len(CLAUDE_BRIDGE_TOKEN) >= 64
+        reason = None if configured else "Claude Code bridge credentials are not configured."
+    elif TOOL_EXECUTOR_URL:
+        path = "trusted_executor"
+        configured = True
+        reason = None
+    else:
+        path = "none"
+        configured = False
+        reason = "No trusted executor is configured."
+
+    return {
+        "path": path,
+        "configured": configured,
+        "readiness_scope": "configuration_only" if configured else "gateway_configuration",
+        "reason": reason,
+        "required_role": "Owner" if tool_id in (_ASSET_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS | _WORKBOARD_READ_TOOLS) else None,
+        "requires_owner_approval": tool.get("risk_class") in APPROVAL_REQUIRED_CLASSES,
+    }
 
 
 def _call_claude_bridge(tool_id: str, parameters: dict) -> dict:
@@ -400,12 +466,230 @@ def _call_system_health(tool_id: str) -> dict:
     }
 
 
+def _call_document_read(tool_id: str, parameters: dict, authorization: str | None) -> dict:
+    """Read one document through its tenant-aware service endpoint."""
+    if tool_id != "documents.get":
+        raise HTTPException(status_code=404, detail="Unsupported document read tool")
+    document_id = str(parameters.get("id", "")).strip()
+    if not document_id:
+        raise HTTPException(status_code=422, detail="Document id is required")
+    if not authorization:
+        raise HTTPException(status_code=401, detail="Authenticated document access is required")
+    target = f"{DOCUMENTS_SERVICE_URL}/api/v2/documents/{quote(document_id, safe='')}"
+    call = request.Request(target, method="GET", headers={"Authorization": authorization})
+    try:
+        with request.urlopen(call, timeout=REQUEST_TIMEOUT) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("document response must be a JSON object")
+        return result
+    except error.HTTPError as exc:
+        # The service owns scope and tenant enforcement; preserve its status without
+        # forwarding implementation details or response bodies into the model.
+        raise HTTPException(status_code=exc.code, detail="Documents service rejected the read") from exc
+    except Exception as exc:
+        _log.exception("Documents service unavailable")
+        raise HTTPException(status_code=503, detail="Documents service is unavailable") from exc
+
+
+def _asset_summary(asset: dict) -> dict:
+    """Return useful catalog metadata while withholding host and container paths."""
+    allowed = ("key", "label", "name", "ext", "size", "mtime", "tenant",
+               "character_id", "style_id", "has_thumb")
+    return {key: asset[key] for key in allowed if key in asset}
+
+
+def _call_asset_read(tool_id: str, parameters: dict, role: str | None) -> dict:
+    """Expose only bounded, path-free asset metadata to an authenticated Owner."""
+    if role != "Owner":
+        raise HTTPException(status_code=403, detail="Owner role is required for the global asset catalog")
+    if tool_id == "assets.list":
+        raw_cursor = str(parameters.get("cursor", "0")).strip() or "0"
+        if not raw_cursor.isdecimal():
+            raise HTTPException(status_code=422, detail="Asset cursor must be a non-negative offset")
+        offset = int(raw_cursor)
+        raw_limit = parameters.get("limit", 100)
+        if isinstance(raw_limit, bool) or not isinstance(raw_limit, int) or raw_limit < 1:
+            raise HTTPException(status_code=422, detail="Asset limit must be a positive integer")
+        limit = min(raw_limit, 100)
+        query = urlencode({"limit": limit, "offset": offset})
+        target = f"{STUDIO_ASSETS_SERVICE_URL}/api/v2/assets?{query}"
+    elif tool_id == "assets.get":
+        asset_id = str(parameters.get("id", "")).strip()
+        if not asset_id:
+            raise HTTPException(status_code=422, detail="Asset id is required")
+        target = f"{STUDIO_ASSETS_SERVICE_URL}/api/v2/assets/{quote(asset_id, safe='')}"
+        limit = offset = None
+    else:
+        raise HTTPException(status_code=404, detail="Unsupported asset read tool")
+
+    try:
+        with request.urlopen(request.Request(target, method="GET"), timeout=max(REQUEST_TIMEOUT, 5)) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("asset response must be a JSON object")
+        if tool_id == "assets.get":
+            return _asset_summary(payload)
+        assets = payload.get("assets")
+        total = payload.get("total")
+        if not isinstance(assets, list) or not isinstance(total, int):
+            raise ValueError("asset list response has an invalid shape")
+        next_offset = offset + len(assets)
+        return {
+            "total": total,
+            "limit": limit,
+            "assets": [_asset_summary(row) for row in assets if isinstance(row, dict)],
+            "next_cursor": str(next_offset) if next_offset < total else None,
+        }
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Studio Assets service rejected the read") from exc
+    except Exception as exc:
+        _log.exception("Studio Assets service unavailable")
+        raise HTTPException(status_code=503, detail="Studio Assets service is unavailable") from exc
+
+
+def _call_civic_case_read(tool_id: str, parameters: dict, authorization: str | None) -> dict:
+    """Read one Civic case through the Tenant service's scope and tenant guards."""
+    if tool_id != "civic.get_case":
+        raise HTTPException(status_code=404, detail="Unsupported Civic read tool")
+    case_id = str(parameters.get("id", "")).strip()
+    if not case_id:
+        raise HTTPException(status_code=422, detail="Case id is required")
+    if not authorization:
+        raise HTTPException(status_code=401, detail="Authenticated case access is required")
+    target = f"{TENANT_SERVICE_URL}/api/v2/cases/{quote(case_id, safe='')}"
+    try:
+        with request.urlopen(
+            request.Request(target, method="GET", headers={"Authorization": authorization}),
+            timeout=REQUEST_TIMEOUT,
+        ) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("case response must be a JSON object")
+        return result
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Tenant service rejected the case read") from exc
+    except Exception as exc:
+        _log.exception("Tenant service unavailable for case read")
+        raise HTTPException(status_code=503, detail="Tenant service is unavailable") from exc
+
+
+def _call_studio_project_read(tool_id: str, parameters: dict, role: str | None) -> dict:
+    """Read a path-free project status through the loopback Studio Assets API for Owner only."""
+    if role != "Owner":
+        raise HTTPException(status_code=403, detail="Owner role is required for Studio project status")
+    if tool_id != "studio.get_project":
+        raise HTTPException(status_code=404, detail="Unsupported Studio project read tool")
+    project_id = str(parameters.get("id", "")).strip()
+    if not project_id:
+        raise HTTPException(status_code=422, detail="Project id is required")
+    target = f"{STUDIO_ASSETS_SERVICE_URL}/api/v2/projects/{quote(project_id, safe='')}"
+    allowed = ("id", "name", "kind", "quadrant", "render_register", "status",
+               "open_job_count", "open_job_ids")
+    try:
+        with request.urlopen(request.Request(target, method="GET"), timeout=max(REQUEST_TIMEOUT, 5)) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("project response must be a JSON object")
+        return {key: result[key] for key in allowed if key in result}
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Studio Assets service rejected the project read") from exc
+    except Exception as exc:
+        _log.exception("Studio Assets service unavailable for project read")
+        raise HTTPException(status_code=503, detail="Studio Assets service is unavailable") from exc
+
+
+def _workboard_item_summary(item: dict) -> dict:
+    """Keep Work Board reads useful without exposing arbitrary card bodies or paths."""
+    text_limits = {
+        "id": 100, "title": 200, "status": 40, "system": 60, "lane": 60, "qlane": 60,
+        "kind": 40, "iso": 80, "eta_label": 80, "receipt_at": 80, "result_summary": 500,
+    }
+    summary = {}
+    for key, limit in text_limits.items():
+        value = item.get(key)
+        if isinstance(value, str):
+            summary[key] = value[:limit]
+    for key in ("ts", "eta_seconds"):
+        value = item.get(key)
+        if isinstance(value, int) and not isinstance(value, bool):
+            summary[key] = value
+    summary["has_receipt"] = bool(item.get("receipt") or item.get("verification_evidence")
+                                 or item.get("verified_at"))
+    return summary
+
+
+def _call_workboard_read(tool_id: str, parameters: dict, role: str | None) -> dict:
+    """Expose bounded, path-free Work Board summaries to Owner without opening write routes."""
+    if role != "Owner":
+        raise HTTPException(status_code=403, detail="Owner role is required for the Work Board")
+    if tool_id not in _WORKBOARD_READ_TOOLS:
+        raise HTTPException(status_code=404, detail="Unsupported Work Board read tool")
+
+    target = f"{WORKBOARD_API_URL}/api/items"
+    try:
+        with request.urlopen(request.Request(target, method="GET"), timeout=max(REQUEST_TIMEOUT, 5)) as response:
+            raw = response.read(2_000_001)
+        if len(raw) > 2_000_000:
+            raise ValueError("Work Board response exceeds the read limit")
+        payload = json.loads(raw.decode("utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+            raise ValueError("Work Board response has an invalid shape")
+        items = [item for item in payload["items"] if isinstance(item, dict)]
+        if len(items) > 500:
+            raise ValueError("Work Board returned more than 500 items")
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Work Board rejected the read") from exc
+    except Exception as exc:
+        _log.exception("Work Board unavailable")
+        raise HTTPException(status_code=503, detail="Work Board is unavailable") from exc
+
+    if tool_id == "workboard.get":
+        item_id = str(parameters.get("id", "")).strip()
+        if not item_id:
+            raise HTTPException(status_code=422, detail="Work Board item id is required")
+        item = next((row for row in items if str(row.get("id", "")) == item_id), None)
+        if item is None:
+            raise HTTPException(status_code=404, detail="Work Board item not found")
+        return {"item": _workboard_item_summary(item)}
+
+    status = str(parameters.get("status", "")).strip().casefold()
+    if status:
+        items = [item for item in items if str(item.get("status", "")).casefold() == status]
+    raw_cursor = str(parameters.get("cursor", "0")).strip() or "0"
+    if not raw_cursor.isdecimal():
+        raise HTTPException(status_code=422, detail="Work Board cursor must be a non-negative offset")
+    offset = int(raw_cursor)
+    raw_limit = parameters.get("limit", 25)
+    if isinstance(raw_limit, bool) or not isinstance(raw_limit, int) or raw_limit < 1:
+        raise HTTPException(status_code=422, detail="Work Board limit must be a positive integer")
+    limit = min(raw_limit, 100)
+    page = items[offset:offset + limit]
+    next_offset = offset + len(page)
+    return {
+        "total": len(items),
+        "limit": limit,
+        "items": [_workboard_item_summary(item) for item in page],
+        "next_cursor": str(next_offset) if next_offset < len(items) else None,
+    }
+
+
 def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
     """Call the configured trusted executor; fail closed when unavailable."""
     if tool["tool_id"] in _CLAUDE_TOOLS:
         return _call_claude_bridge(tool["tool_id"], parameters)
     if tool["tool_id"] in _OPS_HEALTH_TOOLS:
         return _call_system_health(tool["tool_id"])
+    if tool["tool_id"] in _DOCUMENT_READ_TOOLS:
+        return _call_document_read(tool["tool_id"], parameters, authorization)
+    if tool["tool_id"] in _ASSET_READ_TOOLS:
+        return _call_asset_read(tool["tool_id"], parameters, context.get("role"))
+    if tool["tool_id"] in _CIVIC_CASE_READ_TOOLS:
+        return _call_civic_case_read(tool["tool_id"], parameters, authorization)
+    if tool["tool_id"] in _STUDIO_PROJECT_READ_TOOLS:
+        return _call_studio_project_read(tool["tool_id"], parameters, context.get("role"))
+    if tool["tool_id"] in _WORKBOARD_READ_TOOLS:
+        return _call_workboard_read(tool["tool_id"], parameters, context.get("role"))
     if not TOOL_EXECUTOR_URL:
         raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
     payload = {
@@ -529,12 +813,25 @@ def _gpu_infer(
     profile_id: str,
     messages: list[dict],
     model: str | None = None,
+    max_tokens: int | None = None,
+    temperature: float | None = None,
 ) -> dict:
-    """Forward a chat request to GPU Router and return the raw response."""
+    """Forward a chat request through GPU Router's queued Ollama chat lane."""
+    prompt = "\n\n".join(
+        f"{message.get('role', 'user').upper()}:\n{message.get('content', '')}"
+        for message in messages
+    )
+    options = {}
+    if max_tokens is not None:
+        options["num_predict"] = max_tokens
+    if temperature is not None:
+        options["temperature"] = temperature
     payload = json.dumps(
         {
             "model": model or "llama3",
+            "prompt": prompt,
             "messages": messages,
+            "options": options,
             "client_id": f"ai-gateway:{profile_id}",
             "job_type": "ollama",
         }
@@ -831,6 +1128,8 @@ async def chat_completions(
             profile_id=profile_id,
             messages=messages,
             model=base_model,
+            max_tokens=body.max_tokens,
+            temperature=body.temperature,
         )
     except HTTPException:
         raise
@@ -839,7 +1138,13 @@ async def chat_completions(
 
     # Normalize GPU Router response to OpenAI format.
     completion_id = f"chatcmpl-{uuid4().hex[:12]}"
-    response_text = gpu_resp.get("response") or gpu_resp.get("content") or ""
+    response_message = gpu_resp.get("message") or {}
+    response_text = (
+        gpu_resp.get("response")
+        or gpu_resp.get("content")
+        or response_message.get("content")
+        or ""
+    )
     usage = gpu_resp.get("usage") or {}
 
     result: dict[str, Any] = {
@@ -889,7 +1194,23 @@ def list_tools(
         registry = [t for t in registry if t.get("service") == service]
     if risk_class:
         registry = [t for t in registry if t.get("risk_class") == risk_class]
-    return {"tools": registry, "total": len(registry)}
+    tools = []
+    counts = {"gateway_builtin": 0, "trusted_executor": 0, "fail_closed": 0}
+    for tool in registry:
+        execution = _tool_execution_view(tool)
+        if execution["path"] == "none" or not execution["configured"]:
+            counts["fail_closed"] += 1
+        else:
+            counts[execution["path"]] += 1
+        tools.append({**tool, "execution": execution})
+    return {
+        "tools": tools,
+        "total": len(tools),
+        "execution_summary": {
+            **counts,
+            "scope": "configuration only; this does not verify target-service health or authorize an invocation",
+        },
+    }
 
 
 @app.post("/api/v2/tools/{tool_id}/invoke")
@@ -1068,7 +1389,7 @@ async def invoke_tool(
         }
 
     result = _dispatch_tool(
-        tool, clean_params, authorization, actor=actor, tenant_id=tenant_id,
+        tool, clean_params, authorization, actor=actor, role=role, tenant_id=tenant_id,
         project_id=project_id, correlation_id=correlation_id,
     )
     _emit_audit_event(

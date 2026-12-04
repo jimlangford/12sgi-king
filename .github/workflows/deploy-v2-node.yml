@@ -68,6 +68,9 @@ jobs:
       # ── 1. Checkout ────────────────────────────────────────────────────────────
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Set deployment provenance environment
         shell: pwsh

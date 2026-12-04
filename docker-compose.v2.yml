@@ -587,6 +587,9 @@ services:
       CLAUDE_CODE_BRIDGE_URL: ${CLAUDE_CODE_BRIDGE_URL:-http://host.docker.internal:8127}
       CLAUDE_CODE_BRIDGE_TOKEN: ${CLAUDE_CODE_BRIDGE_TOKEN:-}
       SYSTEM_HEALTH_URL: http://health:8000/api/v1/ready
+      DOCUMENTS_SERVICE_URL: http://documents:8103
+      STUDIO_ASSETS_SERVICE_URL: http://host.docker.internal:8108
+      TENANT_SERVICE_URL: http://tenant:8102
     volumes:
     - v2-db:/data/db
     - v2-dispatch:/data/dispatch
