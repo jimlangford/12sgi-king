@@ -986,3 +986,11 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - LEARNING: Studio recorded the fix with one_system.py and rebuilt 45 local models.
 - COLLABORATION: A BRIDGE notice was appended for Local AI, Claude Code, Codex, and Copilot. It is repository context, not a direct provider message.
 - NEXT: Monitor the active Kandinsky job and continue remaining local/live recovery gates. Preserve concurrent dirty worktrees.
+
+## Thermal hold stopped a Kandinsky episode — 2026-12-03
+
+- CODE: Studio commits 1344ee3, b356993, and 6c4f69e stop active/pending ComfyUI work at the thermal limit and make storyboard batches recheck pause flags between render phases.
+- VERIFY: Six focused tests and Python compilation passed; the new tests pass Ruff. Existing thermal-guard lint debt remains outside this change. A live render reached 86C; the guard stopped the ComfyUI queue, and the batch wrote a failure receipt. At 58C the guard lifted its own pause; ComfyUI is idle with no pending prompts.
+- STATE: The 12 Stones episode is not complete and no render is active. Its schedule is failed after the thermal interruption; resume only through the Kandinsky schedule after resource checks.
+- TRUST: No Muse route is identified; keep Muse out of production pending identity and verification.
+- NEXT: Continue thermal/recovery engineering and preserve concurrent dirty worktrees.
