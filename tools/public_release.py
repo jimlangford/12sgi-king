@@ -245,7 +245,30 @@ def promote(state, release):
     pointer = state / f".pointer-{uuid.uuid4().hex}"
     try:
         pointer.symlink_to(release / "public", target_is_directory=True)
-        os.replace(pointer, current)
+        if os.name != "nt" or not (current.exists() or current.is_symlink()):
+            os.replace(pointer, current)
+            return
+
+        # Windows cannot atomically replace an existing directory symlink with
+        # os.replace (WinError 5). Move the old link aside, install the staged
+        # link, and restore the old link if installation fails. The state
+        # directory is private and the publisher's last-good export remains
+        # available during this short Windows-only swap.
+        previous = state / f".current-backup-{uuid.uuid4().hex}"
+        os.rename(current, previous)
+        try:
+            os.replace(pointer, current)
+        except BaseException:
+            try:
+                os.rename(previous, current)
+            except OSError as rollback_error:
+                raise ReleaseError(
+                    "Promotion failed and the prior release pointer remains at %s"
+                    % previous
+                ) from rollback_error
+            raise
+        else:
+            previous.unlink(missing_ok=True)
     finally:
         pointer.unlink(missing_ok=True)
 
