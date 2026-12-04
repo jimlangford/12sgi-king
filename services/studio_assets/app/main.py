@@ -47,8 +47,8 @@ from contextlib import asynccontextmanager, contextmanager
 
 from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse
-from services.job_envelope import build_job_envelope
 
+from services.job_envelope import build_job_envelope
 from services.studio_assets.app import security
 
 # ── Config (all overridable via env; defaults match the compose stanza) ──────────────────────
@@ -1043,31 +1043,31 @@ try:
     from services.studio_assets.app.storyboard_api import router as _storyboard_router
     app.include_router(_storyboard_router)
 except Exception as _sb_err:
-    print(f"[studio-assets] storyboard_api not loaded: {_sb_err}", file=_sys.stderr)
+    print(f"[studio-assets] storyboard_api not loaded: {_sb_err}", file=sys.stderr)
 
 try:
     from services.studio_assets.app.script_api import router as _script_router
     app.include_router(_script_router)
 except Exception as _sc_err:
-    print(f"[studio-assets] script_api not loaded: {_sc_err}", file=_sys.stderr)
+    print(f"[studio-assets] script_api not loaded: {_sc_err}", file=sys.stderr)
 
 try:
     from services.studio_assets.app.fcp_adapter import router as _fcp_router
     app.include_router(_fcp_router)
 except Exception as _fcp_err:
-    print(f"[studio-assets] fcp_adapter not loaded: {_fcp_err}", file=_sys.stderr)
+    print(f"[studio-assets] fcp_adapter not loaded: {_fcp_err}", file=sys.stderr)
 
 try:
     from services.studio_assets.app.logic_adapter import router as _logic_router
     app.include_router(_logic_router)
 except Exception as _lg_err:
-    print(f"[studio-assets] logic_adapter not loaded: {_lg_err}", file=_sys.stderr)
+    print(f"[studio-assets] logic_adapter not loaded: {_lg_err}", file=sys.stderr)
 
 try:
     from services.studio_assets.app.game_api import router as _game_router
     app.include_router(_game_router)
 except Exception as _gm_err:
-    print(f"[studio-assets] game_api not loaded: {_gm_err}", file=_sys.stderr)
+    print(f"[studio-assets] game_api not loaded: {_gm_err}", file=sys.stderr)
 
 def _require_maintenance_auth(authorization: str | None) -> dict | None:
     return security.require_studio_owner(authorization)
