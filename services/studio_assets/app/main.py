@@ -693,6 +693,13 @@ def _result_scalar(block: dict, default=0):
     return data[0].get("row", [default])[0] if data else default
 
 
+def _projection_fingerprint(data: dict) -> str:
+    return hashlib.sha256(json.dumps(
+        {"nodes": data.get("nodes", []), "edges": data.get("edges", [])},
+        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    ).encode("utf-8")).hexdigest()
+
+
 def _delete_projection_label(label: str, batch_size: int = 500) -> None:
     for _attempt in range(1000):
         result = _neo4j([{"statement": f"MATCH (n:{label}) RETURN count(n)"}])
@@ -719,10 +726,7 @@ def _sync_projection(
     nodes = [{"id": row["id"], "props": _graph_props(row)} for row in data.get("nodes", [])]
     edges = [{"eid": row["eid"], "src": row["src"], "dst": row["dst"],
               "kind": row["kind"], "props": _graph_props(row)} for row in data.get("edges", [])]
-    fingerprint = hashlib.sha256(json.dumps(
-        {"nodes": data.get("nodes", []), "edges": data.get("edges", [])},
-        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
-    ).encode("utf-8")).hexdigest()
+    fingerprint = _projection_fingerprint(data)
 
     current = _neo4j([
         {"statement": "MATCH (s:StudioProjectionState {id:$id}) RETURN s.fingerprint",
@@ -812,41 +816,43 @@ def _sync_projection(
 
 
 def sync_crosswalk_graph() -> dict:
-    data = _crosswalk()
-    if not data:
-        return {"ok": False, "error": "crosswalk missing"}
-    if not STUDIO_NEO4J_HTTP:
-        return {"ok": False, "error": "Neo4j endpoint not configured"}
-    return _sync_projection(
-        data,
-        projection_id="studio-assets",
-        active_label="StudioAssetNode",
-        stage_label="StudioAssetStage",
-        retired_label="StudioAssetRetired",
-        relation_type="STUDIO_REL",
-        constraint_name="studio_asset_node_id",
-        node_batch_size=400,
-        edge_batch_size=400,
-    )
+    with _PROJECTION_SYNC_LOCK:
+        data = _crosswalk()
+        if not data:
+            return {"ok": False, "error": "crosswalk missing"}
+        if not STUDIO_NEO4J_HTTP:
+            return {"ok": False, "error": "Neo4j endpoint not configured"}
+        return _sync_projection(
+            data,
+            projection_id="studio-assets",
+            active_label="StudioAssetNode",
+            stage_label="StudioAssetStage",
+            retired_label="StudioAssetRetired",
+            relation_type="STUDIO_REL",
+            constraint_name="studio_asset_node_id",
+            node_batch_size=400,
+            edge_batch_size=400,
+        )
 
 
 def sync_clip_graph() -> dict:
-    data = _clip_crosswalk()
-    if not data:
-        return {"ok": False, "error": "clip crosswalk missing"}
-    if not STUDIO_NEO4J_HTTP:
-        return {"ok": False, "error": "Neo4j endpoint not configured"}
-    return _sync_projection(
-        data,
-        projection_id="studio-clips",
-        active_label="StudioClipNode",
-        stage_label="StudioClipStage",
-        retired_label="StudioClipRetired",
-        relation_type="CLIP_REL",
-        constraint_name="studio_clip_node_id",
-        node_batch_size=300,
-        edge_batch_size=300,
-    )
+    with _PROJECTION_SYNC_LOCK:
+        data = _clip_crosswalk()
+        if not data:
+            return {"ok": False, "error": "clip crosswalk missing"}
+        if not STUDIO_NEO4J_HTTP:
+            return {"ok": False, "error": "Neo4j endpoint not configured"}
+        return _sync_projection(
+            data,
+            projection_id="studio-clips",
+            active_label="StudioClipNode",
+            stage_label="StudioClipStage",
+            retired_label="StudioClipRetired",
+            relation_type="CLIP_REL",
+            constraint_name="studio_clip_node_id",
+            node_batch_size=300,
+            edge_batch_size=300,
+        )
 
 
 def neo4j_ready() -> bool:
@@ -866,18 +872,23 @@ def neo4j_projection_status() -> dict:
         return {"configured": False, "ready": False, "nodes": 0, "edges": 0}
     try:
         result = _neo4j([
+            {"statement": "MATCH (s:StudioProjectionState {id:$id}) RETURN s.fingerprint",
+             "parameters": {"id": "studio-assets"}},
             {"statement": "MATCH (n:StudioAssetNode) RETURN count(n)"},
             {"statement": "MATCH (:StudioAssetNode)-[r:STUDIO_REL]->(:StudioAssetNode) RETURN count(r)"},
         ], timeout=5)
         counts = [block.get("data", [{}])[0].get("row", [0])[0] if block.get("data") else 0
                   for block in result.get("results", [])]
-        nodes = counts[0] if len(counts) > 0 else 0
-        edges = counts[1] if len(counts) > 1 else 0
+        current_fingerprint = counts[0] if len(counts) > 0 else ""
+        nodes = counts[1] if len(counts) > 1 else 0
+        edges = counts[2] if len(counts) > 2 else 0
         expected_nodes = expected.get("nodes", len(data.get("nodes", [])))
         expected_edges = expected.get("edges", len(data.get("edges", [])))
-        return {"configured": True, "ready": nodes == expected_nodes and edges == expected_edges,
+        fingerprint_matches = current_fingerprint == _projection_fingerprint(data)
+        ready = fingerprint_matches and nodes == expected_nodes and edges == expected_edges
+        return {"configured": True, "ready": ready,
                 "nodes": nodes, "edges": edges, "expected_nodes": expected_nodes,
-                "expected_edges": expected_edges}
+                "expected_edges": expected_edges, "fingerprint_matches": fingerprint_matches}
     except (OSError, urllib.error.URLError, RuntimeError):
         return {"configured": True, "ready": False, "nodes": 0, "edges": 0,
                 "expected_nodes": expected.get("nodes", len(data.get("nodes", []))),
@@ -894,16 +905,21 @@ def clip_projection_status() -> dict:
                 "expected_nodes": expected_nodes, "expected_edges": expected_edges}
     try:
         result = _neo4j([
+            {"statement": "MATCH (s:StudioProjectionState {id:$id}) RETURN s.fingerprint",
+             "parameters": {"id": "studio-clips"}},
             {"statement": "MATCH (n:StudioClipNode) RETURN count(n)"},
             {"statement": "MATCH (:StudioClipNode)-[r:CLIP_REL]->(:StudioClipNode) RETURN count(r)"},
         ], timeout=5)
         counts = [block.get("data", [{}])[0].get("row", [0])[0] if block.get("data") else 0
                   for block in result.get("results", [])]
-        nodes = counts[0] if len(counts) > 0 else 0
-        edges = counts[1] if len(counts) > 1 else 0
-        return {"configured": True, "ready": nodes == expected_nodes and edges == expected_edges,
+        current_fingerprint = counts[0] if len(counts) > 0 else ""
+        nodes = counts[1] if len(counts) > 1 else 0
+        edges = counts[2] if len(counts) > 2 else 0
+        fingerprint_matches = current_fingerprint == _projection_fingerprint(data)
+        ready = fingerprint_matches and nodes == expected_nodes and edges == expected_edges
+        return {"configured": True, "ready": ready,
                 "nodes": nodes, "edges": edges, "expected_nodes": expected_nodes,
-                "expected_edges": expected_edges}
+                "expected_edges": expected_edges, "fingerprint_matches": fingerprint_matches}
     except (OSError, urllib.error.URLError, RuntimeError):
         return {"configured": True, "ready": False, "nodes": 0, "edges": 0,
                 "expected_nodes": expected_nodes, "expected_edges": expected_edges}
@@ -911,6 +927,8 @@ def clip_projection_status() -> dict:
 
 # ── App ─────────────────────────────────────────────────────────────────────────────────────
 _STARTUP_REFRESH = {"state": "pending", "error": "", "started_at": 0, "finished_at": 0}
+_PROJECTION_RECONCILE = {"state": "pending", "last_check": 0, "last_repair": 0, "error": ""}
+_PROJECTION_SYNC_LOCK = threading.RLock()
 
 
 def _startup_refresh() -> None:
@@ -925,7 +943,12 @@ def _startup_refresh() -> None:
         stats["neo4j"] = graph
         stats["neo4j_clips"] = clip_graph
         _log_receipt("studio.assets.online", f"STUDIO ASSETS ONLINE: {stats['total']} assets on :8108", stats)
-        state = "ready" if (not STUDIO_NEO4J_HTTP or (graph.get("ok") and clip_graph.get("ok"))) else "degraded"
+        graph_ready = not STUDIO_NEO4J_HTTP or (
+            graph.get("ok") and clip_graph.get("ok")
+            and neo4j_projection_status().get("ready")
+            and clip_projection_status().get("ready")
+        )
+        state = "ready" if graph_ready else "degraded"
         _STARTUP_REFRESH.update({"state": state, "finished_at": int(time.time())})
     except Exception as exc:
         _STARTUP_REFRESH.update({"state": "error", "error": str(exc)[:240],
@@ -934,7 +957,63 @@ def _startup_refresh() -> None:
 
 
 def _start_startup_refresh() -> threading.Thread:
+    _STARTUP_REFRESH.update({"state": "running", "error": "", "started_at": int(time.time()),
+                             "finished_at": 0})
     worker = threading.Thread(target=_startup_refresh, name="studio-assets-startup-refresh", daemon=True)
+    worker.start()
+    return worker
+
+
+def _reconcile_projection_once() -> dict:
+    """Repair graph projections after their source JSON changes or the graph drifts."""
+    if not STUDIO_NEO4J_HTTP or _STARTUP_REFRESH.get("state") == "running":
+        return {"state": "waiting"}
+    if not _PROJECTION_SYNC_LOCK.acquire(blocking=False):
+        return {"state": "busy"}
+    try:
+        repaired = []
+        for name, path, status_fn, sync_fn in (
+            ("studio-assets", STUDIO_CROSSWALK_JSON, neo4j_projection_status, sync_crosswalk_graph),
+            ("studio-clips", STUDIO_CLIP_CROSSWALK_JSON, clip_projection_status, sync_clip_graph),
+        ):
+            try:
+                modified = os.path.getmtime(path)
+                if time.time() - modified < 5:
+                    continue  # allow an atomic writer to finish before reading its new file
+                status = status_fn()
+                if status.get("ready"):
+                    continue
+                result = sync_fn()
+                after = status_fn() if result.get("ok") else {}
+                if not after.get("ready"):
+                    raise RuntimeError(f"{name} projection remains out of sync")
+                repaired.append(name)
+            except Exception as exc:
+                _PROJECTION_RECONCILE.update({"state": "degraded", "error": f"{name}: {type(exc).__name__}"})
+                _PROJECTION_RECONCILE["last_check"] = int(time.time())
+                return dict(_PROJECTION_RECONCILE)
+        now = int(time.time())
+        _PROJECTION_RECONCILE.update({"state": "ready", "last_check": now, "error": ""})
+        if repaired:
+            _PROJECTION_RECONCILE["last_repair"] = now
+        return {**_PROJECTION_RECONCILE, "repaired": repaired}
+    finally:
+        _PROJECTION_SYNC_LOCK.release()
+
+
+def _projection_reconcile_loop() -> None:
+    while True:
+        try:
+            _reconcile_projection_once()
+        except Exception as exc:
+            _PROJECTION_RECONCILE.update({"state": "degraded", "last_check": int(time.time()),
+                                          "error": type(exc).__name__})
+        time.sleep(30)
+
+
+def _start_projection_reconcile() -> threading.Thread:
+    worker = threading.Thread(target=_projection_reconcile_loop,
+                              name="studio-assets-projection-reconcile", daemon=True)
     worker.start()
     return worker
 
@@ -943,6 +1022,7 @@ def _start_startup_refresh() -> threading.Thread:
 async def lifespan(_app: FastAPI):
     _init_db()
     _start_startup_refresh()
+    _start_projection_reconcile()
     yield
 
 
@@ -1036,7 +1116,8 @@ def live():
     return {"status": "alive", "service": "studio-assets", "version": VERSION, "port": 8108,
             "crosswalk_schema": _crosswalk().get("_schema"),
             "clip_crosswalk_schema": _clip_crosswalk().get("_schema"),
-            "startup_refresh": _STARTUP_REFRESH.get("state", "unknown")}
+            "startup_refresh": _STARTUP_REFRESH.get("state", "unknown"),
+            "projection_reconcile": dict(_PROJECTION_RECONCILE)}
 
 
 @app.get(f"{API}/ready")
