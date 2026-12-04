@@ -994,3 +994,10 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - STATE: The 12 Stones episode is not complete and no render is active. Its schedule is failed after the thermal interruption; resume only through the Kandinsky schedule after resource checks.
 - TRUST: No Muse route is identified; keep Muse out of production pending identity and verification.
 - NEXT: Continue thermal/recovery engineering and preserve concurrent dirty worktrees.
+
+## Thermal guard cadence tightened — 2026-12-03
+
+- CODE: Studio commit 4f57350 changes the in-loop GPU thermal check from every 180 seconds to every 60 seconds. The live supervisor reloads this schedule without a restart.
+- VERIFY: Seven focused tests and Python compilation passed. The live schedule reports every 60s; supervisor logs confirm reload and a guard tick. GPU was 54C, ComfyUI was idle, and the thermal pause was clear.
+- STATE: No production render is active. The last 12 Stones attempt failed at the thermal gate; do not mark the episode complete.
+- NEXT: Continue remaining system recovery gates and preserve concurrent dirty worktrees.
