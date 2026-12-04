@@ -977,3 +977,12 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - STATE: the Studio production pause remains active. No production deploy or publish was run. The deploy-helper guard is merged but is not yet installed in the running checkout; do not mark it runtime-complete or record it with `one_system.py fixed` yet.
 - COORDINATION: the canonical King checkout already has matching unsaved edits in these same three files. Preserve them and reconcile against `main`; do not overwrite or reset the shared checkout. Its larger unsaved batch remains intact.
 - NEXT: verify the post-merge accessibility workflow, reconcile the overlapping checkout only after its unsaved batch is reviewed, then validate the running deploy helper behind the active pause. Keep production paused.
+
+## Kandinsky-only production resumed — 2026-12-03
+
+- CODE: Studio commit a1c3dc4 disables alternate video generator entry points and hosted video fallbacks; Kandinsky5 remains the only scheduled video engine. The owner has lifted the production pause.
+- VERIFY: Four focused Kandinsky policy tests and Python compilation passed; model capability lint passed. Live Studio reports an active Kandinsky render in ComfyUI, with no scheduled jobs waiting. The Studio queue endpoint and ComfyUI are reachable.
+- TRUST: No Muse model/provider route was identified in the scanned Studio configuration, tools, or docs. Keep it outside production until its exact identity and behavior are established.
+- LEARNING: Studio recorded the fix with one_system.py and rebuilt 45 local models.
+- COLLABORATION: A BRIDGE notice was appended for Local AI, Claude Code, Codex, and Copilot. It is repository context, not a direct provider message.
+- NEXT: Monitor the active Kandinsky job and continue remaining local/live recovery gates. Preserve concurrent dirty worktrees.
