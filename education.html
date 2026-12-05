@@ -1,0 +1,337 @@
+<!doctype html>
+<!-- standalone-aurora: this front door has its own navigation and styles. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Stones Global | Civic Records, Learning, and Story Worlds</title>
+<meta name="description" content="Public civic records, practical learning activities, and story-world projects from 12 Stones Global. Explore the evidence, learn by doing, and create from a clear record.">
+<style>
+  :root{
+    --ink:#eef5fb; --ink-dim:#c2d0dc; --line:#2a465a; --panel:#102536;
+    --accent:#7bc6ff; --gold:#e5bb63; --ok:#56cf89; --bg:#081420;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  h1,h2,h3,h4,h5,.eyebrow{font-family:Georgia,'Times New Roman',serif}
+  a{color:var(--accent);text-underline-offset:.2em}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .skip-link{position:absolute;z-index:11;top:8px;left:12px;background:var(--bg);padding:8px 12px;transform:translateY(-150%)}
+  .skip-link:focus{transform:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,28,46,.96);backdrop-filter:blur(4px);z-index:10}
+  .topbar{display:flex;align-items:center;gap:22px;padding:14px 20px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+  .brand{font-weight:700;color:var(--ink);white-space:nowrap}
+  .brand b{color:var(--gold)}
+  nav.pills{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
+  nav.pills a{color:var(--ink-dim);font-weight:600}
+  nav.pills a,.btn{text-decoration:none}
+  #learn{scroll-margin-top:72px}
+  .eyebrow{font-size:.75rem;text-transform:uppercase;color:var(--gold);font-weight:700}
+  section{padding:46px 0}
+  .hero{padding-top:42px;padding-bottom:34px}
+  .hero h1{font-size:2.6rem;margin:.35rem 0 .6rem;line-height:1.15}
+  .hero p.lead{font-size:1.05rem;color:var(--ink-dim);max-width:720px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-block;padding:.7rem 1.15rem;border-radius:9px;font-weight:700;font-size:.92rem}
+  .btn.primary{background:#17669d;color:#fff}
+  .btn.secondary{border:1.5px solid var(--accent);color:var(--accent)}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+  .card h3{margin:.1rem 0 .5rem;font-size:1.05rem}
+  .card .m{color:var(--ink-dim);font-size:.88rem}
+  .card a.go{display:inline-block;margin-top:.6rem;font-size:.85rem;font-weight:700}
+  .watch{border:1.5px solid var(--ok);background:#0d2d24}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px}
+  .pillar{padding:18px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+  .pillar h4{margin:.2rem 0 .4rem}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;border-bottom:1px solid var(--line)}
+  .tabs[hidden]{display:none}
+  .tab{padding:.55rem .9rem;font-size:.88rem;font-weight:700;color:var(--ink-dim);border-bottom:3px solid transparent;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none}
+  .tab[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+  .panel{padding-top:20px}
+  .activity{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .activity h5{margin:.1rem 0 .3rem}
+  .stds{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .stds span{font-size:.75rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:.25rem .7rem;color:var(--ink-dim)}
+  .pono-box{margin-top:16px;padding:16px 18px;border:1px solid #5c4a1e;border-radius:10px;background:#1e1a10}
+  .pono-box b{color:var(--gold)}
+  .soon{color:var(--ink-dim);font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#0b1d2c}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--ink-dim);font-size:.85rem}
+  footer a{color:var(--ink-dim)}
+  @media(max-width:600px){
+    header.top{position:static}
+    .topbar{gap:8px}
+    #learn{scroll-margin-top:12px}
+    .hero{padding-top:28px}
+    .hero h1{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="topbar">
+    <div class="brand">12 <b>Stones</b> Global</div>
+    <nav class="pills" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="reports.html">Civic</a>
+      <a href="news_record.html">News vs Record</a>
+      <a href="#learn">Learn</a>
+      <a href="studio.html">Studio</a>
+      <a href="games/">Games</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="wrap hero">
+  <h1>12 Stones Global</h1>
+  <p class="lead">Explore public records, try a learning activity, and discover games, films, and music.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="reports.html">Open Civic Dashboard</a>
+    <a class="btn secondary" href="studio.html">Explore the Studio</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <section style="padding-top:0" aria-labelledby="coming-up"><h2 id="coming-up">Coming up in Maui</h2><div class="grid3"><div class="card watch"><h3>Share the current explainers</h3><div class="m">Browse current meetings, share a sourced fact card, or save it as an image.</div><a class="go" href="agenda_explainer.html">Browse &amp; share explainers &rarr;</a><p><a href="maui_explainers.html">Watch Maui meeting videos</a></p></div><div class="card watch"><h3>The money, bill by bill</h3><div class="m">Campaign money on file, related County contracts and subcontracts, and votes so far for each bill coming up.</div><a class="go" href="meeting_money.html">Follow the money -&gt;</a></div></div></section>
+  <section style="padding-top:0">
+    <div class="eyebrow">Start with the record</div>
+    <div class="grid3">
+      <div class="card watch">
+        <h3>Today's Civic Briefing</h3>
+        <div class="m">Find the currently listed public meetings, agenda items, and source links for the
+          jurisdictions represented in the civic catalog.</div>
+        <a class="go" href="civic_daily.html">Open the briefing -&gt;</a>
+      </div>
+      <div class="card watch">
+        <h3>Meeting Calendar</h3>
+        <div class="m">Browse upcoming and archived meetings for the governments covered by the public record.
+          Check the linked source before relying on a date or agenda.</div>
+        <a class="go" href="meetings_calendar.html">Open the calendar -&gt;</a>
+      </div>
+      <div class="card">
+        <h3>News vs Record</h3>
+        <div class="m">Compare selected news coverage with official minutes, filed documents, and recorded votes.</div>
+        <a class="go" href="news_record.html">Compare a story -&gt;</a>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="eyebrow">Use what is live</div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Learn from primary sources</h3>
+        <div class="m">Use a meeting, vote, contract, or public document as the starting point for a discussion,
+          writing task, or research question.</div>
+        <a class="go" href="reports.html">Browse civic records -&gt;</a>
+      </div>
+      <div class="card">
+        <h3>Build a story world</h3>
+        <div class="m">The Studio organizes scripts, storyboards, character references, and render assignments.
+          Public-facing projects move through review before release.</div>
+        <a class="go" href="studio.html">Visit Studio -&gt;</a>
+      </div>
+      <div class="card">
+        <h3>Play and explore</h3>
+        <div class="m">The games hub gathers public playables and learning experiments around strategy, stewardship,
+          and creative problem-solving.</div>
+        <a class="go" href="games/">Open games -&gt;</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section>
+    <div class="eyebrow">Lux et Veritas PONO</div>
+    <h2 style="margin-top:.3rem">Light, truth, and right relationship</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <h4>Lux — Light — Transparency</h4>
+        <p>Public records are easier to use when agendas, votes, contracts, and related documents are gathered in
+           one place and linked back to their sources.</p>
+      </div>
+      <div class="pillar">
+        <h4>Veritas — Truth — Primary Sources</h4>
+        <p>The record leads. When a source is available, compare a claim with the official minutes, filed document,
+           or recorded vote before drawing a conclusion.</p>
+      </div>
+      <div class="pillar">
+        <h4>Pono — Righteousness — Right Relationship</h4>
+        <p>Learning is stronger when it treats people, places, and evidence with care. Ask what the record says,
+           whose perspective is missing, and what responsible participation looks like.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn" aria-labelledby="learning-heading">
+    <h2 id="learning-heading">Learning activities by stage</h2>
+    <p class="lead" style="margin-bottom:0">These are adaptable activities built around public sources. They are
+      not a claim of state or district approval; educators and organizations remain responsible for local curriculum,
+      accessibility, privacy, consent, and safety review.</p>
+    <div class="tabs" id="gradeTabs" role="group" aria-label="Learning stage" hidden>
+      <button class="tab" data-panel="k2">K – 2</button>
+      <button class="tab" data-panel="g35">Grades 3 – 5</button>
+      <button class="tab" data-panel="g68">Grades 6 – 8</button>
+      <button class="tab" data-panel="g912">Grades 9 – 12</button>
+      <button class="tab" data-panel="college">College &amp; University</button>
+      <button class="tab" data-panel="grad">Graduate &amp; Professional</button>
+    </div>
+
+    <div class="panel" id="k2">
+      <p class="m" style="color:var(--ink-dim);margin:14px 0 4px">Ages 5 – 8 · Kindergarten through Grade 2</p>
+      <h3>Our Community &amp; the People Who Serve It</h3>
+      <p>Young learners can discover that local government is made of people with jobs, decisions, and a connection
+         to the places where they live.</p>
+      <div class="grid3">
+        <div class="card">
+          <h3>Who helps run our community?</h3>
+          <div class="m">Use a civic record to identify one public role and one responsibility. Keep the focus
+            concrete: parks, roads, water, schools, or a meeting place.</div>
+          <a class="go" href="reports.html">Open civic records -&gt;</a>
+        </div>
+        <div class="card">
+          <h3>What happens at a meeting?</h3>
+          <div class="m">Look at an age-appropriate agenda title and ask what people may need to decide together.
+            An adult can select the source and provide context.</div>
+          <a class="go" href="agendas.html">Open agendas -&gt;</a>
+        </div>
+        <div class="card">
+          <h3>Care for shared places</h3>
+          <div class="m">Connect a public decision to a familiar place and discuss who may be affected. Keep the
+            learning rooted in observation, care, and verifiable information.</div>
+          <a class="go" href="reports.html">Explore a record -&gt;</a>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="eyebrow">Sample Activity</div>
+        <h5>Map a community responsibility</h5>
+        <p>Choose one source record with an adult. Name the public role shown in the record and one responsibility
+           connected to it. Draw or write one way that responsibility touches daily life.</p>
+        <p class="m"><b>Time:</b> 20 minutes &nbsp;·&nbsp; <b>Materials:</b> a selected public source, paper, and
+           drawing or writing supplies &nbsp;·&nbsp; <b>Learning:</b> community roles, observation, source awareness</p>
+      </div>
+
+      <div class="pono-box">
+        <b>Guiding question: How do people care for a shared community?</b>
+        <p>Public work becomes less abstract when learners can identify a person, a responsibility, and a source
+           record. Keep the conversation respectful, local, and appropriate to the group.</p>
+      </div>
+
+      <div class="eyebrow" style="margin-top:16px">Standards Alignment</div>
+      <div class="stds">
+        <span>Speaking and listening practice</span>
+        <span>Community roles and institutions</span>
+        <span>Informational-text practice</span>
+        <span>Local curriculum review required</span>
+      </div>
+    </div>
+
+    <div class="panel" id="g35">
+      <h3>Grades 3 - 5: Read a local decision</h3>
+      <p class="soon">Choose a current agenda item, identify the decision-maker, and write two questions that a
+        careful reader would ask before deciding what the item means. Use the source link, not a summary alone.</p>
+      <a class="go" href="agendas.html">Find an agenda -&gt;</a>
+    </div>
+    <div class="panel" id="g68">
+      <h3>Grades 6 - 8: Compare a claim with its record</h3>
+      <p class="soon">Read a news claim or public statement alongside a linked primary source. Mark what is stated,
+        what is supported by the source, and what still needs verification.</p>
+      <a class="go" href="news_record.html">Open News vs Record -&gt;</a>
+    </div>
+    <div class="panel" id="g912">
+      <h3>Grades 9 - 12: Trace a public decision</h3>
+      <p class="soon">Follow one decision from agenda to meeting record to related documents. Discuss how a person
+        can participate responsibly under school, district, and family guidance.</p>
+      <a class="go" href="civic_daily.html">Open the civic briefing -&gt;</a>
+    </div>
+    <div class="panel" id="college">
+      <h3>College and university: Build a source trail</h3>
+      <p class="soon">Use the public catalog to assemble a transparent research trail: source, date, jurisdiction,
+        limitations, and the question the record can actually answer. Cite the original material in the final work.</p>
+      <a class="go" href="datasets.html">Open data catalog -&gt;</a>
+    </div>
+    <div class="panel" id="grad">
+      <h3>Graduate and professional: Test a policy question</h3>
+      <p class="soon">Define a narrow question, document the source boundary, and state uncertainty plainly. Use
+        records as evidence, not as a substitute for legal advice, due process, or institutional review.</p>
+      <a class="go" href="reports.html">Explore civic records -&gt;</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Studio and play</div>
+    <h2 style="margin-top:.3rem">Make from a clear brief</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>Studio</h3>
+        <div class="m">Projects can move from a script to a storyboard, character references, and a production
+          plan. Rendered work remains review-gated before public release.</div>
+        <a class="go" href="studio.html">Open Studio -&gt;</a>
+      </div>
+      <div class="card">
+        <h3>Games</h3>
+        <div class="m">Public playables and learning experiments have their own stable home, separate from private
+          development tools and production operations.</div>
+        <a class="go" href="games/">Visit the games hub -&gt;</a>
+      </div>
+      <div class="card">
+        <h3>Films and music</h3>
+        <div class="m">Explore public stories and music alongside games and civic learning. Production details
+          remain private until approved for release.</div>
+        <a class="go" href="films.html">Explore films -&gt;</a><br>
+        <a class="go" href="music.html">Explore music -&gt;</a>
+      </div>
+      <div class="card">
+        <h3>Work with us</h3>
+        <div class="m">For a classroom, civic, creative, or partner conversation, use the public contact route.
+          Do not submit private or sensitive information through public pages.</div>
+        <a class="go" href="contact.html">Contact 12 Stones Global -&gt;</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="text-align:center;border-top:1px solid var(--line)">
+    <h2>Choose a public starting point</h2>
+    <p class="lead" style="margin:0 auto">Explore a civic source, a learning activity, a studio project, or a
+      playable experience. Each public route is kept separate from private operations and approval workflows.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn primary" href="reports.html">Open Civic Dashboard</a>
+      <a class="btn secondary" href="studio.html">Explore the Studio</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    12 Stones Global · public civic, learning, and studio routes<br>
+    <a href="index.html">Home</a> · <a href="reports.html">Civic</a> · <a href="news_record.html">News vs Record</a> · <a href="studio.html">Studio</a> · <a href="games/">Games</a>
+  </div>
+</footer>
+
+<script>
+const gradeTabs = document.getElementById('gradeTabs');
+const gradeButtons = gradeTabs.querySelectorAll('button');
+function selectGrade(selected) {
+  gradeButtons.forEach(function(button) {
+    const active = button === selected;
+    button.setAttribute('aria-controls', button.dataset.panel);
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.dataset.panel).hidden = !active;
+  });
+}
+gradeButtons.forEach(function(button) {
+  button.addEventListener('click', function() { selectGrade(button); });
+});
+selectGrade(gradeButtons[0]);
+gradeTabs.hidden = false;
+</script>
+
+</body>
+</html>
