@@ -1633,7 +1633,16 @@ def main():
         _joinp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "join.html")
         if os.path.exists(_joinp):
             shutil.copy(_joinp, os.path.join(SITE, "join.html"))
-            print("  + join.html: paid-pages shell (live Woo prices)")
+            for asset in ("client_offerings.json", "client_storefront.js"):
+                shutil.copy(os.path.join(os.path.dirname(_joinp), asset), os.path.join(SITE, asset))
+            try:
+                from woo_catalog import storefront_prices
+                prices = storefront_prices()
+            except (ImportError, OSError, ValueError):
+                prices = {"fetched_at": None, "products": []}
+            with open(os.path.join(SITE, "client_prices.json"), "w", encoding="utf-8") as handle:
+                json.dump(prices, handle, ensure_ascii=False)
+            print("  + join.html: client storefront and onboarding (live Woo prices)")
         _go = os.path.join(os.path.dirname(os.path.abspath(__file__)), "go.html")
         if os.path.exists(_go):
             _goraw = open(_go, encoding="utf-8").read()
