@@ -1,5 +1,24 @@
 # Active Agent Handoff
 
+## Readiness handoff merge coordination — 2026-12-04
+
+- BRANCH: `chatgpt/readiness-handoff-436`; merge of `main` into the documentation-only readiness branch.
+- CHANGED: preserved the newer main handoffs and feed alongside the issue #436 readiness handoff and event.
+- PRESERVED: release ownership, private boundaries, and deployment and publishing gates; no deployment or runtime action.
+- VERIFY: feed JSON and unique event IDs checked; both sides' feed events and handoff sections preserved. Local AI ingestion and acknowledgment remain unverified.
+- NEXT: review and merge the PR through the authorized owner path; reconcile readiness tasks using the existing handoff.
+- LOCAL-AI LEARNING: preserve both newer release handoffs and distinct readiness events when resolving coordination conflicts.
+
+## Self-hosted runner checkout recovery — 2026-12-04
+
+- INSPECTED: the last private V2 deploy stopped during checkout because the self-hosted Windows runner could not create `main` while an owner worktree already used that branch. The current checkout is clean on GitHub `main`; GitHub Pages builds are passing.
+- CHANGED: both private deployment workflows now request the exact triggering commit in detached checkout mode and disable persisted checkout credentials. The V2 deploy's pause-gate checkout receives the same treatment.
+- PRESERVED: no owner worktree or local file was changed. The owner-side production pause gate ran successfully and allowed the private V2 deployment; no gate bypass was used.
+- VERIFY: both workflow files parse as YAML; detached-ref assertions and `git diff --check` pass. Commit `7f1b357` is on `main`; private deploy run `47443136515` completed successfully, including contract tests, Compose validation, deployment, and all eight versioned API readiness/provenance checks. GitHub Pages reports a successful build at commit `817016f`. This workspace could not resolve public/Tailscale DNS for an external browser check.
+- PARTIAL: separate V2 node run `47443633812` found that stack stopped. Its workflow deliberately skipped cold start, and `/health` was unreachable; do not treat that private node as deployed.
+- LINKS: public Pages build is at `https://jimlangford.github.io/12sgi-king/`; the documented private Tailscale front door is `https://king.tail760750.ts.net`. Access to the latter requires an authorized tailnet device and still needs an external check. `https://12sgi.com/` DNS could not be resolved from this workspace.
+- NEXT: on the owner machine, start the V2 node using its existing owner-local procedure, then verify `12sgi-v2:8088/health` and the private front door from an authorized tailnet device. Confirm `12sgi.com` independently from a public network.
+
 ## Public civic explainer front door — 2026-12-03
 
 - INSPECTED: live `https://12sgi.com/agenda_explainer.html` has current shareable fact cards with Share Graphic, Save Card, and Copy Caption; its current Maui list contains Dec 3, 4, and 8, not the past Dec 2 meeting. The homepage's “Browse explainers” card instead linked to `maui_explainers.html`, whose served build still showed Dec 2 although the current local source filters it out.
@@ -100,6 +119,17 @@
   12sgi hosts and confirm the Element LOTUS WordPress homepage independently.
 - GAMES. The source for the multiplayer invite URL is now
   `game_studio/lobby.html`. Make lobby edits there so the site rebuild retains them.
+
+## Production readiness coordination — 2026-12-02
+
+- BRANCH: `chatgpt/readiness-handoff-436`; documentation-only, no deployment.
+- OWNER REQUEST: coordinate local AI and external helpers on outstanding engineering readiness.
+- INSPECTED: AGENTS.md, CANON.md, AI change broadcast contract, deployment runbook, existing handoffs and issue #436.
+- CHANGED: [issue #436](https://github.com/jimlangford/12sgi-king/issues/436) is the shared K-01 through K-14 readiness ledger. Local AI remains primary; one authorized helper per change. Existing release owners retain their lanes; reconcile prior tasks before claiming new ones.
+- PRESERVED: all existing handoffs, private routes, approval boundaries, runtime and publishing state.
+- VERIFY: five successful PR #434 head workflows previously observed; merge/runtime provenance and current host health not verified. Issue #436 had no acknowledgment comments at inspection. The previously suggested dispatch script path is absent on main; do not assume it exists locally.
+- NEXT: local owner-authenticated Workboard should reconcile issue #436 against existing tasks, acknowledge with a durable task receipt, and begin read-only P0 diagnostics. External helpers read this handoff and issue when authorized; do not invoke additional paid agents automatically. Engineering self-heal remains within existing policy; production and public publishing stay gated. Do not supersede the Circle API release owner.
+- LOCAL-AI LEARNING: a shared readiness ledger is not a runtime receipt; record actual task ownership, candidate SHA, test evidence and blockers before declaring completion.
 
 ## Circle API Instant Games follow-up — 2026-12-02
 
