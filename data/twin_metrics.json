@@ -1,0 +1,67 @@
+{
+ "module": "kilo-aupuni",
+ "version": "1.1",
+ "run_iso": "2026-12-05 17:08:19 HST",
+ "watchers_live": [
+  "civicclerk",
+  "donors",
+  "votes",
+  "statewide-money",
+  "charter",
+  "permits",
+  "procurement",
+  "federal"
+ ],
+ "watchers_planned": [
+  "lege",
+  "commission",
+  "realproperty",
+  "docs"
+ ],
+ "ran_this_cycle": [
+  "council-watch",
+  "donor-watch",
+  "votes-watch",
+  "charter-law-map",
+  "mapps-watch",
+  "bids-watch",
+  "federal-money"
+ ],
+ "metrics": {
+  "agendas_ingested": 75,
+  "agenda_span": "2026-01-05 .. 2026-12-09",
+  "bids_tracked": 11927,
+  "permits_tracked": 11195,
+  "permits_recovery_flagged": 2276,
+  "officials_tracked": 9,
+  "recusals_tracked": 11,
+  "campaign_realestate_total": 492581.23,
+  "lens_activity_council": {
+   "Art.X · Budget": 67,
+   "Title 19 · Land use": 55,
+   "Water · Kane/Kanaloa": 40,
+   "Housing · Hale": 46,
+   "Recovery · Lahaina": 69,
+   "ʻĀina · Agriculture": 47,
+   "Charter · Governance": 40
+  },
+  "lens_activity_bids": {
+   "Water / Kane-Kanaloa": 11927,
+   "Housing / Hale": 11923,
+   "Recovery / Lahaina": 11923,
+   "Infrastructure": 11923,
+   "Services / Consultants": 1803,
+   "Aina / Agriculture": 443,
+   "Art.X / Budget": 659,
+   "Title 19 / Land use": 127
+  },
+  "lens_activity_permits": {
+   "Title 19 / Land use": 10449,
+   "Water / Kane-Kanaloa": 2749,
+   "Commercial / Build": 1275,
+   "Housing / Hale": 2492,
+   "Aina / Agriculture": 1267,
+   "Recovery / Lahaina": 2276
+  }
+ }
+}
