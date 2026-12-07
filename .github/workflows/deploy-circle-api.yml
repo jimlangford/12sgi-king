@@ -12,7 +12,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test Circle API
         run: |
           node --test edge/circle-api/cors.test.mjs
@@ -25,7 +25,7 @@ jobs:
         run: test -n "$SERVICE_SECRET"
       # Pin the reviewed action commit and Wrangler version because this step
       # receives production deployment and entitlement credentials.
-      - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd
+      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
         env:
           SERVICE_SECRET: ${{ secrets.CIRCLE_API_SERVICE_SECRET }}
         with:

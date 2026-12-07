@@ -234,6 +234,7 @@ class StudioAssetCrosswalkTests(unittest.TestCase):
     def test_neo4j_readiness_requires_complete_projection(self):
         data = {"counts": {"nodes": 4, "edges": 7}, "nodes": [], "edges": []}
         response = {"results": [
+            {"data": [{"row": [main._projection_fingerprint(data)]}]},
             {"data": [{"row": [4]}]},
             {"data": [{"row": [6]}]},
         ]}
@@ -247,6 +248,7 @@ class StudioAssetCrosswalkTests(unittest.TestCase):
     def test_clip_projection_readiness_requires_complete_projection(self):
         data = {"counts": {"nodes": 8, "edges": 11}, "nodes": [], "edges": []}
         response = {"results": [
+            {"data": [{"row": [main._projection_fingerprint(data)]}]},
             {"data": [{"row": [8]}]},
             {"data": [{"row": [11]}]},
         ]}
@@ -256,6 +258,44 @@ class StudioAssetCrosswalkTests(unittest.TestCase):
             status = main.clip_projection_status()
         self.assertTrue(status["ready"])
 
+    def test_projection_readiness_detects_source_change_with_unchanged_counts(self):
+        data = {"counts": {"nodes": 4, "edges": 7}, "nodes": [{"id": "new"}], "edges": []}
+        response = {"results": [
+            {"data": [{"row": ["previous-fingerprint"]}]},
+            {"data": [{"row": [4]}]},
+            {"data": [{"row": [7]}]},
+        ]}
+        with mock.patch.object(main, "STUDIO_NEO4J_HTTP", "http://neo4j"), \
+                mock.patch.object(main, "_crosswalk", return_value=data), \
+                mock.patch.object(main, "_neo4j", return_value=response):
+            status = main.neo4j_projection_status()
+        self.assertFalse(status["ready"])
+        self.assertFalse(status["fingerprint_matches"])
+
+    def test_projection_reconciler_repairs_drift_and_rechecks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            asset_path = os.path.join(tmp, "assets.json")
+            clip_path = os.path.join(tmp, "clips.json")
+            Path(asset_path).write_text("{}", encoding="utf-8")
+            Path(clip_path).write_text("{}", encoding="utf-8")
+            asset_status = mock.Mock(side_effect=[{"ready": False}, {"ready": True}])
+            clip_status = mock.Mock(return_value={"ready": True})
+            asset_sync = mock.Mock(return_value={"ok": True})
+            with mock.patch.object(main, "STUDIO_NEO4J_HTTP", "http://neo4j"), \
+                    mock.patch.object(main, "_STARTUP_REFRESH", {"state": "ready"}), \
+                    mock.patch.object(main, "STUDIO_CROSSWALK_JSON", asset_path), \
+                    mock.patch.object(main, "STUDIO_CLIP_CROSSWALK_JSON", clip_path), \
+                    mock.patch.object(main, "neo4j_projection_status", asset_status), \
+                    mock.patch.object(main, "clip_projection_status", clip_status), \
+                    mock.patch.object(main, "sync_crosswalk_graph", asset_sync), \
+                    mock.patch.object(main, "sync_clip_graph") as clip_sync, \
+                    mock.patch.object(main.os.path, "getmtime", return_value=0):
+                result = main._reconcile_projection_once()
+        self.assertEqual(result["state"], "ready")
+        self.assertEqual(result["repaired"], ["studio-assets"])
+        asset_sync.assert_called_once_with()
+        clip_sync.assert_not_called()
+
     def test_startup_projection_runs_in_a_daemon_worker(self):
         main._STARTUP_REFRESH.update({"state": "pending", "error": "", "started_at": 0,
                                       "finished_at": 0})
@@ -263,6 +303,8 @@ class StudioAssetCrosswalkTests(unittest.TestCase):
                 mock.patch.object(main, "STUDIO_NEO4J_HTTP", "http://neo4j"), \
                 mock.patch.object(main, "sync_crosswalk_graph", return_value={"ok": True}), \
                 mock.patch.object(main, "sync_clip_graph", return_value={"ok": True}), \
+                mock.patch.object(main, "neo4j_projection_status", return_value={"ready": True}), \
+                mock.patch.object(main, "clip_projection_status", return_value={"ready": True}), \
                 mock.patch.object(main, "_crosswalk", return_value={"counts": {}}), \
                 mock.patch.object(main, "_clip_crosswalk", return_value={"counts": {}}), \
                 mock.patch.object(main, "_log_receipt"):
@@ -272,6 +314,19 @@ class StudioAssetCrosswalkTests(unittest.TestCase):
         self.assertTrue(worker.daemon)
         self.assertFalse(worker.is_alive())
         self.assertEqual(main._STARTUP_REFRESH["state"], "ready")
+
+    def test_startup_projection_reports_degraded_when_sync_does_not_reconcile(self):
+        with mock.patch.object(main, "reindex", return_value={"total": 12}), \
+                mock.patch.object(main, "STUDIO_NEO4J_HTTP", "http://neo4j"), \
+                mock.patch.object(main, "sync_crosswalk_graph", return_value={"ok": True}), \
+                mock.patch.object(main, "sync_clip_graph", return_value={"ok": True}), \
+                mock.patch.object(main, "neo4j_projection_status", return_value={"ready": False}), \
+                mock.patch.object(main, "clip_projection_status", return_value={"ready": True}), \
+                mock.patch.object(main, "_crosswalk", return_value={"counts": {}}), \
+                mock.patch.object(main, "_clip_crosswalk", return_value={"counts": {}}), \
+                mock.patch.object(main, "_log_receipt"):
+            main._startup_refresh()
+        self.assertEqual(main._STARTUP_REFRESH["state"], "degraded")
 
     def test_clip_recommendations_filter_semantic_state_and_tracking_role(self):
         data = {"_schema": "studio-clip-learning-v1", "clips": [
