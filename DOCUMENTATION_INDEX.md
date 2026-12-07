@@ -86,7 +86,8 @@ This is the **complete reference guide** for the 12sgi-king civic transparency p
 
 | Document | Size | Purpose |
 |----------|------|---------|
-| [CLAUDE_INTEGRATION_GUIDE.md](CLAUDE_INTEGRATION_GUIDE.md) | 4KB | Claude setup & tools |
+| [AI_SYSTEM_GUIDE.md](docs/AI_SYSTEM_GUIDE.md) | — | Current local-first AI and tenant-boundary contract |
+| [CLAUDE_INTEGRATION_GUIDE.md](CLAUDE_INTEGRATION_GUIDE.md) | — | Compatibility entry point for Claude and other agents |
 | [DEPLOYMENT_COMPLETE.md](DEPLOYMENT_COMPLETE.md) | 7KB | Full deployment summary |
 
 **Tools:**

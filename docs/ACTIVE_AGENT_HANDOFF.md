@@ -1,5 +1,16 @@
 # Active Agent Handoff
 
+## Tenant boundary and AI guidance — 2026-12-07
+
+- BRANCH: `docs/tenant-boundaries-ai-handoff`, based on current `main`; documentation-only review is pending.
+- INSPECTED: shared authz helpers, Tenant/Game/GPU/Gateway paths and tests, King Bridge graph-tree handler, Compose bind, canonical registry, and AI handoff/broadcast guidance.
+- CHANGED: added `docs/AI_SYSTEM_GUIDE.md`; made `CLAUDE_INTEGRATION_GUIDE.md` a current safe compatibility entry point; linked the guide from `AGENTS.md` and `DOCUMENTATION_INDEX.md`.
+- FINDING: core v2 case, game, GPU, and Gateway paths already use verified tenant claims and have focused cross-tenant regression coverage. Separate Neo4j databases or per-tenant model instances are not implemented and are not needed to establish those API boundaries.
+- HOLD: `/api/v2/bridge/tree` is unauthenticated and aggregates Studio, civic, and other graph data. King Bridge port 8109 is mapped to host loopback only; this is not tenant authorization. Do not proxy it to registered users or expose it through an iframe. A future graph bridge needs an owner-approved, authenticated, tenant-filtered API.
+- VERIFY: 57 focused integration/game/GPU/Gateway tests pass; `git diff --check` passes. CI dependencies were installed only in an isolated ignored `.venv`. No deploy, service restart, queue write, or publish occurred.
+- PRESERVED: no service/API behavior or tenant IDs were changed; the runtime-unreferenced `config/tenant_registry.v2.json` remains non-authoritative.
+- NEXT: review the documentation diff. Before registered users receive graph/backend access, design and test a claim-authenticated tenant-scoped API without forwarding the aggregate graph endpoint.
+
 ## Readiness handoff merge coordination — 2026-12-04
 
 - BRANCH: `chatgpt/readiness-handoff-436`; merge of `main` into the documentation-only readiness branch.
