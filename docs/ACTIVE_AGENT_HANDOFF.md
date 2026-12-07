@@ -1,16 +1,111 @@
 # Active Agent Handoff
 
-## Local inference proof — 2026-12-02
+## Readiness handoff merge coordination — 2026-12-04
 
-- VERIFY. Local Ollama `qwen3:1.7b` returned `LOCAL_AI_READY` in 2.73 seconds with `think=false`; `keep_alive=0s` unloaded it, confirmed by an empty `/api/ps`. The first bounded request omitted `think=false` and exhausted its output budget without user-facing content, so only the successful second response counts as inference proof.
-- BOUNDARY. No hosted-model API or Owner credential was used.
+- BRANCH: `chatgpt/readiness-handoff-436`; merge of `main` into the documentation-only readiness branch.
+- CHANGED: preserved the newer main handoffs and feed alongside the issue #436 readiness handoff and event.
+- PRESERVED: release ownership, private boundaries, and deployment and publishing gates; no deployment or runtime action.
+- VERIFY: feed JSON and unique event IDs checked; both sides' feed events and handoff sections preserved. Local AI ingestion and acknowledgment remain unverified.
+- NEXT: review and merge the PR through the authorized owner path; reconcile readiness tasks using the existing handoff.
+- LOCAL-AI LEARNING: preserve both newer release handoffs and distinct readiness events when resolving coordination conflicts.
 
-## Local recovery checkpoint — 2026-12-02
+## Self-hosted runner checkout recovery — 2026-12-04
 
-- BACKUP. Local bare mirrors now contain King branch `20dfc8e9` and Studio branch `87c1cbe`; both refs fast-forwarded from their prior saved revisions.
-- PRESERVED. Uncommitted source and site edits remain in their original checkouts and were not included in those backup refs. King still has 386 uncommitted entries.
-- VERIFY. Fresh independence check: both mirrors current, 41 pass, 2 warn, 0 fail. The owner production pause remains active. WordPress staging stays disabled because no app password is configured.
-- SHARED CONTEXT. AI_CHANGE_FEED audiences include Local AI, Claude Code, Codex, and Copilot; it is repository context and does not send live chat notifications.
+- INSPECTED: the last private V2 deploy stopped during checkout because the self-hosted Windows runner could not create `main` while an owner worktree already used that branch. The current checkout is clean on GitHub `main`; GitHub Pages builds are passing.
+- CHANGED: both private deployment workflows now request the exact triggering commit in detached checkout mode and disable persisted checkout credentials. The V2 deploy's pause-gate checkout receives the same treatment.
+- PRESERVED: no owner worktree or local file was changed. The owner-side production pause gate ran successfully and allowed the private V2 deployment; no gate bypass was used.
+- VERIFY: both workflow files parse as YAML; detached-ref assertions and `git diff --check` pass. Commit `7f1b357` is on `main`; private deploy run `47443136515` completed successfully, including contract tests, Compose validation, deployment, and all eight versioned API readiness/provenance checks. GitHub Pages reports a successful build at commit `817016f`. This workspace could not resolve public/Tailscale DNS for an external browser check.
+- PARTIAL: separate V2 node run `47443633812` found that stack stopped. Its workflow deliberately skipped cold start, and `/health` was unreachable; do not treat that private node as deployed.
+- LINKS: public Pages build is at `https://jimlangford.github.io/12sgi-king/`; the documented private Tailscale front door is `https://king.tail760750.ts.net`. Access to the latter requires an authorized tailnet device and still needs an external check. `https://12sgi.com/` DNS could not be resolved from this workspace.
+- NEXT: on the owner machine, start the V2 node using its existing owner-local procedure, then verify `12sgi-v2:8088/health` and the private front door from an authorized tailnet device. Confirm `12sgi.com` independently from a public network.
+
+## Public civic explainer front door — 2026-12-03
+
+- INSPECTED: live `https://12sgi.com/agenda_explainer.html` has current shareable fact cards with Share Graphic, Save Card, and Copy Caption; its current Maui list contains Dec 3, 4, and 8, not the past Dec 2 meeting. The homepage's “Browse explainers” card instead linked to `maui_explainers.html`, whose served build still showed Dec 2 although the current local source filters it out.
+- CHANGED: `build_site.py` now sends “Browse & share explainers” to the current share-card page and keeps the Maui video page as a secondary link. Its menu label now describes that route as Maui Meeting Videos. A focused front-door regression test covers these destinations.
+- PRESERVED: the existing share behavior, video route, past civic records, and all active King/Studio dirty work remain intact. No social posting, WordPress write, or queue operation occurred.
+- VERIFY: `tests/test_public_frontdoor.py` and `tests/test_agenda_explainer_sharing.py` pass (9 tests, 2 subtests); `git diff --check` passes. Current Studio independence audit is 97% (40 pass, 3 warn, 0 fail); local King/Studio/King-main production-pause files are absent. The site build and public front-door update are pending.
+- NEXT: sync this main change through the local website updater, run the gated site build, then confirm `12sgi.com`'s root CTA, share page, and date-filtered video page. Preserve 388 unsaved King entries; WordPress API staging remains unavailable without its owner credential.
+
+## Clean-main candidate runtime verification — 2026-12-03
+
+- CANDIDATE: clean local King `main` at `9bfcd54a` (one commit ahead of GitHub `origin/main` `3a071cd1`). This is candidate evidence only; it is not a GitHub-main deployment or a live release.
+- BUILD: 11 candidate-only service images built from that clean checkout. The existing Nginx image served the web container; `connector-runner` was excluded.
+- VERIFY: all nine versioned APIs returned HTTP 200 with exact candidate commit `9bfcd54`; health, King Bridge, Games, web root, and Board API `/health` also returned HTTP 200; all 12 candidate containers became healthy.
+- ISOLATION: zero host ports, three project-scoped data volumes, and the Board API source mount pointed to a detached candidate-only worktree. Candidate health checked local Ollama, Neo4j, and Studio Assets status. Candidate containers, network, volumes, images, and worktree were removed; all 15 pre-existing container IDs stayed unchanged.
+- LEARNING: a read-only mount of the main checkout made Board API restart because its error monitor creates a local `logs` directory. The successful probe used a disposable detached worktree, preserving the main checkout.
+- LIVE GATES: production remains paused. Non-owner requests to `/king/onboard_readiness.html` and `/king/site-map.html` still return HTTP 200; runtime sources remain mixed, nine live API revisions differ from current main, King server differs from Studio source, and Owner-authenticated Work Board read is unverified.
+- NEXT: preserve the pause and existing work; resolve the live privacy and provenance gates, then stage clean GitHub main only after the release gate passes.
+
+## Local AI repository-identity and candidate staging checkpoint — 2026-12-03
+
+- STUDIO FIX: commit `2482bf0` labels `jimlangford/12sgi-king` main separately from the private Studio worktree hash in each Local AI recovery context. It is pushed to the local Studio bare mirror; the local checkpoint now includes the explicit King main repository name.
+- VERIFY: `tests/test_one_system.py` and `tests/test_lean_charter.py` pass 14/14; F lint, Python compile, and diff checks pass; 45 local models were rebuilt. A fresh `ollama:king-reason` check correctly returned King main `2dd646b` and Studio worktree `2482bf0`. One free-form answer omitted `king-bridge` from the mismatch list, so structured checkpoint fields remain authoritative for exact lists.
+- CANDIDATE STAGE: an isolated 12-service Compose project used candidate images from `74339ce5`; nine versioned APIs, health aggregation, Board API health, and the site root returned HTTP 200. Current main `2dd646b` has the same service and Compose inputs as `74339ce5`. No host ports were published; only the candidate project volumes were used. Candidate containers and volumes were removed; all 13 production container IDs remained unchanged. The connector runner was excluded to respect the owner pause.
+- LIVE: 13/13 production Compose services run, nine API revisions remain stale, runtime sources are mixed, and independence is 94% (39 pass, 3 warnings, 1 failure). Owner-authenticated Work Board read remains unverified. The production pause is active and the local deploy dry-run remains `production_paused`.
+- COORDINATION: this handoff and AI change feed are shared GitHub context for Local AI, Claude Code, Codex, and Copilot; they do not post into separate active chats.
+- NEXT: keep production paused. After the owner resumes production, deploy clean main and verify every live revision/source/health plus an existing Owner-authenticated Work Board read.
+
+## Local deploy revision-drift recovery trigger — 2026-12-03
+
+- STUDIO FIX: commit `9c9765b` updates `deploy_v2_local.py` so `--if-changed` checks versioned API readiness hashes and triggers a clean-main deploy when live revisions differ, even if the build-input fingerprint is unchanged. The active production pause still blocks automatic and manual deployment.
+- VERIFY: 18 focused deploy-helper tests pass; Ruff, compile, and diff checks pass. The change is recorded in `docs/ONE_SYSTEM.md`, mirrored locally, and 45 local models were rebuilt.
+- CANDIDATE BUILD: clean main `74339ce5` built 12 candidate-only service images; no `up`, restart, publish, or queue operation ran, and all 15 running container IDs were identical before and after.
+- LIVE: current `main` is `38acea49` after docs-only coordination updates; 13/13 default Compose services run, nine API revisions remain stale, and runtime roots remain mixed. Production pause is active; no Owner-authenticated Work Board read is verified.
+- COORDINATION: the Studio state and dispatch bus carry the same current revision, source groups, candidate evidence, and release gate. This GitHub handoff and feed are shared context for Local AI, Claude Code, Codex, and Copilot; they do not push into separate chats.
+- NEXT: keep production paused; after the owner release condition, let the corrected trigger deploy current clean main and verify every service revision/source/health plus the existing Owner-authenticated Work Board read.
+
+## Local AI source-aware recovery context — 2026-12-03
+
+- STUDIO FIX: commits `32d6841` and `bd8321d` update Local AI request context to prioritize the current structured runtime provenance and release gate, exclude noisy dirty-file paths, label stale shared checkpoints, and carry explicit source-group names/counts plus separate current-main and service-code-base hashes. Both commits are mirrored in the local Studio bare mirror.
+- VERIFY: 14 focused Studio tests pass; Ruff, compile, and diff checks pass. `one_system.py fixed` recorded the behavior and rebuilt 45 local models. A direct `ollama:king-reason` response copied main `74339ce5`, service-code base `9340a4e5`, clean-main `ai-gateway` (1), feature-worktree `gpu-router` (1), dirty-canonical (11 named services, 388 dirty entries), nine API mismatches, and `release_ready=false`.
+- LIVE: all 13 default Compose services run, but the independence audit fails because runtime source roots are mixed; nine versioned API hashes differ from main. Production pause is active. No deployment or restart occurred; no Owner-authenticated Work Board read has been verified.
+- COORDINATION: the fresh structured state is saved at `config/ai_shared_work_state.json` and the canonical Studio dispatch bus. This handoff and feed are shared GitHub context for Local AI, Claude Code, Codex, and Copilot; they do not send direct chat notifications.
+- NEXT: keep production paused; complete source-preserving recovery engineering, then verify every service source/revision/health and an existing Owner-authenticated Work Board read before the release gate can pass.
+
+## Local full-stack deploy readiness gate — 2026-12-03
+
+- STUDIO FIX: commit `39f97bd` extends the local deploy helper to probe AI Gateway readiness, verify build commits for versioned APIs, inspect all default Compose services for running/healthy state, and copy console pages only after every readiness gate passes.
+- VERIFY: 16 focused deploy tests pass; Ruff on the test module, Python compile, and targeted diff checks pass. The read-only deploy status reports `13/13` default Compose services running, but nine versioned API responses do not match clean `main` `6a5ea844`: auth, tenant, documents, storage, ai, health, king-bridge at `c654ce77`; GPU Router at `942a9ece`; Gateway at `7860aebf`. All checked endpoints return HTTP 200. The deploy helper returns nonzero on the revision drift; dry-run remains `production_paused`.
+- HOLD: `config/production_pause.flag` remains active. No stack deploy, container restart, queue write, render, or publishing operation occurred.
+- NEXT: review the remaining canonical-checkout build-input differences; after engineering review and the owner release gate, deploy from clean `main` and verify all API revisions, container health, and an Owner-authenticated Work Board read.
+
+## Full King runtime source audit — 2026-12-03
+
+- LIVE: Docker labels for all 13 `12sgi-king` services show a mixed source. `ai-gateway` uses the clean `12sgi-king-main` worktree; `gpu-router` uses the `local-ai-chat-routing` Codex worktree; the other 11 services use the canonical `12sgi-king` checkout, which has 388 dirty entries. The Gateway's private environment file remains owner-local outside the main worktree.
+- CORRECTION: the prior Gateway handoff's clean-main-plus-Studio-overlay statement describes only the `ai-gateway` container, not the full stack. The Gateway still reports `7860aebf`; `main` is now `6a5ea844`.
+- AUDIT: Studio commit `c570fcd` updates the independence check to inspect every King container and fail when any service is not sourced from clean main. Five focused scheduler/source tests pass; compile, new-test lint, and targeted diff checks pass. The current audit reports 94% (39 pass, 3 warnings, 1 source failure).
+- HOLD: `config/production_pause.flag` is active; the live render API reports `render_paused=true`, `production_paused=true`, and zero stuck jobs. No container, queue, render, or publish operation was performed.
+- NEXT: preserve all worktrees; after engineering review and owner release, deploy the full stack from clean main and verify every container label, service readiness, and the Owner-authenticated Work Board read path.
+
+## Studio pause-aware recovery audit — 2026-12-03
+
+- PRIVATE FIX: Studio commit `03dcce1` aligns the independence audit with the scheduler: jobs intentionally held by the owner production pause are excluded from overdue counts, while overdue hosting-heal jobs still fail the gate. The fix is committed on the Studio continuity branch, mirrored locally, and recorded in Studio's one-system fix list.
+- VERIFY: 2 focused regression tests pass; the latest no-write independence run reports 97% (40 pass, 3 warn, 0 fail). Local `king-reason` inference returned `LOCAL_AI_READY` in 5.4 seconds with external AI opt-in off. Work Board and render status report the production pause active, zero running items, and zero stuck renders.
+- PRESERVED: no production work, render, queue mutation, publishing, or service restart occurred. This handoff shares sanitized status only; the private Studio source remains in the Studio folder.
+
+## Canonical website worktree preservation review — 2026-12-03
+
+- INSPECTED: after PR #481, the active website checkout is 9 commits behind and 53 ahead of current `origin/main`; patch comparison still finds 12 unique commits. It has 388 dirty entries (386 modified and 2 untracked), including 324 generated `site/` pages.
+- DISTINCT WORK: the unique commits include dated blog-digest records, an older Circle API Worker snapshot, a local AI page snapshot, generated public-site output, and bridge-status documentation. These require source, currency, and release review before integration.
+- PRESERVED: no reset, stash, bulk cherry-pick, merge, or publish was performed. The dirty checkout and its local mirror remain intact; the production pause stays active.
+- NEXT: review the 12 distinct commits and uncommitted non-generated source in small batches against current `main`; keep generated public content out of production until the pause is lifted.
+
+## Local AI Gateway Work Board reads — 2026-12-03
+
+- MAIN: PR #481 merged as `1d69e970`; the registry and Gateway now expose Owner-only, paginated, field-allowlisted `workboard.list` and `workboard.get` built-ins against the fixed local Work Board read endpoint. Card bodies, raw proof, and arbitrary paths are omitted. Work Board create/update/resolve/approve/reject remain fail-closed without a trusted executor.
+- VERIFY: 33 focused Gateway execution and policy tests passed; Ruff, Python compile, registry JSON parse, and `git diff --check` passed. Python 3.11/3.12 tests, all four accessibility shards, lint, and secret scan passed. The deployed Gateway container can reach the local Work Board API (91 items, 29 lanes).
+- LIVE: Gateway readiness still reports `7860aebf`, while `main` is `1d69e970`. The Gateway container's running Compose labels point to the clean `12sgi-king-main` v2 configuration plus the Studio local overlay. This describes the Gateway only; see the full runtime source audit above for all 13 services. `/api/v2/tools` remains 401 without Owner auth. The production pause is active; no Owner credential or authenticated live invocation was used. This source merge did not deploy.
+- PRESERVED: no queue writes, approvals, renders, deployment, or publishing were performed. The broad registry linter still reports all 123 entries as missing `service`; this repository-wide baseline is separate from the focused Gateway checks.
+- NEXT: deploy only through the local release gate when the owner resumes production; then verify the read tools with an existing Owner session. Do not mint a token or enable Work Board writes in this change.
+
+## Private King shared-asset fix and recovery checkpoint — 2026-12-02
+
+- MAIN. PR #474 merged as `b26f859d`; `build_site.py` now rebases shared assets to the private `/king/` mount depth through a tested idempotent helper.
+- LIVE. 603 private pages and 1,315 shared-asset references audited: zero path escapes/missing files, all 12 unique asset URLs HTTP 200. Running the merged helper against the live tree changed zero files.
+- LOCAL AI. `qwen3:1.7b` returned `LOCAL_AI_READY` in 2.73s with hosted APIs unused and unloaded cleanly after the probe.
+- RECOVERY. Independence check: 41 pass, 2 warn, 0 fail; King and Studio backup mirrors are current. The remaining warnings are the preserved King working batch and missing WordPress app password; authenticated WordPress staging stays off. Production pause remains active.
+- COORDINATION. This handoff and change-feed entry are shared repository context for Local AI, Claude Code, Codex, and Copilot; they do not notify separate chats.
 
 ## 12sgi.com public front door release — 2026-12-02
 
@@ -24,6 +119,17 @@
   12sgi hosts and confirm the Element LOTUS WordPress homepage independently.
 - GAMES. The source for the multiplayer invite URL is now
   `game_studio/lobby.html`. Make lobby edits there so the site rebuild retains them.
+
+## Production readiness coordination — 2026-12-02
+
+- BRANCH: `chatgpt/readiness-handoff-436`; documentation-only, no deployment.
+- OWNER REQUEST: coordinate local AI and external helpers on outstanding engineering readiness.
+- INSPECTED: AGENTS.md, CANON.md, AI change broadcast contract, deployment runbook, existing handoffs and issue #436.
+- CHANGED: [issue #436](https://github.com/jimlangford/12sgi-king/issues/436) is the shared K-01 through K-14 readiness ledger. Local AI remains primary; one authorized helper per change. Existing release owners retain their lanes; reconcile prior tasks before claiming new ones.
+- PRESERVED: all existing handoffs, private routes, approval boundaries, runtime and publishing state.
+- VERIFY: five successful PR #434 head workflows previously observed; merge/runtime provenance and current host health not verified. Issue #436 had no acknowledgment comments at inspection. The previously suggested dispatch script path is absent on main; do not assume it exists locally.
+- NEXT: local owner-authenticated Workboard should reconcile issue #436 against existing tasks, acknowledge with a durable task receipt, and begin read-only P0 diagnostics. External helpers read this handoff and issue when authorized; do not invoke additional paid agents automatically. Engineering self-heal remains within existing policy; production and public publishing stay gated. Do not supersede the Circle API release owner.
+- LOCAL-AI LEARNING: a shared readiness ledger is not a runtime receipt; record actual task ownership, candidate SHA, test evidence and blockers before declaring completion.
 
 ## Circle API Instant Games follow-up — 2026-12-02
 
@@ -893,3 +999,35 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - VERIFY: The Local AI proof backlog fell from seven cards to six. Other blocked cards remain visible and unchanged. Production pause is still active.
 - LEARNING: `one_system.py fixed` recorded the cancellation in Studio and rebuilt 45 local models.
 - COLLABORATION: A BRIDGE notice shares the sanitized result with Local AI, Claude Code, Codex, and Copilot. It is repository context, not live chat delivery.
+
+## Local deployment helper pause guard — 2026-12-03
+
+- CODE: PR #477 merged to `main` as `690bf29d`. The legacy local deployment helper now checks the authoritative Studio production-pause flag before pull, preflight, image build, or Compose work and fails closed if the flag source is unavailable. Its startup text no longer claims that GitHub can reach the loopback webhook or that push deploy is configured.
+- VERIFY: clean worktree tests passed (28 passed, 1 skipped because nginx is unavailable, 15 subtests); Ruff, local Python lint, compile, and diff checks passed. All pre-merge GitHub checks passed. Post-merge test, lint, and secret-scan checks passed; the accessibility workflow was still running at this update.
+- STATE: the Studio production pause remains active. No production deploy or publish was run. The deploy-helper guard is merged but is not yet installed in the running checkout; do not mark it runtime-complete or record it with `one_system.py fixed` yet.
+- COORDINATION: the canonical King checkout already has matching unsaved edits in these same three files. Preserve them and reconcile against `main`; do not overwrite or reset the shared checkout. Its larger unsaved batch remains intact.
+- NEXT: verify the post-merge accessibility workflow, reconcile the overlapping checkout only after its unsaved batch is reviewed, then validate the running deploy helper behind the active pause. Keep production paused.
+
+## Kandinsky-only production resumed — 2026-12-03
+
+- CODE: Studio commit a1c3dc4 disables alternate video generator entry points and hosted video fallbacks; Kandinsky5 remains the only scheduled video engine. The owner has lifted the production pause.
+- VERIFY: Four focused Kandinsky policy tests and Python compilation passed; model capability lint passed. Live Studio reports an active Kandinsky render in ComfyUI, with no scheduled jobs waiting. The Studio queue endpoint and ComfyUI are reachable.
+- TRUST: No Muse model/provider route was identified in the scanned Studio configuration, tools, or docs. Keep it outside production until its exact identity and behavior are established.
+- LEARNING: Studio recorded the fix with one_system.py and rebuilt 45 local models.
+- COLLABORATION: A BRIDGE notice was appended for Local AI, Claude Code, Codex, and Copilot. It is repository context, not a direct provider message.
+- NEXT: Monitor the active Kandinsky job and continue remaining local/live recovery gates. Preserve concurrent dirty worktrees.
+
+## Thermal hold stopped a Kandinsky episode — 2026-12-03
+
+- CODE: Studio commits 1344ee3, b356993, and 6c4f69e stop active/pending ComfyUI work at the thermal limit and make storyboard batches recheck pause flags between render phases.
+- VERIFY: Six focused tests and Python compilation passed; the new tests pass Ruff. Existing thermal-guard lint debt remains outside this change. A live render reached 86C; the guard stopped the ComfyUI queue, and the batch wrote a failure receipt. At 58C the guard lifted its own pause; ComfyUI is idle with no pending prompts.
+- STATE: The 12 Stones episode is not complete and no render is active. Its schedule is failed after the thermal interruption; resume only through the Kandinsky schedule after resource checks.
+- TRUST: No Muse route is identified; keep Muse out of production pending identity and verification.
+- NEXT: Continue thermal/recovery engineering and preserve concurrent dirty worktrees.
+
+## Thermal guard cadence tightened — 2026-12-03
+
+- CODE: Studio commit 4f57350 changes the in-loop GPU thermal check from every 180 seconds to every 60 seconds. The live supervisor reloads this schedule without a restart.
+- VERIFY: Seven focused tests and Python compilation passed. The live schedule reports every 60s; supervisor logs confirm reload and a guard tick. GPU was 54C, ComfyUI was idle, and the thermal pause was clear.
+- STATE: No production render is active. The last 12 Stones attempt failed at the thermal gate; do not mark the episode complete.
+- NEXT: Continue remaining system recovery gates and preserve concurrent dirty worktrees.
