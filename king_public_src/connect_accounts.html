@@ -100,7 +100,7 @@
       <li>Open Postiz → Settings → Integrations → <b>Add Channel</b> → Facebook/Instagram → sign in with your 12SGI Page's Facebook account.</li>
       <li>Copy the new channel's integration id into <span class="cli" style="display:inline;padding:1px 6px">config/own_channels.json</span>, set <span class="cli" style="display:inline;padding:1px 6px">"enabled": true</span>.</li>
     </ol>
-    <a class="btn" href="http://localhost:4008" target="_blank" rel="noopener">Open Postiz →</a>
+    <a class="btn" data-postiz-local hidden>Open Postiz →</a>
     <a class="btn" href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers →</a>
   </div>
 
@@ -114,7 +114,7 @@
       <li>Open Postiz → Settings → Integrations → <b>Add Channel</b> → LinkedIn → sign in and select the Company Page.</li>
       <li>Copy the integration id into <span class="cli" style="display:inline;padding:1px 6px">config/own_channels.json</span>, set <span class="cli" style="display:inline;padding:1px 6px">"enabled": true</span>.</li>
     </ol>
-    <a class="btn" href="http://localhost:4008" target="_blank" rel="noopener">Open Postiz →</a>
+    <a class="btn" data-postiz-local hidden>Open Postiz →</a>
     <a class="btn" href="https://www.linkedin.com/developers/apps" target="_blank" rel="noopener">LinkedIn Developer Portal →</a>
   </div>
 
@@ -140,6 +140,15 @@
 </div>
 
 <script>
+  var localPostizHost = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+  if (localPostizHost) {
+    document.querySelectorAll('[data-postiz-local]').forEach(function (link) {
+      link.href = 'http://localhost:4008';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.hidden = false;
+    });
+  }
   var el = document.getElementById('page-ts');
   if (el) {
     var d = new Date();
