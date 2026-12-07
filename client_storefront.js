@@ -60,16 +60,7 @@
     const product = live.get(plan.id);
     control.buy.href = plan.url;
     control.buy.textContent = product?.is_purchasable === false || product?.is_in_stock === false ? 'Check store availability' : 'View product and buy';
-    const prices = product?.prices;
-    if (prices && /^\d+$/.test(prices.price) && /^[A-Z]{3}$/.test(prices.currency_code)
-        && Number.isInteger(prices.currency_minor_unit) && prices.currency_minor_unit >= 0 && prices.currency_minor_unit <= 4) {
-      control.price.textContent = new Intl.NumberFormat(undefined, {style:'currency', currency:prices.currency_code})
-        .format(Number(prices.price) / 10 ** prices.currency_minor_unit);
-    } else if (product?.displayPrice) {
-      control.price.textContent = product.displayPrice;
-    } else {
-      control.price.textContent = 'Price at the store';
-    }
+    control.price.textContent = product?.price || 'Price at the store';
   }
 
   function card(offer, live) {
@@ -131,31 +122,26 @@
   select.addEventListener('change', updateStart);
   const products = new Map();
   const status = get('catalog-status');
-  read(new URL('client_offerings.json', location.href)).then(data => {
+  const snapshotRead = read(new URL('client_prices.json', location.href)).catch(() => null);
+  read(new URL('client_offerings.json', location.href)).then(async data => {
     offers = validate(data);
     renderCatalog(products);
-    return read(STORE + '/wp-json/wc/store/v1/products?per_page=50');
-  }).then(rows => {
-    if (!Array.isArray(rows)) throw new Error('Invalid store response');
-    for (const product of rows) products.set(product.id, product);
-    for (const control of controls.values()) changePlan(control, products);
-    status.textContent = 'Prices checked against the store.';
-  }).catch(async () => {
-    if(offers.length){
-      try {
-        const snapshot=await read(new URL('client_prices.json',location.href));
-        const checked=new Date(snapshot.fetched_at).getTime();
-        if(!Number.isFinite(checked)||Date.now()-checked>24*60*60*1000||!snapshot.products?.length)throw new Error('Price snapshot unavailable');
-        for(const product of snapshot.products){
-          if(Number.isInteger(product.id)&&typeof product.price==='string'&&product.price.length<=24){
-            products.set(product.id,{displayPrice:product.price,is_purchasable:product.is_purchasable,is_in_stock:product.is_in_stock});
-          }
-        }
-        for(const control of controls.values())changePlan(control,products);
-        status.textContent='Store prices checked '+new Date(checked).toLocaleDateString(undefined,{dateStyle:'medium'})+'. Confirm the total in the store.';
-        return;
-      }catch(error){ /* Product links remain available when the snapshot is stale or absent. */ }
+    status.textContent = 'Open the store for current prices and availability.';
+    const snapshot = await snapshotRead;
+    const checked = Date.parse(snapshot?.fetched_at);
+    if (!Number.isFinite(checked) || Date.now() - checked > 24 * 60 * 60 * 1000 || checked > Date.now() + 60_000
+        || !Array.isArray(snapshot.products)) return;
+    for (const product of snapshot.products) {
+      if (Number.isInteger(product?.id) && typeof product.price === 'string' && product.price.length <= 24) {
+        products.set(product.id, product);
+      }
     }
-    status.textContent=offers.length?'Open the store for current prices and availability.':'Open the store to view current offerings.';
+    for (const control of controls.values()) changePlan(control, products);
+    if (offers.every(offer => offer.plans.every(plan => products.get(plan.id)?.price))) {
+      const date = new Date(checked).toLocaleDateString(undefined, {dateStyle: 'medium'});
+      status.textContent = 'Store prices checked ' + date + '. Confirm the total in the store.';
+    }
+  }).catch(() => {
+    status.textContent = 'Open the store to view current offerings.';
   });
 })();
