@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## Runtime integration detached checkout — 2026-12-07
+
+- BRANCH: `main`; this change was uncommitted when recorded. Confirm it reached GitHub `main` before a rerun.
+- INSPECTED: runtime integration run `47773450862` failed because `main` was already checked out in another owner worktree. A later run using a commit SHA passed checkout but stopped at the empty owner test credential.
+- CHANGED: the runtime integration workflow resolves the requested ref to a full commit SHA before detached checkout and prevents stale evidence uploads when checkout fails. Focused tests cover branch, SHA, failed resolution, and a real linked-worktree collision.
+- PRESERVED: owner worktrees, private endpoints, the owner credential requirement, and the default no-poll safety gate. No private runtime test, deployment, or workboard poll was run.
+- VERIFY: 10 focused tests, workflow YAML lint, Python lint, a linked-worktree reproduction, and read-only GitHub API ref resolution passed. The updated workflow has not yet been run on the private runner.
+- NEXT: after the change reaches `main`, the owner must configure the existing `OWNER_TEST_BEARER` secret. The default `allow_poll=false` intentionally leaves polling checks incomplete and returns nonzero; enable polling only with owner approval because it drains pending engineering jobs.
+- LOCAL-AI LEARNING: Resolve a selected branch to a full commit SHA before self-hosted checkout so another worktree can keep its branch.
+
 ## Readiness handoff merge coordination — 2026-12-04
 
 - BRANCH: `chatgpt/readiness-handoff-436`; merge of `main` into the documentation-only readiness branch.
