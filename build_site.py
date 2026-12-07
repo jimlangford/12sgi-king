@@ -1628,8 +1628,8 @@ def main():
             with open(os.path.join(SITE, "platform.html"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(_plat)
             shutil.copy(_pkgp, os.path.join(SITE, "packages.json"))
-        # Join — the paid-pages shell (owner-approved go-live 2026-07-22). Standalone page; live Woo
-        # Store-API prices, checkout on elementlotus.com. Copied verbatim into SITE (leak-gate still runs).
+        # Join uses a same-origin WooCommerce price snapshot and checkout on elementlotus.com.
+        # The normal public leak gate applies to the copied assets.
         _joinp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "join.html")
         if os.path.exists(_joinp):
             shutil.copy(_joinp, os.path.join(SITE, "join.html"))
@@ -1642,7 +1642,7 @@ def main():
                 prices = {"fetched_at": None, "products": []}
             with open(os.path.join(SITE, "client_prices.json"), "w", encoding="utf-8") as handle:
                 json.dump(prices, handle, ensure_ascii=False)
-            print("  + join.html: client storefront and onboarding (live Woo prices)")
+            print("  + join.html: client storefront and onboarding (WooCommerce price snapshot)")
         _go = os.path.join(os.path.dirname(os.path.abspath(__file__)), "go.html")
         if os.path.exists(_go):
             _goraw = open(_go, encoding="utf-8").read()
