@@ -104,8 +104,6 @@
 /* Try board API first, then fall back to direct Ollama endpoint.
    Both fail closed when not on Tailscale / king is offline. */
 var BOARD_API='./api/ollama';
-var OLLAMA_TAGS='http://localhost:11434/api/tags';
-var OLLAMA_PS='http://localhost:11434/api/ps';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
@@ -187,7 +185,7 @@ function showUnreachable(){
   sec.style.display='block';
   cards.innerHTML=errCard({
     what:'Ollama service unreachable',
-    cause:'Could not reach /board/api/ollama or localhost:11434. The Ollama server may be stopped, Tailscale may be disconnected, or you are on the public mirror.',
+    cause:'Could not reach the owner-only Ollama board API. The Ollama server may be stopped, Tailscale may be disconnected, or this page may be on the public mirror.',
     sev:'critical',
     steps:[
       'Verify Tailscale is connected',
@@ -256,7 +254,7 @@ function renderData(tags, ps){
         'Monitor active inference before loading new models'
       ],
       fixes:[
-        {lbl:'Copy: list running',copy:'curl http://localhost:11434/api/ps'},
+        {lbl:'Copy: list running',copy:'ollama ps'},
         {lbl:'Copy: check VRAM',copy:'nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'}
       ],
       logs:'',
