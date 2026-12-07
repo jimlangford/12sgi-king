@@ -86,13 +86,14 @@ p { margin: 0 0 1em; color: var(--ink-dim); }
   text-decoration: none;
   margin-right: 16px;
   white-space: nowrap;
+  min-height: 36px; /* UX audit 2026-12-02: tap target was 24px high; the 56px bar absorbs this */
 }
 .gn-brand .mk { color: var(--blue-2); font-size: 17px; line-height: 1; }
 .gn-brand b { color: var(--ink); font-weight: 700; font-size: 15px; letter-spacing: 0.2px; }
 .gn-brand .sub {
   color: var(--gold);
-  font-size: 9.5px;
-  letter-spacing: 1.5px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   border-left: 1px solid var(--line);
   padding-left: 9px;
@@ -183,7 +184,8 @@ p { margin: 0 0 1em; color: var(--ink-dim); }
   color: var(--ink);
   font-size: 21px;
   cursor: pointer;
-  padding: 4px 8px;
+  padding: 10px 12px; /* UX audit 2026-12-02: was 35x29, under the 32px tap floor */
+  min-width: 40px;
   line-height: 1;
 }
 

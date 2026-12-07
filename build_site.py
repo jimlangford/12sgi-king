@@ -27,6 +27,26 @@ try:
     import civic_shell as _civic_shell  # vendored at repo root for CI (build-mirror; source = project tools/kilo-aupuni)
 except Exception:
     _civic_shell = None
+# stale_page_decisions = the owner's approve/decline per page that has no working source (approvals page, 2026-12-03):
+# an approved "not currently updating" label, or a retired page replaced by a note pointing to its successor.
+# Nothing changes until the owner approves; CI (no project tree) builds exactly as before.
+try:
+    import stale_page_decisions as _spd
+except Exception:
+    _spd = None
+
+
+def apply_page_decision(html, page):
+    """The owner's approved label or retirement for one public page; the page unchanged when none applies."""
+    if not _spd:
+        return html
+    try:
+        to = _spd.successor(page)
+        return _spd.redirect_html(page, to) if to else _spd.label_html(html, page)
+    except Exception:
+        return html
+
+
 sys.path.insert(0, os.path.join(PROJECT, "tools", "ops"))
 try:
     import blog_engine as _blog_engine
@@ -144,7 +164,7 @@ PAGES = [
     ("officials_scorecard.html",         "Maui Officials Scorecard",     "Council votes + recusals from the minutes."),
     ("bill_audit_trail.html",            "Bill Audit Trail",             "Every measure from the committee vote to the floor vote, with the campaign money on file for each member who voted and County vendors who also gave to them."),
     ("meeting_money.html",               "Money by Meeting",             "Upcoming Maui meetings bill by bill: votes so far, campaign money on file, related County contracts and federal subcontracts, with every contract and subaward on file. Public records, framed as questions."),
-    ("maui_explainers.html",             "Maui: Coming Up",              "Short videos on each upcoming County meeting in plain words, from the official public record, with how to testify and the money behind each meeting."),
+    ("maui_explainers.html",             "Maui Meeting Videos",           "Video explainers for Maui County meetings, with official source links and captions."),
     ("committee_votes_maui.html",        "Maui Committee Votes",         "How each Council member voted in committee, read from the Committee Reports in the County's agenda packets."),
     ("candidates_2026_maui.html",        "2026 Candidates & Their Money", "Everyone who filed for Mayor + all 9 Council seats by the June 2 2026 deadline, set beside the campaign money on file for each (real-estate slice flagged). Sourced to the County Clerk filing list + HICSC; 'no money on file' usually means the report isn't posted yet, not that none was raised."),
     ("council_votes_maui.html",          "Council Votes - Nay Narratives","Every Maui Council split vote + the dissenter's own recorded words, beside the campaign money behind each seat. Public records, framed as questions."),
@@ -345,7 +365,7 @@ NAV_LABEL = {
     "great_mahele_overlay.html": "The Great Mahele on the Map",
     "maui_contract_awards.html": "Contract Awards",
     "meeting_money.html": "Money by Meeting",
-    "maui_explainers.html": "Maui: Coming Up",
+    "maui_explainers.html": "Maui Meeting Videos",
     "lobby_money_watch.html": "Lobby + Money",
     "officials_scorecard.html": "Officials Scorecard",
     "lege_legislator_scorecard.html": "Legislator Scorecard",
@@ -720,16 +740,18 @@ def ensure_main(html):
 
 COMING_UP = (
     '<section style="padding-top:0" aria-labelledby="coming-up"><h2 id="coming-up">Coming up in Maui</h2><div class="grid3">'
-    '<div class="card watch"><h3>Watch before you testify</h3><div class="m">Browse public meeting explainers and '
-    'follow the official record for current agendas.</div><a class="go" href="maui_explainers.html">Browse explainers &rarr;</a></div>'
+    '<div class="card watch"><h3>Share the current explainers</h3><div class="m">Browse current meetings, '
+    'share a sourced fact card, or save it as an image.</div><a class="go" href="agenda_explainer.html">Browse &amp; share explainers &rarr;</a>'
+    '<p><a href="maui_explainers.html">Watch Maui meeting videos</a></p></div>'
     '<div class="card watch"><h3>The money, bill by bill</h3><div class="m">Campaign money on file, related County contracts and '
     'subcontracts, and votes so far for each bill coming up.</div><a class="go" href="meeting_money.html">Follow the money -&gt;</a>'
     '</div></div></section>\n  ')
 
 
 def add_coming_up(front, site):
-    """Put the upcoming-meetings entry first on the front page, only when both pages were built (never a dead link)."""
-    if all(os.path.exists(os.path.join(site, p)) for p in ("maui_explainers.html", "meeting_money.html")):
+    """Put current shareable explainers first, only when every linked destination was built."""
+    if all(os.path.exists(os.path.join(site, p)) for p in
+           ("agenda_explainer.html", "maui_explainers.html", "meeting_money.html")):
         return front.replace("<section", COMING_UP + "<section", 1)
     return front
 
@@ -1259,6 +1281,7 @@ def main():
                 html = add_narrative(html, flat)       # plain-words door-in for the everyday person
                 html = add_records_cta(html, flat)     # request-the-record banner where data is thin/pending
                 html = add_olelo_notice(html)          # visible ʻŌlelo community-review posture
+                html = apply_page_decision(html, flat)  # owner-approved "not updating" label / retirement
                 with open(os.path.join(SITE, flat), "w", encoding="utf-8", newline="\n") as f:
                     f.write(html)
                 present.append((flat, name, blurb))
@@ -1287,6 +1310,7 @@ def main():
                     _h = add_narrative(_h, rel)
                     _h = add_records_cta(_h, rel)
                     _h = add_olelo_notice(_h)
+                _h = apply_page_decision(_h, rel)      # owner-approved "not updating" label / retirement
                 with open(os.path.join(SITE, rel), "w", encoding="utf-8", newline="\n") as f:
                     f.write(_h)
     with _lane("data_files"):
@@ -1309,7 +1333,10 @@ def main():
         _lege = mauios_src(os.path.join("lege", "legislator_scorecard.html"))
         if os.path.exists(_lege):
             os.makedirs(os.path.join(SITE, "lege"), exist_ok=True)
-            shutil.copy(_lege, os.path.join(SITE, "lege", "legislator_scorecard.html"))
+            with open(_lege, encoding="utf-8", errors="replace") as f:
+                _lh = apply_page_decision(f.read(), "lege/legislator_scorecard.html")
+            with open(os.path.join(SITE, "lege", "legislator_scorecard.html"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(_lh)
 
     with _lane("open_data_catalog"):
         # [open-data] DCAT catalog (data.json) + a human Open Data front door (datasets.html). Indexes ONLY
@@ -1601,12 +1628,21 @@ def main():
             with open(os.path.join(SITE, "platform.html"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(_plat)
             shutil.copy(_pkgp, os.path.join(SITE, "packages.json"))
-        # Join — the paid-pages shell (owner-approved go-live 2026-07-22). Standalone page; live Woo
-        # Store-API prices, checkout on elementlotus.com. Copied verbatim into SITE (leak-gate still runs).
+        # Join uses a same-origin WooCommerce price snapshot and checkout on elementlotus.com.
+        # The normal public leak gate applies to the copied assets.
         _joinp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "join.html")
         if os.path.exists(_joinp):
             shutil.copy(_joinp, os.path.join(SITE, "join.html"))
-            print("  + join.html: paid-pages shell (live Woo prices)")
+            for asset in ("client_offerings.json", "client_storefront.js"):
+                shutil.copy(os.path.join(os.path.dirname(_joinp), asset), os.path.join(SITE, asset))
+            try:
+                from woo_catalog import storefront_prices
+                prices = storefront_prices()
+            except (ImportError, OSError, ValueError):
+                prices = {"fetched_at": None, "products": []}
+            with open(os.path.join(SITE, "client_prices.json"), "w", encoding="utf-8") as handle:
+                json.dump(prices, handle, ensure_ascii=False)
+            print("  + join.html: client storefront and onboarding (WooCommerce price snapshot)")
         _go = os.path.join(os.path.dirname(os.path.abspath(__file__)), "go.html")
         if os.path.exists(_go):
             _goraw = open(_go, encoding="utf-8").read()
