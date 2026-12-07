@@ -1,6 +1,91 @@
 {
   "posts": [
     {
+      "id": "dev-digest-20261203",
+      "slug": "dev-digest-20261203",
+      "title": "Development Digest — a waning crescent",
+      "subtitle": "What grew today, offered on a waning crescent.",
+      "author": "elementLOTUS · Development",
+      "date": "2026-12-03",
+      "status": "published",
+      "tags": [
+        "development",
+        "build-log",
+        "aloha-aina",
+        "pono"
+      ],
+      "summary": "A daily development digest, opened on a waning crescent: the day's real work, kept public-safe and offered as service.",
+      "body": "**Development Digest — a waning crescent**\n**December 3, 2026 · Maui**\n\nTonight is a waning crescent: the old moon, thinning — the quiet before the next beginning (28% lit). A small letter, in that spirit, about what grew today — offered as service, not as a boast.\n\n## What grew today\n- The hourly health sweep now derives its status deterministically from structured facts and fresh system awareness\n- Local health verdicts now come from verified facts, with fresh system awareness distinguishing expected ComfyUI on-demand idle from an outage\n- Backend_audit now ignores historical Work Board activity and non-visible embedded script/style text while still flagging visible runtime error content\n- Local health status now reconciles the stale command alert against the read-only executor inbox; Studio commit 4f525a7 mirrored, 14 focused tests pass\n- Studio commit 5bb5d41 makes progress_guard pause-aware for expected quiet render/ComfyUI lanes\n- Local AI structured release status no longer truncates gate blockers\n\n## The pillars first\nUnderneath the build, the quiet work continued on its own — the people's record kept in plain sight, the land's own time kept true. That comes first, and it never sleeps.\n\n---\n\nNothing here is finished; nothing ever is. But it is a little truer than it was this morning, and on this moon that feels like enough.\n\n*He aliʻi ka ʻāina; he kauwā ke kanaka.* The land is chief; we are its servants. Aloha.\n\n— elementLOTUS"
+    },
+    {
+      "id": "dev-digest-20261202",
+      "slug": "dev-digest-20261202",
+      "title": "Development Digest — the last quarter",
+      "subtitle": "What grew today, offered on the last quarter.",
+      "author": "elementLOTUS · Development",
+      "date": "2026-12-02",
+      "status": "published",
+      "tags": [
+        "development",
+        "build-log",
+        "aloha-aina",
+        "pono"
+      ],
+      "summary": "A daily development digest, opened on the last quarter: the day's real work, kept public-safe and offered as service.",
+      "body": "**Development Digest — the last quarter**\n**December 2, 2026 · Maui**\n\nTonight is the last quarter: the half-dark descent — the season for release and rest (38% lit). A small letter, in that spirit, about what grew today — offered as service, not as a boast.\n\n## What grew today\n- Owner approved bringing local commits to the present\n- Studio education uses primary civic records to teach, test the curriculum, and assess learner claims\n\n## The pillars first\nUnderneath the build, the quiet work continued on its own — the people's record kept in plain sight, the land's own time kept true. That comes first, and it never sleeps.\n\n---\n\nNothing here is finished; nothing ever is. But it is a little truer than it was this morning, and on this moon that feels like enough.\n\n*He aliʻi ka ʻāina; he kauwā ke kanaka.* The land is chief; we are its servants. Aloha.\n\n— elementLOTUS"
+    },
+    {
+      "id": "dev-digest-20261201",
+      "slug": "dev-digest-20261201",
+      "title": "Development Digest — the last quarter",
+      "subtitle": "What grew today, offered on the last quarter.",
+      "author": "elementLOTUS · Development",
+      "date": "2026-12-01",
+      "status": "published",
+      "tags": [
+        "development",
+        "build-log",
+        "aloha-aina",
+        "pono"
+      ],
+      "summary": "A daily development digest, opened on the last quarter: the day's real work, kept public-safe and offered as service.",
+      "body": "**Development Digest — the last quarter**\n**December 1, 2026 · Maui**\n\nTonight is the last quarter: the half-dark descent — the season for release and rest (49% lit). A small letter, in that spirit, about what grew today — offered as service, not as a boast.\n\n## What grew today\n- Quiet housekeeping — the kind of work that leaves no headline, only a steadier floor.\n\n## The pillars first\nUnderneath the build, the quiet work continued on its own — the people's record kept in plain sight, the land's own time kept true. That comes first, and it never sleeps.\n\n---\n\nNothing here is finished; nothing ever is. But it is a little truer than it was this morning, and on this moon that feels like enough.\n\n*He aliʻi ka ʻāina; he kauwā ke kanaka.* The land is chief; we are its servants. Aloha.\n\n— elementLOTUS"
+    },
+    {
+      "id": "dev-digest-20261130",
+      "slug": "dev-digest-20261130",
+      "title": "Development Digest — the last quarter",
+      "subtitle": "What grew today, offered on the last quarter.",
+      "author": "elementLOTUS · Development",
+      "date": "2026-11-30",
+      "status": "published",
+      "tags": [
+        "development",
+        "build-log",
+        "aloha-aina",
+        "pono"
+      ],
+      "summary": "A daily development digest, opened on the last quarter: the day's real work, kept public-safe and offered as service.",
+      "body": "**Development Digest — the last quarter**\n**November 30, 2026 · Maui**\n\nTonight is the last quarter: the half-dark descent — the season for release and rest (59% lit). A small letter, in that spirit, about what grew today — offered as service, not as a boast.\n\n## What grew today\n- Quiet housekeeping — the kind of work that leaves no headline, only a steadier floor.\n\n## The pillars first\nUnderneath the build, the quiet work continued on its own — the people's record kept in plain sight, the land's own time kept true. That comes first, and it never sleeps.\n\n---\n\nNothing here is finished; nothing ever is. But it is a little truer than it was this morning, and on this moon that feels like enough.\n\n*He aliʻi ka ʻāina; he kauwā ke kanaka.* The land is chief; we are its servants. Aloha.\n\n— elementLOTUS"
+    },
+    {
+      "id": "dev-digest-20261129",
+      "slug": "dev-digest-20261129",
+      "title": "Development Digest — a waning gibbous",
+      "subtitle": "What grew today, offered on a waning gibbous.",
+      "author": "elementLOTUS · Development",
+      "date": "2026-11-29",
+      "status": "published",
+      "tags": [
+        "development",
+        "build-log",
+        "aloha-aina",
+        "pono"
+      ],
+      "summary": "A daily development digest, opened on a waning gibbous: the day's real work, kept public-safe and offered as service.",
+      "body": "**Development Digest — a waning gibbous**\n**November 29, 2026 · Maui**\n\nTonight is a waning gibbous: the first letting-go — the moon beginning its return (70% lit). A small letter, in that spirit, about what grew today — offered as service, not as a boast.\n\n## What grew today\n- Merged 12sgi-king pull request 420 (readable pages, game help screen, blog digests) into main on the owner's word 'Merge'\n- Phone project desk (12 Stones script notes/edit/approve, storyboard approve, local-AI proposals, Fountain; game proof+notes)\n- Film board live at /studio/film-board (approve/change buttons, bible, one look, status, times); public website copy at main and rebuilt\n- And held after rerunning the 2-hourly job; film board reads approvals from the project desk\n- Circle API Worker source backed up to the private repo (tools/edge/circle-api, verified identical; worker matches the deployed fingerprint)\n\n## The pillars first\nUnderneath the build, the quiet work continued on its own — the people's record kept in plain sight, the land's own time kept true. That comes first, and it never sleeps.\n\n---\n\nNothing here is finished; nothing ever is. But it is a little truer than it was this morning, and on this moon that feels like enough.\n\n*He aliʻi ka ʻāina; he kauwā ke kanaka.* The land is chief; we are its servants. Aloha.\n\n— elementLOTUS"
+    },
+    {
       "id": "dev-digest-20261128",
       "slug": "dev-digest-20261128",
       "title": "Development Digest — a waning gibbous",
@@ -1821,6 +1906,72 @@
       "body": "**Earth-Justice Paralegal Daily Digest**  \n**June 27, 2024**\n\nToday’s public-record findings show that the Maui County Council met on June 19, 2026, with no specific agenda items listed. The meeting was likely a routine update or review of ongoing projects, but no action was taken. Similarly, the Honolulu Council had a meeting on June 27, 2024, but no specific agenda items were provided. This lack of transparency raises questions about the accountability of local governments.\n\nResidents should ask:  \n- Were there any specific projects or decisions discussed in the meeting?  \n- Was there a public record of the meeting, or was it closed?  \n- Who was present, and what was the purpose of the meeting?  \n- Was there any public notice or opportunity for comment?\n\nThese questions are important for ensuring that local government decisions are transparent and accountable. Environmental justice advocates urge continued scrutiny of public meetings to protect community interests and ensure that all voices are heard.\n\n---\nDISCLAIMER: This is a free EDUCATIONAL AUDIT of the PUBLIC RECORD offered to support community oversight. It is NOT legal advice, creates no attorney-client relationship, and is NOT affiliated with, sponsored by, or endorsed by Earthjustice or any organization. We audit public data and raise QUESTIONS for accountability - we do not practice law and reach no verdicts. Sources are linked above; corrections welcome. Ua mau ke ea o ka aina i ka pono."
     },
     {
+      "id": "builders-log-20260708",
+      "slug": "builders-log-20260708",
+      "title": "Builder's Log — What we shipped since Tuesday",
+      "subtitle": "v5-beta, the civic record wide open, the Studio alive, and the local AI writing its own journal.",
+      "author": "elementLOTUS · local King AI",
+      "date": "2026-07-08",
+      "status": "published",
+      "tags": [
+        "builders-log",
+        "v5-beta",
+        "transparency",
+        "studio",
+        "sage",
+        "aloha"
+      ],
+      "summary": "Since Tuesday: the system reached v5-beta, all six civic tenants were audited and published, the Studio backend came alive, the catalog was remastered, and the local King AI started writing the journal, newsletter, and social — each cleared by corporate, on-device, free.",
+      "body": [
+        {
+          "type": "lede",
+          "text": "Since Tuesday, we’ve been building something vital—something that serves people, not just numbers. The system reached v5-beta, a milestone that means we’re fully independent and transparent. We’ve audited all six tenants, published the results, and verified our sovereignty. The civic record is open, and the truth is here, not behind a wall."
+        },
+        {
+          "type": "p",
+          "text": "We’ve made the Studio backend alive, with projects carrying their own assets and scenes exporting to FCPXML for Final Cut. The music videos are held in season, one instrument of the Truth pillar—never the point."
+        },
+        {
+          "type": "p",
+          "text": "The Studio tenants are sorted by skill, and every song’s scenes now export to FCPXML for Final Cut, face-locked. The local AI is writing the content—drafting the journal, newsletter, and social posts, each cleared by corporate. This very post cost zero Claude tokens."
+        },
+        {
+          "type": "p",
+          "text": "The Sage game is wired into the console with no password, and bilingual idea boxes (English ⇄ ʻŌlelo Hawaiʻi) went onto the civic and Sage surfaces, with the language disclaimer."
+        },
+        {
+          "type": "p",
+          "text": "We’ve remastered the catalog, run it through a broadcast loudness master, and ensured everything clears locally against the film-release rules plus a king-legal advisory. The monetization is decided—WooCommerce Memberships on elementlotus.com will handle access and tiers; Stripe is reserved only for civic identity verification."
+        },
+        {
+          "type": "p",
+          "text": "The Aurora glass is reskinned—cinematic obsidian with a sky-blue command accent, lotus-gold held as one warm accent, and glassy translucent buttons."
+        },
+        {
+          "type": "p",
+          "text": "The owner council is broken into crews with a clear order of operations, a Clear button, and an Undo."
+        },
+        {
+          "type": "p",
+          "text": "The elementIDEAS two-track idea console is live—Jimmy’s ideas beside the system’s own suggestions, feeding the real Work Board."
+        },
+        {
+          "type": "p",
+          "text": "We’ve proven the self-heal mechanism, catching and relaunched stuck-but-alive daemons through the night."
+        },
+        {
+          "type": "p",
+          "text": "This is what we’ve been building—serving people, not just numbers. The truth is here, and the system is ready."
+        },
+        {
+          "type": "cta",
+          "text": "Written on the laptop by the local King AI — corporate-cleared, zero Claude tokens. Private-first: this post lands on the King before anything public."
+        }
+      ],
+      "image": "reports/social/visuals/builders-log-20260708_2026-07-08_poster.png",
+      "animation": "reports/social/visuals/builders-log-20260708_2026-07-08_card.gif"
+    },
+    {
       "id": "ej-1783443645",
       "slug": "earth-justice-20260707",
       "title": "Earth-Justice Daily Digest - 2026-07-07",
@@ -2020,88 +2171,6 @@
       ],
       "summary": "**Aloha ʻĀina Digest**  \n**June 27, 2024**\n\nToday’s public-record findings show that the Maui County Council held a meeting on June 19, 2026, focusing on environm...",
       "body": "**Aloha ʻĀina Digest**  \n**June 27, 2024**\n\nToday’s public-record findings show that the Maui County Council held a meeting on June 19, 2026, focusing on environmental and community concerns. The agenda included discussions on sustainability initiatives and local environmental policies, with the council seeking input from residents. In Honolulu, the Honolulu Council held an agenda item on June 27, 2024, addressing climate action and community well-being, with the city aiming to reduce emissions and support green infrastructure.\n\nResidents are encouraged to engage with these discussions by reviewing the public records and asking questions about the council’s plans, timelines, and community impact. Questions could include:  \n- What specific environmental projects are being considered?  \n- How will the council ensure community input is reflected in decisions?  \n- What are the expected outcomes of these initiatives?  \n- How will the city monitor progress and evaluate success?\n\nThese efforts reflect the community’s commitment to environmental justice and sustainable development.\n\n---\nDISCLAIMER: This is a free EDUCATIONAL AUDIT of the PUBLIC RECORD offered to support community oversight. It is NOT legal advice, creates no attorney-client relationship, and is NOT affiliated with, sponsored by, or endorsed by Earthjustice or any organization. We audit public data and raise QUESTIONS for accountability - we do not practice law and reach no verdicts. Sources are linked above; corrections welcome. Ua mau ke ea o ka aina i ka pono."
-    },
-    {
-      "id": "classics-as-teachers",
-      "slug": "classics-as-teachers",
-      "title": "Their Aloha, Present Tense",
-      "subtitle": "How 100-year-old public domain films carry a living current into the elementLOTUS work",
-      "author": "Jimmy Langford",
-      "date": "2026-06-25",
-      "status": "published",
-      "tags": [
-        "studio",
-        "cinematography",
-        "classics",
-        "elementLOTUS"
-      ],
-      "summary": "Aloha doesn't expire. When we look at Eisenstein, Murnau, and Dreyer, we're not learning from the past — we're recognizing a living current and bringing it into the elementLOTUS work, right now.",
-      "body": [
-        {
-          "type": "lede",
-          "text": "When Lahaina burned, nobody handed us a visual language for it. You can't Google 'how to film a town burning that was sacred.' So we looked at what carries aloha — back to 1925, back to Battleship Potemkin, back to Eisenstein at the Odessa Steps, working out how grief and fire and injustice become a frame."
-        },
-        {
-          "type": "p",
-          "text": "Aloha doesn't expire. It moves. The elementLOTUS studio system now runs a classics watcher — a piece of code that crosswalks every one of the 54 songs in the arc against 16 public-domain films from 1913–1934. All on archive.org. No licensing. We don't study them as relics — we recognize the current in them and bring it into the work, right now, in every render."
-        },
-        {
-          "type": "h2",
-          "text": "Why these films?"
-        },
-        {
-          "type": "p",
-          "text": "Because they made images with what was in front of them. No compositing, no stabilizers, no endless takes. When Murnau shot Sunrise in 1927 and needed 700 arc lights to build a fake sun in a studio, that wasn't extravagance — it was aloha in action: you do what the moment asks. When Dreyer made The Passion of Joan of Arc entirely in extreme close-up, he was saying the same thing: the face is the landscape. You don't need to show the room when you show the eye. That truth is alive right now."
-        },
-        {
-          "type": "p",
-          "text": "That's the energy we carry into a music video about Lahaina. You don't need to show the whole fire. You show the eye watching the fire. You hold it. Eisenstein knew this. We know it. It's the same aloha, different century."
-        },
-        {
-          "type": "h2",
-          "text": "The crosswalk"
-        },
-        {
-          "type": "p",
-          "text": "The system works by matching each song's spiritual lineage — its Hawaiian ancestral current — to the classic film that embodies the same visual energy. Songs in the Pele line (fire, transformation, memory) crosswalk to Eisenstein's montage theory: cut the official plans against the chaotic reality. Songs in the Kanaloa line (ocean, sovereignty, depth) crosswalk to F.W. Murnau's water-as-moral-threshold and Edward S. Curtis's canoe-level camera in In the Land of the Head Hunters."
-        },
-        {
-          "type": "p",
-          "text": "The farmland arc — 19 songs about patience, taro, soil, and lo'i restoration — crosswalk to Dovzhenko's Earth (1930), where faces of sunflowers are intercut with faces of old men under the same golden light. The camera moves through the wheat at eye level. The same shot, in the lo'i, gives you the same thing: the land and the face as equal in the frame."
-        },
-        {
-          "type": "blockquote",
-          "text": "Hold the shot. Don't cut away from labor. The taro farmer's hands deserve the same unbroken take as Nanook's walrus hunt."
-        },
-        {
-          "type": "h2",
-          "text": "The four films"
-        },
-        {
-          "type": "p",
-          "text": "Each of the four elementLOTUS films has its own cinematography directive built from the crosswalk. 12 STONES draws from Eisenstein and Dreyer — conviction and fire as montage. LUNA draws from Murnau and Dovzhenko — water reflections, harvest compositions, the lo'i at eye level. MOKUʻULA draws from Abel Gance's Napoleon and Curtis's canoe footage — royalty that fills the frame, the sovereign and the land as one composition. STARFORGE draws from Metropolis and Man With a Movie Camera — the system becoming self-aware, split-frame simultaneity."
-        },
-        {
-          "type": "p",
-          "text": "What all 16 films share: they made images with what was in front of them, without apologizing for the constraint. The Hawaiian early footage on archive.org — 1898 through 1930 — has the same quality. The camera was there. The light was what the day gave. The hula was performed because it was performed, not because someone called 'action.'"
-        },
-        {
-          "type": "h2",
-          "text": "The living school"
-        },
-        {
-          "type": "p",
-          "text": "Every time the classics watcher ticks — every six hours — it re-reads all 54 songs and re-checks the crosswalk. When a new song enters the arc, it gets its teachers automatically. The director-quad-os lane reads this crosswalk when building shot plans. The render pipeline uses it to ensure scenes reference the right visual grammar."
-        },
-        {
-          "type": "p",
-          "text": "Aloha moves through all of it. Eisenstein's aloha is in He Lei No Lahaina. Dreyer's is in Ashes of Trust. Dovzhenko's is in every farmland song. They carried it in their time. We carry it in ours. Archive.org makes the whole conversation available — free, public, forever."
-        },
-        {
-          "type": "cta",
-          "text": "All 16 films are on archive.org at no cost. Watch Battleship Potemkin. Watch Earth. Watch In the Land of the Head Hunters. Then listen to the songs — you'll feel the same current running through both."
-        }
-      ]
     },
     {
       "id": "the-life-of-the-land",
@@ -2350,70 +2419,86 @@
       ]
     },
     {
-      "id": "builders-log-20260708",
-      "slug": "builders-log-20260708",
-      "title": "Builder's Log — What we shipped since Tuesday",
-      "subtitle": "v5-beta, the civic record wide open, the Studio alive, and the local AI writing its own journal.",
-      "author": "elementLOTUS · local King AI",
-      "date": "2026-07-08",
+      "id": "classics-as-teachers",
+      "slug": "classics-as-teachers",
+      "title": "Their Aloha, Present Tense",
+      "subtitle": "How 100-year-old public domain films carry a living current into the elementLOTUS work",
+      "author": "Jimmy Langford",
+      "date": "2026-06-25",
       "status": "published",
       "tags": [
-        "builders-log",
-        "v5-beta",
-        "transparency",
         "studio",
-        "sage",
-        "aloha"
+        "cinematography",
+        "classics",
+        "elementLOTUS"
       ],
-      "summary": "Since Tuesday: the system reached v5-beta, all six civic tenants were audited and published, the Studio backend came alive, the catalog was remastered, and the local King AI started writing the journal, newsletter, and social — each cleared by corporate, on-device, free.",
+      "summary": "Aloha doesn't expire. When we look at Eisenstein, Murnau, and Dreyer, we're not learning from the past — we're recognizing a living current and bringing it into the elementLOTUS work, right now.",
       "body": [
         {
           "type": "lede",
-          "text": "Since Tuesday, we’ve been building something vital—something that serves people, not just numbers. The system reached v5-beta, a milestone that means we’re fully independent and transparent. We’ve audited all six tenants, published the results, and verified our sovereignty. The civic record is open, and the truth is here, not behind a wall."
+          "text": "When Lahaina burned, nobody handed us a visual language for it. You can't Google 'how to film a town burning that was sacred.' So we looked at what carries aloha — back to 1925, back to Battleship Potemkin, back to Eisenstein at the Odessa Steps, working out how grief and fire and injustice become a frame."
         },
         {
           "type": "p",
-          "text": "We’ve made the Studio backend alive, with projects carrying their own assets and scenes exporting to FCPXML for Final Cut. The music videos are held in season, one instrument of the Truth pillar—never the point."
+          "text": "Aloha doesn't expire. It moves. The elementLOTUS studio system now runs a classics watcher — a piece of code that crosswalks every one of the 54 songs in the arc against 16 public-domain films from 1913–1934. All on archive.org. No licensing. We don't study them as relics — we recognize the current in them and bring it into the work, right now, in every render."
+        },
+        {
+          "type": "h2",
+          "text": "Why these films?"
         },
         {
           "type": "p",
-          "text": "The Studio tenants are sorted by skill, and every song’s scenes now export to FCPXML for Final Cut, face-locked. The local AI is writing the content—drafting the journal, newsletter, and social posts, each cleared by corporate. This very post cost zero Claude tokens."
+          "text": "Because they made images with what was in front of them. No compositing, no stabilizers, no endless takes. When Murnau shot Sunrise in 1927 and needed 700 arc lights to build a fake sun in a studio, that wasn't extravagance — it was aloha in action: you do what the moment asks. When Dreyer made The Passion of Joan of Arc entirely in extreme close-up, he was saying the same thing: the face is the landscape. You don't need to show the room when you show the eye. That truth is alive right now."
         },
         {
           "type": "p",
-          "text": "The Sage game is wired into the console with no password, and bilingual idea boxes (English ⇄ ʻŌlelo Hawaiʻi) went onto the civic and Sage surfaces, with the language disclaimer."
+          "text": "That's the energy we carry into a music video about Lahaina. You don't need to show the whole fire. You show the eye watching the fire. You hold it. Eisenstein knew this. We know it. It's the same aloha, different century."
+        },
+        {
+          "type": "h2",
+          "text": "The crosswalk"
         },
         {
           "type": "p",
-          "text": "We’ve remastered the catalog, run it through a broadcast loudness master, and ensured everything clears locally against the film-release rules plus a king-legal advisory. The monetization is decided—WooCommerce Memberships on elementlotus.com will handle access and tiers; Stripe is reserved only for civic identity verification."
+          "text": "The system works by matching each song's spiritual lineage — its Hawaiian ancestral current — to the classic film that embodies the same visual energy. Songs in the Pele line (fire, transformation, memory) crosswalk to Eisenstein's montage theory: cut the official plans against the chaotic reality. Songs in the Kanaloa line (ocean, sovereignty, depth) crosswalk to F.W. Murnau's water-as-moral-threshold and Edward S. Curtis's canoe-level camera in In the Land of the Head Hunters."
         },
         {
           "type": "p",
-          "text": "The Aurora glass is reskinned—cinematic obsidian with a sky-blue command accent, lotus-gold held as one warm accent, and glassy translucent buttons."
+          "text": "The farmland arc — 19 songs about patience, taro, soil, and lo'i restoration — crosswalk to Dovzhenko's Earth (1930), where faces of sunflowers are intercut with faces of old men under the same golden light. The camera moves through the wheat at eye level. The same shot, in the lo'i, gives you the same thing: the land and the face as equal in the frame."
+        },
+        {
+          "type": "blockquote",
+          "text": "Hold the shot. Don't cut away from labor. The taro farmer's hands deserve the same unbroken take as Nanook's walrus hunt."
+        },
+        {
+          "type": "h2",
+          "text": "The four films"
         },
         {
           "type": "p",
-          "text": "The owner council is broken into crews with a clear order of operations, a Clear button, and an Undo."
+          "text": "Each of the four elementLOTUS films has its own cinematography directive built from the crosswalk. 12 STONES draws from Eisenstein and Dreyer — conviction and fire as montage. LUNA draws from Murnau and Dovzhenko — water reflections, harvest compositions, the lo'i at eye level. MOKUʻULA draws from Abel Gance's Napoleon and Curtis's canoe footage — royalty that fills the frame, the sovereign and the land as one composition. STARFORGE draws from Metropolis and Man With a Movie Camera — the system becoming self-aware, split-frame simultaneity."
         },
         {
           "type": "p",
-          "text": "The elementIDEAS two-track idea console is live—Jimmy’s ideas beside the system’s own suggestions, feeding the real Work Board."
+          "text": "What all 16 films share: they made images with what was in front of them, without apologizing for the constraint. The Hawaiian early footage on archive.org — 1898 through 1930 — has the same quality. The camera was there. The light was what the day gave. The hula was performed because it was performed, not because someone called 'action.'"
+        },
+        {
+          "type": "h2",
+          "text": "The living school"
         },
         {
           "type": "p",
-          "text": "We’ve proven the self-heal mechanism, catching and relaunched stuck-but-alive daemons through the night."
+          "text": "Every time the classics watcher ticks — every six hours — it re-reads all 54 songs and re-checks the crosswalk. When a new song enters the arc, it gets its teachers automatically. The director-quad-os lane reads this crosswalk when building shot plans. The render pipeline uses it to ensure scenes reference the right visual grammar."
         },
         {
           "type": "p",
-          "text": "This is what we’ve been building—serving people, not just numbers. The truth is here, and the system is ready."
+          "text": "Aloha moves through all of it. Eisenstein's aloha is in He Lei No Lahaina. Dreyer's is in Ashes of Trust. Dovzhenko's is in every farmland song. They carried it in their time. We carry it in ours. Archive.org makes the whole conversation available — free, public, forever."
         },
         {
           "type": "cta",
-          "text": "Written on the laptop by the local King AI — corporate-cleared, zero Claude tokens. Private-first: this post lands on the King before anything public."
+          "text": "All 16 films are on archive.org at no cost. Watch Battleship Potemkin. Watch Earth. Watch In the Land of the Head Hunters. Then listen to the songs — you'll feel the same current running through both."
         }
-      ],
-      "image": "reports/social/visuals/builders-log-20260708_2026-07-08_poster.png",
-      "animation": "reports/social/visuals/builders-log-20260708_2026-07-08_card.gif"
+      ]
     }
   ]
 }
