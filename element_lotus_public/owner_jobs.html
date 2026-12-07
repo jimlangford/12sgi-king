@@ -354,11 +354,15 @@
             <input type="radio" name="decision" value="reject">
             Reject
           </label>
+          <label style="flex: 1; display: flex; align-items: center; gap: 8px; margin: 0; font-weight: normal;">
+            <input type="radio" name="decision" value="override">
+            Override blocker
+          </label>
         </div>
       </div>
       <div class="form-group">
-        <label>Note / Reason</label>
-        <textarea id="modalReason" rows="3" placeholder="Optional note"></textarea>
+        <label>Audit reason (required for reject or override)</label>
+        <textarea id="modalReason" rows="3" placeholder="Explain this per-job decision"></textarea>
       </div>
     </div>
     <div class="modal-footer">
@@ -369,190 +373,93 @@
 </div>
 
 <script>
-  var BRIDGE_API = "https://king.tail760750.ts.net/king/api/v2";
+  // Owner UI is private and served only by King Bridge through the Tailscale /king route.
+  // Use the existing signed-in owner bearer session; never embed service credentials here.
+  var BRIDGE_API = window.location.origin + "/king-bridge/api/v2";
   var currentApprovalJobId = null;
 
   function ownerAuthorization() {
-    var token = null;
     try {
-      token = localStorage.getItem("king.ownerToken");
-      var legacyToken = localStorage.getItem("king_ownerToken");
-      if (!token && legacyToken) {
-        token = legacyToken;
-        localStorage.setItem("king.ownerToken", legacyToken);
-      }
-      localStorage.removeItem("king_ownerToken");
-    } catch (e) {
-      return {};
-    }
-    return token ? { "Authorization": "Bearer " + token } : {};
+      var token = localStorage.getItem("king.ownerToken");
+      if (!token) return {};
+      return { "Authorization": "Bearer " + token };
+    } catch (e) { return {}; }
   }
-  
+
+  function showOwnerSessionError() {
+    document.getElementById("jobsContainer").innerHTML =
+      '<div class="error">Owner sign-in is required. <a href="/">Open King sign-in</a>, authenticate, then return here.</div>';
+  }
+
   async function fetchJobs() {
+    var headers = ownerAuthorization();
+    if (!headers.Authorization) { showOwnerSessionError(); return null; }
     try {
-      var resp = await fetch(BRIDGE_API + "/owner/jobs?limit=50", {
-        headers: ownerAuthorization()
-      });
+      var resp = await fetch(BRIDGE_API + "/owner/jobs?limit=50", {headers: headers, cache: "no-store"});
+      if (resp.status === 401 || resp.status === 403) { showOwnerSessionError(); return null; }
       if (!resp.ok) throw new Error("API error: " + resp.status);
       return await resp.json();
     } catch (e) {
-      console.error("Fetch error:", e);
+      document.getElementById("jobsContainer").innerHTML = '<div class="error">Owner job backend unavailable: ' + escapeHtml(e.message) + '</div>';
       return null;
     }
   }
-  
-  function formatDuration(ms) {
-    if (!ms) return "—";
-    if (ms < 1000) return ms + "ms";
-    return (ms / 1000).toFixed(1) + "s";
-  }
-  
-  function formatTime(isoStr) {
-    if (!isoStr) return "—";
-    var d = new Date(isoStr);
-    return d.toLocaleTimeString();
-  }
-  
-  function renderStats(stats) {
-    var html = `
-      <div class="stat-card">
-        <div class="stat-value">${stats.total_jobs || 0}</div>
-        <div class="stat-label">Total Jobs</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">${stats.by_status.completed || 0}</div>
-        <div class="stat-label">Completed</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">${stats.by_status.running || 0}</div>
-        <div class="stat-label">Running</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">${stats.by_status.approved || 0}</div>
-        <div class="stat-label">Approved</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">${Math.round(stats.avg_autonomy_score || 0)}</div>
-        <div class="stat-label">Avg Autonomy</div>
-      </div>
-    `;
-    document.getElementById("statsContainer").innerHTML = html;
-  }
-  
+
+  function formatDuration(ms) { if (!ms) return "—"; return ms < 1000 ? ms + "ms" : (ms / 1000).toFixed(1) + "s"; }
+  function formatTime(value) { if (!value) return "—"; return new Date(value).toLocaleTimeString(); }
   function statusClass(status) {
-    if (status.includes("running")) return "running";
-    if (status.includes("completed")) return "completed";
-    if (status.includes("failed")) return "failed";
-    if (status.includes("approved")) return "approved";
-    if (status.includes("rejected")) return "rejected";
+    status=String(status||"");
+    if(status.includes("running")) return "running";
+    if(status.includes("completed")) return "completed";
+    if(status.includes("failed")||status.includes("blocked")) return "failed";
+    if(status.includes("approved")) return "approved";
+    if(status.includes("rejected")) return "rejected";
     return "";
   }
-  
+  function renderStats(stats) {
+    stats=stats||{};var by=stats.by_status||{};
+    document.getElementById("statsContainer").innerHTML=`
+      <div class="stat-card"><div class="stat-value">${stats.total_jobs||0}</div><div class="stat-label">Total Jobs</div></div>
+      <div class="stat-card"><div class="stat-value">${by.completed||0}</div><div class="stat-label">Completed</div></div>
+      <div class="stat-card"><div class="stat-value">${by.running||0}</div><div class="stat-label">Running</div></div>
+      <div class="stat-card"><div class="stat-value">${by.approved||0}</div><div class="stat-label">Approved</div></div>
+      <div class="stat-card"><div class="stat-value">${Math.round(stats.avg_autonomy_score||0)}</div><div class="stat-label">Avg Autonomy</div></div>`;
+  }
+  function escapeHtml(value) {
+    return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});
+  }
   function renderJobs(jobs) {
-    if (!jobs || jobs.length === 0) {
-      return "<div class=\"loading\">No jobs yet</div>";
-    }
-    
-    var rows = jobs.map(function(job) {
-      var canApprove = job.status === "completed";
-      var actionHtml = canApprove ? `
-        <div class="action-buttons">
-          <button class="btn approve" onclick="openApprovalModal('${job.job_id}', 'approve')">Approve</button>
-          <button class="btn reject" onclick="openApprovalModal('${job.job_id}', 'reject')">Reject</button>
-        </div>
-      ` : "";
-      
-      return `
-        <tr>
-          <td class="job-id">${job.job_id.slice(0, 8)}</td>
-          <td>${job.archetype}</td>
-          <td>${job.action.slice(0, 40)}</td>
-          <td><span class="status-pill ${statusClass(job.status)}">${job.status}</span></td>
-          <td>${job.autonomy_score}/100</td>
-          <td>${formatTime(job.completed_at || job.started_at)}</td>
-          <td>${formatDuration(job.duration_ms)}</td>
-          <td>${actionHtml}</td>
-        </tr>
-      `;
-    }).join("");
-    
-    return `
-      <table class="jobs-table">
-        <thead>
-          <tr>
-            <th>Job ID</th>
-            <th>Archetype</th>
-            <th>Action</th>
-            <th>Status</th>
-            <th>Autonomy</th>
-            <th>Time</th>
-            <th>Duration</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows}
-        </tbody>
-      </table>
-    `;
+    if(!jobs||!jobs.length) return '<div class="loading">No jobs yet</div>';
+    return `<table class="jobs-table"><thead><tr><th>Job ID</th><th>Archetype</th><th>Action</th><th>Status</th><th>Autonomy</th><th>Time</th><th>Duration</th><th>Actions</th></tr></thead><tbody>`+
+      jobs.map(function(job){
+        var state=String(job.status||"").toLowerCase();
+        var reviewable=["completed","failed","blocked","pending-approval"].includes(state);
+        var overrideable=["failed","blocked","pending-approval"].includes(state);
+        var safeJobId=escapeHtml(job.job_id||"");
+        var buttons=reviewable?'<div class="action-buttons"><button class="btn approve" data-job-id="'+safeJobId+'" data-decision="approve">Approve</button><button class="btn reject" data-job-id="'+safeJobId+'" data-decision="reject">Reject</button>'+(overrideable?'<button class="btn approve" data-job-id="'+safeJobId+'" data-decision="override">Override blocker</button>':'')+'</div>':'';
+        return '<tr><td class="job-id">'+escapeHtml(String(job.job_id||"").slice(0,8))+'</td><td>'+escapeHtml(job.archetype)+'</td><td>'+escapeHtml(String(job.action||"").slice(0,40))+'</td><td><span class="status-pill '+statusClass(job.status)+'">'+escapeHtml(job.status)+'</span></td><td>'+escapeHtml(job.autonomy_score)+'/100</td><td>'+escapeHtml(formatTime(job.completed_at||job.started_at))+'</td><td>'+escapeHtml(formatDuration(job.duration_ms))+'</td><td>'+buttons+'</td></tr>';
+      }).join("")+"</tbody></table>";
   }
-  
-  function openApprovalModal(jobId, decision) {
-    currentApprovalJobId = jobId;
-    document.getElementById("modalJobId").value = jobId;
-    document.querySelector('input[name="decision"][value="' + decision + '"]').checked = true;
-    document.getElementById("approvalModal").classList.add("show");
+  function openApprovalModal(jobId,decision){currentApprovalJobId=jobId;document.getElementById("modalJobId").value=jobId;document.querySelector('input[name="decision"][value="'+decision+'"]').checked=true;document.getElementById("approvalModal").classList.add("show");}
+  function closeModal(){document.getElementById("approvalModal").classList.remove("show");currentApprovalJobId=null;}
+  async function submitApproval(){
+    if(!currentApprovalJobId)return;
+    var decision=document.querySelector('input[name="decision"]:checked').value;
+    var reason=document.getElementById("modalReason").value.trim();
+    if((decision==="reject"||decision==="override")&&!reason){alert("Enter an audit reason for rejection or blocker override.");return;}
+    if(decision==="override"&&!confirm("Override this one job blocker? The owner identity and reason will be written to the approval audit."))return;
+    var headers=ownerAuthorization();if(!headers.Authorization){showOwnerSessionError();return;}
+    try{
+      var resp=await fetch(BRIDGE_API+"/owner/jobs/"+encodeURIComponent(currentApprovalJobId)+"/approval",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},headers),body:JSON.stringify({decision:decision,reason:reason})});
+      if(resp.status===401||resp.status===403){showOwnerSessionError();return;}
+      if(!resp.ok){var detail=await resp.text();alert("Approval denied/failed (HTTP "+resp.status+"): "+detail.slice(0,400));return;}
+      closeModal();document.getElementById("modalReason").value="";await refresh();
+    }catch(e){alert("Approval backend unavailable: "+e.message);}
   }
-  
-  function closeModal() {
-    document.getElementById("approvalModal").classList.remove("show");
-    currentApprovalJobId = null;
-  }
-  
-  async function submitApproval() {
-    if (!currentApprovalJobId) return;
-    
-    var decision = document.querySelector('input[name="decision"]:checked').value;
-    var reason = document.getElementById("modalReason").value;
-    
-    try {
-      var resp = await fetch(BRIDGE_API + "/owner/jobs/" + currentApprovalJobId + "/approval", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...ownerAuthorization()
-        },
-        body: JSON.stringify({ decision: decision, reason: reason })
-      });
-      
-      if (resp.ok) {
-        closeModal();
-        document.getElementById("modalReason").value = "";
-        refresh();
-      } else {
-        alert("Error: " + resp.statusText);
-      }
-    } catch (e) {
-      alert("Error: " + e.message);
-    }
-  }
-  
-  async function refresh() {
-    var data = await fetchJobs();
-    if (data) {
-      renderStats(data.stats);
-      document.getElementById("jobsContainer").innerHTML = renderJobs(data.jobs);
-    }
-  }
-  
-  // Initial load + auto-refresh
-  refresh();
-  setInterval(refresh, 5000);
-  
-  // Close modal on outside click
-  document.getElementById("approvalModal").addEventListener("click", function(e) {
-    if (e.target === this) closeModal();
-  });
+  async function refresh(){var data=await fetchJobs();if(data){renderStats(data.stats);document.getElementById("jobsContainer").innerHTML=renderJobs(data.jobs);}}
+  refresh();setInterval(refresh,5000);
+  document.getElementById("jobsContainer").addEventListener("click",function(e){var button=e.target.closest("button[data-job-id]");if(button)openApprovalModal(button.dataset.jobId,button.dataset.decision);});
+  document.getElementById("approvalModal").addEventListener("click",function(e){if(e.target===this)closeModal();});
 </script>
 </body>
 </html>

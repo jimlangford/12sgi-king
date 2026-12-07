@@ -95,15 +95,13 @@ AURA_PASSWORD   = os.environ.get("NEO4J_AURA_PASSWORD", "").strip()
 DB_PATH         = os.environ.get("KING_BRIDGE_DB", "/data/db/king_bridge.db")
 INFER_TIMEOUT   = int(os.environ.get("KING_BRIDGE_INFER_TIMEOUT", "120"))
 POLL_MAX        = int(os.environ.get("KING_BRIDGE_POLL_MAX", "10"))
-INTERNAL_TOKEN  = os.environ.get("INTERNAL_SERVICE_TOKEN", "dev-internal-token")
+INTERNAL_TOKEN  = os.environ.get("INTERNAL_SERVICE_TOKEN", "").strip()
 AUTH_INTROSPECTION_URL = os.environ.get(
     "AUTH_INTROSPECTION_URL", "http://host.docker.internal:8101/api/v2/auth/introspect"
 )
 AUTH_REQUEST_TIMEOUT = float(os.environ.get("AUTH_REQUEST_TIMEOUT", "5"))
-# Enforcement is active only when the token is actually configured in the
-# environment (the compose stack sets a real one). The dev fallback above is
-# never enforced, so bare local runs keep working.
-_TOKEN_CONFIGURED = bool(os.environ.get("INTERNAL_SERVICE_TOKEN", "").strip())
+# Internal-authenticated operations fail closed if the shared secret is absent.
+_TOKEN_CONFIGURED = bool(INTERNAL_TOKEN)
 AUTONOMY_ENABLED = os.environ.get("KING_BRIDGE_AUTONOMY_ENABLED", "true").lower() == "true"
 AUTONOMY_THRESHOLD = int(os.environ.get("KING_BRIDGE_AUTONOMY_THRESHOLD", "70"))
 
@@ -455,7 +453,7 @@ def _require_internal(x_service_token: str | None):
     mismatched token is 403.
     """
     if not _TOKEN_CONFIGURED:
-        return
+        raise HTTPException(status_code=503, detail="service authentication is not configured")
     if not x_service_token:
         raise HTTPException(status_code=401, detail="X-Service-Token required")
     if not hmac.compare_digest(x_service_token, INTERNAL_TOKEN):
@@ -487,7 +485,8 @@ def _serve_html(filename: str) -> FileResponse:
 
 
 @app.get("/owner_jobs.html")
-def serve_owner_jobs():
+def serve_owner_jobs(authorization: str | None = Header(default=None)):
+    _require_owner_claims(authorization)
     return _serve_html("owner_jobs.html")
 
 
@@ -525,7 +524,8 @@ def ready(response: Response):
 
 # ── Models ────────────────────────────────────────────────────────────────────
 @app.get(f"{API_PREFIX}/bridge/models")
-def list_models():
+def list_models(authorization: str | None = Header(default=None)):
+    _require_owner_claims(authorization)
     all_models  = _ollama_models()
     king_models = [m for m in all_models if m.startswith("king-") or m in ("kahualii:latest", "king:latest")]
     return {
@@ -581,7 +581,8 @@ def submit_job(req: BridgeJobRequest, x_service_token: str | None = Header(defau
 
 # ── Workboard pulse ───────────────────────────────────────────────────────────
 @app.get(f"{API_PREFIX}/bridge/pulse")
-def pulse():
+def pulse(authorization: str | None = Header(default=None)):
+    _require_owner_claims(authorization)
     return {
         "pulse":    workboard_pulse(),
         "hub_feed": workboard_hub_feed(limit=20),
@@ -739,7 +740,8 @@ def chat_get(
 
 # ── Full tenant→asset tree from Neo4j ───────────────────────────────────────
 @app.get(f"{API_PREFIX}/bridge/tree")
-def tree():
+def tree(authorization: str | None = Header(default=None)):
+    _require_owner_claims(authorization)
     try:
         from services.king_bridge.app._tree import _neo_tree
         data = _neo_tree()
@@ -750,7 +752,8 @@ def tree():
 
 # ── Recent bridge jobs ────────────────────────────────────────────────────────
 @app.get(f"{API_PREFIX}/bridge/jobs")
-def recent_jobs(limit: int = 20):
+def recent_jobs(limit: int = 20, authorization: str | None = Header(default=None)):
+    _require_owner_claims(authorization)
     with _db() as conn:
         rows = conn.execute("""
             SELECT id, job_id, lane, action, model, grounded, neo4j_wrote, created_at, completed_at,
@@ -806,22 +809,29 @@ def owner_job_approval(
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
 
-    if req.decision.lower() == "approve":
-        success = tracker.approve_job(job_id, approver=claims["sub"], note=req.reason)
-        action  = "approved"
-    elif req.decision.lower() == "reject":
-        success = tracker.reject_job(job_id, rejector=claims["sub"], reason=req.reason)
-        action  = "rejected"
+    decision = req.decision.strip().lower()
+    reason = req.reason.strip()
+    if decision in {"reject", "override"} and not reason:
+        raise HTTPException(status_code=400, detail="reason is required for reject and override")
+    if decision == "approve":
+        success = tracker.approve_job(job_id, approver=claims["sub"], note=reason)
+        action = "approved"
+    elif decision == "reject":
+        success = tracker.reject_job(job_id, rejector=claims["sub"], reason=reason)
+        action = "rejected"
+    elif decision == "override":
+        success = tracker.override_job(job_id, approver=claims["sub"], reason=reason)
+        action = "overridden"
     else:
-        raise HTTPException(status_code=400, detail="decision must be 'approve' or 'reject'")
+        raise HTTPException(status_code=400, detail="decision must be 'approve', 'reject', or 'override'")
 
     if not success:
-        raise HTTPException(status_code=500, detail="Failed to record approval")
+        raise HTTPException(status_code=404, detail="Job not found")
 
     publish_event(
         f"owner_job.{action}",
         SERVICE_NAME,
-        payload={"job_id": job_id, "reason": req.reason},
+        payload={"job_id": job_id, "reason": reason, "owner": claims["sub"]},
         entity_id=job_id,
     )
-    return {"status": "recorded", "job_id": job_id, "decision": req.decision, "timestamp": _iso_now()}
+    return {"status": "recorded", "job_id": job_id, "decision": decision, "timestamp": _iso_now()}
