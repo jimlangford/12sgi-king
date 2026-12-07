@@ -14,7 +14,7 @@
 
 <!-- GPU Router v3 panel — owner-gated within the Naga shell.
      Shows VRAM bar, engine lanes (ollama/voice/embedding), and live event feed.
-     Data source: gpu-router at KING_GPU_URL (default http://localhost:8107). -->
+     Data source: gpu-router at KING_GPU_URL; local fallback is restricted to a local browser host. -->
 <div data-surface="gpu" data-screen-label="GPU · CPU Router"
   style="min-height:100%; background:var(--app-backdrop,#0c0b09); color:var(--ink,#efe9da); font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif; font-size:14px;">
 
@@ -89,12 +89,21 @@
 (function () {
   'use strict';
 
-  // Base URL for the gpu-router — allow local override.
-  var BASE = (window.KING_GPU_URL || 'http://localhost:8107') + '/api/v2';
+  // Never send a visitor's browser to its own loopback for the owner's GPU service.
+  var LOCAL_BROWSER_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+  var GPU_ORIGIN = window.KING_GPU_URL || (LOCAL_BROWSER_HOST ? 'http://localhost:8107' : '');
+  if (!LOCAL_BROWSER_HOST && /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::|\/|$)/i.test(GPU_ORIGIN)) GPU_ORIGIN = '';
+  var BASE = GPU_ORIGIN ? GPU_ORIGIN.replace(/\/$/, '') + '/api/v2' : '';
   var token = (typeof window !== 'undefined' && window.localStorage)
     ? localStorage.getItem('king.ownerToken') : null;
 
   var AUTH = token ? { 'Authorization': 'Bearer ' + token } : {};
+
+  if (!BASE) {
+    var unavailable = document.getElementById('gpu-status-label');
+    if (unavailable) unavailable.textContent = 'GPU router is not configured for this browser host.';
+    return;
+  }
 
   // Lane colour map.
   var LANE_COLORS = {

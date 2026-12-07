@@ -1,5 +1,24 @@
 # Active Agent Handoff
 
+## Readiness handoff merge coordination — 2026-12-04
+
+- BRANCH: `chatgpt/readiness-handoff-436`; merge of `main` into the documentation-only readiness branch.
+- CHANGED: preserved the newer main handoffs and feed alongside the issue #436 readiness handoff and event.
+- PRESERVED: release ownership, private boundaries, and deployment and publishing gates; no deployment or runtime action.
+- VERIFY: feed JSON and unique event IDs checked; both sides' feed events and handoff sections preserved. Local AI ingestion and acknowledgment remain unverified.
+- NEXT: review and merge the PR through the authorized owner path; reconcile readiness tasks using the existing handoff.
+- LOCAL-AI LEARNING: preserve both newer release handoffs and distinct readiness events when resolving coordination conflicts.
+
+## Self-hosted runner checkout recovery — 2026-12-04
+
+- INSPECTED: the last private V2 deploy stopped during checkout because the self-hosted Windows runner could not create `main` while an owner worktree already used that branch. The current checkout is clean on GitHub `main`; GitHub Pages builds are passing.
+- CHANGED: both private deployment workflows now request the exact triggering commit in detached checkout mode and disable persisted checkout credentials. The V2 deploy's pause-gate checkout receives the same treatment.
+- PRESERVED: no owner worktree or local file was changed. The owner-side production pause gate ran successfully and allowed the private V2 deployment; no gate bypass was used.
+- VERIFY: both workflow files parse as YAML; detached-ref assertions and `git diff --check` pass. Commit `7f1b357` is on `main`; private deploy run `47443136515` completed successfully, including contract tests, Compose validation, deployment, and all eight versioned API readiness/provenance checks. GitHub Pages reports a successful build at commit `817016f`. This workspace could not resolve public/Tailscale DNS for an external browser check.
+- PARTIAL: separate V2 node run `47443633812` found that stack stopped. Its workflow deliberately skipped cold start, and `/health` was unreachable; do not treat that private node as deployed.
+- LINKS: public Pages build is at `https://jimlangford.github.io/12sgi-king/`; the documented private Tailscale front door is `https://king.tail760750.ts.net`. Access to the latter requires an authorized tailnet device and still needs an external check. `https://12sgi.com/` DNS could not be resolved from this workspace.
+- NEXT: on the owner machine, start the V2 node using its existing owner-local procedure, then verify `12sgi-v2:8088/health` and the private front door from an authorized tailnet device. Confirm `12sgi.com` independently from a public network.
+
 ## Public civic explainer front door — 2026-12-03
 
 - INSPECTED: live `https://12sgi.com/agenda_explainer.html` has current shareable fact cards with Share Graphic, Save Card, and Copy Caption; its current Maui list contains Dec 3, 4, and 8, not the past Dec 2 meeting. The homepage's “Browse explainers” card instead linked to `maui_explainers.html`, whose served build still showed Dec 2 although the current local source filters it out.
@@ -100,6 +119,17 @@
   12sgi hosts and confirm the Element LOTUS WordPress homepage independently.
 - GAMES. The source for the multiplayer invite URL is now
   `game_studio/lobby.html`. Make lobby edits there so the site rebuild retains them.
+
+## Production readiness coordination — 2026-12-02
+
+- BRANCH: `chatgpt/readiness-handoff-436`; documentation-only, no deployment.
+- OWNER REQUEST: coordinate local AI and external helpers on outstanding engineering readiness.
+- INSPECTED: AGENTS.md, CANON.md, AI change broadcast contract, deployment runbook, existing handoffs and issue #436.
+- CHANGED: [issue #436](https://github.com/jimlangford/12sgi-king/issues/436) is the shared K-01 through K-14 readiness ledger. Local AI remains primary; one authorized helper per change. Existing release owners retain their lanes; reconcile prior tasks before claiming new ones.
+- PRESERVED: all existing handoffs, private routes, approval boundaries, runtime and publishing state.
+- VERIFY: five successful PR #434 head workflows previously observed; merge/runtime provenance and current host health not verified. Issue #436 had no acknowledgment comments at inspection. The previously suggested dispatch script path is absent on main; do not assume it exists locally.
+- NEXT: local owner-authenticated Workboard should reconcile issue #436 against existing tasks, acknowledge with a durable task receipt, and begin read-only P0 diagnostics. External helpers read this handoff and issue when authorized; do not invoke additional paid agents automatically. Engineering self-heal remains within existing policy; production and public publishing stay gated. Do not supersede the Circle API release owner.
+- LOCAL-AI LEARNING: a shared readiness ledger is not a runtime receipt; record actual task ownership, candidate SHA, test evidence and blockers before declaring completion.
 
 ## Circle API Instant Games follow-up — 2026-12-02
 
@@ -977,3 +1007,27 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - STATE: the Studio production pause remains active. No production deploy or publish was run. The deploy-helper guard is merged but is not yet installed in the running checkout; do not mark it runtime-complete or record it with `one_system.py fixed` yet.
 - COORDINATION: the canonical King checkout already has matching unsaved edits in these same three files. Preserve them and reconcile against `main`; do not overwrite or reset the shared checkout. Its larger unsaved batch remains intact.
 - NEXT: verify the post-merge accessibility workflow, reconcile the overlapping checkout only after its unsaved batch is reviewed, then validate the running deploy helper behind the active pause. Keep production paused.
+
+## Kandinsky-only production resumed — 2026-12-03
+
+- CODE: Studio commit a1c3dc4 disables alternate video generator entry points and hosted video fallbacks; Kandinsky5 remains the only scheduled video engine. The owner has lifted the production pause.
+- VERIFY: Four focused Kandinsky policy tests and Python compilation passed; model capability lint passed. Live Studio reports an active Kandinsky render in ComfyUI, with no scheduled jobs waiting. The Studio queue endpoint and ComfyUI are reachable.
+- TRUST: No Muse model/provider route was identified in the scanned Studio configuration, tools, or docs. Keep it outside production until its exact identity and behavior are established.
+- LEARNING: Studio recorded the fix with one_system.py and rebuilt 45 local models.
+- COLLABORATION: A BRIDGE notice was appended for Local AI, Claude Code, Codex, and Copilot. It is repository context, not a direct provider message.
+- NEXT: Monitor the active Kandinsky job and continue remaining local/live recovery gates. Preserve concurrent dirty worktrees.
+
+## Thermal hold stopped a Kandinsky episode — 2026-12-03
+
+- CODE: Studio commits 1344ee3, b356993, and 6c4f69e stop active/pending ComfyUI work at the thermal limit and make storyboard batches recheck pause flags between render phases.
+- VERIFY: Six focused tests and Python compilation passed; the new tests pass Ruff. Existing thermal-guard lint debt remains outside this change. A live render reached 86C; the guard stopped the ComfyUI queue, and the batch wrote a failure receipt. At 58C the guard lifted its own pause; ComfyUI is idle with no pending prompts.
+- STATE: The 12 Stones episode is not complete and no render is active. Its schedule is failed after the thermal interruption; resume only through the Kandinsky schedule after resource checks.
+- TRUST: No Muse route is identified; keep Muse out of production pending identity and verification.
+- NEXT: Continue thermal/recovery engineering and preserve concurrent dirty worktrees.
+
+## Thermal guard cadence tightened — 2026-12-03
+
+- CODE: Studio commit 4f57350 changes the in-loop GPU thermal check from every 180 seconds to every 60 seconds. The live supervisor reloads this schedule without a restart.
+- VERIFY: Seven focused tests and Python compilation passed. The live schedule reports every 60s; supervisor logs confirm reload and a guard tick. GPU was 54C, ComfyUI was idle, and the thermal pause was clear.
+- STATE: No production render is active. The last 12 Stones attempt failed at the thermal gate; do not mark the episode complete.
+- NEXT: Continue remaining system recovery gates and preserve concurrent dirty worktrees.
