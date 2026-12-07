@@ -1,10 +1,10 @@
 # CI-only dependencies; no changes to local deployment requirements.
 pytest==9.2.0
 pytest-cov==7.1.0
-fastapi==0.165.0
+fastapi==0.165.1
 pydantic==2.14.4
 httpx==0.29.0
-uvicorn==0.54.0
+uvicorn==0.55.0
 requests==2.34.2
 PyYAML==6.0.4
 webauthn==3.0.1
