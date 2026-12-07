@@ -1,18 +1,18 @@
 import copy
 import hashlib
 import hmac
+from http.client import HTTPConnection
+from http.server import HTTPServer
+from functools import partial
 import json
 import os
-import shutil
+from pathlib import Path
 import subprocess
+import shutil
 import tempfile
 import threading
 import time
 import unittest
-from functools import partial
-from http.client import HTTPConnection
-from http.server import HTTPServer
-from pathlib import Path
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -349,8 +349,8 @@ class StaticServingTests(unittest.TestCase):
 @unittest.skipUnless(shutil.which("nginx"), "nginx not installed")
 class ProxyTests(unittest.TestCase):
     def test_private_api_and_owner_routes(self):
-        import socket
         from http.server import BaseHTTPRequestHandler
+        import socket
 
         class Fixture(BaseHTTPRequestHandler):
             def do_GET(self):
