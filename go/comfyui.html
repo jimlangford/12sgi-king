@@ -112,6 +112,8 @@
 <script>
 'use strict';
 var API='./api/comfyui';
+var LOCAL_BROWSER_HOST=/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+var COMFY_UI_URL=LOCAL_BROWSER_HOST?'http://localhost:8188':'';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
@@ -209,7 +211,7 @@ function showUnreachable(){
     ],
     fixes:[
       {lbl:'Copy: start ComfyUI',copy:'cd ~/ComfyUI && python main.py --listen'},
-      {lbl:'Copy: check port',copy:'curl http://localhost:8188/queue'},
+      {lbl:'Copy: check port',copy:'Get-NetTCPConnection -LocalPort 8188 -State Listen'},
       {lbl:'Tailscale admin',href:'https://login.tailscale.com/admin/machines'}
     ],
     logs:'',
@@ -315,7 +317,7 @@ function loadData(){
             ],
             fixes:[
               {lbl:'Copy: GPU util',copy:'nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader'},
-              {lbl:'Open ComfyUI UI',href:'http://localhost:8188'}
+              {lbl:'Open ComfyUI UI',href:COMFY_UI_URL||null}
             ],
             logs:'',
             escalate:'If the render is truly stuck, restart ComfyUI. The queue will clear and you can re-submit the workflow.',
