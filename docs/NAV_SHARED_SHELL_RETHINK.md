@@ -1,7 +1,7 @@
 # One shell, one CSS, and education as the spine — 2026-12-03
 
 Status: **owner decisions recorded, nothing shipped.** Evidence was measured on a real `build_site.py` build (512 HTML
-pages, 393px phone). The production pause is active, so nothing here deploys until it lifts.
+pages, 393px phone). The owner lifted the production pause on 2026-12-03 (see `docs/ACTIVE_AGENT_HANDOFF.md`); this document ships nothing and does not authorize deployment or publishing.
 
 ## 0. Owner decisions (Jimmy, 2026-12-03) — these replace the earlier open questions
 
