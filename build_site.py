@@ -234,6 +234,8 @@ EXTRA_PAGES = [# interactive parcel/TMK map (live Hawaii Statewide GIS) — embe
                "request_records.html", "sage_bridge.html", "sage_twin.html", "tenant_12stonescharter.html",
                # ʻŌlelo glossary (community-review) + the system self-check integrity page
                "olelo_glossary.html", "selfheal.html",
+               # public "what is behind" page + donate link (tools/ops/public_site_status.py; ages from the server clock)
+               "site_status.html",
                # SIMPLIFIED LANDING (tenant picker) + per-tenant index pages + the federal/audit lenses (2026-06-15)
                "tenants_hub.html",
                "tenant_hi-state.html", "tenant_hi-maui.html", "tenant_hi-hawaii.html",
