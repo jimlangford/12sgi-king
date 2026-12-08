@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Storefront accessibility shard fix — 2026-12-08
+
+- BRANCH: `feat/public-site-status`; scoped to the failed accessibility shard for PR #502.
+- CHANGED: `join.html` distinguishes inline links and uses a named store-information region alongside the shared footer; removed 14 obsolete storefront baseline entries without adding allowances.
+- PRESERVED: existing release ownership, PRIVATE paths, and deployment gates; no deployment or publishing performed.
+- VERIFY: isolated PUBLIC build and accessibility shard 1/4 passed, including 21 scanner tests; the scan is a regression gate, not a full accessibility conformance review.
+- NEXT: review and merge the PR through the existing release process; verify CI and deployment separately. Storefront accessibility regressions are fixed in the source and obsolete baseline findings are pruned.
+
 ## Readiness handoff merge coordination — 2026-12-04
 
 - BRANCH: `chatgpt/readiness-handoff-436`; merge of `main` into the documentation-only readiness branch.

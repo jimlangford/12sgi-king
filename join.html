@@ -11,7 +11,7 @@
   a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--secondary);outline-offset:4px}
   h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.028em}h1{font-size:clamp(2.65rem,7vw,5.5rem);font-weight:690;max-width:11ch}
   h2{font-size:clamp(1.65rem,4vw,2.6rem)}h3{font-size:1.34rem}p{max-width:72ch}.muted{color:var(--muted)}
-  header{border-bottom:1px solid var(--line)}header nav,main,footer{width:min(79rem,100%);margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+  header{border-bottom:1px solid var(--line)}header nav,main,.storefront-footer{width:min(79rem,100%);margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
   header nav,.links,.filters,.section-head{display:flex;gap:.75rem 1.15rem;align-items:center;flex-wrap:wrap}
   header nav{min-height:4.4rem;justify-content:space-between;padding-block:.65rem}header a{text-decoration:none}
   .brand{color:var(--text);font-weight:750;letter-spacing:.045em}.wordmark{display:block;color:var(--accent);font-size:.82rem;line-height:1.3}
@@ -32,7 +32,8 @@
   .actions{margin-top:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.actions a[hidden]{display:none}
   .start-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}.start-panel{padding:1.25rem;background:var(--panel);border:1px solid var(--line);border-radius:.65rem}
   .start-panel label{display:block;font-weight:680;margin-bottom:.35rem}.start-panel p{margin:.5rem 0 1rem}.steps{margin:0;padding-left:1.3rem}.steps li+li{margin-top:.65rem}
-  footer{padding-top:1.3rem;padding-bottom:2rem;border-top:1px solid var(--line)}footer .links{margin:.8rem 0}
+  .steps a{text-decoration:underline}
+  .storefront-footer{padding-top:1.3rem;padding-bottom:2rem;border-top:1px solid var(--line)}.storefront-footer .links{margin:.8rem 0}
   @media(max-width:730px){.hero,.start-layout{grid-template-columns:1fr}.hero{min-height:0}.intro{padding-block:.5rem}h1{max-width:12ch}header nav{align-items:flex-start}}
 </style>
 <script src="client_storefront.js" defer></script>
@@ -80,8 +81,8 @@
     </div>
   </section>
 </main>
-<footer><p>Checkout and account billing are handled by the elementLOTUS store.</p><div class="links">
+<section class="storefront-footer" aria-label="Store information"><p>Checkout and account billing are handled by the elementLOTUS store.</p><div class="links">
   <a href="https://elementlotus.com/shop/">Store</a><a href="https://elementlotus.com/contact/">Contact</a><a href="https://elementlotus.com/terms-of-service/">Terms</a><a href="https://elementlotus.com/refund-policy/">Refunds</a><a href="https://elementlotus.com/privacy-policy/">Privacy</a>
-</div></footer>
+</div></section>
 </body>
 </html>
