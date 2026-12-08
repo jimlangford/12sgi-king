@@ -9,6 +9,10 @@ answer to "what is another agent working on right now?" The active release owner
 handoff or merge. Do not overwrite an active owner branch without coordinating through that file
 and the dispatch log.
 
+For local-first AI behavior and tenant boundaries, also follow
+`docs/AI_SYSTEM_GUIDE.md`; it records verified service behavior and explicit
+limits on what can be assumed about Neo4j isolation.
+
 ## One Main System: The Local AI
 
 Owner direction, 2026-11-28. This applies to Claude, Codex, GitHub Copilot and any future agent.
