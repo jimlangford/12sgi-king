@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Public site status page — 2026-12-08
+
+- BRANCH: `copilot/site-status-page`, split out of PR #502 so the status page does not wait on that PR's accessibility work.
+- CHANGED: `build_site.py` adds `site_status.html` to `EXTRA_PAGES`. The page itself is produced on the owner machine by `tools/ops/public_site_status.py` in the studio tree, which ages each page from that machine's clock and shows the donate link when one is configured.
+- WHY: the local website updater resets this checkout to `main`, which removed an earlier local-only commit, so the page was never built.
+- PRESERVED: the leak gate, the build lanes, and PR #502's accessibility commit. In CI the page is skipped, because there is no seed copy.
+- VERIFY: one clean cherry-pick onto `main`; `build_site.py` compiles. The live build and `https://12sgi.com/site_status.html` are checked after merge.
+- LOCAL-AI LEARNING: A change to this site is only real once it is on GitHub `main`; a local commit is reset by the next website update.
+
 ## Runtime integration detached checkout — 2026-12-07
 
 - BRANCH: `main`; checkout fix `5f1efc8` reached GitHub `main`. This follow-up was uncommitted when recorded.
