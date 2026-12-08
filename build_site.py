@@ -1096,7 +1096,6 @@ def recolor_tree(root):
     .html (+ .css recolor). Skips .js/.json (no logic touched). Same pass for public site/ and (via king_recolor)
     the private King — one concept, all access points. The heal improves each page toward the standard each run."""
     n = 0
-    standalone_public = ("index.html", "education.html", os.path.join("games", "lobby.html"))
     for dp, _dn, fns in os.walk(root):
         for fn in fns:
             ext = fn.rsplit(".", 1)[-1].lower()
