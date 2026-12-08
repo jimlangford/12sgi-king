@@ -36,17 +36,19 @@ class GamePageChromeTests(unittest.TestCase):
             with self.subTest(css=path.name):
                 self.assertIn("standalone-aurora", read(path)[:400])
 
-    def test_build_lists_every_game_page_as_standalone(self):
-        build = read(BUILD)
-        for entry in (
-            'os.path.join("games", "konane.html")',
-            'os.path.join("games", "weiqi.html")',
-            'os.path.join("games", "mahjong.html")',
-            'os.path.join("games", "elotus_chrome.css")',
-            'os.path.join("sage", "index.html")',
-            'os.path.join("sage", "css", "sage.css")',
-        ):
-            self.assertIn(entry, build)
+    def test_build_skips_marked_pages_and_stylesheets_when_recoloring(self):
+        import importlib.util, os, tempfile
+        spec = importlib.util.spec_from_file_location("build_site_under_test", BUILD)
+        build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build)
+        with tempfile.TemporaryDirectory() as root:
+            css = os.path.join(root, "elotus_chrome.css")
+            body = "/* standalone-aurora */ body { color: #c9a227; background: #0b1a2e; }"
+            with open(css, "w", encoding="utf-8") as f:
+                f.write(body)
+            build.recolor_tree(root)
+            with open(css, encoding="utf-8") as f:
+                self.assertEqual(f.read(), body)
 
     def test_slim_strip_has_mark_title_back_link_and_moon_chip(self):
         for name, path in PAGES.items():

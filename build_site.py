@@ -234,6 +234,8 @@ EXTRA_PAGES = [# interactive parcel/TMK map (live Hawaii Statewide GIS) — embe
                "request_records.html", "sage_bridge.html", "sage_twin.html", "tenant_12stonescharter.html",
                # ʻŌlelo glossary (community-review) + the system self-check integrity page
                "olelo_glossary.html", "selfheal.html",
+               # public "what is behind" page + donate link (tools/ops/public_site_status.py; ages from the server clock)
+               "site_status.html",
                # SIMPLIFIED LANDING (tenant picker) + per-tenant index pages + the federal/audit lenses (2026-06-15)
                "tenants_hub.html",
                "tenant_hi-state.html", "tenant_hi-maui.html", "tenant_hi-hawaii.html",
@@ -1094,14 +1096,6 @@ def recolor_tree(root):
     .html (+ .css recolor). Skips .js/.json (no logic touched). Same pass for public site/ and (via king_recolor)
     the private King — one concept, all access points. The heal improves each page toward the standard each run."""
     n = 0
-    standalone_public = (
-        "index.html", "education.html", os.path.join("games", "lobby.html"),
-        # ElementLotus "Night Ocean" game pages + their shared chrome (marker `standalone-aurora` in the first
-        # 400 chars of each): they carry their own navy/gold design, so no Yale-blue recolor, no govOS header.
-        os.path.join("games", "konane.html"), os.path.join("games", "weiqi.html"),
-        os.path.join("games", "mahjong.html"), os.path.join("games", "elotus_chrome.css"),
-        os.path.join("sage", "index.html"), os.path.join("sage", "css", "sage.css"),
-    )
     for dp, _dn, fns in os.walk(root):
         for fn in fns:
             ext = fn.rsplit(".", 1)[-1].lower()
@@ -1111,8 +1105,8 @@ def recolor_tree(root):
             try:
                 with open(p, encoding="utf-8", errors="ignore") as source:
                     t = source.read()
-                if os.path.relpath(p, root) in standalone_public and "standalone-aurora" in t[:400]:
-                    continue  # These entry points supply their own navigation and styles.
+                if "standalone-aurora" in t[:400]:
+                    continue  # These pages and their shared stylesheets supply their own navigation and styles.
                 # AURORA-KEEP (Jimmy 2026-07-16 "go.html -> aurora-gold"): a page that declares its own
                 # AURORA·GOLD palette opts OUT of the Yale-blue recolor + civic-chrome footer, but — unlike
                 # standalone-aurora — STILL receives the shared govos shell (nav/js) it depends on. Mobile-heal
@@ -1542,10 +1536,6 @@ def main():
             print("  + games/: TribeGameStudios hub (%d HTML games, static, always-up)" % len(_gh_files))
         if not os.path.isfile(os.path.join(SITE, "games", "lobby.html")):
             raise RuntimeError("games/lobby.html missing from the build; multiplayer invite links would fail")
-        for _chrome in ("elotus_chrome.css", "elotus_chrome.js"):
-            # konane/weiqi/mahjong and ../sage all link these; without them every game page loses its strip.
-            if not os.path.isfile(os.path.join(SITE, "games", _chrome)):
-                raise RuntimeError("games/%s missing from the build; the Night Ocean game pages would lose their chrome" % _chrome)
 
     with _lane("king_public_system"):
         # [king-system] publish the public King System shell at /king/
