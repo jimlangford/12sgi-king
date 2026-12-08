@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Navigation design merge coordination — 2026-12-07
+
+- BRANCH: `claude/nav-shell-rethink-20261203`; merge of `main` into the documentation-only design branch.
+- CHANGED: preserved both the navigation design handoff and newer main handoffs.
+- PRESERVED: private boundaries and production and publishing gates; no deployment or runtime action.
+- VERIFY: conflict resolution preserves both handoff histories; live production state was not checked.
+- NEXT: review the PR through the owner path; confirm current live state before acting on dated handoffs.
+- LOCAL-AI LEARNING: preserve distinct handoff entries when resolving concurrent coordination updates.
+
 ## Tenant boundary and AI guidance — 2026-12-07
 
 - BRANCH: `docs/tenant-boundaries-ai-handoff`, based on current `main`; documentation-only review is pending.
@@ -65,6 +74,14 @@
 - LEARNING: a read-only mount of the main checkout made Board API restart because its error monitor creates a local `logs` directory. The successful probe used a disposable detached worktree, preserving the main checkout.
 - LIVE GATES: production remains paused. Non-owner requests to `/king/onboard_readiness.html` and `/king/site-map.html` still return HTTP 200; runtime sources remain mixed, nine live API revisions differ from current main, King server differs from Studio source, and Owner-authenticated Work Board read is unverified.
 - NEXT: preserve the pause and existing work; resolve the live privacy and provenance gates, then stage clean GitHub main only after the release gate passes.
+
+## Production resumed; one-shell + education-spine design — 2026-12-03
+
+- OWNER DECISION: Jimmy lifted the production pause. `config/production_pause.flag` was archived (not deleted) to the Studio `config/archive/production_pause.flag.lifted-20261203-105523`; `production_pause_gate.py` now prints `false` and the live render API reports `production_paused=false`, `render_paused=false`. The job queue was empty at the time.
+- POLICY: healing is engineering's job and must not block production. Heal in place and in parallel; do not use a global halt as the healing tool. Publishing still needs owner approval through the creative/output lanes; the unpause does not bypass that.
+- STILL OPEN (not caused by the unpause): runtime sources are mixed across three checkouts and nine API revisions are stale; the deploy of clean `main` plus the Owner-authenticated Work Board read are unverified. Other flags (`youtube_reauth_needed`, `hf_disabled`, `tunnel_disabled`, etc.) are separate and untouched.
+- DESIGN: `docs/NAV_SHARED_SHELL_RETHINK.md` records the decisions: one Night Ocean CSS, a mark + 12sgi.com bar, Education as the civic spine (curriculum units feeding games and films, music videos a separate read-only lane), and preflight before render. Design only; no page changed.
+- NEXT: pilot `shell.css` + the static bar on the games and Education; then the curriculum unit record with status `draft_aligned` -> `educator_reviewed` -> `doe_approved`.
 
 ## Local AI repository-identity and candidate staging checkpoint — 2026-12-03
 
