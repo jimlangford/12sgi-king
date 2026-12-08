@@ -1104,7 +1104,7 @@ def recolor_tree(root):
             try:
                 with open(p, encoding="utf-8", errors="ignore") as source:
                     t = source.read()
-                if os.path.relpath(p, root) in standalone_public and "standalone-aurora" in t[:400]:
+                if ext == "html" and "standalone-aurora" in t[:400]:
                     continue  # These entry points supply their own navigation and styles.
                 # AURORA-KEEP (Jimmy 2026-07-16 "go.html -> aurora-gold"): a page that declares its own
                 # AURORA·GOLD palette opts OUT of the Yale-blue recolor + civic-chrome footer, but — unlike
