@@ -18,6 +18,24 @@
 - PRESERVED: `circle_core.js` is byte-identical (the chip/panel are restyled in CSS only), Circle API endpoints, auth contracts, scoring and rates, pricing/entitlements, the lobby, and FB bundle builds.
 - VERIFY: 44/44 phone-width (393px) Playwright acceptance checks pass; the real axe scan over the sanitized public build reports 0 findings on all four pages, so their baseline entries in `tools/a11y/baseline.json` are pruned; `tests/test_game_pages_chrome.py` passes 9/9. Four `test_local_validation`/`test_ci_checks` failures also occur on clean `main` (Windows environment) and are unrelated.
 - NEXT: production pause stays active, so no deploy. Design follow-up: Mahjong tiles render small (~29×38px) at phone width because the board is natively ~980px wide.
+## Public site status page — 2026-12-08
+
+- BRANCH: `copilot/site-status-page`, split out of PR #502 so the status page does not wait on that PR's accessibility work.
+- CHANGED: `build_site.py` adds `site_status.html` to `EXTRA_PAGES`. The page itself is produced on the owner machine by `tools/ops/public_site_status.py` in the studio tree, which ages each page from that machine's clock and shows the donate link when one is configured.
+- WHY: the local website updater resets this checkout to `main`, which removed an earlier local-only commit, so the page was never built.
+- PRESERVED: the leak gate, the build lanes, and PR #502's accessibility commit. In CI the page is skipped, because there is no seed copy.
+- VERIFY: one clean cherry-pick onto `main`; `build_site.py` compiles. The live build and `https://12sgi.com/site_status.html` are checked after merge.
+- LOCAL-AI LEARNING: A change to this site is only real once it is on GitHub `main`; a local commit is reset by the next website update.
+
+## Runtime integration detached checkout — 2026-12-07
+
+- BRANCH: `main`; checkout fix `5f1efc8` reached GitHub `main`. This follow-up was uncommitted when recorded.
+- INSPECTED: runtime integration run `47773450862` failed because `main` was already checked out in another owner worktree. A later run using a commit SHA passed checkout but stopped at the empty owner test credential.
+- CHANGED: the runtime integration workflow resolves the requested ref to a full commit SHA before detached checkout and prevents stale evidence uploads when checkout fails. Focused tests cover branch, SHA, failed resolution, and a real linked-worktree collision.
+- PRESERVED: owner worktrees, private endpoints, the owner credential requirement, and the default no-poll safety gate. No private runtime test, deployment, or workboard poll was run.
+- VERIFY: 10 focused tests, workflow YAML lint, Python lint, a linked-worktree reproduction, and read-only GitHub API ref resolution passed. The updated workflow has not yet been run on the private runner. GitHub's automatic runs for `5f1efc8` await maintainer approval; no jobs or public backup deployment started.
+- NEXT: review and approve the desired CI checks on current `main` without approving a public backup deployment. The owner must provide an authorized `OWNER_TEST_BEARER` secret to the workflow. The default `allow_poll=false` intentionally leaves polling checks incomplete and returns nonzero; enable polling only with owner approval because it drains pending engineering jobs.
+- LOCAL-AI LEARNING: Resolve a selected branch to a full commit SHA before self-hosted checkout so another worktree can keep its branch.
 
 ## Readiness handoff merge coordination — 2026-12-04
 
