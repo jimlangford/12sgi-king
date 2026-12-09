@@ -1550,7 +1550,7 @@
   {
     "tool_id": "workboard.create",
     "name": "Create Workboard Job",
-    "description": "Create a new workboard job.",
+    "description": "Create an owner-authorized Work Board job, including bounded local SelfDev repairs with explicit source and existing-test scope.",
     "http_method": "POST",
     "endpoint": "/api/v2/workboard",
     "risk_class": "mutation_low",
@@ -1567,7 +1567,16 @@
           "type": "string"
         },
         "payload": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "body": {"type": "string", "maxLength": 2000},
+            "kind": {"type": "string", "enum": ["upgrade", "fix", "review", "idea", "maintenance"]},
+            "verb": {"type": "string", "enum": ["local_selfdev"]},
+            "selfdev_targets": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+            "selfdev_new_files": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+            "selfdev_tests": {"type": "array", "items": {"type": "string"}, "maxItems": 4}
+          },
+          "additionalProperties": false
         }
       },
       "required": [

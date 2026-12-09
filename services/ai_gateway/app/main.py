@@ -697,8 +697,9 @@ def _call_workboard_create(
         raise HTTPException(status_code=422, detail="Work Board title must contain 1 to 200 characters")
     if not isinstance(lane, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,60}", lane.strip()):
         raise HTTPException(status_code=422, detail="Work Board lane must be a short lane name")
-    if not isinstance(payload, dict) or set(payload) - {"body", "kind"}:
-        raise HTTPException(status_code=422, detail="Work Board payload may contain only body and kind")
+    allowed_payload = {"body", "kind", "verb", "selfdev_targets", "selfdev_new_files", "selfdev_tests"}
+    if not isinstance(payload, dict) or set(payload) - allowed_payload:
+        raise HTTPException(status_code=422, detail="Work Board payload contains unsupported fields")
     body = payload.get("body", "")
     kind = payload.get("kind", "upgrade")
     if not isinstance(body, str) or len(body) > 2000:
@@ -710,6 +711,43 @@ def _call_workboard_create(
         "title": title.strip(), "system": lane.strip().upper(), "lane": lane.strip().upper(),
         "body": body.strip(), "kind": kind, "origin": "ai-gateway",
     }
+    verb = payload.get("verb")
+    selfdev_fields = {"selfdev_targets", "selfdev_new_files", "selfdev_tests"}
+    if verb is not None or selfdev_fields.intersection(payload):
+        if verb != "local_selfdev":
+            raise HTTPException(status_code=422, detail="Only the typed local_selfdev verb is supported")
+        if lane.strip().upper() not in {"ENGINEERING", "SYSTEM"}:
+            raise HTTPException(status_code=422, detail="Local SelfDev jobs must use ENGINEERING or SYSTEM")
+
+        def selected_paths(name: str, *, required: bool, tests: bool = False) -> list[str]:
+            values = payload.get(name, [] if not required else None)
+            if not isinstance(values, list) or (required and not values) or len(values) > 4:
+                raise HTTPException(status_code=422, detail=f"{name} must be a list of at most four paths")
+            checked = []
+            for value in values:
+                if (not isinstance(value, str) or not value or len(value) > 180 or "\\" in value
+                        or value.startswith("/") or re.match(r"^[A-Za-z]:", value)
+                        or any(part in {"", ".", ".."} for part in value.split("/"))):
+                    raise HTTPException(status_code=422, detail=f"{name} contains an unsafe path")
+                if tests:
+                    if not (value.startswith("tests/") and re.fullmatch(r"tests/test_[A-Za-z0-9_.-]+\.py", value)):
+                        raise HTTPException(status_code=422, detail="Local SelfDev checks must be existing tests/test_*.py files")
+                elif not any(value.startswith(root + "/") for root in ("tools/ops", "app/workboard", "docs")):
+                    raise HTTPException(status_code=422, detail=f"{name} is outside the Local SelfDev allowlist")
+                checked.append(value)
+            if len(set(checked)) != len(checked):
+                raise HTTPException(status_code=422, detail=f"{name} contains duplicate paths")
+            return checked
+
+        targets = selected_paths("selfdev_targets", required=False)
+        new_files = selected_paths("selfdev_new_files", required=False)
+        checks = selected_paths("selfdev_tests", required=True, tests=True)
+        if not targets and not new_files:
+            raise HTTPException(status_code=422, detail="Local SelfDev must select existing targets or new files")
+        if len(targets) + len(new_files) > 4 or set(targets).intersection(new_files):
+            raise HTTPException(status_code=422, detail="Local SelfDev scope must contain at most four unique source paths")
+        card.update({"verb": "local_selfdev", "selfdev_targets": targets,
+                     "selfdev_new_files": new_files, "selfdev_tests": checks})
     headers = {"Content-Type": "application/json"}
     if authorization:
         headers["Authorization"] = authorization
@@ -728,9 +766,10 @@ def _call_workboard_create(
         item_id = result.get("id")
         if not isinstance(item_id, str) or not re.fullmatch(r"wb\d{8,20}", item_id):
             raise ValueError("Work Board returned an invalid item id")
-        return {"ok": True, "item": {
-            "id": item_id, "title": card["title"], "lane": card["lane"], "status": "open",
-        }}
+        summary = {"id": item_id, "title": card["title"], "lane": card["lane"], "status": "open"}
+        if card.get("verb"):
+            summary["verb"] = card["verb"]
+        return {"ok": True, "item": summary}
     except error.HTTPError as exc:
         raise HTTPException(status_code=exc.code, detail="Work Board rejected item creation") from exc
     except HTTPException:
