@@ -28,6 +28,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import sqlite3
 import time
 from contextlib import contextmanager
@@ -329,9 +330,10 @@ _ASSET_READ_TOOLS = {"assets.list", "assets.get"}
 _CIVIC_CASE_READ_TOOLS = {"civic.get_case"}
 _STUDIO_PROJECT_READ_TOOLS = {"studio.get_project"}
 _WORKBOARD_READ_TOOLS = {"workboard.list", "workboard.get"}
+_WORKBOARD_WRITE_TOOLS = {"workboard.create"}
 _BUILTIN_TOOLS = (
     _CLAUDE_TOOLS | _OPS_HEALTH_TOOLS | _DOCUMENT_READ_TOOLS | _ASSET_READ_TOOLS |
-    _CIVIC_CASE_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS | _WORKBOARD_READ_TOOLS
+    _CIVIC_CASE_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS | _WORKBOARD_READ_TOOLS | _WORKBOARD_WRITE_TOOLS
 )
 
 
@@ -362,6 +364,10 @@ def _tool_execution_view(tool: dict) -> dict:
         path = "gateway_builtin"
         configured = bool(WORKBOARD_API_URL)
         reason = None if configured else "Work Board API URL is not configured."
+    elif tool_id in _WORKBOARD_WRITE_TOOLS:
+        path = "gateway_builtin"
+        configured = bool(WORKBOARD_API_URL)
+        reason = None if configured else "Work Board API URL is not configured."
     elif tool_id in _CLAUDE_TOOLS:
         path = "gateway_builtin"
         configured = len(CLAUDE_BRIDGE_TOKEN) >= 64
@@ -380,7 +386,9 @@ def _tool_execution_view(tool: dict) -> dict:
         "configured": configured,
         "readiness_scope": "configuration_only" if configured else "gateway_configuration",
         "reason": reason,
-        "required_role": "Owner" if tool_id in (_ASSET_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS | _WORKBOARD_READ_TOOLS) else None,
+        "required_role": "Owner" if tool_id in (
+            _ASSET_READ_TOOLS | _STUDIO_PROJECT_READ_TOOLS | _WORKBOARD_READ_TOOLS | _WORKBOARD_WRITE_TOOLS
+        ) else None,
         "requires_owner_approval": tool.get("risk_class") in APPROVAL_REQUIRED_CLASSES,
     }
 
@@ -674,6 +682,103 @@ def _call_workboard_read(tool_id: str, parameters: dict, role: str | None) -> di
     }
 
 
+def _call_workboard_create(
+    tool_id: str, parameters: dict, authorization: str | None, role: str | None
+) -> dict:
+    """Create one bounded Work Board card through the existing owner-authenticated endpoint."""
+    if role != "Owner":
+        raise HTTPException(status_code=403, detail="Owner role is required to create Work Board items")
+    if tool_id not in _WORKBOARD_WRITE_TOOLS:
+        raise HTTPException(status_code=404, detail="Unsupported Work Board write tool")
+    title = parameters.get("title")
+    lane = parameters.get("lane")
+    payload = parameters.get("payload", {})
+    if not isinstance(title, str) or not title.strip() or len(title.strip()) > 200:
+        raise HTTPException(status_code=422, detail="Work Board title must contain 1 to 200 characters")
+    if not isinstance(lane, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,60}", lane.strip()):
+        raise HTTPException(status_code=422, detail="Work Board lane must be a short lane name")
+    allowed_payload = {"body", "kind", "verb", "selfdev_targets", "selfdev_new_files", "selfdev_tests"}
+    if not isinstance(payload, dict) or set(payload) - allowed_payload:
+        raise HTTPException(status_code=422, detail="Work Board payload contains unsupported fields")
+    body = payload.get("body", "")
+    kind = payload.get("kind", "upgrade")
+    if not isinstance(body, str) or len(body) > 2000:
+        raise HTTPException(status_code=422, detail="Work Board detail must be at most 2,000 characters")
+    if not isinstance(kind, str) or kind not in {"upgrade", "fix", "review", "idea", "maintenance"}:
+        raise HTTPException(status_code=422, detail="Work Board kind is not supported")
+
+    card = {
+        "title": title.strip(), "system": lane.strip().upper(), "lane": lane.strip().upper(),
+        "body": body.strip(), "kind": kind, "origin": "ai-gateway",
+    }
+    verb = payload.get("verb")
+    selfdev_fields = {"selfdev_targets", "selfdev_new_files", "selfdev_tests"}
+    if verb is not None or selfdev_fields.intersection(payload):
+        if verb != "local_selfdev":
+            raise HTTPException(status_code=422, detail="Only the typed local_selfdev verb is supported")
+        if lane.strip().upper() not in {"ENGINEERING", "SYSTEM"}:
+            raise HTTPException(status_code=422, detail="Local SelfDev jobs must use ENGINEERING or SYSTEM")
+
+        def selected_paths(name: str, *, required: bool, tests: bool = False) -> list[str]:
+            values = payload.get(name, [] if not required else None)
+            if not isinstance(values, list) or (required and not values) or len(values) > 4:
+                raise HTTPException(status_code=422, detail=f"{name} must be a list of at most four paths")
+            checked = []
+            for value in values:
+                if (not isinstance(value, str) or not value or len(value) > 180 or "\\" in value
+                        or value.startswith("/") or re.match(r"^[A-Za-z]:", value)
+                        or any(part in {"", ".", ".."} for part in value.split("/"))):
+                    raise HTTPException(status_code=422, detail=f"{name} contains an unsafe path")
+                if tests:
+                    if not (value.startswith("tests/") and re.fullmatch(r"tests/test_[A-Za-z0-9_.-]+\.py", value)):
+                        raise HTTPException(status_code=422, detail="Local SelfDev checks must be existing tests/test_*.py files")
+                elif not any(value.startswith(root + "/") for root in ("tools/ops", "app/workboard", "docs")):
+                    raise HTTPException(status_code=422, detail=f"{name} is outside the Local SelfDev allowlist")
+                checked.append(value)
+            if len(set(checked)) != len(checked):
+                raise HTTPException(status_code=422, detail=f"{name} contains duplicate paths")
+            return checked
+
+        targets = selected_paths("selfdev_targets", required=False)
+        new_files = selected_paths("selfdev_new_files", required=False)
+        checks = selected_paths("selfdev_tests", required=True, tests=True)
+        if not targets and not new_files:
+            raise HTTPException(status_code=422, detail="Local SelfDev must select existing targets or new files")
+        if len(targets) + len(new_files) > 4 or set(targets).intersection(new_files):
+            raise HTTPException(status_code=422, detail="Local SelfDev scope must contain at most four unique source paths")
+        card.update({"verb": "local_selfdev", "selfdev_targets": targets,
+                     "selfdev_new_files": new_files, "selfdev_tests": checks})
+    headers = {"Content-Type": "application/json"}
+    if authorization:
+        headers["Authorization"] = authorization
+    req = request.Request(
+        f"{WORKBOARD_API_URL}/api/items", data=json.dumps(card).encode("utf-8"),
+        headers=headers, method="POST",
+    )
+    try:
+        with request.urlopen(req, timeout=max(REQUEST_TIMEOUT, 5)) as response:
+            raw = response.read(64_001)
+        if len(raw) > 64_000:
+            raise ValueError("Work Board response exceeds the write limit")
+        result = json.loads(raw.decode("utf-8"))
+        if not isinstance(result, dict) or result.get("ok") is not True:
+            raise ValueError("Work Board did not confirm item creation")
+        item_id = result.get("id")
+        if not isinstance(item_id, str) or not re.fullmatch(r"wb\d{8,20}", item_id):
+            raise ValueError("Work Board returned an invalid item id")
+        summary = {"id": item_id, "title": card["title"], "lane": card["lane"], "status": "open"}
+        if card.get("verb"):
+            summary["verb"] = card["verb"]
+        return {"ok": True, "item": summary}
+    except error.HTTPError as exc:
+        raise HTTPException(status_code=exc.code, detail="Work Board rejected item creation") from exc
+    except HTTPException:
+        raise
+    except Exception as exc:
+        _log.exception("Work Board create failed")
+        raise HTTPException(status_code=503, detail="Work Board item creation failed") from exc
+
+
 def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **context) -> dict:
     """Call the configured trusted executor; fail closed when unavailable."""
     if tool["tool_id"] in _CLAUDE_TOOLS:
@@ -690,6 +795,8 @@ def _dispatch_tool(tool: dict, parameters: dict, authorization: str | None, **co
         return _call_studio_project_read(tool["tool_id"], parameters, context.get("role"))
     if tool["tool_id"] in _WORKBOARD_READ_TOOLS:
         return _call_workboard_read(tool["tool_id"], parameters, context.get("role"))
+    if tool["tool_id"] in _WORKBOARD_WRITE_TOOLS:
+        return _call_workboard_create(tool["tool_id"], parameters, authorization, context.get("role"))
     if not TOOL_EXECUTOR_URL:
         raise HTTPException(status_code=503, detail="No trusted tool executor is configured.")
     payload = {
