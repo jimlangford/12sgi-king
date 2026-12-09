@@ -40,14 +40,59 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertIn("executor", response.json()["detail"])
 
-    def test_workboard_mutations_remain_fail_closed_without_executor(self):
+    def test_workboard_create_uses_owner_authenticated_builtin_without_generic_executor(self):
         self.module.TOOL_EXECUTOR_URL = ""
-        response = self.client.post(
+        self.module.WORKBOARD_API_URL = "http://board.test"
+        response_body = b'{"ok":true,"id":"wb1797000000000"}'
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size=-1): return response_body if size < 0 else response_body[:size]
+
+        with patch.object(self.module.request, "urlopen", return_value=Response()) as urlopen:
+            response = self.client.post(
+                "/api/v2/tools/workboard.create/invoke",
+                headers={"Authorization": "Bearer owner-token"},
+                json={"parameters": {"lane": "ENGINEERING", "title": "Local AI work item",
+                                      "payload": {"body": "Bounded task detail", "kind": "fix"}}},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"]["item"], {
+            "id": "wb1797000000000", "title": "Local AI work item", "lane": "ENGINEERING", "status": "open",
+        })
+        call = urlopen.call_args.args[0]
+        self.assertEqual(call.full_url, "http://board.test/api/items")
+        self.assertEqual(call.get_header("Authorization"), "Bearer owner-token")
+        self.assertEqual(json.loads(call.data), {
+            "title": "Local AI work item", "system": "ENGINEERING", "lane": "ENGINEERING",
+            "body": "Bounded task detail", "kind": "fix", "origin": "ai-gateway",
+        })
+
+    def test_workboard_create_rejects_non_owner_and_unbounded_payload(self):
+        self.module.TOOL_EXECUTOR_URL = ""
+        self.module.require_claims = lambda **kwargs: {
+            "sub": "resident", "role": "Resident", "tenant_id": "tenant-test",
+            "scopes": ["workboard:write"],
+        }
+        with patch.object(self.module.request, "urlopen") as urlopen:
+            denied = self.client.post(
+                "/api/v2/tools/workboard.create/invoke",
+                json={"parameters": {"lane": "ENGINEERING", "title": "Should not write"}},
+            )
+        self.assertEqual(denied.status_code, 403)
+        urlopen.assert_not_called()
+
+        self.module.require_claims = lambda **kwargs: {
+            "sub": "owner-test", "role": "Owner", "tenant_id": "tenant-test", "scopes": [],
+        }
+        malformed = self.client.post(
             "/api/v2/tools/workboard.create/invoke",
-            json={"parameters": {"lane": "ENGINEERING", "title": "Should not write"}},
+            json={"parameters": {"lane": "ENGINEERING", "title": "Bad payload",
+                                  "payload": {"verb": "local_selfdev", "selfdev_targets": ["x"]}}},
         )
-        self.assertEqual(response.status_code, 503)
-        self.assertIn("executor", response.json()["detail"])
+        self.assertEqual(malformed.status_code, 422)
 
     def test_tool_catalog_reports_configuration_without_claiming_target_health(self):
         self.module.TOOL_EXECUTOR_URL = ""
@@ -60,15 +105,17 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         self.assertTrue(catalog["ops.status"]["execution"]["configured"])
         self.assertEqual(catalog["assets.list"]["execution"]["required_role"], "Owner")
         self.assertEqual(catalog["studio.get_project"]["execution"]["required_role"], "Owner")
+        self.assertEqual(catalog["workboard.create"]["execution"]["path"], "gateway_builtin")
+        self.assertEqual(catalog["workboard.create"]["execution"]["required_role"], "Owner")
         self.assertFalse(catalog["assets.list"]["execution"]["requires_owner_approval"])
         self.assertEqual(catalog["civic.search"]["execution"]["path"], "none")
         self.assertFalse(catalog["civic.search"]["execution"]["configured"])
         self.assertEqual(catalog["civic.search"]["execution"]["readiness_scope"], "gateway_configuration")
         self.assertTrue(catalog["civic.delete_case"]["execution"]["requires_owner_approval"])
         summary = response.json()["execution_summary"]
-        self.assertEqual(summary["gateway_builtin"], 9)
+        self.assertEqual(summary["gateway_builtin"], 10)
         self.assertEqual(summary["trusted_executor"], 0)
-        self.assertEqual(summary["fail_closed"], response.json()["total"] - 9)
+        self.assertEqual(summary["fail_closed"], response.json()["total"] - 10)
         self.assertIn("does not verify target-service health", summary["scope"])
 
     def test_tool_catalog_marks_configured_trusted_executor_as_configuration_only(self):
