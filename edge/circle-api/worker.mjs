@@ -154,6 +154,7 @@ async function identify(request, env, fetcher, now, game, allowGuest = true) {
     return proven ? null : token;
   }
   if (token.startsWith("igsession:")) return igSessionPlayer(token, env);
+  if (token.startsWith("googlesession:") || token.startsWith("applesession:")) return providerSessionPlayer(token, env);
   return kingPlayer(token, env, fetcher);
 }
 
@@ -396,6 +397,7 @@ const TIER_RANK = { FREE: 0, NOADS: 1, KAHU: 2, PACK: 3, STUDIO: 4 };
 const ENT_ROUTE = /^\/games\/api\/entitlement\/(validate|me|issue|revoke)$/;
 const CIRCLE_ROUTE = /^\/games\/api\/circles\/(create|join|me)$/;
 const IG_ROUTE = /^\/games\/api\/auth\/instagram\/(start|callback)$/;
+const PROVIDER_ROUTE = /^\/games\/api\/auth\/(google|apple)\/(start|callback)$/;
 const IG_REDIRECT = "https://12sgi.com/games/api/auth/instagram/callback";
 
 // Instagram session tokens: igsession:<igId>.<exp>.<hmac> signed with a key
@@ -442,6 +444,116 @@ async function instagramAuth(request, env, action, fetcher, now) {
   if (!prof.id) return fail(502, "instagram profile missing id");
   const session = await mintIgSession(env, String(prof.id), now);
   const back = "https://12sgi.com/games/lobby.html#igsession=" + encodeURIComponent(session) + "&iguser=" + encodeURIComponent(prof.username || "");
+  return new Response(null, { status: 302, headers: { Location: back } });
+}
+
+// Google / Apple login callbacks. Configure Worker variables/secrets:
+// GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+// APPLE_CLIENT_ID (Services ID), APPLE_TEAM_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY
+const b64uText = (text) => b64u(new TextEncoder().encode(text));
+const fromB64uText = (text) => new TextDecoder().decode(fromBase64Url(text));
+async function providerKey(env, provider) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(provider + "-session:" + (env.SERVICE_SECRET || "")));
+  return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+async function mintProviderSession(env, provider, id, now) {
+  const exp = now + 30 * 24 * 3600;
+  const payload = id + "." + exp;
+  const sig = await crypto.subtle.sign("HMAC", await providerKey(env, provider), new TextEncoder().encode(payload));
+  return provider + "session:" + payload + "." + b64u(sig);
+}
+async function providerSessionPlayer(token, env) {
+  if (!env.SERVICE_SECRET) return null;
+  const provider = token.startsWith("googlesession:") ? "google" : "apple";
+  const parts = token.slice((provider + "session:").length).split(".");
+  if (parts.length !== 3) return null;
+  const [id, exp, sig] = parts;
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id) || Number(exp) < Math.floor(Date.now() / 1000)) return null;
+  try {
+    const ok = await crypto.subtle.verify("HMAC", await providerKey(env, provider), fromBase64Url(sig), new TextEncoder().encode(id + "." + exp));
+    return ok ? provider + ":" + id : null;
+  } catch { return null; }
+}
+async function authState(env, provider, now) {
+  const payload = provider + "." + (now + 600) + "." + crypto.randomUUID();
+  const sig = await crypto.subtle.sign("HMAC", await providerKey(env, provider), new TextEncoder().encode(payload));
+  return b64uText(payload) + "." + b64u(sig);
+}
+async function validAuthState(env, provider, state, now) {
+  const [encoded, sig] = String(state || "").split(".");
+  if (!encoded || !sig) return false;
+  try {
+    const payload = fromB64uText(encoded);
+    const [p, exp] = payload.split(".");
+    if (p !== provider || Number(exp) < now) return false;
+    return crypto.subtle.verify("HMAC", await providerKey(env, provider), fromBase64Url(sig), new TextEncoder().encode(payload));
+  } catch { return false; }
+}
+async function appleClientSecret(env, now) {
+  const pem = String(env.APPLE_PRIVATE_KEY || "").replaceAll("\\n", "\n");
+  const der = Uint8Array.from(atob(pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g, "")), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const header = b64uText(JSON.stringify({ alg: "ES256", kid: env.APPLE_KEY_ID }));
+  const claims = b64uText(JSON.stringify({ iss: env.APPLE_TEAM_ID, iat: now, exp: now + 3600, aud: "https://appleid.apple.com", sub: env.APPLE_CLIENT_ID }));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(header + "." + claims));
+  return header + "." + claims + "." + b64u(sig);
+}
+async function verifyAppleIdToken(idToken, env, fetcher, now) {
+  const [headerPart, claimsPart, sigPart] = String(idToken || "").split(".");
+  if (!headerPart || !claimsPart || !sigPart) return null;
+  const header = JSON.parse(fromB64uText(headerPart));
+  const claims = JSON.parse(fromB64uText(claimsPart));
+  if (header.alg !== "RS256" || claims.iss !== "https://appleid.apple.com" || claims.aud !== env.APPLE_CLIENT_ID || Number(claims.exp) < now || !claims.sub) return null;
+  const jwksRes = await fetcher("https://appleid.apple.com/auth/keys");
+  if (!jwksRes.ok) return null;
+  const jwk = (await jwksRes.json()).keys?.find(k => k.kid === header.kid);
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, fromBase64Url(sigPart), new TextEncoder().encode(headerPart + "." + claimsPart));
+  return ok ? claims : null;
+}
+async function providerAuth(request, env, provider, action, fetcher, now) {
+  const configured = provider === "google"
+    ? env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+    : env.APPLE_CLIENT_ID && env.APPLE_TEAM_ID && env.APPLE_KEY_ID && env.APPLE_PRIVATE_KEY;
+  if (!configured || !env.SERVICE_SECRET) return fail(503, provider + " login not configured");
+  const redirect = "https://12sgi.com/games/api/auth/" + provider + "/callback";
+  if (action === "start") {
+    const state = await authState(env, provider, now);
+    const auth = provider === "google"
+      ? "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: redirect, response_type: "code", scope: "openid profile", state })
+      : "https://appleid.apple.com/auth/authorize?" + new URLSearchParams({ client_id: env.APPLE_CLIENT_ID, redirect_uri: redirect, response_type: "code", response_mode: "form_post", scope: "name", state });
+    return new Response(null, { status: 302, headers: { Location: auth } });
+  }
+  let code = "", state = "";
+  if (request.method === "POST") {
+    const form = await request.formData();
+    code = String(form.get("code") || ""); state = String(form.get("state") || "");
+  } else {
+    const url = new URL(request.url);
+    code = url.searchParams.get("code") || ""; state = url.searchParams.get("state") || "";
+  }
+  if (!code || !(await validAuthState(env, provider, state, now))) return fail(400, "invalid login callback");
+  let id = "", label = "";
+  if (provider === "google") {
+    const tokRes = await fetcher("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, grant_type: "authorization_code", redirect_uri: redirect, code }) });
+    if (!tokRes.ok) return fail(502, "google token exchange failed");
+    const tok = await tokRes.json();
+    const meRes = await fetcher("https://openidconnect.googleapis.com/v1/userinfo", { headers: { Authorization: "Bearer " + (tok.access_token || "") } });
+    if (!meRes.ok) return fail(502, "google profile failed");
+    const prof = await meRes.json();
+    id = String(prof.sub || ""); label = String(prof.name || "Google player");
+  } else {
+    const tokRes = await fetcher("https://appleid.apple.com/auth/token", { method: "POST", body: new URLSearchParams({ client_id: env.APPLE_CLIENT_ID, client_secret: await appleClientSecret(env, now), grant_type: "authorization_code", redirect_uri: redirect, code }) });
+    if (!tokRes.ok) return fail(502, "apple token exchange failed");
+    const tok = await tokRes.json();
+    const claims = await verifyAppleIdToken(tok.id_token, env, fetcher, now);
+    if (!claims) return fail(502, "apple identity verification failed");
+    id = String(claims.sub); label = "Apple player";
+  }
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) return fail(502, provider + " profile missing id");
+  const session = await mintProviderSession(env, provider, id, now);
+  const back = "https://12sgi.com/games/lobby.html#session=" + encodeURIComponent(session) + "&provider=" + provider + "&user=" + encodeURIComponent(label);
   return new Response(null, { status: 302, headers: { Location: back } });
 }
 
@@ -647,8 +759,15 @@ export async function handle(request, env, fetcher = fetch, now = Math.floor(Dat
   const ent = ENT_ROUTE.exec(url.pathname);
   const circ = CIRCLE_ROUTE.exec(url.pathname);
   const ig = IG_ROUTE.exec(url.pathname);
+  const provider = PROVIDER_ROUTE.exec(url.pathname);
   let response;
-  if (ig) {
+  if (provider) {
+    try {
+      response = await providerAuth(request, env, provider[1], provider[2], fetcher, now);
+    } catch {
+      response = fail(500, "server error");
+    }
+  } else if (ig) {
     try {
       response = await instagramAuth(request, env, ig[1], fetcher, now);
     } catch {
