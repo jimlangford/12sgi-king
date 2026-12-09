@@ -50,9 +50,12 @@ class EducationIntegrationTests(unittest.TestCase):
         expected = {
             "education.html": ("site/games/", "site/films.html", "site/music.html", "site/reports.html"),
             "game_studio/index.html": ("../education.html", "../films.html", "../music.html", "../reports.html"),
-            "element_lotus_public/films.html": ("../site/education.html", "../site/games/", "music.html", "../site/reports.html"),
-            "element_lotus_public/music.html": ("../site/education.html", "../site/games/", "films.html", "../site/reports.html"),
-            "element_lotus_public/civic.html": ("../site/education.html", "../site/games/", "films.html", "music.html"),
+            "element_lotus_public/films.html": ("https://12sgi.com/education.html", "https://12sgi.com/games/", "music.html", "https://12sgi.com/reports.html"),
+            "element_lotus_public/music.html": ("https://12sgi.com/education.html", "https://12sgi.com/games/", "films.html", "https://12sgi.com/reports.html"),
+            "element_lotus_public/civic.html": ("https://12sgi.com/education.html", "https://12sgi.com/games/", "films.html", "music.html"),
+            "element_lotus_public/about.html": ("https://12sgi.com/games/",),
+            "element_lotus_public/partner.html": ("https://12sgi.com/games/",),
+            "element_lotus_public/studio.html": ("https://12sgi.com/sage/", "https://12sgi.com/games/"),
         }
         for path, urls in expected.items():
             page = (ROOT / path).read_text(encoding="utf-8")
