@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+# Weiqi mobile canvas fit — 2026-12-09
+
+- BRANCH: `codex/weiqi-320-mobile-fix`, based on current `main` at `1573e8e2`.
+- INSPECTED: live `/games/weiqi.html` overflowed at 320px and 360px; the source canvas had a fixed 360px CSS width. The sibling Kōnane route already fits those widths.
+- CHANGED: `game_studio/weiqi.html` now lets the board column and canvas shrink to the available phone width while retaining the 360px logical drawing surface and scaled pointer coordinates.
+- VERIFY: isolated `build_site.py` completed 30 lanes with 0 failed; both source and generated page passed Chromium checks at 320, 360, 390, 680, and 768px, no horizontal overflow or JavaScript errors, and a center move advanced Black to White.
+- NEXT: publish this main change through the local website pipeline, then verify the public route at 320px and 360px; preserve the dirty public-site checkout.
+- LOCAL-AI LEARNING: set the canvas's CSS size from the board container and keep its logical bitmap dimensions fixed so touch coordinates remain accurate.
+
 ## Navigation design merge coordination — 2026-12-07
 
 - BRANCH: `claude/nav-shell-rethink-20261203`; merge of `main` into the documentation-only design branch.
