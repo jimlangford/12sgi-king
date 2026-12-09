@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "id": "dev-digest-20261208",
+      "slug": "dev-digest-20261208",
+      "title": "Development Digest — Hilo",
+      "subtitle": "What grew today, offered on Hilo, the new moon.",
+      "author": "elementLOTUS · Development",
+      "date": "2026-12-08",
+      "status": "published",
+      "tags": [
+        "development",
+        "build-log",
+        "aloha-aina",
+        "pono"
+      ],
+      "summary": "A daily development digest, opened on Hilo, the new moon: the day's real work, kept public-safe and offered as service.",
+      "body": "**Development Digest — Hilo**\n**December 8, 2026 · Maui**\n\nTonight is Hilo, the new moon: the first dark night — the night to plant an intention before you speak it (0% lit). A small letter, in that spirit, about what grew today — offered as service, not as a boast.\n\n## What grew today\n- Studio production cards stay in Production and show current results; verified Tailnet exact card after supervisor recovery and 10 regression tests\n- Instant per-file origin publish\n- External tools check-and-heal started\n- Inbox command 1796443489 marked handled\n- Inbox command 1796529776 marked handled\n- Inbox command 1796418756 marked handled\n\n## The pillars first\nUnderneath the build, the quiet work continued on its own — the people's record kept in plain sight, the land's own time kept true. That comes first, and it never sleeps.\n\n---\n\nNothing here is finished; nothing ever is. But it is a little truer than it was this morning, and on this moon that feels like enough.\n\n*He aliʻi ka ʻāina; he kauwā ke kanaka.* The land is chief; we are its servants. Aloha.\n\n— elementLOTUS"
+    },
+    {
       "id": "dev-digest-20261207",
       "slug": "dev-digest-20261207",
       "title": "Development Digest — Hilo",
