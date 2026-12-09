@@ -122,7 +122,7 @@ function mockDB() {
   return { prepare: prep, _matches: matches };
 }
 
-const _db = mockDB(); const env = { DB: _db, _matches: _db._matches, FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test", IG_APP_ID: "igapp123", IG_APP_SECRET: "igsecret" };
+const _db = mockDB(); const env = { DB: _db, _matches: _db._matches, FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test", IG_APP_ID: "igapp123", IG_APP_SECRET: "igsecret", GOOGLE_CLIENT_ID: "google-client", GOOGLE_CLIENT_SECRET: "google-secret", APPLE_CLIENT_ID: "apple.services", APPLE_TEAM_ID: "TEAM123", APPLE_KEY_ID: "KEY123", APPLE_PRIVATE_KEY: "test-key" };
 const fetcher = async () => new Response("origin", { status: 404 });
 const req = (path, opts = {}) => new Request("https://12sgi.com" + path, opts);
 const call = async (path, opts) => { const r = await handle(req(path, opts), env, fetcher, NOW); return { status: r.status, body: await r.json().catch(() => null), headers: r.headers }; };
@@ -235,6 +235,22 @@ check("ig callback redirects with session", igCb.status === 302 && igLoc.include
 const igTok = decodeURIComponent(igLoc.split("igsession=")[1].split("&")[0]);
 const igMe = await call("/games/api/konane/me", { headers: bearer(igTok) });
 check("ig session identifies as ig:", igMe.status === 200 && igMe.body.who === "ig:987654321");
+const googleStart = await handle(new Request("https://12sgi.com/games/api/auth/google/start"), env, async () => new Response("origin"), NOW);
+const googleLoc = googleStart.headers.get("location") || "";
+check("google start redirects with callback", googleStart.status === 302 && googleLoc.includes("accounts.google.com") && decodeURIComponent(googleLoc).includes("/auth/google/callback"));
+const googleState = new URL(googleLoc).searchParams.get("state");
+const googleFetcher = async (u) => String(u).includes("oauth2.googleapis.com")
+  ? new Response(JSON.stringify({ access_token: "google-token" }), { status: 200, headers: { "Content-Type": "application/json" } })
+  : new Response(JSON.stringify({ sub: "google-user-1", name: "Google Tester" }), { status: 200, headers: { "Content-Type": "application/json" } });
+const googleCb = await handle(new Request("https://12sgi.com/games/api/auth/google/callback?code=abc&state=" + encodeURIComponent(googleState)), env, googleFetcher, NOW);
+const googleBack = googleCb.headers.get("location") || "";
+check("google callback redirects with session", googleCb.status === 302 && googleBack.includes("session=googlesession%3Agoogle-user-1."));
+const googleTok = decodeURIComponent(new URL(googleBack.replace("#", "?")).searchParams.get("session"));
+const googleMe = await call("/games/api/konane/me", { headers: bearer(googleTok) });
+check("google session identifies", googleMe.status === 200 && googleMe.body.who === "google:google-user-1");
+const appleStart = await handle(new Request("https://12sgi.com/games/api/auth/apple/start"), env, async () => new Response("origin"), NOW);
+const appleLoc = appleStart.headers.get("location") || "";
+check("apple start redirects with form callback", appleStart.status === 302 && appleLoc.includes("appleid.apple.com") && decodeURIComponent(appleLoc).includes("/auth/apple/callback") && appleLoc.includes("response_mode=form_post"));
 // Expired code
 r = await call("/games/api/entitlement/issue", post("fb:1", { tier: "P", expires: "2026-01-01T00:00:00Z", orderRef: "ord2" }, { "X-Service-Secret": "svc-test" }));
 const expCode = r.body.code;
