@@ -1,4 +1,5 @@
 // Local tests for worker-v12.mjs with an in-memory mock D1. Run: node test-worker-v2.mjs
+import vm from "node:vm";
 import { handle } from "../worker.mjs";
 
 const NOW = 1798761600; // fixed clock (2027-01-01)
@@ -122,7 +123,12 @@ function mockDB() {
   return { prepare: prep, _matches: matches };
 }
 
-const _db = mockDB(); const env = { DB: _db, _matches: _db._matches, FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test", IG_APP_ID: "igapp123", IG_APP_SECRET: "igsecret", GOOGLE_CLIENT_ID: "google-client", GOOGLE_CLIENT_SECRET: "google-secret", APPLE_CLIENT_ID: "apple.services", APPLE_TEAM_ID: "TEAM123", APPLE_KEY_ID: "KEY123", APPLE_PRIVATE_KEY: "test-key" };
+// Apple sign-in fixtures are generated at run time, so no key material is stored in the repo.
+const appleEc = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+const pemLabel = ["PRIVATE", "KEY"].join(" "); // built at run time so the PEM armour is never a literal
+const applePem = `-----BEGIN ${pemLabel}-----\n` + Buffer.from(await crypto.subtle.exportKey("pkcs8", appleEc.privateKey)).toString("base64").match(/.{1,64}/g).join("\n") + `\n-----END ${pemLabel}-----`;
+
+const _db = mockDB(); const env = { DB: _db, _matches: _db._matches, FB_APP_SECRET: "konane-secret", FB_APP_SECRET_WEIQI: "weiqi-secret", FB_APP_SECRET_WEBLOGIN: "weblogin-secret", SERVICE_SECRET: "svc-test", IG_APP_ID: "igapp123", IG_APP_SECRET: "igsecret", GOOGLE_CLIENT_ID: "google-client", GOOGLE_CLIENT_SECRET: "google-secret", APPLE_CLIENT_ID: "apple.services", APPLE_TEAM_ID: "TEAM123", APPLE_KEY_ID: "KEY123", APPLE_PRIVATE_KEY: applePem };
 const fetcher = async () => new Response("origin", { status: 404 });
 const req = (path, opts = {}) => new Request("https://12sgi.com" + path, opts);
 const call = async (path, opts) => { const r = await handle(req(path, opts), env, fetcher, NOW); return { status: r.status, body: await r.json().catch(() => null), headers: r.headers }; };
@@ -220,6 +226,12 @@ r = await call("/games/api/entitlement/me", { headers: bearer(entTok666) });
 check("me KAHU no_ads true", r.status === 200 && r.body.tier === "KAHU" && r.body.no_ads === true);
 const lobbyRes = await handle(new Request("https://12sgi.com/games/lobby.html"), env, async () => new Response("origin"));
 check("lobby served by worker", lobbyRes.status === 200 && (lobbyRes.headers.get("content-type") || "").includes("text/html"));
+// The lobby is one hand-escaped string, so a slip in an edit breaks the whole page without failing any API check.
+const lobbyHtml = await lobbyRes.text();
+const lobbyScripts = [...lobbyHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+check("lobby: every inline script compiles", lobbyScripts.length > 0 && lobbyScripts.every(src => { try { new vm.Script(src); return true; } catch { return false; } }));
+check("lobby: Google and Apple buttons ask /auth/providers before leaving the page", lobbyHtml.includes("/auth/providers") && lobbyHtml.includes("sign-in is coming later"));
+check("lobby: guest copy no longer says no account is needed", !lobbyHtml.includes("no account needed") && !lobbyHtml.includes("Playing as web guest"));
 const nm = await call("/games/api/weiqi/match/new?mode=w19", post("fb:1", {}));
 check("create with mode w19", nm.status === 200 && env._matches.some(m => m.mode === "w19"));
 const nm2 = await call("/games/api/weiqi/match/new?mode=bogus", post("fb:1", {}));
@@ -269,6 +281,266 @@ check("rate limit 429 on 11th", last.status === 429);
 // CORS preflight for 54 Nodes origin
 const pre = await handle(req("/games/api/entitlement/me", { method: "OPTIONS", headers: { Origin: "https://apps-1161248940167894.apps.fbsbx.com" } }), env, fetcher, NOW);
 check("54 Nodes CORS", pre.headers.get("Access-Control-Allow-Origin") === "https://apps-1161248940167894.apps.fbsbx.com");
+
+// ---- Google and Apple sign-in: callbacks, state, Apple id_token, sessions, guests, readiness ----
+// RSA keys stand in for Apple's signing keys. Like the ES256 key above, they are made at run time.
+const enc = (value) => Buffer.from(typeof value === "string" ? value : JSON.stringify(value)).toString("base64url");
+const rsaPair = () => crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const appleRsa = await rsaPair(), otherRsa = await rsaPair();
+const appleJwk = await (async () => { const { n, e } = await crypto.subtle.exportKey("jwk", appleRsa.publicKey); return { kty: "RSA", kid: "apple-kid-1", use: "sig", alg: "RS256", n, e }; })();
+const signIdToken = async (privateKey, header, claims) => {
+  const signed = enc(header) + "." + enc(claims);
+  return signed + "." + Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", privateKey, new TextEncoder().encode(signed))).toString("base64url");
+};
+const APPLE_SUB = "001234.0a1b2c3d4e5f60718293a4b5c6d7e8f9.0123"; // Apple's real subjects contain dots
+const appleHeader = { alg: "RS256", kid: "apple-kid-1" };
+const appleClaims = (over = {}) => ({ iss: "https://appleid.apple.com", aud: "apple.services", iat: NOW, exp: NOW + 600, sub: APPLE_SUB, ...over });
+const goodIdToken = await signIdToken(appleRsa.privateKey, appleHeader, appleClaims());
+
+// A recording stand-in for Google and Apple. Every outbound call is kept so a test can read it back.
+const makeUpstream = (o = {}) => {
+  const calls = [];
+  const answer = (status, body) => new Response(typeof body === "string" ? body : JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+  const fn = async (url, init = {}) => {
+    const u = String(url);
+    calls.push({ url: u, init });
+    if (o.throwOn && u.includes(o.throwOn)) throw new Error("upstream unreachable: secret-detail");
+    if (u === "https://oauth2.googleapis.com/token") return answer(o.googleTokenStatus ?? 200, o.googleToken ?? { access_token: "google-token" });
+    if (u === "https://openidconnect.googleapis.com/v1/userinfo") return answer(o.googleProfileStatus ?? 200, o.googleProfile ?? { sub: "google-user-1", name: "Google Tester" });
+    if (u === "https://appleid.apple.com/auth/token") return answer(o.appleTokenStatus ?? 200, o.appleToken ?? { id_token: o.appleIdToken });
+    if (u === "https://appleid.apple.com/auth/keys") return answer(o.jwksStatus ?? 200, o.jwks ?? { keys: [appleJwk] });
+    return new Response("origin", { status: 404 });
+  };
+  fn.calls = calls;
+  return fn;
+};
+const hit = async (path, init, upstream, { e = env, now = NOW } = {}) => {
+  const res = await handle(req(path, init), e, upstream, now);
+  return { status: res.status, loc: res.headers.get("location") || "", body: await res.json().catch(() => null), headers: res.headers };
+};
+const stateOf = async (provider) => new URL((await hit("/games/api/auth/" + provider + "/start", {}, fetcher)).loc).searchParams.get("state");
+const fragOf = (loc) => new URLSearchParams(loc.slice(loc.indexOf("#") + 1));
+const GOOGLE_CB = "/games/api/auth/google/callback", APPLE_CB = "/games/api/auth/apple/callback";
+const googleQuery = (fields) => GOOGLE_CB + "?" + new URLSearchParams(fields);
+const formPost = (fields, headers = {}) => ({ method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", ...headers }, body: new URLSearchParams(fields).toString() });
+const refusedBeforeUpstream = async (label, path, init, ctx) => {
+  const up = makeUpstream({ appleIdToken: goodIdToken });
+  const res = await hit(path, init, up, ctx);
+  check(label + " is a 400 with no upstream call and no redirect", res.status === 400 && !res.loc && up.calls.length === 0 && res.body.error === "invalid login callback");
+};
+
+// Start
+const gUrl = new URL(googleLoc), aUrl = new URL(appleLoc);
+check("google start: authorize URL, client, callback, scope and state", gUrl.origin + gUrl.pathname === "https://accounts.google.com/o/oauth2/v2/auth" && gUrl.searchParams.get("client_id") === "google-client" && gUrl.searchParams.get("redirect_uri") === "https://12sgi.com/games/api/auth/google/callback" && gUrl.searchParams.get("response_type") === "code" && gUrl.searchParams.get("scope") === "openid profile" && !!gUrl.searchParams.get("state"));
+check("apple start: authorize URL, Services ID, callback, form_post and state", aUrl.origin + aUrl.pathname === "https://appleid.apple.com/auth/authorize" && aUrl.searchParams.get("client_id") === "apple.services" && aUrl.searchParams.get("redirect_uri") === "https://12sgi.com/games/api/auth/apple/callback" && aUrl.searchParams.get("response_type") === "code" && aUrl.searchParams.get("response_mode") === "form_post" && aUrl.searchParams.get("scope") === "name" && !!aUrl.searchParams.get("state"));
+let startRes = await hit("/games/api/auth/apple/start", {}, fetcher, { e: { ...env, APPLE_PRIVATE_KEY: "not a key" } });
+check("apple start with an unreadable private key is a clean 503", startRes.status === 503 && !startRes.loc && startRes.body.error === "apple login misconfigured");
+startRes = await hit("/games/api/auth/google/start", {}, fetcher, { e: { ...env, SERVICE_SECRET: "" } });
+check("google start without SERVICE_SECRET is a 503, not a redirect", startRes.status === 503 && !startRes.loc);
+startRes = await hit("/games/api/auth/apple/start", {}, fetcher, { e: { DB: env.DB, SERVICE_SECRET: "svc-test" } });
+check("apple start with nothing configured is a 503", startRes.status === 503 && !startRes.loc && startRes.body.error === "apple login not configured");
+
+// Google callback
+const gGood = await stateOf("google"), aGood = await stateOf("apple");
+const gUp = makeUpstream();
+const gRes = await hit(googleQuery({ code: "gcode-QX9", state: gGood }), {}, gUp);
+const gFrag = fragOf(gRes.loc), gSession = gFrag.get("session") || "";
+check("google callback: 302 to the lobby with a googlesession", gRes.status === 302 && gRes.loc.startsWith("https://12sgi.com/games/lobby.html#session=googlesession%3Agoogle-user-1.") && gFrag.get("provider") === "google" && gFrag.get("user") === "Google Tester");
+const [gTokCall, gInfoCall] = gUp.calls;
+check("google callback: token exchange sends the code, client, secret and callback", gUp.calls.length === 2 && gTokCall.url === "https://oauth2.googleapis.com/token" && gTokCall.init.method === "POST" && gTokCall.init.body.get("client_id") === "google-client" && gTokCall.init.body.get("client_secret") === "google-secret" && gTokCall.init.body.get("grant_type") === "authorization_code" && gTokCall.init.body.get("redirect_uri") === "https://12sgi.com/games/api/auth/google/callback" && gTokCall.init.body.get("code") === "gcode-QX9");
+check("google callback: userinfo is read with the access token as bearer", gInfoCall.url === "https://openidconnect.googleapis.com/v1/userinfo" && gInfoCall.init.headers.Authorization === "Bearer google-token");
+check("google callback: no secret, token or code reaches the lobby redirect", !/google-secret|google-token|gcode-QX9|svc-test/.test(gRes.loc));
+const gLater = await hit(googleQuery({ code: "gcode-QX9", state: gGood }), {}, makeUpstream(), { now: NOW + 300 });
+check("google callback: a state is still good five minutes later", gLater.status === 302);
+const gSlash = gGood.lastIndexOf(".");
+await refusedBeforeUpstream("google: no state", googleQuery({ code: "gcode-QX9" }), {});
+await refusedBeforeUpstream("google: garbage state", googleQuery({ code: "gcode-QX9", state: "not-a-state" }), {});
+await refusedBeforeUpstream("google: state without a signature", googleQuery({ code: "gcode-QX9", state: enc("google.9999999999.x") }), {});
+await refusedBeforeUpstream("google: state with a forged signature", googleQuery({ code: "gcode-QX9", state: gGood.slice(0, gSlash + 1) + "A".repeat(43) }), {});
+await refusedBeforeUpstream("google: state minted for apple", googleQuery({ code: "gcode-QX9", state: aGood }), {});
+await refusedBeforeUpstream("google: expired state", googleQuery({ code: "gcode-QX9", state: gGood }), {}, { now: NOW + 601 });
+await refusedBeforeUpstream("google: no code", googleQuery({ state: gGood }), {});
+await refusedBeforeUpstream("google: access denied by the player", googleQuery({ error: "access_denied", state: gGood }), {});
+for (const [name, opts, error] of [
+  ["a token endpoint error", { googleTokenStatus: 400 }, "google token exchange failed"],
+  ["a token reply without access_token", { googleToken: { token_type: "Bearer" } }, "google token exchange failed"],
+  ["a token reply with a non-string access_token", { googleToken: { access_token: 12345 } }, "google token exchange failed"],
+  ["a token reply that is not JSON", { googleToken: "<html>bad gateway</html>" }, "google token exchange failed"],
+  ["a userinfo error", { googleProfileStatus: 401 }, "google profile failed"],
+  ["a userinfo reply that is not JSON", { googleProfile: "<html>oops</html>" }, "google profile failed"],
+  ["a userinfo reply without sub", { googleProfile: { name: "No Sub" } }, "google profile missing id"],
+  ["a userinfo reply with a numeric sub", { googleProfile: { sub: 1234567890123456789012 } }, "google profile missing id"],
+  ["a userinfo sub that is not an id", { googleProfile: { sub: "a b/c" } }, "google profile missing id"],
+  ["a userinfo sub that is too long", { googleProfile: { sub: "9".repeat(129) } }, "google profile missing id"],
+]) {
+  const res = await hit(googleQuery({ code: "gcode-QX9", state: gGood }), {}, makeUpstream(opts));
+  check("google: " + name + " is a 502 with no session", res.status === 502 && !res.loc && res.body.error === error);
+}
+for (const [name, display, ok] of [
+  ["markup and control characters are removed", "<b>Ana</b>\u0000\u001f\n\u007f", (u) => !/[<>\u0000-\u001f\u007f]/.test(u) && u.includes("Ana")],
+  ["a name of only junk falls back", "<>\u0000", (u) => u === "Google player"],
+  ["a long name is capped at 40 characters", "N".repeat(100), (u) => u === "N".repeat(40)],
+  ["a lone surrogate is dropped and an emoji is kept", "\uD800Ana \uD83C\uDF3A", (u) => u === "Ana \uD83C\uDF3A"],
+]) {
+  const res = await hit(googleQuery({ code: "gcode-QX9", state: gGood }), {}, makeUpstream({ googleProfile: { sub: "google-user-1", name: display } }));
+  check("google: display name " + name, res.status === 302 && ok(fragOf(res.loc).get("user")));
+}
+
+// Apple callback
+const aUp = makeUpstream({ appleIdToken: goodIdToken });
+const aRes = await hit(APPLE_CB, formPost({ code: "acode-Zq7", state: aGood }), aUp);
+const aFrag = fragOf(aRes.loc), aSession = aFrag.get("session") || "";
+check("apple callback: form_post gets a 302 to the lobby with an applesession", aRes.status === 302 && aRes.loc.startsWith("https://12sgi.com/games/lobby.html#session=applesession%3A001234.") && aFrag.get("provider") === "apple" && aFrag.get("user") === "Apple player");
+const [aTokCall, aKeysCall] = aUp.calls;
+const [secretHead, secretClaimsPart, secretSig] = aTokCall.init.body.get("client_secret").split(".");
+const secretHeader = JSON.parse(Buffer.from(secretHead, "base64url").toString()), secretClaims = JSON.parse(Buffer.from(secretClaimsPart, "base64url").toString());
+const secretVerifies = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, appleEc.publicKey, Buffer.from(secretSig, "base64url"), new TextEncoder().encode(secretHead + "." + secretClaimsPart));
+check("apple callback: client secret is an ES256 JWT for this team, key and Services ID", secretHeader.alg === "ES256" && secretHeader.kid === "KEY123" && secretClaims.iss === "TEAM123" && secretClaims.sub === "apple.services" && secretClaims.aud === "https://appleid.apple.com" && secretClaims.iat === NOW && secretClaims.exp - secretClaims.iat <= 15777000 && secretVerifies);
+check("apple callback: token exchange sends the code, client and callback", aUp.calls.length === 2 && aTokCall.url === "https://appleid.apple.com/auth/token" && aTokCall.init.method === "POST" && aTokCall.init.body.get("client_id") === "apple.services" && aTokCall.init.body.get("grant_type") === "authorization_code" && aTokCall.init.body.get("redirect_uri") === "https://12sgi.com/games/api/auth/apple/callback" && aTokCall.init.body.get("code") === "acode-Zq7");
+check("apple callback: signing keys come from Apple", aKeysCall.url === "https://appleid.apple.com/auth/keys");
+check("apple callback: no secret, token or code reaches the lobby redirect", !/acode-Zq7|TEAM123|KEY123|svc-test/.test(aRes.loc) && !aRes.loc.includes(goodIdToken) && !aRes.loc.includes(aTokCall.init.body.get("client_secret")));
+check("apple callback: the session carries the dotted subject", aSession.startsWith("applesession:" + APPLE_SUB + "."));
+const crossSite = await hit(APPLE_CB, formPost({ code: "acode-Zq7", state: aGood }, { Origin: "https://appleid.apple.com" }), makeUpstream({ appleIdToken: goodIdToken }));
+check("apple callback: Apple's cross-site form_post is accepted", crossSite.status === 302 && crossSite.loc.includes("applesession"));
+const aLater = await hit(APPLE_CB, formPost({ code: "acode-Zq7", state: aGood }), makeUpstream({ appleIdToken: goodIdToken }), { now: NOW + 300 });
+check("apple callback: a state is still good five minutes later", aLater.status === 302);
+const aSlash = aGood.lastIndexOf(".");
+await refusedBeforeUpstream("apple: no state", APPLE_CB, formPost({ code: "acode-Zq7" }));
+await refusedBeforeUpstream("apple: garbage state", APPLE_CB, formPost({ code: "acode-Zq7", state: "not-a-state" }));
+await refusedBeforeUpstream("apple: state without a signature", APPLE_CB, formPost({ code: "acode-Zq7", state: enc("apple.9999999999.x") }));
+await refusedBeforeUpstream("apple: state with a forged signature", APPLE_CB, formPost({ code: "acode-Zq7", state: aGood.slice(0, aSlash + 1) + "A".repeat(43) }));
+await refusedBeforeUpstream("apple: state minted for google", APPLE_CB, formPost({ code: "acode-Zq7", state: gGood }));
+await refusedBeforeUpstream("apple: expired state", APPLE_CB, formPost({ code: "acode-Zq7", state: aGood }), { now: NOW + 601 });
+await refusedBeforeUpstream("apple: no code", APPLE_CB, formPost({ state: aGood }));
+await refusedBeforeUpstream("apple: player cancelled", APPLE_CB, formPost({ error: "user_cancelled_authorize", state: aGood }));
+await refusedBeforeUpstream("apple: a body that is not a form", APPLE_CB, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: "x", state: aGood }) });
+const aMis = makeUpstream({ appleIdToken: goodIdToken });
+const aMisRes = await hit(APPLE_CB, formPost({ code: "acode-Zq7", state: aGood }), aMis, { e: { ...env, APPLE_PRIVATE_KEY: "not a key" } });
+check("apple callback with an unreadable private key is a clean 503 before any upstream call", aMisRes.status === 503 && !aMisRes.loc && aMis.calls.length === 0 && aMisRes.body.error === "apple login misconfigured");
+
+const badTokens = [
+  ["a signature from another key", await signIdToken(otherRsa.privateKey, appleHeader, appleClaims())],
+  ["the wrong audience", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ aud: "someone.else" }))],
+  ["the wrong issuer", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ iss: "https://accounts.google.com" }))],
+  ["an expired token", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ exp: NOW - 1 }))],
+  ["no expiry", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ exp: undefined }))],
+  ["a string expiry", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ exp: String(NOW + 600) }))],
+  ["no subject", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ sub: undefined }))],
+  ["an empty subject", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ sub: "" }))],
+  ["a numeric subject", await signIdToken(appleRsa.privateKey, appleHeader, appleClaims({ sub: 12345 }))],
+  ["alg HS256", await signIdToken(appleRsa.privateKey, { ...appleHeader, alg: "HS256" }, appleClaims())],
+  ["alg none that is signed anyway", await signIdToken(appleRsa.privateKey, { ...appleHeader, alg: "none" }, appleClaims())],
+  ["alg none with no signature", enc({ alg: "none", kid: "apple-kid-1" }) + "." + enc(appleClaims()) + "."],
+  ["an unknown key id", await signIdToken(appleRsa.privateKey, { ...appleHeader, kid: "unknown" }, appleClaims())],
+  ["no key id", await signIdToken(appleRsa.privateKey, { alg: "RS256" }, appleClaims())],
+  ["a fourth segment", goodIdToken + ".extra"],
+  ["a token that is not a JWT", "not-a-jwt"],
+  ["segments that are not base64url JSON", "@@@.@@@.@@@"],
+];
+for (const [name, token] of badTokens) {
+  const res = await hit(APPLE_CB, formPost({ code: "acode-Zq7", state: aGood }), makeUpstream({ appleIdToken: token }));
+  check("apple: " + name + " is a 502 with no session", res.status === 502 && !res.loc && res.body.error === "apple identity verification failed");
+}
+for (const [name, opts, error] of [
+  ["a token endpoint error", { appleTokenStatus: 400, appleIdToken: goodIdToken }, "apple token exchange failed"],
+  ["a token reply that is not JSON", { appleToken: "<html>oops</html>" }, "apple identity verification failed"],
+  ["a token reply without an id_token", { appleToken: {} }, "apple identity verification failed"],
+  ["a key endpoint error", { appleIdToken: goodIdToken, jwksStatus: 500 }, "apple identity verification failed"],
+  ["a key reply that is not JSON", { appleIdToken: goodIdToken, jwks: "<html>oops</html>" }, "apple identity verification failed"],
+  ["a key reply without the signing key", { appleIdToken: goodIdToken, jwks: { keys: [{ ...appleJwk, kid: "someone-else" }] } }, "apple identity verification failed"],
+  ["a key reply with no keys at all", { appleIdToken: goodIdToken, jwks: {} }, "apple identity verification failed"],
+  ["an unreachable key endpoint", { appleIdToken: goodIdToken, throwOn: "/auth/keys" }, "apple identity verification failed"],
+]) {
+  const res = await hit(APPLE_CB, formPost({ code: "acode-Zq7", state: aGood }), makeUpstream(opts));
+  check("apple: " + name + " is a 502 with no session", res.status === 502 && !res.loc && res.body.error === error);
+}
+for (const [name, path, init] of [
+  ["google", googleQuery({ code: "gcode-QX9", state: gGood }), {}],
+  ["apple", APPLE_CB, formPost({ code: "acode-Zq7", state: aGood })],
+]) {
+  const res = await hit(path, init, makeUpstream({ throwOn: name === "google" ? "oauth2.googleapis.com" : "/auth/token" }));
+  check(name + ": an unreachable token endpoint is a generic error with no session and no detail", res.status >= 500 && !res.loc && !JSON.stringify(res.body).includes("secret-detail"));
+}
+
+// Sessions from the callbacks work on the Circle API, and nothing weaker does
+const gCircle = await call("/games/api/circles/create", post(gSession, { name: "Google Circle" }));
+check("google session creates a circle owned by google:<sub>", gCircle.status === 200 && gCircle.body.circle.owner === "google:google-user-1" && gCircle.body.circle.mine === true);
+const aJoin = await call("/games/api/circles/join", post(aSession, { code: gCircle.body.circle.code }));
+check("apple session with a dotted subject joins it", aJoin.status === 200 && aJoin.body.circle.members === 2 && aJoin.body.circle.mine === false);
+const aList = await call("/games/api/circles/me", { headers: bearer(aSession) });
+check("apple session lists the circle it joined", aList.status === 200 && aList.body.circles.length === 1 && aList.body.circles[0].code === gCircle.body.circle.code);
+const aOwn = await call("/games/api/circles/create", post(aSession, { name: "Apple Circle" }));
+check("apple session creates a circle owned by apple:<sub>", aOwn.status === 200 && aOwn.body.circle.owner === "apple:" + APPLE_SUB);
+const aMe = await call("/games/api/konane/me", { headers: bearer(aSession) });
+check("apple session identifies as apple:<sub> on a game route", aMe.status === 200 && aMe.body.logged_in === true && aMe.body.who === "apple:" + APPLE_SUB);
+const gWeek = await handle(req("/games/api/circles/me", { headers: bearer(gSession) }), env, fetcher, NOW + 29 * 24 * 3600);
+check("google session still works 29 days later", gWeek.status === 200);
+const refusedSession = async (label, token, { e = env, now = NOW } = {}) => {
+  const res = await handle(req("/games/api/circles/me", { headers: bearer(token) }), e, fetcher, now);
+  check(label + " is refused with 401", res.status === 401);
+};
+const tamperSig = (token) => { const at = token.lastIndexOf(".") + 1; return token.slice(0, at) + (token[at] === "A" ? "B" : "A") + token.slice(at + 1); };
+await refusedSession("google session with a tampered signature", tamperSig(gSession));
+await refusedSession("apple session with a tampered signature", tamperSig(aSession));
+await refusedSession("google session with a swapped identity", gSession.replace("google-user-1", "google-user-2"));
+await refusedSession("apple session with a swapped identity", aSession.replace(APPLE_SUB, "001234.ffffffffffffffffffffffffffffffff.0123"));
+await refusedSession("google session presented as an apple session", "applesession:" + gSession.slice("googlesession:".length));
+await refusedSession("apple session presented as a google session", "googlesession:" + aSession.slice("applesession:".length));
+await refusedSession("google session after it expired", gSession, { now: NOW + 31 * 24 * 3600 });
+await refusedSession("apple session after it expired", aSession, { now: NOW + 31 * 24 * 3600 });
+await refusedSession("google session under a different service secret", gSession, { e: { ...env, SERVICE_SECRET: "svc-other" } });
+await refusedSession("google session when SERVICE_SECRET is unset", gSession, { e: { ...env, SERVICE_SECRET: "" } });
+for (const junk of ["googlesession:", "googlesession:..", "googlesession:a.b", "googlesession:a.99999999999999.AAAA", "applesession:x.y.z", "applesession:....", "googlesession:" + "a".repeat(200) + ".9999999999.AAAA", "igsession:", "igsession:1.9999999999.%%%", "igsession:1.abc.AAAA"]) {
+  await refusedSession("malformed token " + JSON.stringify(junk.slice(0, 40)), junk);
+}
+for (const raw of ["google:google-user-1", "apple:" + APPLE_SUB, "ig:987654321", "king:abcdef0123456789abcd"]) {
+  await refusedSession("identity string " + raw.slice(0, 20) + " used as a token", raw);
+}
+
+// Guests: refused when the owner sets FB_UNVERIFIED_GUESTS=off, while signed-in players are unaffected
+const guestOn = await call("/games/api/konane/me", { headers: bearer("fb:111") });
+check("guests on (the default): the guest name is accepted", guestOn.status === 200 && guestOn.body.logged_in === true && guestOn.body.who === "fb:111");
+const strictEnv = { ...env, FB_UNVERIFIED_GUESTS: "off" };
+const strict = async (path, init) => { const res = await handle(req(path, init), strictEnv, fetcher, NOW); return { status: res.status, body: await res.json().catch(() => null) }; };
+let stRes = await strict("/games/api/konane/me", { headers: bearer("fb:111") });
+check("guests off: a guest name is not logged in", stRes.status === 200 && stRes.body.logged_in === false);
+stRes = await strict("/games/api/konane/match/new", post("fb:111", {}));
+check("guests off: a guest cannot start a table", stRes.status === 401);
+stRes = await strict("/games/api/circles/create", post("fb:111", { name: "Guest Circle" }));
+check("guests off: a guest cannot create a circle", stRes.status === 401);
+stRes = await strict("/games/api/circles/me", { headers: bearer("fb:111") });
+check("guests off: a guest cannot list circles", stRes.status === 401);
+stRes = await strict("/games/api/konane/me", { headers: bearer(konaneTok) });
+check("guests off: a signed Facebook player still logs in", stRes.status === 200 && stRes.body.logged_in === true && stRes.body.who === "fb:999");
+const igNowCb = await handle(new Request("https://12sgi.com/games/api/auth/instagram/callback?code=abc"), env, igFetcher, NOW);
+const igNow = decodeURIComponent((igNowCb.headers.get("location") || "").split("igsession=")[1].split("&")[0]);
+for (const [label, token, who] of [["google", gSession, "google:google-user-1"], ["apple", aSession, "apple:" + APPLE_SUB], ["instagram", igNow, "ig:987654321"]]) {
+  stRes = await strict("/games/api/konane/me", { headers: bearer(token) });
+  check("guests off: a " + label + " session still logs in", stRes.status === 200 && stRes.body.logged_in === true && stRes.body.who === who);
+  stRes = await strict("/games/api/circles/me", { headers: bearer(token) });
+  check("guests off: a " + label + " session still reaches circles", stRes.status === 200);
+}
+
+// Readiness: booleans only, so the owner can see what is set without any value being shown
+const provOf = async (e, init) => { const res = await handle(req("/games/api/auth/providers", init), e, fetcher, NOW); return { status: res.status, body: await res.json().catch(() => null), headers: res.headers }; };
+let pvRes = await provOf(env);
+check("providers: every provider reads ready when everything is set", pvRes.status === 200 && pvRes.body.ok === true && pvRes.body.providers.google === true && pvRes.body.providers.apple === true && pvRes.body.providers.instagram === true && pvRes.body.guests === true);
+check("providers: the answer is not cached", pvRes.headers.get("cache-control") === "no-store");
+check("providers: no setting value appears in the answer", !/google-client|google-secret|apple\.services|TEAM123|KEY123|PRIVATE KEY|svc-test|igsecret|igapp123/.test(JSON.stringify(pvRes.body)));
+pvRes = await provOf({ DB: env.DB });
+check("providers: nothing set reads every provider not ready", pvRes.body.providers.google === false && pvRes.body.providers.apple === false && pvRes.body.providers.instagram === false);
+pvRes = await provOf({ ...env, SERVICE_SECRET: "" });
+check("providers: without SERVICE_SECRET no provider is ready", pvRes.body.providers.google === false && pvRes.body.providers.apple === false && pvRes.body.providers.instagram === false);
+pvRes = await provOf({ ...env, APPLE_PRIVATE_KEY: "not a key" });
+check("providers: an unreadable Apple key reads apple not ready and leaves google ready", pvRes.body.providers.apple === false && pvRes.body.providers.google === true);
+pvRes = await provOf({ ...env, APPLE_KEY_ID: "" });
+check("providers: a missing Apple setting reads apple not ready", pvRes.body.providers.apple === false);
+pvRes = await provOf({ ...env, GOOGLE_CLIENT_SECRET: "" });
+check("providers: a missing Google setting reads google not ready", pvRes.body.providers.google === false && pvRes.body.providers.apple === true);
+pvRes = await provOf(strictEnv);
+check("providers: guests off is reported", pvRes.body.guests === false);
+pvRes = await provOf(env, { method: "POST" });
+check("providers: POST is a 405", pvRes.status === 405);
 
 console.log(`\n${pass} passed, ${failCount} failed`);
 process.exit(failCount ? 1 : 0);
