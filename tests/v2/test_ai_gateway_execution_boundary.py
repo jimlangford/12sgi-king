@@ -94,6 +94,52 @@ class TestAiGatewayExecutionBoundary(unittest.TestCase):
         )
         self.assertEqual(malformed.status_code, 422)
 
+    def test_workboard_create_forwards_only_bounded_local_selfdev_scope(self):
+        self.module.TOOL_EXECUTOR_URL = ""
+        self.module.WORKBOARD_API_URL = "http://board.test"
+        response_body = b'{"ok":true,"id":"wb1797000000001","verb":"local_selfdev"}'
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size=-1): return response_body if size < 0 else response_body[:size]
+
+        payload = {"body": "Repair only the selected source and run its current test.",
+                   "kind": "fix", "verb": "local_selfdev",
+                   "selfdev_targets": ["app/workboard/workboard_server.py"],
+                   "selfdev_new_files": [], "selfdev_tests": ["tests/test_local_selfdev_intake.py"]}
+        with patch.object(self.module.request, "urlopen", return_value=Response()) as urlopen:
+            response = self.client.post(
+                "/api/v2/tools/workboard.create/invoke",
+                headers={"Authorization": "Bearer owner-token"},
+                json={"parameters": {"lane": "ENGINEERING", "title": "Repair local Work Board", "payload": payload}},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"]["item"], {
+            "id": "wb1797000000001", "title": "Repair local Work Board", "lane": "ENGINEERING",
+            "status": "open", "verb": "local_selfdev",
+        })
+        sent = json.loads(urlopen.call_args.args[0].data)
+        self.assertEqual(sent["verb"], "local_selfdev")
+        self.assertEqual(sent["selfdev_targets"], payload["selfdev_targets"])
+        self.assertEqual(sent["selfdev_new_files"], [])
+        self.assertEqual(sent["selfdev_tests"], payload["selfdev_tests"])
+        self.assertEqual(urlopen.call_args.args[0].get_header("Authorization"), "Bearer owner-token")
+
+    def test_workboard_create_rejects_unsafe_local_selfdev_scope_before_network(self):
+        self.module.TOOL_EXECUTOR_URL = ""
+        payload = {"verb": "local_selfdev", "selfdev_targets": ["tools/ops/../outside.py"],
+                   "selfdev_new_files": [], "selfdev_tests": ["tests/test_sample.py"]}
+        with patch.object(self.module.request, "urlopen") as urlopen:
+            response = self.client.post(
+                "/api/v2/tools/workboard.create/invoke",
+                headers={"Authorization": "Bearer owner-token"},
+                json={"parameters": {"lane": "ENGINEERING", "title": "Unsafe repair", "payload": payload}},
+            )
+        self.assertEqual(response.status_code, 422)
+        urlopen.assert_not_called()
+
     def test_tool_catalog_reports_configuration_without_claiming_target_health(self):
         self.module.TOOL_EXECUTOR_URL = ""
         self.module.CLAUDE_BRIDGE_TOKEN = ""
