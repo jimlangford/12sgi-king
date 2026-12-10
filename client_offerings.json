@@ -2,67 +2,133 @@
   "schema": "client-offerings-v1",
   "offers": [
     {
-      "id": "civic", "title": "Civic Member", "category": "Civic",
-      "summary": "Follow the issues you care about and return to the public records that support them.",
-      "modules": ["Saved searches", "Record alerts", "Public agendas and explainers"],
-      "guides": [{"label": "Save a search", "key": "saved-searches"}, {"label": "Set a record alert", "key": "record-alerts"}],
-      "demo": {"label": "Explore a council agenda", "href": "https://jimlangford.github.io/12sgi-king/agenda_explainer.html"},
-      "workspace": "/king/member-area", "features": ["saved_searches", "record_alerts"],
+      "id": "civic",
+      "title": "Civic Member",
+      "category": "Civic",
+      "summary": "Follow the issues you care about, get alerts when the record changes, and read The Dispatch every week.",
+      "modules": [
+        "Saved searches",
+        "Record alerts",
+        "The Dispatch, paid edition"
+      ],
+      "guides": [
+        {
+          "label": "Save a search",
+          "key": "saved-searches"
+        },
+        {
+          "label": "Set a record alert",
+          "key": "record-alerts"
+        },
+        {
+          "label": "Open The Dispatch and follow a source",
+          "key": "dispatch"
+        }
+      ],
+      "demo": {
+        "label": "Explore a council agenda",
+        "href": "https://jimlangford.github.io/12sgi-king/agenda_explainer.html"
+      },
+      "workspace": "/king/member-area",
+      "features": [
+        "saved_searches",
+        "record_alerts",
+        "dispatch_paid"
+      ],
       "first_task": "Save a search on an issue you follow and set a record alert.",
       "plans": [
-        {"id": 477, "label": "30-day pass", "url": "https://elementlotus.com/product/civic-member-monthly/"},
-        {"id": 476, "label": "12-month pass", "url": "https://elementlotus.com/product/civic-member-annual/"}
+        {
+          "id": 477,
+          "label": "30-day pass",
+          "url": "https://elementlotus.com/product/civic-member-monthly/"
+        },
+        {
+          "id": 476,
+          "label": "12-month pass",
+          "url": "https://elementlotus.com/product/civic-member-annual/"
+        }
       ]
     },
     {
-      "id": "studio", "title": "Studio Org", "category": "Studio",
-      "summary": "Bring a creative brief into the Studio and follow your request from intake to review.",
-      "modules": ["Creative brief", "Render request intake", "Request status and Civic Member tools"],
-      "guides": [{"label": "Submit a brief and track a render", "key": "render-requests"}, {"label": "Save a civic search", "key": "saved-searches"}],
-      "demo": {"label": "See the film showcase", "href": "https://elementlotus.com/films/"},
-      "workspace": "/king/studio-tools", "features": ["render_requests"],
-      "first_task": "Submit a creative brief for review, then check the request board for its status.",
+      "id": "council",
+      "title": "Council Pro",
+      "category": "Civic",
+      "summary": "Work from meeting agendas, votes and representative records in a council workspace for up to five people per office.",
+      "modules": [
+        "Weekly brief before committee meetings",
+        "Minutes and votes",
+        "Representative records and exports"
+      ],
+      "guides": [
+        {
+          "label": "Trace a vote and export records",
+          "key": "council-workspace"
+        }
+      ],
+      "demo": {
+        "label": "Open the public scorecard",
+        "href": "https://jimlangford.github.io/12sgi-king/officials_scorecard.html"
+      },
+      "workspace": "/king/council-workspace",
+      "features": [
+        "data_exports"
+      ],
+      "first_task": "Add up to four colleagues' emails in your order note, then choose a jurisdiction and find the source behind a representative's record.",
       "plans": [
-        {"id": 479, "label": "30-day pass", "url": "https://elementlotus.com/product/studio-org-monthly/"},
-        {"id": 478, "label": "12-month pass", "url": "https://elementlotus.com/product/studio-org-annual/"}
+        {
+          "id": 481,
+          "label": "30-day pass, per office",
+          "url": "https://elementlotus.com/product/council-pro-seat-monthly/"
+        },
+        {
+          "id": 480,
+          "label": "12-month pass, per office",
+          "url": "https://elementlotus.com/product/council-pro-seat-annual/"
+        }
       ]
     },
     {
-      "id": "council", "title": "Council Pro", "category": "Civic",
-      "summary": "Work from meeting agendas, votes and representative records in a per-seat council workspace.",
-      "modules": ["Agenda intelligence", "Minutes and votes", "Representative records and exports"],
-      "guides": [{"label": "Trace a vote and export records", "key": "council-workspace"}],
-      "demo": {"label": "Open the public scorecard", "href": "https://jimlangford.github.io/12sgi-king/officials_scorecard.html"},
-      "workspace": "/king/council-workspace", "features": ["data_exports"],
-      "first_task": "Choose a jurisdiction, review a representative record and find its source.",
-      "plans": [
-        {"id": 481, "label": "30-day pass per seat", "url": "https://elementlotus.com/product/council-pro-seat-monthly/"},
-        {"id": 480, "label": "12-month pass per seat", "url": "https://elementlotus.com/product/council-pro-seat-annual/"}
-      ]
-    },
-    {
-      "id": "grants", "title": "Grant Writing", "category": "Grants",
+      "id": "grants",
+      "title": "Grant Writing",
+      "category": "Grants",
       "summary": "Get help finding an opportunity, shaping the narrative and preparing the grant budget and application.",
-      "modules": ["Opportunity research", "Narrative and budget drafting", "Grant request intake and status"],
-      "guides": [{"label": "Prepare a grant request", "key": "grants"}],
-      "demo": {"label": "Browse the public grants library", "href": "https://elementlotus.com/grants/"},
-      "workspace": "/king/grants", "features": ["grant_writing"],
+      "modules": [
+        "Grant writing for one application",
+        "Monthly grant desk",
+        "Grant request intake and status"
+      ],
+      "guides": [
+        {
+          "label": "Prepare a grant request",
+          "key": "grants"
+        }
+      ],
+      "demo": {
+        "label": "Browse the public grants library",
+        "href": "https://elementlotus.com/grants/"
+      },
+      "workspace": "/king/grants",
+      "features": [
+        "grant_writing"
+      ],
       "first_task": "Open the grant room and submit your organization, funding goal and application deadline.",
       "plans": [
-        {"id": 483, "label": "Single grant package", "url": "https://elementlotus.com/product/grant-writing-single/"},
-        {"id": 484, "label": "30-day support pass", "url": "https://elementlotus.com/product/grant-writing-monthly/"}
+        {
+          "id": 483,
+          "label": "Single grant, Hawaiʻi nonprofit",
+          "url": "https://elementlotus.com/product/grant-writing-single/"
+        },
+        {
+          "id": 484,
+          "label": "Grant desk, 30 days",
+          "url": "https://elementlotus.com/product/grant-writing-monthly/"
+        }
       ]
-    },
-    {
-      "id": "dispatch", "title": "The Dispatch", "category": "Civic",
-      "summary": "Read a digest of changes in the civic record, with links back to the underlying sources.",
-      "modules": ["Civic digest", "Source links", "Paid Dispatch reading room"],
-      "guides": [{"label": "Open the digest and follow a source", "key": "dispatch"}],
-      "demo": {"label": "See a public record briefing", "href": "https://elementlotus.com/meeting-money/"},
-      "workspace": "/king/the-dispatch", "features": ["dispatch_paid"],
-      "first_task": "Open the reading room and follow a source from a story you are tracking.",
-      "plans": [{"id": 485, "label": "30-day pass", "url": "https://elementlotus.com/product/the-dispatch-monthly/"}]
     }
   ],
-  "play": {"label": "Try the free games", "href": "https://12sgi.com/games/", "beta": "https://elementlotus.com/product/multiplayer-circles-pass-free-beta/"}
+  "play": {
+    "label": "Try the free games",
+    "href": "https://12sgi.com/games/",
+    "beta": "https://elementlotus.com/product/multiplayer-circles-pass-free-beta/"
+  }
 }
