@@ -3,24 +3,27 @@ import json
 import subprocess
 import sys
 
+
 def git(*args):
-    return subprocess.check_output(["git", *args], text=True)
+    return subprocess.check_output(["git", *args], text=True, encoding="utf-8")
+
 
 parser = argparse.ArgumentParser(description="Read-only committed agent continuity check")
 parser.add_argument("--base", default="origin/main")
 parser.add_argument("--head", default="HEAD")
 args = parser.parse_args()
-base = git("merge-base", "--", args.base, args.head).strip()
+base_ref = git("rev-parse", "--verify", "--end-of-options", args.base + "^{commit}").strip()
 head = git("rev-parse", "--verify", "--end-of-options", args.head + "^{commit}").strip()
+base = git("merge-base", base_ref, head).strip()
 changed = set(git("diff", "--name-only", base, head).splitlines())
 handoff = "docs/ACTIVE_AGENT_HANDOFF.md"
 feed = "docs/AI_CHANGE_FEED.jsonl"
 material = changed - {handoff, feed}
-if len(material) < 2:
+if len(material) < 2 and feed not in changed:
     print("Multi-file continuity check not applicable.")
     sys.exit(0)
 errors = []
-if handoff not in changed:
+if len(material) >= 2 and handoff not in changed:
     errors.append("Multi-file change lacks an updated active handoff.")
 if feed not in changed:
     errors.append("Multi-file change lacks a shared feed update.")
