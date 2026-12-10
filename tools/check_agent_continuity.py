@@ -2,14 +2,18 @@ import argparse
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 
-def git(*args):
-    return subprocess.check_output(["git", *args], text=True, encoding="utf-8")
+def git(*command):
+    return subprocess.check_output(
+        ["git", "-C", str(args.repo), *command], text=True, encoding="utf-8",
+    )
 
 
 parser = argparse.ArgumentParser(description="Read-only committed agent continuity check")
-parser.add_argument("--base", default="origin/main")
+parser.add_argument("--repo", type=Path, default=Path.cwd())
+parser.add_argument("--base", required=True, help="Explicit ref in the selected local repository")
 parser.add_argument("--head", default="HEAD")
 args = parser.parse_args()
 base_ref = git("rev-parse", "--verify", "--end-of-options", args.base + "^{commit}").strip()
