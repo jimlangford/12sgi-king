@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Kōnane and Weiqi board art moved into source — 2026-12-09
+
+- BRANCH: `fix/game-boards-source`, based on `main` at `7981e570`.
+- INSPECTED: the 2.5D board redesign (`40a6b68d`, `1dbff553`) edited only `site/games/`. `build_site.py` replaces that folder from `game_studio/` on every build, so the redesign was lost and the public pages showed the older boards.
+- CHANGED: `game_studio/konane.html` and `game_studio/weiqi.html` now carry the redesign together with the phone-fit fixes from #528 and #529. `blog_posts_seed.json` gains the 2026-12-08 development digest that existed only on the serving branch.
+- VERIFY: isolated `build_site.py` completed 30 lanes with 0 failed. Both built pages passed Chromium at 320, 390, 768 and 1280px with no overflow or JavaScript errors, and legal moves registered at each width. 33 focused tests passed.
+- NEXT: after merge, let the local website pipeline build, then verify both public routes. Do not push the serving branch to `main`; its committed game pages are older.
+- LOCAL-AI LEARNING: edit games in `game_studio/`, never in `site/games/`, because the build overwrites `site/games/`.
+
 # Weiqi mobile canvas fit — 2026-12-09
 
 - BRANCH: `codex/weiqi-320-mobile-fix`, based on current `main` at `1573e8e2`.
