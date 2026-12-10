@@ -153,7 +153,7 @@ details p{padding-bottom:6px}
 footer{border-top:1px solid rgba(90,151,230,.14);padding:30px 0 42px;font-size:13.5px;color:var(--ink-faint)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
 footer nav{display:flex;gap:16px;flex-wrap:wrap}
-footer a{color:var(--ink-dim);text-decoration:none}
+footer a{color:var(--ink-dim);text-decoration:none;display:inline-block;padding:4px 2px;min-height:24px}
 footer a:hover{color:var(--ink);text-decoration:underline}
 .foot-line{font-family:var(--mono);font-size:12px}
 
@@ -195,7 +195,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="12 Stones Global home"><span class="seal" aria-hidden="true">12</span><span><b>Quad OS</b><span>12 Stones Global</span></span></a>
+    <a class="brand" href="index.html"><span class="seal" aria-hidden="true">12</span><span><b>Quad OS</b><span>12 Stones Global</span></span></a>
     <nav class="nav" aria-label="Primary">
       <a href="#how">How it works</a>
       <a href="#modules">Modules</a>
@@ -258,7 +258,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <li><b>A runbook and 2 hours of staff training</b></li>
         </ul>
       </div>
-      <aside class="pricebox" aria-label="Quad OS Core price">
+      <div class="pricebox" role="group" aria-label="Quad OS Core price">
         <div class="kicker">Quad OS Core</div>
         <div class="price">$2,500 <small>setup</small></div>
         <p class="price-note">plus a $295 Care Plan for each 30 days</p>
@@ -268,7 +268,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <div class="row"><span>Care Plan, 30-day pass</span><b>$295</b></div>
         <hr>
         <a class="btn primary" style="width:100%" href="https://elementlotus.com/contact/">Start with Core</a>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -279,7 +279,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <h2 id="modules-title">Modules</h2>
         <p class="lede">Each module is installed and tested on your computer and priced on its own. Add any module later at its listed price.</p>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Module prices" tabindex="0">
         <table>
           <caption>All modules require Quad OS Core. The Care Plan add-on is added to your 30-day pass.</caption>
           <thead><tr><th scope="col">Module</th><th scope="col">What it adds</th><th scope="col">What you keep at handoff</th><th scope="col">Setup</th><th scope="col">Care add-on</th></tr></thead>
