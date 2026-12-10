@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## Quad OS sales page — 2026-12-10
+
+- BRANCH: `feat/quad-os-sales-page`, based on `main` at `1584c70a`.
+- OWNER: James approved publishing this page on 12sgi.com on 2026-12-10.
+- CHANGED: new source `sales_pages/quad_os.html` (self-contained, carries the `standalone-aurora` marker so the recolor pass leaves its palette and nav alone); `build_site.py` lane `quad_os_sales` copies it to `site/quad_os.html`; `platform.html` footer links to it.
+- PRESERVED: no billing, no license terms, no county figures; quote buttons go to the existing elementlotus.com contact form and the public email already on the site.
+- VERIFY: isolated `KA_SITE` build completed 31 lanes, 0 failed; the built page is byte-identical to the source. The three failing tests in `test_king_go_wrapper_parity.py` and `test_public_frontdoor.py` fail the same way on `main` without this change.
+- NEXT: after merge, let the local website pipeline build and promote, then confirm `https://12sgi.com/quad_os.html` returns the page at 320px and desktop.
+- LOCAL-AI LEARNING: add a self-styled public page as a source file plus a copy lane; never edit `site/` directly.
+
 ## Kōnane and Weiqi board art moved into source — 2026-12-09
 
 - BRANCH: `fix/game-boards-source`, based on `main` at `7981e570`.

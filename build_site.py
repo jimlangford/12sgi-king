@@ -1749,6 +1749,14 @@ def main():
         # Maui tenant CUSTOM navigation — must run AFTER all Maui pages are in SITE so the exists() gate
         # links only real pages. govOS bar = outer tenant switcher; maui.html = the Maui tenant's own directory.
         build_maui_nav_page()
+    with _lane("quad_os_sales"):
+        # [sales] Quad OS sales page (owner approved for 12sgi.com, 2026-12-10). Source of truth is
+        # sales_pages/quad_os.html; it carries the standalone-aurora marker, so recolor_tree leaves its
+        # own palette, nav and footer alone. Prices come from the owner's module price list; no billing here.
+        _qos = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sales_pages", "quad_os.html")
+        if os.path.exists(_qos):
+            shutil.copy(_qos, os.path.join(SITE, "quad_os.html"))
+            print("  + quad_os.html: Quad OS sales page (modules, bundles, quote requests)")
     with _lane("grants"):
         # [grants] community grants library — public preview page (paywall for full access)
         _gr = os.path.join(os.path.dirname(os.path.abspath(__file__)), "grants.html")
