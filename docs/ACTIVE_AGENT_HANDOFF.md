@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Local-first PR continuity gate — 2026-12-09
+
+- BRANCH: `chatgpt/pr-continuity-gate-20261209`; independent of active game-board PR.
+- CHANGED: shared read-only Python continuity checker and hosted CI wrapper.
+- PRESERVED: KING local Git is independent; no remote changes, deployments, queue writes or permissions changes.
+- VERIFY: committed source inspected; execution on KING and hosted CI pending.
+- NEXT: local AI maps its own repository and base commit, runs `python tools/check_agent_continuity.py --repo <local-checkout> --base <local-base> --head HEAD`, records exit status, and reconciles via existing handoff process. Never assume local origin is GitHub. A missing common history or missing feed is a blocker, not permission to reset or replace local Git. After review, verify GitHub ruleset applicability separately before requiring the check.
+- LOCAL-AI LEARNING: use explicit local repository and refs; hosted CI is a secondary check, not orchestration.
+
 # Weiqi mobile canvas fit — 2026-12-09
 
 - BRANCH: `codex/weiqi-320-mobile-fix`, based on current `main` at `1573e8e2`.
