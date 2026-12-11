@@ -205,10 +205,23 @@ class LocalValidationTests(unittest.TestCase):
         self.assertIn("Missing locked accessibility dependencies", result["errors"][0])
         execute.assert_not_called()
 
+    @unittest.skipUnless(os.name == "nt", "Windows npm lookup")
+    def test_windows_npm_runs_its_js_entry_with_node_not_the_batch_file(self):
+        tools = self.workspace / "nodejs"
+        cli = tools / "node_modules" / "npm" / "bin" / "npm-cli.js"
+        cli.parent.mkdir(parents=True)
+        cli.write_text("")
+        found = {"npm": str(tools / "npm.cmd"), "node": str(tools / "node.exe")}
+        with mock.patch.object(validation.shutil, "which", side_effect=found.get):
+            self.assertEqual(validation.npm_command(), [found["node"], str(cli)])
+        cli.unlink()
+        with mock.patch.object(validation.shutil, "which", side_effect=found.get):
+            self.assertIsNone(validation.npm_command())
+
     def test_browser_scratch_failure_is_actionable_without_environment_details(self):
         for name in ("axe-core", "puppeteer-core"):
             (self.root / "tools/a11y/node_modules" / name).mkdir(parents=True)
-        with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"):
+        with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"), mock.patch.object(validation, "npm_command", return_value=["/tools/npm"]):
             with mock.patch.object(
                 validation, "browser_scratch_directory", side_effect=ValueError("private path")
             ):
@@ -231,7 +244,7 @@ class LocalValidationTests(unittest.TestCase):
             return {"exit_code": 0, "command": command}
 
         with mock.patch.object(validation, "execute", side_effect=execute):
-            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"):
+            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"), mock.patch.object(validation, "npm_command", return_value=["/tools/npm"]):
                 with mock.patch.object(validation, "browser_scratch_directory") as scratch:
                     scratch.return_value = self.workspace / "browser"
                     scratch.return_value.mkdir()
@@ -288,7 +301,7 @@ class LocalValidationTests(unittest.TestCase):
             return {"exit_code": 0}
 
         with mock.patch.object(validation, "execute", side_effect=execute):
-            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"):
+            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"), mock.patch.object(validation, "npm_command", return_value=["/tools/npm"]):
                 with mock.patch.object(validation, "browser_scratch_directory", return_value=scratch):
                     result = validation.stage("accessibility", self.run, None, True)
         self.assertEqual(result["exit_code"], 1)
