@@ -13,12 +13,17 @@ date picker + intake work client-side. The quote/checkout call the deployed back
 config/beta.json) when present; until then the price area shows "opening soon" (gating intact). CPU/stdlib.
 Writes reports/mauios/explainer.html.
 """
-import os, sys, json
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path: sys.path.insert(0, HERE)
-import moon_calendar as mc
-import explainer_intake as ei
+import json
+import os
+import sys
 from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import explainer_intake as ei  # noqa: E402
+import moon_calendar as mc  # noqa: E402
+
 HST = timezone(timedelta(hours=-10))
 PROJ = os.path.abspath(os.path.join(HERE, "..", ".."))
 M = os.path.join(PROJ, "reports", "mauios")
@@ -30,8 +35,10 @@ def _moon_table(days=120):
     for i in range(days):
         ds = (d0 + timedelta(days=i)).isoformat()
         r = mc.reading(ds) or {}
-        try: co = mc.creative_offering(ds) or {}
-        except Exception: co = {}
+        try:
+            co = mc.creative_offering(ds) or {}
+        except Exception:
+            co = {}
         out[ds] = {"po": r.get("po", ""), "night": r.get("night"), "phase": r.get("phase", ""),
                    "anahulu": r.get("anahulu", ""), "offering": r.get("offering", ""),
                    "ao_po": co.get("ao_po", ""), "zone": co.get("zone", ""), "hex": co.get("frame_hex", "#00356b")}
@@ -41,9 +48,12 @@ def _agenda(cap=16):
     out = []
     try:
         for ln in open(COUNCIL, encoding="utf-8", errors="replace").read().splitlines():
-            try: r = json.loads(ln)
-            except Exception: continue
-            if not r.get("date"): continue
+            try:
+                r = json.loads(ln)
+            except Exception:
+                continue
+            if not r.get("date"):
+                continue
             out.append({"date": r.get("date"), "body": (r.get("body") or "Meeting")[:80],
                         "items": (r.get("items") or [])[:3],
                         "dollars": [d.get("amt") for d in (r.get("dollars") or [])][:3],
@@ -106,7 +116,8 @@ input,textarea,select{font:inherit;color:var(--ink);background:#fff;border:1px s
 
 def build():
     gen = datetime.now(HST).strftime("%Y-%m-%d %H:%M HST")
-    moon = _moon_table(); agenda = _agenda()
+    moon = _moon_table()
+    agenda = _agenda()
     cat = ei.catalog("hi-maui")
     cat_js = [{"id": a["id"], "label": a["label"], "desc": a["desc"], "featured": a.get("featured", False),
                "kw": ei._KW.get(a["id"], [])} for a in cat]
@@ -138,14 +149,11 @@ def build():
             "<div class=card><textarea id=ask rows=2 placeholder=\"e.g. can I build an ADU on my parcel, and who funds the council deciding it?\"></textarea>"
             "<div style='margin:.5rem 0'><button class=btn type=button onclick='suggest()'>Ask &mdash; tick the aspects &rarr;</button> "
             "<span class=muted id=engine></span></div><div id=aspects></div></div>")
-    pricebox = ("<h2>3 &middot; Your explainer</h2>"
-            "<div class=card><div class=row><label class=muted>Length &nbsp;<select id=tier>"
-            "<option value=premium_reel>Reel (animated, chant + narration)</option>"
-            "<option value=premium_card>Single card (image)</option>"
-            "<option value=free_cpu>Free preview (our standard reel)</option></select></label>"
-            "<label class=muted>&nbsp;<input type=checkbox id=prio> priority (render now)</label></div>"
-            "<div class=quote id=quote>Pick aspects above for an estimate.</div>"
-            "<button class=btn type=button onclick='order()' id=gobtn>Generate &amp; share</button>"
+    pricebox = ("<h2>3 &middot; Your explainer &mdash; free</h2>"
+            "<div class=card><div class=row><label class=muted>Kind &nbsp;<select id=tier>"
+            "<option value=free_cpu>Reel (animated, chant + narration) &mdash; free</option></select></label></div>"
+            "<div class=quote id=quote>Every explainer is free. Pick aspects above.</div>"
+            "<button class=btn type=button onclick='order()' id=gobtn>Make my free explainer</button>"
             "<div class=muted id=gonote style='margin-top:.4rem'></div></div>")
     cb = ("<div class=cb>&#9790;&#9728; <b>The curse-breaker.</b> Where a relationship or a recusal touches a decision, we "
           "name it as a <b>question</b>, never an accusation &mdash; the official can disclose, recuse, or decide in the open; "
@@ -155,7 +163,7 @@ def build():
            "<a href='king/civic/templates/title19-system/Title19%20System.html'>the Title 19 System</a> &middot; "
            "<a href='testifiers_maui.html'>who testifies</a> &middot; <a href='council_votes_maui.html'>council votes</a></p>"
            "<div class=foot>govOS explainer &middot; moon: kaulana mahina &middot; sourced public record, framed as questions &middot; "
-           "premium renders are buyer-funded; the free preview is our standard local reel &middot; generated " + gen + "</div>")
+           "every explainer is free &middot; generated " + gen + "</div>")
     html = head + STYLE + hero + datepick + intake + pricebox + cb + nav + data + _SCRIPT
     open(os.path.join(M, "explainer.html"), "w", encoding="utf-8", newline="\n").write(html)
     print("explainer_page: explainer.html (%d moon days, %d agenda, %d aspects, backend=%s)"
@@ -226,5 +234,6 @@ function order(){
 
 if __name__ == "__main__":
     if sys.platform == "win32":
-        import io; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+        import io
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
     sys.exit(build())
