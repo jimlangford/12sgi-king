@@ -6,6 +6,8 @@
 <title>Sign in · Element LOTUS</title>
 <meta name="description" content="Sign in to Element LOTUS as a member or client, or join a game circle.">
 <link rel="stylesheet" href="studio.css">
+<style>/* the site build adds the shared footer landmark; keep card text links at least 24px tall */
+.card > a:not(.btn){display:inline-block;min-height:24px;padding:4px 0}</style>
 </head>
 <body>
 <div class="shell">
@@ -27,7 +29,7 @@
     </section>
     <section class="section panel"><h2>Need help signing in?</h2><p>If a link does not arrive or an account does not open, tell us which door you used and we will help.</p><a class="btn primary" href="contact.html">Contact us</a></section>
   </main>
-  <footer class="footer"><nav aria-label="Footer"><a href="index.html">Home</a><a href="studio.html">Explore</a><a href="about.html">About</a><a href="partner.html">Partnerships</a><a href="civic.html">Civic</a></nav>Public pages never need an account.</footer>
+  <div class="footer"><nav aria-label="More pages"><a href="index.html">Home</a><a href="studio.html">Explore</a><a href="about.html">About</a><a href="partner.html">Partnerships</a><a href="civic.html">Civic</a></nav>Public pages never need an account.</div>
 </div>
 </body>
 </html>
