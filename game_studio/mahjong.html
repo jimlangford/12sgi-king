@@ -123,6 +123,10 @@ body.style-icon .tile.zmauka .face{color:#1e7a3c}body.style-icon .tile.zkula .fa
 body.style-icon .tile.zmakai .face{color:#a11f2d}body.style-icon .tile.zuniversal .face{color:#7a4b12}
 body.style-cards .tile .face{display:none}
 body.style-cards .tile .art{display:block !important}
+
+#layouts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+#layouts button{font-size:12px;padding:6px 10px;border-radius:999px}
+#lesson{text-align:center;min-height:20px;font-size:14px;color:#f0d9a8;margin:2px 0}
 </style>
 <style>:root{--cs-bg:#ffffff;--cs-panel:#e7eef8;--cs-panel2:#dae5f3;--cs-line:#bacde6;--cs-ink:#13243d;--cs-ink-dim:#41536b;--cs-ink-faint:#5b6e86;--cs-accent:#00356b;--cs-accent2:#1259a3;--cs-gold:#b8860b;--cs-ok:#1f8a5b;--cs-mono:'JetBrains Mono',Consolas,monospace} .cs-top{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:11px;font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}.cs-seal{width:34px;height:34px;border-radius:9px;background:var(--cs-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;text-decoration:none}.cs-brand{font-weight:800;font-size:17px;color:var(--cs-ink);line-height:1.1}.cs-brand span{display:block;color:var(--cs-ink-faint);font-weight:600;font-size:11px;font-family:var(--cs-mono)}.cs-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}.cs-nav a{color:var(--cs-accent2);text-decoration:none}.cs-nav a:hover{text-decoration:underline}.cs-bar{border-bottom:1px solid var(--cs-line);background:linear-gradient(180deg,rgba(0,53,107,.04),transparent)}.cs-foot{max-width:1040px;margin:40px auto 0;font-family:var(--cs-mono);font-size:11px;color:var(--cs-ink-faint);text-align:center;border-top:1px solid var(--cs-line);padding:24px 20px 38px;line-height:1.8}@media(max-width:560px){.cs-nav{gap:11px;font-size:12px}}</style><link rel="stylesheet" href="../govos.css?v=2026-12-10">
 <link rel="stylesheet" href="../legibility_fix.css?v=2026-12-10-17703708">
@@ -147,7 +151,7 @@ body.style-cards .tile .art{display:block !important}
   <button id="btn-new">new game</button>
 </div>
 
-<div id="styles" aria-label="Tile style unlocks"></div><div id="board-wrap"><div id="board"></div></div>
+<div id="layouts" aria-label="Ahupuaa layouts"></div><div id="lesson" aria-live="polite"></div><div id="styles" aria-label="Tile style unlocks"></div><div id="board-wrap"><div id="board"></div></div>
 
 <div id="overlay"><div class="card">
   <h2 id="ov-title">Pau! 🪷</h2>
@@ -244,7 +248,7 @@ body.style-cards .tile .art{display:block !important}
     if (M.canMatch(a, t) && M.applyMatch(game, selected, id)){
       moves++;
       var val = function(n){ return ((n - 1) % 18) + 1; };
-      score += 10 + val(a.node) + val(t.node);
+      score += 10 + val(a.node) + val(t.node); var _l=document.getElementById("lesson"); if(_l) _l.textContent="N"+t.node+" \u00B7 "+(ZONE_TEACH[t.zone]||"");
       selected = null;
       render();
       if (M.remaining(game) === 0) win();
@@ -307,14 +311,27 @@ function renderStyles(){var el=document.getElementById("styles");if(!el)return;v
   b.onclick=function(){if(!open)return;document.body.className=document.body.className.replace(/style-\w+/g,"").trim();
    if(st.id!=="traditional")document.body.classList.add("style-"+st.id);};
   el.appendChild(b);});}
+
+/* Ahupuaa education layouts + node lessons (Dec 10 2026) */
+var LAYOUTS=[{id:"ahupuaa",label:"Ahupua\u02BBa",teach:"Mountain to sea: mauka, kula, makai in one system."},
+ {id:"mauka",label:"\u25B2 Mauka Peak",teach:"Mauka: upland forest catches rain, feeds the streams."},
+ {id:"kula",label:"\u25CF Kula Terraces",teach:"Kula: midland fields and lo\u02BBi terraces grow the food."},
+ {id:"makai",label:"\u25A0 Makai Wave",teach:"Makai: shoreline and loko i\u02BBa fishponds complete the cycle."}];
+var curLayout="ahupuaa";
+var ZONE_TEACH={mauka:"Mauka node \u2014 upland stewardship.",kula:"Kula node \u2014 cultivation and community.",
+ makai:"Makai node \u2014 coast, reef and fishpond.",universal:"Universal node \u2014 the whole ahupua\u02BBa connected."};
+function renderLayouts(){var el=document.getElementById("layouts");if(!el)return;el.innerHTML="";
+ LAYOUTS.forEach(function(L){var b=document.createElement("button");b.textContent=L.label;
+  b.onclick=function(){curLayout=L.id;document.getElementById("lesson").textContent=L.teach;newGame();};
+  el.appendChild(b);});}
 function newGame(){
     document.getElementById("overlay").style.display = "none";
-    game = M.deal(); selected = null; moves = 0; score = 0;
+    game = M.deal(Math.random, curLayout); selected = null; moves = 0; score = 0;
     t0 = Date.now(); clearInterval(timer); timer = setInterval(tick, 500);
     setText("clock", "0:00");
     render();
   }
-  newGame();renderStyles();
+  newGame();renderStyles();renderLayouts();
 })();
 </script>
 
