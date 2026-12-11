@@ -212,6 +212,12 @@ const valN = await call("/games/api/entitlement/validate", post(entTok555, { cod
 check("validate NOADS no_ads true", valN.status === 200 && valN.body.no_ads === true);
 r = await call("/games/api/entitlement/me", { headers: bearer(entTok555) });
 check("me no_ads true", r.status === 200 && r.body.no_ads === true);
+const issK = await call("/games/api/entitlement/issue", post("fb:1", { tier: "K", expires: "2027-06-01T00:00:00Z", orderRef: "ordK" }, { "X-Service-Secret": "svc-test" }));
+check("issue KAHU ok", issK.status === 200 && issK.body.tier === "KAHU");
+const valK = await call("/games/api/entitlement/validate", post(entTok666, { code: issK.body.code }));
+check("validate KAHU is ad-free", valK.status === 200 && valK.body.tier === "KAHU" && valK.body.no_ads === true);
+r = await call("/games/api/entitlement/me", { headers: bearer(entTok666) });
+check("me KAHU no_ads true", r.status === 200 && r.body.tier === "KAHU" && r.body.no_ads === true);
 const lobbyRes = await handle(new Request("https://12sgi.com/games/lobby.html"), env, async () => new Response("origin"));
 check("lobby served by worker", lobbyRes.status === 200 && (lobbyRes.headers.get("content-type") || "").includes("text/html"));
 const nm = await call("/games/api/weiqi/match/new?mode=w19", post("fb:1", {}));
