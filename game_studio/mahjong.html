@@ -111,6 +111,18 @@ body{background:linear-gradient(rgba(20,14,8,.25),rgba(20,14,8,.45)),url("data:i
 .tile .face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .tile .shp{font-size:30px;line-height:1}
 .tile .val{font-size:26px;font-weight:900;line-height:1;color:#2a1806;text-shadow:0 1px 0 rgba(255,225,180,.8)}
+
+/* unlockable styling = rising difficulty (Dec 10 2026) */
+#styles{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+#styles button{font-size:12px;padding:6px 10px;border-radius:999px}
+#styles button.locked{opacity:.45}
+body.style-carved .tile .val{display:none}
+body.style-carved .tile .shp{font-size:40px}
+body.style-icon .tile{background:linear-gradient(155deg,#fffdf6,#f6ecd6 50%,#e2d2ae) !important}
+body.style-icon .tile.zmauka .face{color:#1e7a3c}body.style-icon .tile.zkula .face{color:#1d4e89}
+body.style-icon .tile.zmakai .face{color:#a11f2d}body.style-icon .tile.zuniversal .face{color:#7a4b12}
+body.style-cards .tile .face{display:none}
+body.style-cards .tile .art{display:block !important}
 </style>
 <style>:root{--cs-bg:#ffffff;--cs-panel:#e7eef8;--cs-panel2:#dae5f3;--cs-line:#bacde6;--cs-ink:#13243d;--cs-ink-dim:#41536b;--cs-ink-faint:#5b6e86;--cs-accent:#00356b;--cs-accent2:#1259a3;--cs-gold:#b8860b;--cs-ok:#1f8a5b;--cs-mono:'JetBrains Mono',Consolas,monospace} .cs-top{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:11px;font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}.cs-seal{width:34px;height:34px;border-radius:9px;background:var(--cs-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;text-decoration:none}.cs-brand{font-weight:800;font-size:17px;color:var(--cs-ink);line-height:1.1}.cs-brand span{display:block;color:var(--cs-ink-faint);font-weight:600;font-size:11px;font-family:var(--cs-mono)}.cs-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}.cs-nav a{color:var(--cs-accent2);text-decoration:none}.cs-nav a:hover{text-decoration:underline}.cs-bar{border-bottom:1px solid var(--cs-line);background:linear-gradient(180deg,rgba(0,53,107,.04),transparent)}.cs-foot{max-width:1040px;margin:40px auto 0;font-family:var(--cs-mono);font-size:11px;color:var(--cs-ink-faint);text-align:center;border-top:1px solid var(--cs-line);padding:24px 20px 38px;line-height:1.8}@media(max-width:560px){.cs-nav{gap:11px;font-size:12px}}</style><link rel="stylesheet" href="../govos.css?v=2026-12-10">
 <link rel="stylesheet" href="../legibility_fix.css?v=2026-12-10-17703708">
@@ -135,7 +147,7 @@ body{background:linear-gradient(rgba(20,14,8,.25),rgba(20,14,8,.45)),url("data:i
   <button id="btn-new">new game</button>
 </div>
 
-<div id="board-wrap"><div id="board"></div></div>
+<div id="styles" aria-label="Tile style unlocks"></div><div id="board-wrap"><div id="board"></div></div>
 
 <div id="overlay"><div class="card">
   <h2 id="ov-title">Pau! 🪷</h2>
@@ -275,7 +287,7 @@ body{background:linear-gradient(rgba(20,14,8,.25),rgba(20,14,8,.45)),url("data:i
     document.getElementById("overlay").style.display = "flex";
   }
 
-  function win(){
+  function win(){try{localStorage.setItem("mj.lifeScore",lifeScore()+score)}catch(e){}renderStyles();
     clearInterval(timer); t0 = null;
     setText("ov-title", "Pau! 🪷");
     setText("ov-text", "All 54 nodes matched in " + moves + " moves, score " + score + " — " +
@@ -285,14 +297,24 @@ body{background:linear-gradient(rgba(20,14,8,.25),rgba(20,14,8,.45)),url("data:i
     document.getElementById("overlay").style.display = "flex";
   }
 
-  function newGame(){
+  
+/* style unlocks: harder looks earned by lifetime score */
+var STYLES=[{id:"traditional",label:"Traditional wood",need:0},{id:"carved",label:"Carved only",need:300},{id:"icon",label:"Icon color",need:800},{id:"cards",label:"SAGE cards",need:1500}];
+function lifeScore(){try{return +localStorage.getItem("mj.lifeScore")||0}catch(e){return 0}}
+function renderStyles(){var el=document.getElementById("styles");if(!el)return;var ls=lifeScore();el.innerHTML="";
+ STYLES.forEach(function(st){var b=document.createElement("button");var open=ls>=st.need;
+  b.textContent=(open?"":"\uD83D\uDD12 ")+st.label+(open?"":" ("+st.need+")");b.className=open?"":"locked";
+  b.onclick=function(){if(!open)return;document.body.className=document.body.className.replace(/style-\w+/g,"").trim();
+   if(st.id!=="traditional")document.body.classList.add("style-"+st.id);};
+  el.appendChild(b);});}
+function newGame(){
     document.getElementById("overlay").style.display = "none";
     game = M.deal(); selected = null; moves = 0; score = 0;
     t0 = Date.now(); clearInterval(timer); timer = setInterval(tick, 500);
     setText("clock", "0:00");
     render();
   }
-  newGame();
+  newGame();renderStyles();
 })();
 </script>
 
