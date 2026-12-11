@@ -42,7 +42,8 @@
   // Aligned grid keeps the free-tile rule exact: a slot is FREE when no occupied
   // slot sits directly above it (same col,row on layer+1) and at least one of its
   // same-layer horizontal neighbours (col±1,row) is empty.
-  function buildLayout() {
+  function buildLayout(name) {
+    if (name && name !== "ahupuaa") return buildNamedLayout(name);
     var slots = [], id = 0;
     function add(layer, col, row) { slots.push({ id: id++, layer: layer, col: col, row: row }); }
     // layer 0: 12 cols x 5 rows = 60
@@ -54,6 +55,39 @@
     // layer 3: 4 cols x 1 row = 4 (cols 4..7, row 2)
     for (c = 4; c < 8; c++) add(3, c, 2);
     return slots; // 60+32+12+4 = 108
+  }
+
+
+  // Ahupuaa education layouts (Dec 10 2026): each shape teaches its zone.
+  // All variants keep 108 slots and the exact free-tile rule.
+  function buildNamedLayout(name) {
+    var slots = [], id = 0;
+    function add(layer, col, row) { slots.push({ id: id++, layer: layer, col: col, row: row }); }
+    function rect(layer, c0, c1, r0, r1) { for (var r = r0; r <= r1; r++) for (var c = c0; c <= c1; c++) add(layer, c, r); }
+    if (name === "mauka") {          // mountain peak: tall narrow stack
+      rect(0, 2, 9, 0, 5);           // 48
+      rect(1, 3, 8, 0, 4);           // 30 -> 78
+      rect(2, 4, 7, 1, 4);           // 16 -> 94
+      rect(3, 4, 7, 1, 2);           // 8  -> 102
+      rect(4, 5, 6, 1, 2);           // 4  -> 106
+      rect(5, 5, 6, 1, 1);           // 2  -> 108
+    } else if (name === "kula") {    // terraces: wide stepped fields
+      rect(0, 0, 11, 0, 4);          // 60
+      rect(1, 0, 7, 0, 2);           // 24 -> 84 (west terrace)
+      rect(1, 8, 11, 3, 4);          // 8  -> 92 (east terrace)
+      rect(2, 0, 3, 0, 1);           // 8  -> 100
+      rect(2, 8, 11, 3, 3);          // 4  -> 104
+      rect(3, 0, 1, 0, 0);           // 2  -> 106
+      rect(3, 10, 11, 3, 3);         // 2  -> 108
+    } else if (name === "makai") {   // wave: offset rows rolling to shore
+      for (var r = 0; r < 5; r++) for (var c = 0; c < 12; c++) add(0, c, r + (c % 3) * 0.5);
+      for (r = 0; r < 4; r++) for (c = 2; c < 10; c++) add(1, c, r + 0.5 + (c % 3) * 0.5);
+      for (r = 0; r < 2; r++) for (c = 3; c < 9; c++) add(2, c, r + 1.5 + (c % 2) * 0.5);
+      for (c = 4; c < 8; c++) add(3, c, 2.5);
+    } else {
+      return buildLayout("ahupuaa");
+    }
+    return slots;
   }
 
   function keyOf(layer, col, row) { return layer + "|" + col + "|" + row; }
@@ -100,9 +134,9 @@
   // Simulate a full removal of the board: repeatedly pick two random FREE slots
   // and assign them the next node pair. The removal order we found IS a solution,
   // so the resulting deal is guaranteed solvable. Retries on the rare dead-end.
-  function deal(rng) {
+  function deal(rng, layout) {
     rng = rng || Math.random;
-    var slots = buildLayout();
+    var slots = buildLayout(layout);
     for (var attempt = 0; attempt < 60; attempt++) {
       var occupied = {}, i;
       for (i = 0; i < slots.length; i++) occupied[slots[i].id] = true;
