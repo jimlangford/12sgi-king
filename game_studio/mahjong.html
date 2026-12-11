@@ -149,7 +149,7 @@ body.style-cards .tile .art{display:block !important}
   </nav>
 </header>
 
-<div class="bar">
+<section class="bar" aria-label="Game stats">
   <span class="stat">pairs left <b id="pairs">54</b></span>
   <span class="stat">time <b id="clock">0:00</b></span>
   <span class="stat">moves <b id="moves">0</b></span>
@@ -157,9 +157,9 @@ body.style-cards .tile .art{display:block !important}
   <button id="btn-hint">hint</button>
   <button id="btn-shuffle">shuffle</button>
   <button id="btn-new">new game</button>
-</div>
+</section>
 
-<div id="layouts" role="group" aria-label="Ahupuaa layouts"></div><div id="adslot" role="complementary" aria-label="Advertisement"></div><div id="reading" aria-live="polite"></div><div id="lesson" aria-live="polite"></div><div id="styles" role="group" aria-label="Tile style unlocks"></div><div id="board-wrap"><div id="board"></div></div>
+<section id="layouts" aria-label="Ahupuaa layouts"></section><div id="adslot" role="complementary" aria-label="Advertisement"></div><div id="reading" aria-live="polite"></div><div id="lesson" aria-live="polite"></div><section id="styles" aria-label="Tile style unlocks"></section><div id="board-wrap"><div id="board"></div></div>
 
 <div id="overlay"><div class="card">
   <h2 id="ov-title">Pau! 🪷</h2>
@@ -175,7 +175,7 @@ body.style-cards .tile .art{display:block !important}
   <button id="ov-btn">play again</button>
 </div></div>
 
-<footer>108 tiles · 54 nodes · Bamboo 🀐 Circles 🀙 Characters 🀇 on the SAGE card art · every deal is solvable — 54 = 108 ÷ 2, the <a href="mahjong_crosswalk.html">crosswalk</a> holds the map. 🪷 built local, owned by you.</footer>
+<div class="mj-foot">108 tiles · 54 nodes · Bamboo 🀐 Circles 🀙 Characters 🀇 on the SAGE card art · every deal is solvable — 54 = 108 ÷ 2, the <a href="mahjong_crosswalk.html">crosswalk</a> holds the map. 🪷 built local, owned by you.</div>
 
 <script src="mahjong_core.js"></script>
 <script>
