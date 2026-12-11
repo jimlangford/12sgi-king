@@ -13,12 +13,17 @@ date picker + intake work client-side. The quote/checkout call the deployed back
 config/beta.json) when present; until then the price area shows "opening soon" (gating intact). CPU/stdlib.
 Writes reports/mauios/explainer.html.
 """
-import os, sys, json
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path: sys.path.insert(0, HERE)
-import moon_calendar as mc
-import explainer_intake as ei
+import json
+import os
+import sys
 from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import explainer_intake as ei  # noqa: E402
+import moon_calendar as mc  # noqa: E402
+
 HST = timezone(timedelta(hours=-10))
 PROJ = os.path.abspath(os.path.join(HERE, "..", ".."))
 M = os.path.join(PROJ, "reports", "mauios")
@@ -30,8 +35,10 @@ def _moon_table(days=120):
     for i in range(days):
         ds = (d0 + timedelta(days=i)).isoformat()
         r = mc.reading(ds) or {}
-        try: co = mc.creative_offering(ds) or {}
-        except Exception: co = {}
+        try:
+            co = mc.creative_offering(ds) or {}
+        except Exception:
+            co = {}
         out[ds] = {"po": r.get("po", ""), "night": r.get("night"), "phase": r.get("phase", ""),
                    "anahulu": r.get("anahulu", ""), "offering": r.get("offering", ""),
                    "ao_po": co.get("ao_po", ""), "zone": co.get("zone", ""), "hex": co.get("frame_hex", "#00356b")}
@@ -41,9 +48,12 @@ def _agenda(cap=16):
     out = []
     try:
         for ln in open(COUNCIL, encoding="utf-8", errors="replace").read().splitlines():
-            try: r = json.loads(ln)
-            except Exception: continue
-            if not r.get("date"): continue
+            try:
+                r = json.loads(ln)
+            except Exception:
+                continue
+            if not r.get("date"):
+                continue
             out.append({"date": r.get("date"), "body": (r.get("body") or "Meeting")[:80],
                         "items": (r.get("items") or [])[:3],
                         "dollars": [d.get("amt") for d in (r.get("dollars") or [])][:3],
@@ -106,7 +116,8 @@ input,textarea,select{font:inherit;color:var(--ink);background:#fff;border:1px s
 
 def build():
     gen = datetime.now(HST).strftime("%Y-%m-%d %H:%M HST")
-    moon = _moon_table(); agenda = _agenda()
+    moon = _moon_table()
+    agenda = _agenda()
     cat = ei.catalog("hi-maui")
     cat_js = [{"id": a["id"], "label": a["label"], "desc": a["desc"], "featured": a.get("featured", False),
                "kw": ei._KW.get(a["id"], [])} for a in cat]
@@ -223,5 +234,6 @@ function order(){
 
 if __name__ == "__main__":
     if sys.platform == "win32":
-        import io; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+        import io
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
     sys.exit(build())
