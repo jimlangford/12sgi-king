@@ -175,7 +175,7 @@ body.style-cards .tile .art{display:block !important}
   <button id="ov-btn">play again</button>
 </div></div>
 
-<div class="mj-foot">108 tiles · 54 nodes · Bamboo 🀐 Circles 🀙 Characters 🀇 on the SAGE card art · every deal is solvable — 54 = 108 ÷ 2, the <a href="mahjong_crosswalk.html">crosswalk</a> holds the map. 🪷 built local, owned by you.</div>
+<section class="mj-foot" aria-label="About the tiles">108 tiles · 54 nodes · Bamboo 🀐 Circles 🀙 Characters 🀇 on the SAGE card art · every deal is solvable — 54 = 108 ÷ 2, the <a href="mahjong_crosswalk.html">crosswalk</a> holds the map. 🪷 built local, owned by you.</section>
 
 <script src="mahjong_core.js"></script>
 <script>
@@ -362,7 +362,8 @@ function castReading(){
 function endgameRewards(){
  /* 1) SAGE Points to Circle API (moon-weighted server-side) */
  try{var tok=localStorage.getItem("elotus.token")||"";
-  if(tok){fetch("/games/api/mahjong/points/report",{method:"POST",
+  /* The game server lives only on 12sgi.com; the private King copy has none, so it skips the report. */
+  if(tok&&/(^|\.)12sgi\.com$/.test(location.hostname)){fetch("/games/api/mahjong/points/report",{method:"POST",
    headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},
    body:JSON.stringify({game:"mahjong",units:Math.round(score/10),
     sessionRef:"mj-"+Date.now()+"-"+curLayout})}).catch(function(){});}
