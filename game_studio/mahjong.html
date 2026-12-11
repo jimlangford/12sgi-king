@@ -126,14 +126,14 @@ body.style-cards .tile .art{display:block !important}
 
 #layouts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
 #layouts button{font-size:12px;padding:6px 10px;border-radius:999px}
-#lesson{text-align:center;min-height:20px;font-size:14px;color:#f0d9a8;margin:2px 0}
+#lesson{text-align:center;min-height:20px;font-size:14px;color:#ffe9b8;margin:2px 0}
 
 #reading{max-width:640px;margin:8px auto;padding:0 14px;text-align:center;color:#f2ead8;font-style:italic;line-height:1.55}
-#reading .rt{font-style:normal;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#e8b64c}
+#reading .rt{font-style:normal;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#ffd97a}
 #reading button{margin-top:6px;font-size:12px;padding:6px 12px;border-radius:999px}
 
 #adslot{max-width:640px;margin:8px auto;min-height:0;text-align:center}
-#adslot .adbox{border:1px dashed rgba(232,182,76,.5);border-radius:12px;padding:10px;color:#cbbd97;font-size:13px}
+#adslot .adbox{border:1px dashed rgba(232,182,76,.5);border-radius:12px;padding:10px;color:#efe3c2;font-size:13px}
 #reading .share{display:inline-block;margin:6px 4px 0;padding:6px 12px;border-radius:999px;background:#1877f2;color:#fff;text-decoration:none;font-style:normal;font-size:13px}
 </style>
 <style>:root{--cs-bg:#ffffff;--cs-panel:#e7eef8;--cs-panel2:#dae5f3;--cs-line:#bacde6;--cs-ink:#13243d;--cs-ink-dim:#41536b;--cs-ink-faint:#5b6e86;--cs-accent:#00356b;--cs-accent2:#1259a3;--cs-gold:#b8860b;--cs-ok:#1f8a5b;--cs-mono:'JetBrains Mono',Consolas,monospace} .cs-top{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:11px;font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}.cs-seal{width:34px;height:34px;border-radius:9px;background:var(--cs-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;text-decoration:none}.cs-brand{font-weight:800;font-size:17px;color:var(--cs-ink);line-height:1.1}.cs-brand span{display:block;color:var(--cs-ink-faint);font-weight:600;font-size:11px;font-family:var(--cs-mono)}.cs-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}.cs-nav a{color:var(--cs-accent2);text-decoration:none}.cs-nav a:hover{text-decoration:underline}.cs-bar{border-bottom:1px solid var(--cs-line);background:linear-gradient(180deg,rgba(0,53,107,.04),transparent)}.cs-foot{max-width:1040px;margin:40px auto 0;font-family:var(--cs-mono);font-size:11px;color:var(--cs-ink-faint);text-align:center;border-top:1px solid var(--cs-line);padding:24px 20px 38px;line-height:1.8}@media(max-width:560px){.cs-nav{gap:11px;font-size:12px}}</style><link rel="stylesheet" href="../govos.css?v=2026-12-10">
@@ -159,7 +159,7 @@ body.style-cards .tile .art{display:block !important}
   <button id="btn-new">new game</button>
 </div>
 
-<div id="layouts" aria-label="Ahupuaa layouts"></div><div id="adslot" aria-label="Advertisement"></div><div id="reading" aria-live="polite"></div><div id="lesson" aria-live="polite"></div><div id="styles" aria-label="Tile style unlocks"></div><div id="board-wrap"><div id="board"></div></div>
+<div id="layouts" role="group" aria-label="Ahupuaa layouts"></div><div id="adslot" role="complementary" aria-label="Advertisement"></div><div id="reading" aria-live="polite"></div><div id="lesson" aria-live="polite"></div><div id="styles" role="group" aria-label="Tile style unlocks"></div><div id="board-wrap"><div id="board"></div></div>
 
 <div id="overlay"><div class="card">
   <h2 id="ov-title">Pau! 🪷</h2>
@@ -167,7 +167,7 @@ body.style-cards .tile .art{display:block !important}
   <div style="margin:0 0 14px;text-align:left">
     <div style="font-size:12px;color:var(--ink-2);margin-bottom:6px">Games are free — and <b style="color:var(--gold)">multiplayer circles</b> are in free beta. <a href="https://elementlotus.com/product/multiplayer-circles-pass-free-beta/" style="color:var(--gold)">Get the free pass</a> or join the list:</div>
     <div style="display:flex;gap:6px">
-      <input id="mj-em" type="email" placeholder="you@example.com" style="flex:1;min-width:0;padding:9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px">
+      <label for="mj-em" style="position:absolute;left:-9999px">Email</label><input id="mj-em" type="email" aria-label="Email" placeholder="you@example.com" style="flex:1;min-width:0;padding:9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px">
       <button onclick="ohanaJoin('mj-em','mj-msg')" style="padding:9px 12px;border-radius:7px;border:1px solid var(--line);background:var(--s2);color:var(--gold);font-weight:700;cursor:pointer">join</button>
     </div>
     <div id="mj-msg" style="margin-top:5px;font-size:11px;color:var(--gold)"></div>
