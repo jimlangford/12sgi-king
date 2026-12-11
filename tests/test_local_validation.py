@@ -56,14 +56,28 @@ class LocalValidationTests(unittest.TestCase):
         }
         with mock.patch.dict(os.environ, inherited, clear=True):
             env = validation.build_environment(self.run)
+        home = self.run / "empty-home"
         for name in validation.PROFILE_VARS:
-            self.assertEqual(env[name], str(self.run / "empty-home"))
+            self.assertTrue(Path(env[name]) == home or home in Path(env[name]).parents, name)
         self.assertEqual(env["PATH"], os.defpath)
         self.assertEqual(env["KA_SITE"], str(self.run / "a11y/site"))
         self.assertNotIn("PRIVATE_TOKEN", env)
         self.assertNotIn("PYTHONPATH", env)
         self.assertNotIn("KA_PROJECT", env)
-        self.assertEqual(list((self.run / "empty-home").iterdir()), [])
+        # Only the empty profile folders Windows programs expect: no files, nothing from the owner's profile.
+        self.assertEqual([p for p in home.rglob("*") if not p.is_dir()], [])
+
+    def test_private_home_has_the_windows_profile_layout_chrome_needs(self):
+        # Windows Chrome hangs at launch (puppeteer then misreports "browser is already running") when
+        # USERPROFILE has no AppData folders. The private home keeps that shape, still empty.
+        with mock.patch.dict(os.environ, {"PATH": os.defpath}, clear=True):
+            env = validation.build_environment(self.run)
+        home = self.run / "empty-home"
+        self.assertEqual(env["USERPROFILE"], str(home))
+        self.assertEqual(env["APPDATA"], str(home / "AppData" / "Roaming"))
+        self.assertEqual(env["LOCALAPPDATA"], str(home / "AppData" / "Local"))
+        self.assertTrue((home / "AppData" / "Roaming").is_dir())
+        self.assertTrue((home / "AppData" / "Local").is_dir())
 
     def test_accessibility_filters_and_proposals_cannot_bypass_gate(self):
         inherited = {
