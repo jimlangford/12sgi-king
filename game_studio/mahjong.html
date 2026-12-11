@@ -126,6 +126,7 @@ body.style-cards .tile .art{display:block !important}
 
 #layouts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
 #layouts button{font-size:12px;padding:6px 10px;border-radius:999px}
+.bar #reading,.bar #lesson{flex-basis:100%}
 #lesson{text-align:center;min-height:20px;font-size:14px;color:#f0d9a8;margin:2px 0}
 
 #reading{max-width:640px;margin:8px auto;padding:0 14px;text-align:center;color:#f2ead8;font-style:italic;line-height:1.55}
@@ -152,14 +153,14 @@ body.style-cards .tile .art{display:block !important}
 <div class="bar">
   <span class="stat">pairs left <b id="pairs">54</b></span>
   <span class="stat">time <b id="clock">0:00</b></span>
-  <span class="stat">moves <b id="moves">0</b></span>
-  <span class="stat">score <b id="score">0</b></span>
+  <span class="stat">moves <b id="moves">0</b> · score <b id="score">0</b></span>
   <button id="btn-hint">hint</button>
   <button id="btn-shuffle">shuffle</button>
   <button id="btn-new">new game</button>
+  <div id="reading" aria-live="polite"></div><div id="lesson" aria-live="polite"></div>
 </div>
 
-<div id="layouts" aria-label="Ahupuaa layouts"></div><div id="adslot" aria-label="Advertisement"></div><div id="reading" aria-live="polite"></div><div id="lesson" aria-live="polite"></div><div id="styles" aria-label="Tile style unlocks"></div><div id="board-wrap"><div id="board"></div></div>
+<div id="board-wrap"><div id="layouts" role="group" aria-label="Ahupuaa layouts"></div><div id="adslot" role="group" aria-label="Advertisement"></div><div id="styles" role="group" aria-label="Tile style unlocks"></div><div id="board"></div></div>
 
 <div id="overlay"><div class="card">
   <h2 id="ov-title">Pau! 🪷</h2>
