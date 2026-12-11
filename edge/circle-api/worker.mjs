@@ -394,6 +394,8 @@ async function api(request, env, game, action, url, fetcher, now) {
 // time-boxed, never auto-bill; expiry is the end of the paid period.
 const TIERS = { P: "PACK", K: "KAHU", S: "STUDIO", N: "NOADS" };
 const TIER_RANK = { FREE: 0, NOADS: 1, KAHU: 2, PACK: 3, STUDIO: 4 };
+// Every paid pass is ad-free (owner 2026-12-10: "no ads for them" -- Kahu Supporters and up).
+const AD_FREE = new Set(["N", "K", "P", "S"]);
 const ENT_ROUTE = /^\/games\/api\/entitlement\/(validate|me|issue|revoke)$/;
 const CIRCLE_ROUTE = /^\/games\/api\/circles\/(create|join|me)$/;
 const IG_ROUTE = /^\/games\/api\/auth\/instagram\/(start|callback)$/;
@@ -670,7 +672,7 @@ async function entValidate(request, env, fetcher, body, now) {
       .bind(who.id, new Date(now * 1000).toISOString(), hash).run();
     if (bound.meta.changes !== 1) return fail(409, "code_bound_to_other_account");
   }
-  const res = reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", no_ads: row.tier === "N", expires: row.expires_at });
+  const res = reply(200, { ok: true, tier: TIERS[row.tier] || "FREE", no_ads: AD_FREE.has(row.tier), expires: row.expires_at });
   res.headers.set("X-Entitlement-Identity", who.verified ? "verified" : "unverified");
   return res;
 }
@@ -683,10 +685,10 @@ async function entMe(request, env, fetcher, now) {
     "SELECT * FROM pass_codes WHERE bound_fbid = ? AND revoked = 0 ORDER BY expires_at DESC").bind(me).all();
   const active = (results || []).filter((r) => Date.parse(r.expires_at) > now * 1000);
   if (!active.length) return reply(200, { ok: true, tier: "FREE", no_ads: false, expires: null });
-  // Highest curriculum tier wins; no_ads is true if ANY active NOADS code is bound.
+  // Highest curriculum tier wins; no_ads is true if ANY active paid pass is bound.
   let best = active[0];
   for (const r of active) if ((TIER_RANK[TIERS[r.tier]] || 0) > (TIER_RANK[TIERS[best.tier]] || 0)) best = r;
-  return reply(200, { ok: true, tier: TIERS[best.tier] || "FREE", no_ads: active.some((r) => r.tier === "N"), expires: best.expires_at });
+  return reply(200, { ok: true, tier: TIERS[best.tier] || "FREE", no_ads: active.some((r) => AD_FREE.has(r.tier)), expires: best.expires_at });
 }
 
 async function serviceOk(request, env) {
