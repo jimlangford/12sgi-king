@@ -138,14 +138,11 @@ def build():
             "<div class=card><textarea id=ask rows=2 placeholder=\"e.g. can I build an ADU on my parcel, and who funds the council deciding it?\"></textarea>"
             "<div style='margin:.5rem 0'><button class=btn type=button onclick='suggest()'>Ask &mdash; tick the aspects &rarr;</button> "
             "<span class=muted id=engine></span></div><div id=aspects></div></div>")
-    pricebox = ("<h2>3 &middot; Your explainer</h2>"
-            "<div class=card><div class=row><label class=muted>Length &nbsp;<select id=tier>"
-            "<option value=premium_reel>Reel (animated, chant + narration)</option>"
-            "<option value=premium_card>Single card (image)</option>"
-            "<option value=free_cpu>Free preview (our standard reel)</option></select></label>"
-            "<label class=muted>&nbsp;<input type=checkbox id=prio> priority (render now)</label></div>"
-            "<div class=quote id=quote>Pick aspects above for an estimate.</div>"
-            "<button class=btn type=button onclick='order()' id=gobtn>Generate &amp; share</button>"
+    pricebox = ("<h2>3 &middot; Your explainer &mdash; free</h2>"
+            "<div class=card><div class=row><label class=muted>Kind &nbsp;<select id=tier>"
+            "<option value=free_cpu>Reel (animated, chant + narration) &mdash; free</option></select></label></div>"
+            "<div class=quote id=quote>Every explainer is free. Pick aspects above.</div>"
+            "<button class=btn type=button onclick='order()' id=gobtn>Make my free explainer</button>"
             "<div class=muted id=gonote style='margin-top:.4rem'></div></div>")
     cb = ("<div class=cb>&#9790;&#9728; <b>The curse-breaker.</b> Where a relationship or a recusal touches a decision, we "
           "name it as a <b>question</b>, never an accusation &mdash; the official can disclose, recuse, or decide in the open; "
@@ -155,7 +152,7 @@ def build():
            "<a href='king/civic/templates/title19-system/Title19%20System.html'>the Title 19 System</a> &middot; "
            "<a href='testifiers_maui.html'>who testifies</a> &middot; <a href='council_votes_maui.html'>council votes</a></p>"
            "<div class=foot>govOS explainer &middot; moon: kaulana mahina &middot; sourced public record, framed as questions &middot; "
-           "premium renders are buyer-funded; the free preview is our standard local reel &middot; generated " + gen + "</div>")
+           "every explainer is free &middot; generated " + gen + "</div>")
     html = head + STYLE + hero + datepick + intake + pricebox + cb + nav + data + _SCRIPT
     open(os.path.join(M, "explainer.html"), "w", encoding="utf-8", newline="\n").write(html)
     print("explainer_page: explainer.html (%d moon days, %d agenda, %d aspects, backend=%s)"
