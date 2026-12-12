@@ -1,0 +1,5944 @@
+{
+ "Cook": {
+  "meetings": 78,
+  "ayes": 915,
+  "noes": 30,
+  "recused": 0,
+  "excused": 55,
+  "total_votes": 945,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": null,
+    "motion": "Motion AMEND",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": []
+ },
+ "Johnson": {
+  "meetings": 78,
+  "ayes": 824,
+  "noes": 43,
+  "recused": 0,
+  "excused": 133,
+  "total_votes": 867,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND Reso",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": null,
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": []
+ },
+ "Lee": {
+  "meetings": 78,
+  "ayes": 965,
+  "noes": 33,
+  "recused": 0,
+  "excused": 2,
+  "total_votes": 998,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": null,
+    "motion": "Motion AMEND",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": []
+ },
+ "Paltin": {
+  "meetings": 78,
+  "ayes": 953,
+  "noes": 35,
+  "recused": 0,
+  "excused": 12,
+  "total_votes": 988,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": null,
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": []
+ },
+ "Rawlins-Fernandez": {
+  "meetings": 78,
+  "ayes": 857,
+  "noes": 52,
+  "recused": 0,
+  "excused": 91,
+  "total_votes": 909,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": null,
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": null,
+    "motion": "Motion ADOPT, as",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": null,
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": []
+ },
+ "Sinenci": {
+  "meetings": 78,
+  "ayes": 903,
+  "noes": 39,
+  "recused": 0,
+  "excused": 58,
+  "total_votes": 942,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": null,
+    "motion": "Motion AMEND",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": null,
+    "motion": "Motion ADOPT, as",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": null,
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": []
+ },
+ "Sugimura": {
+  "meetings": 78,
+  "ayes": 942,
+  "noes": 42,
+  "recused": 0,
+  "excused": 16,
+  "total_votes": 984,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": null,
+    "motion": "Motion AMEND",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": null,
+    "motion": "Motion FILE",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": null,
+    "motion": "Motion PASS Bills",
+    "vote": "NO",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": []
+ },
+ "Uu-Hodgins": {
+  "meetings": 78,
+  "ayes": 877,
+  "noes": 23,
+  "recused": 2,
+  "excused": 98,
+  "total_votes": 900,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": null,
+    "motion": "Motion AMEND",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": null,
+    "motion": null,
+    "vote": "RECUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": null,
+    "motion": "Motion ADOPT",
+    "vote": "RECUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "EXCUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": null,
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": [
+   {
+    "date": "2026-08-25",
+    "meeting": "County Council Meeting",
+    "item": null,
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "meeting": "County Council Meeting",
+    "item": null,
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   }
+  ]
+ },
+ "Batangan": {
+  "meetings": 36,
+  "ayes": 355,
+  "noes": 12,
+  "recused": 10,
+  "excused": 56,
+  "total_votes": 367,
+  "vote_log": [
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-23",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "CC 26-24",
+    "motion": "Motion AMEND Reso",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": null,
+    "motion": "Motion AMEND",
+    "vote": "NO",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 97",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-07-24",
+    "item": "BILL 73",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1385/files/minutes/5908"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 102",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-11",
+    "item": "BILL 95",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1387/files/minutes/5918"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 98",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 101",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "Bill 55",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 109",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 111",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-08-25",
+    "item": "BILL 112",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1388/files/minutes/5924"
+   },
+   {
+    "date": "2026-09-04",
+    "item": null,
+    "motion": "Motion ADOPT, as",
+    "vote": "RECUSED",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "BILL 116",
+    "motion": "Motion AMEND",
+    "vote": "RECUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 118",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 119",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 120",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 121",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 98",
+    "motion": "Motion PASS on first",
+    "vote": "RECUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "item": "Bill 101",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-25",
+    "motion": "Motion AMEND per",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 124",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 125",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 126",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 127",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 128",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 129",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 130",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 163",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 117",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "Bill 118",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion ADOPT, as",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-09-29",
+    "item": "CC 26-26",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1392/files/minutes/5938"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 133",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 134",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 135",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 136",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-09",
+    "item": "BILL 138",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1394/files/minutes/5945"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-27",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 143",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "FAILED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 144",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 145",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 147",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 148",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 149",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 150",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 85",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 124",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "CC 26-28",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 126",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 133",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 134",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-10-23",
+    "item": "BILL 138",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1395/files/minutes/5946"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion FILE",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 94",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 139",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 100",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 89",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 109",
+    "motion": "Motion ADOPT",
+    "vote": "RECUSED",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 141",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "Bill 116",
+    "motion": "Motion ADOPT",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 157",
+    "motion": "Motion AMEND,",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 155",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 156",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 158",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 160",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 161",
+    "motion": "Motion PASS on first",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 163",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 55",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 97",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 130",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion PASS on",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "CC 26-30",
+    "motion": "Motion AMEND",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   },
+   {
+    "date": "2026-11-13",
+    "item": "BILL 150",
+    "motion": "Motion PASS Bills",
+    "vote": "AYE",
+    "result": "PASSED",
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ],
+  "recusals": [
+   {
+    "date": "2026-05-15",
+    "meeting": "County Council Meeting",
+    "item": "CC 26-11",
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1376/files/minutes/5888"
+   },
+   {
+    "date": "2026-06-05",
+    "meeting": "County Council Meeting",
+    "item": null,
+    "dollars": [
+     "$500,000"
+    ],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1378/files/minutes/5899"
+   },
+   {
+    "date": "2026-06-05",
+    "meeting": "County Council Meeting",
+    "item": "Bill 55",
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1378/files/minutes/5899"
+   },
+   {
+    "date": "2026-06-19",
+    "meeting": "County Council Meeting",
+    "item": null,
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1383/files/minutes/5900"
+   },
+   {
+    "date": "2026-06-19",
+    "meeting": "County Council Meeting",
+    "item": null,
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1383/files/minutes/5900"
+   },
+   {
+    "date": "2026-09-04",
+    "meeting": "County Council Meeting",
+    "item": null,
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "meeting": "County Council Meeting",
+    "item": "BILL 116",
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-09-04",
+    "meeting": "County Council Meeting",
+    "item": "Bill 98",
+    "dollars": [
+     "$10,000,000"
+    ],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1389/files/minutes/5926"
+   },
+   {
+    "date": "2026-11-13",
+    "meeting": "County Council Meeting",
+    "item": "Bill 109",
+    "dollars": [],
+    "url": "https://mauicounty.portal.civicclerk.com/event/1396/files/minutes/5955"
+   }
+  ]
+ }
+}
