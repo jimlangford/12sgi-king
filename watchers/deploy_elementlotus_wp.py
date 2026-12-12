@@ -63,9 +63,6 @@ INTERNAL_PAGE_REWRITES = {
     "partner.html": "/partner/",
     "studio.html": "/studio/",
     "civic.html": "/civic/",
-    # 2026-12-12: the static shell's own sign-in page does not exist on WordPress; the member sign-in there is
-    # WooCommerce's account page (a bare login.html would be a dead link on elementlotus.com).
-    "login.html": "/my-account/",
 }
 
 PRIMARY_NAVIGATION = (

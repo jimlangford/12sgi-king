@@ -41,7 +41,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold-hi);outline-o
 .nav details[open]>ul a{display:block;padding:8px 10px;border-radius:6px}
 .nav details[open]>ul a:hover{background:var(--panel-2)}
 .element-lotus-menu{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
-.element-lotus-menu>li{position:relative;display:flex;align-items:center;line-height:1.4}
+.element-lotus-menu>li{position:relative}
 .element-lotus-menu summary{cursor:pointer;list-style:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .element-lotus-menu summary::-webkit-details-marker{display:none}
 .element-lotus-menu details[open]>ul{position:absolute;z-index:5;top:100%;left:0;min-width:210px;margin:10px 0 0;padding:8px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
