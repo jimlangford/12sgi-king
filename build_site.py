@@ -328,6 +328,8 @@ EXTRA_PAGES = [# interactive parcel/TMK map (live Hawaii Statewide GIS) — embe
                # public outreach: seeking a 501(c)(3) fiscal-sponsor partner (2026-06-15)
                "partner.html",
                "feature_board.html",   # "Build Our Government Software" — public request + vote board (free tier)
+               # council one-sheet (owner approved 2026-12-11): free-first offer, Woo store prices only
+               "council_offering_onesheet.html",
                # commerce/consumer-protection legal pages (required before charging — FTC/ROSCA + Stripe)
                "terms.html", "privacy.html", "refunds.html"]
 DATA = ["statewide_money.json", "donor_profiles.json", "officials.json", "parity_check.json",
