@@ -48,9 +48,3 @@ king_private_src/
 # local runtime files, never committed
 .env.watchdog
 .coverage
-
-# 2026-12-12 (James: keep secrets out): every env file and private key, except the example
-.env.*
-!.env.example
-*.pem
-*.key

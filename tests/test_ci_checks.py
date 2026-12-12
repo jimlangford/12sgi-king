@@ -112,8 +112,7 @@ class CICheckTests(unittest.TestCase):
             "line\nbreak.py", "unicode-aloha-ā.py",
         ]
         for name in names:
-            if "\n" not in name or os.name != "nt":
-                self.write(name)
+            self.write(name)
         self.write("legacy.py")
         status = (
             "M  staged.py\0 M unstaged.py\0?? new file.py\0"
@@ -124,18 +123,7 @@ class CICheckTests(unittest.TestCase):
             ci_checks, "git",
             side_effect=["refs/remotes/origin/main\n", "ok", "ok", "", status],
         ) as git:
-            if os.name == "nt":
-                is_file = ci_checks.Path.is_file
-
-                def is_file_with_synthetic_newline(path):
-                    if path.name == "line\nbreak.py":
-                        return True
-                    return is_file(path)
-
-                with mock.patch.object(ci_checks.Path, "is_file", is_file_with_synthetic_newline):
-                    self.assertEqual(ci_checks.changed_python(), set(names))
-            else:
-                self.assertEqual(ci_checks.changed_python(), set(names))
+            self.assertEqual(ci_checks.changed_python(), set(names))
         diff = git.call_args_list[3].args
         self.assertIn("refs/remotes/origin/main...HEAD", diff)
         self.assertNotIn("HEAD^", " ".join(diff))
