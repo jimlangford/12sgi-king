@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## Local-first continuity and public accessibility — 2026-12-13
+
+- MERGED: PR #531 (local-first continuity checker) as `a5b9cebcb`; PR #556 (Commentary Seat and govOS signup accessibility repair) as `d594627b`.
+- CHANGED: explicit-ref read-only continuity checker, malformed-input diagnostics, six isolated regression tests and hosted PR CI; repaired the two page landmarks, skip navigation, visible links and contrast, pruning only their resolved findings.
+- PRESERVED: local Git independence; the checker reads only the selected local repository and never changes refs, remotes or working files. Existing generated site output and local work were preserved.
+- VERIFY: both PRs passed hosted checks, including all four full-site accessibility shards, Python 3.11/3.12 tests, lint and secret scan. The six continuity tests passed locally. Local main-source rebuild completed 31 lanes with zero failures; instant publish promoted the Docker origin, WordPress sync updated 28 pages with zero failures, a fresh currency check passed, and both repaired `12sgi.com/king/` routes returned HTTP 200 with the expected landmarks. One System recorded the fix and rebuilt three local models.
+- NEXT: the system-wide self-healing goal remains open. Resume the split-card plan-pieces handoff against current Work Board state, then trace the 316-commit/359-file public checkout divergence by provenance; preserve dirty generated files and don't reset or bulk-stage them.
+- LOCAL-AI LEARNING: shared continuity checks must be testable locally against explicit refs, fail closed on unrelated histories, and report actionable reasons. Recheck the actual serving route after a build; a successful source build alone does not prove the public snapshot updated.
+
+
 ## Quad OS sales page — 2026-12-10
 
 - BRANCH: `feat/quad-os-sales-page`, based on `main` at `1584c70a`.
