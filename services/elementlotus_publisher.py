@@ -10,6 +10,7 @@ import json
 import os
 import sqlite3
 import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -27,16 +28,26 @@ PRIVATE_DIR = Path(os.environ.get("LOCAL_AI_PUBLISH_DATA", Path.home() / ".quad-
 DB = PRIVATE_DIR / "elementlotus.sqlite3"
 ALLOWED = {"/", "/about/", "/contact/", "/films/", "/music/", "/partner/", "/studio/", "/civic/"}
 TRANSIENT = {408, 425, 429, 500, 502, 503, 504}
+# Owner 2026-12-12: "leave /partner as is". The package still carries it; publish never writes it.
+HELD_PAGES = {"/partner/"}
 
 
+@contextmanager
 def _db():
     PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
-    conn.execute("CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, status TEXT NOT NULL, started_at TEXT NOT NULL, updated_at TEXT NOT NULL, details TEXT NOT NULL)")
-    conn.execute("CREATE TABLE IF NOT EXISTS backups(run_id TEXT NOT NULL, slug TEXT NOT NULL, page_id INTEGER NOT NULL, before_json TEXT NOT NULL, before_hash TEXT NOT NULL, after_hash TEXT, status TEXT NOT NULL, PRIMARY KEY(run_id,slug))")
-    conn.commit()
-    return conn
+    try:
+        conn.execute("CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, status TEXT NOT NULL, started_at TEXT NOT NULL, updated_at TEXT NOT NULL, details TEXT NOT NULL)")
+        conn.execute("CREATE TABLE IF NOT EXISTS backups(run_id TEXT NOT NULL, slug TEXT NOT NULL, page_id INTEGER NOT NULL, before_json TEXT NOT NULL, before_hash TEXT NOT NULL, after_hash TEXT, status TEXT NOT NULL, PRIMARY KEY(run_id,slug))")
+        conn.commit()
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def _credentials():
@@ -92,14 +103,16 @@ def status():
     connector = get_token("wordpress")
     return {"service": "elementlotus-wordpress-publisher", "healthy": bool(connector and connector.get("access_token")),
             "connector_configured": bool(connector and connector.get("access_token")),
-            "last_run": dict(row) if row else None, "scope": sorted(ALLOWED)}
+            "last_run": dict(row) if row else None, "scope": sorted(ALLOWED - HELD_PAGES),
+            "held_scope": sorted(HELD_PAGES)}
 
 
 def preview():
     pages = plan()
-    return {"site": "ElementLOTUS.com", "count": len(pages), "pages": [
+    live = [page for page in pages if page["slug"] not in HELD_PAGES]
+    return {"site": "ElementLOTUS.com", "count": len(live), "held": sorted(HELD_PAGES), "pages": [
         {"slug": page["slug"], "title": page["title"], "sha256": page["sha256"]}
-        for page in pages
+        for page in live
     ]}
 
 
@@ -107,7 +120,7 @@ def publish(run_id: str):
     """Apply the checked-in eight page package, preserving live backups per page."""
     base, auth = _credentials()
     headers = {"Authorization": auth, "Content-Type": "application/json"}
-    pages = plan()
+    pages = [page for page in plan() if page["slug"] not in HELD_PAGES]
     now = datetime.now(timezone.utc).isoformat()
     with _db() as conn:
         existing = conn.execute("SELECT status FROM runs WHERE id=?", (run_id,)).fetchone()
@@ -190,3 +203,13 @@ def recover(run_id: str):
         conn.execute("UPDATE runs SET status=?,updated_at=?,details=? WHERE id=?", ("recovered" if not skipped else "recovery_partial", datetime.now(timezone.utc).isoformat(), json.dumps({"restored": restored, "skipped_remote_changed": skipped}), run_id))
         conn.commit()
     return {"run_id": run_id, "status": "recovered" if not skipped else "recovery_partial", "restored": restored, "skipped_remote_changed": skipped}
+
+
+if __name__ == "__main__":   # python services/elementlotus_publisher.py status|preview|publish RUN_ID|recover RUN_ID
+    import sys
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if cmd in ("publish", "recover") and len(sys.argv) < 3:
+        raise SystemExit("usage: elementlotus_publisher.py %s RUN_ID" % cmd)
+    out = {"status": status, "preview": preview}.get(cmd, lambda: None)() if cmd in ("status", "preview") else \
+        (publish if cmd == "publish" else recover)(sys.argv[2])
+    print(json.dumps(out, indent=1, default=str))
