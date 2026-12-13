@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## Local-first PR continuity gate — 2026-12-13
+
+- BRANCH: `chatgpt/pr-continuity-gate-20261209`, updated from current `main` in an isolated worktree.
+- CHANGED: explicit-ref continuity checker, malformed-input diagnostics, isolated regression tests, and hosted CI execution of those tests.
+- PRESERVED: local Git independence; the checker reads only the selected local repository and never changes refs, remotes, or working files.
+- VERIFY: six standard-library regression tests pass on Windows, covering valid data, missing handoff, feed rewrite, duplicate IDs, malformed JSON and unrelated history. Current-main merge conflicts were resolved while preserving the concurrent handoff and feed entries; hosted CI is pending.
+- NEXT: confirm GitHub checks on PR #531; merge only after the local and hosted checks pass.
+- LOCAL-AI LEARNING: shared continuity checks must be testable locally against explicit refs, fail closed on unrelated histories, and report a short actionable reason.
+
+
 ## Quad OS sales page — 2026-12-10
 
 - BRANCH: `feat/quad-os-sales-page`, based on `main` at `1584c70a`.
