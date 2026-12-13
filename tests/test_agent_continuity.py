@@ -5,7 +5,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 CHECKER = ROOT / "tools" / "check_agent_continuity.py"
 FEED = "docs/AI_CHANGE_FEED.jsonl"

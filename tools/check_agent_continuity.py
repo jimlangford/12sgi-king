@@ -7,7 +7,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 HANDOFF = "docs/ACTIVE_AGENT_HANDOFF.md"
 FEED = "docs/AI_CHANGE_FEED.jsonl"
 EVENT_FIELDS = ("event_id", "timestamp", "actor", "summary", "evidence", "delivery")
