@@ -1,5 +1,14 @@
 # Active Agent Handoff
 
+## Element LOTUS publisher merge and release status — 2026-12-13
+
+- MERGED: PR #555 as `177c7ea00`; every hosted check passed, including agent continuity, Python 3.11/3.12 tests, lint, secret scan, and all four accessibility shards.
+- DEPLOYED: the private V2 deployment run `49114535583` completed with service readiness checks passing. This confirms the backend deploy, not a WordPress page write.
+- PREVIEW: the merged package is seven writable routes; `/partner/` is clearly held out. The Contact page includes the Jetpack contact form block. The publisher regression test proves the held route is not fetched or written, and SQLite handles close after each transaction.
+- PUBLISH STATUS: the WordPress page write is still pending. The local publisher connector is unconfigured and the owner publisher route has not been verified through its serving path. Do not report these pages as published.
+- NEXT: make the owner-authenticated publisher reachable with the existing connector, publish the seven previewed routes, and verify their live HTML while preserving `/partner/`.
+- LOCAL-AI LEARNING: backend readiness and public page delivery are separate facts; report each from its own live receipt.
+
 ## Element LOTUS publisher safeguard — 2026-12-13
 
 - REVIEWED: PR #555's existing owner-directed `/partner/` hold was applied in preview and publish, but its plan still contained all eight routes and status misleadingly described the held route as writable. SQLite connection contexts also committed without closing the connection, which can leave the journal locked on Windows.
