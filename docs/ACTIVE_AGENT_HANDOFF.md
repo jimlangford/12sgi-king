@@ -1,42 +1,5 @@
 # Active Agent Handoff
 
-## Element LOTUS publisher safeguard — 2026-12-13
-
-- REVIEWED: PR #555's existing owner-directed `/partner/` hold was applied in preview and publish, but its plan still contained all eight routes and status misleadingly described the held route as writable. SQLite connection contexts also committed without closing the connection, which can leave the journal locked on Windows.
-- CHANGED: added regression coverage proving `/partner/` is absent from preview and is never fetched or written during publish; publisher database contexts now commit or roll back and always close their connection.
-- VERIFY: focused Windows unittest passes (1 test); `git diff --check` passes. Hosted PR checks are pending the branch update. No WordPress write or production action occurred.
-- NEXT: let PR #555 hosted checks finish, then merge only when all required checks pass. The held partnership page remains owner-managed.
-- LOCAL-AI LEARNING: database context managers must close SQLite handles on Windows, and publisher preview and execution must honor the same explicit held-route list.
-
-## Local-first continuity and public accessibility — 2026-12-13
-
-- MERGED: PR #531 (local-first continuity checker) as `a5b9cebcb`; PR #556 (Commentary Seat and govOS signup accessibility repair) as `d594627b`.
-- CHANGED: explicit-ref read-only continuity checker, malformed-input diagnostics, six isolated regression tests and hosted PR CI; repaired the two page landmarks, skip navigation, visible links and contrast, pruning only their resolved findings.
-- PRESERVED: local Git independence; the checker reads only the selected local repository and never changes refs, remotes or working files. Existing generated site output and local work were preserved.
-- VERIFY: both PRs passed hosted checks, including all four full-site accessibility shards, Python 3.11/3.12 tests, lint and secret scan. The six continuity tests passed locally. Local main-source rebuild completed 31 lanes with zero failures; instant publish promoted the Docker origin, WordPress sync updated 28 pages with zero failures, a fresh currency check passed, and both repaired `12sgi.com/king/` routes returned HTTP 200 with the expected landmarks. One System recorded the fix and rebuilt three local models.
-- NEXT: the system-wide self-healing goal remains open. Resume the split-card plan-pieces handoff against current Work Board state, then trace the 316-commit/359-file public checkout divergence by provenance; preserve dirty generated files and don't reset or bulk-stage them.
-- LOCAL-AI LEARNING: shared continuity checks must be testable locally against explicit refs, fail closed on unrelated histories, and report actionable reasons. Recheck the actual serving route after a build; a successful source build alone does not prove the public snapshot updated.
-
-
-## Quad OS sales page — 2026-12-10
-
-- BRANCH: `feat/quad-os-sales-page`, based on `main` at `1584c70a`.
-- OWNER: James approved publishing this page on 12sgi.com on 2026-12-10.
-- CHANGED: new source `sales_pages/quad_os.html` (self-contained, carries the `standalone-aurora` marker so the recolor pass leaves its palette and nav alone); `build_site.py` lane `quad_os_sales` copies it to `site/quad_os.html`; `platform.html` footer links to it.
-- PRESERVED: no billing, no license terms, no county figures; quote buttons go to the existing elementlotus.com contact form and the public email already on the site.
-- VERIFY: isolated `KA_SITE` build completed 31 lanes, 0 failed; the built page is byte-identical to the source. The three failing tests in `test_king_go_wrapper_parity.py` and `test_public_frontdoor.py` fail the same way on `main` without this change.
-- NEXT: after merge, let the local website pipeline build and promote, then confirm `https://12sgi.com/quad_os.html` returns the page at 320px and desktop.
-- LOCAL-AI LEARNING: add a self-styled public page as a source file plus a copy lane; never edit `site/` directly.
-
-## Kōnane and Weiqi board art moved into source — 2026-12-09
-
-- BRANCH: `fix/game-boards-source`, based on `main` at `7981e570`.
-- INSPECTED: the 2.5D board redesign (`40a6b68d`, `1dbff553`) edited only `site/games/`. `build_site.py` replaces that folder from `game_studio/` on every build, so the redesign was lost and the public pages showed the older boards.
-- CHANGED: `game_studio/konane.html` and `game_studio/weiqi.html` now carry the redesign together with the phone-fit fixes from #528 and #529. `blog_posts_seed.json` gains the 2026-12-08 development digest that existed only on the serving branch.
-- VERIFY: isolated `build_site.py` completed 30 lanes with 0 failed. Both built pages passed Chromium at 320, 390, 768 and 1280px with no overflow or JavaScript errors, and legal moves registered at each width. 33 focused tests passed.
-- NEXT: after merge, let the local website pipeline build, then verify both public routes. Do not push the serving branch to `main`; its committed game pages are older.
-- LOCAL-AI LEARNING: edit games in `game_studio/`, never in `site/games/`, because the build overwrites `site/games/`.
-
 # Weiqi mobile canvas fit — 2026-12-09
 
 - BRANCH: `codex/weiqi-320-mobile-fix`, based on current `main` at `1573e8e2`.
