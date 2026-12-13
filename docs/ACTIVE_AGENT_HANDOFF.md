@@ -1,5 +1,34 @@
 # Active Agent Handoff
 
+## Local-first PR continuity gate — 2026-12-13
+
+- BRANCH: `chatgpt/pr-continuity-gate-20261209`, updated from current `main` in an isolated worktree.
+- CHANGED: explicit-ref continuity checker, malformed-input diagnostics, isolated regression tests, and hosted CI execution of those tests.
+- PRESERVED: local Git independence; the checker reads only the selected local repository and never changes refs, remotes, or working files.
+- VERIFY: six standard-library regression tests pass on Windows, covering valid data, missing handoff, feed rewrite, duplicate IDs, malformed JSON and unrelated history. Current-main merge conflicts were resolved while preserving the concurrent handoff and feed entries; hosted CI is pending.
+- NEXT: confirm GitHub checks on PR #531; merge only after the local and hosted checks pass.
+- LOCAL-AI LEARNING: shared continuity checks must be testable locally against explicit refs, fail closed on unrelated histories, and report a short actionable reason.
+
+
+## Quad OS sales page — 2026-12-10
+
+- BRANCH: `feat/quad-os-sales-page`, based on `main` at `1584c70a`.
+- OWNER: James approved publishing this page on 12sgi.com on 2026-12-10.
+- CHANGED: new source `sales_pages/quad_os.html` (self-contained, carries the `standalone-aurora` marker so the recolor pass leaves its palette and nav alone); `build_site.py` lane `quad_os_sales` copies it to `site/quad_os.html`; `platform.html` footer links to it.
+- PRESERVED: no billing, no license terms, no county figures; quote buttons go to the existing elementlotus.com contact form and the public email already on the site.
+- VERIFY: isolated `KA_SITE` build completed 31 lanes, 0 failed; the built page is byte-identical to the source. The three failing tests in `test_king_go_wrapper_parity.py` and `test_public_frontdoor.py` fail the same way on `main` without this change.
+- NEXT: after merge, let the local website pipeline build and promote, then confirm `https://12sgi.com/quad_os.html` returns the page at 320px and desktop.
+- LOCAL-AI LEARNING: add a self-styled public page as a source file plus a copy lane; never edit `site/` directly.
+
+## Kōnane and Weiqi board art moved into source — 2026-12-09
+
+- BRANCH: `fix/game-boards-source`, based on `main` at `7981e570`.
+- INSPECTED: the 2.5D board redesign (`40a6b68d`, `1dbff553`) edited only `site/games/`. `build_site.py` replaces that folder from `game_studio/` on every build, so the redesign was lost and the public pages showed the older boards.
+- CHANGED: `game_studio/konane.html` and `game_studio/weiqi.html` now carry the redesign together with the phone-fit fixes from #528 and #529. `blog_posts_seed.json` gains the 2026-12-08 development digest that existed only on the serving branch.
+- VERIFY: isolated `build_site.py` completed 30 lanes with 0 failed. Both built pages passed Chromium at 320, 390, 768 and 1280px with no overflow or JavaScript errors, and legal moves registered at each width. 33 focused tests passed.
+- NEXT: after merge, let the local website pipeline build, then verify both public routes. Do not push the serving branch to `main`; its committed game pages are older.
+- LOCAL-AI LEARNING: edit games in `game_studio/`, never in `site/games/`, because the build overwrites `site/games/`.
+
 # Weiqi mobile canvas fit — 2026-12-09
 
 - BRANCH: `codex/weiqi-320-mobile-fix`, based on current `main` at `1573e8e2`.
