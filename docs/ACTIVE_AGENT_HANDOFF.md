@@ -1,13 +1,13 @@
 # Active Agent Handoff
 
-## Local-first PR continuity gate — 2026-12-13
+## Local-first continuity and public accessibility — 2026-12-13
 
-- BRANCH: `chatgpt/pr-continuity-gate-20261209`, updated from current `main` in an isolated worktree.
-- CHANGED: explicit-ref continuity checker, malformed-input diagnostics, isolated regression tests, and hosted CI execution of those tests.
-- PRESERVED: local Git independence; the checker reads only the selected local repository and never changes refs, remotes, or working files.
-- VERIFY: six standard-library regression tests pass on Windows, covering valid data, missing handoff, feed rewrite, duplicate IDs, malformed JSON and unrelated history. Current-main merge conflicts were resolved while preserving the concurrent handoff and feed entries; hosted CI is pending.
-- NEXT: confirm GitHub checks on PR #531; merge only after the local and hosted checks pass.
-- LOCAL-AI LEARNING: shared continuity checks must be testable locally against explicit refs, fail closed on unrelated histories, and report a short actionable reason.
+- MERGED: PR #531 (local-first continuity checker) as `a5b9cebcb`; PR #556 (Commentary Seat and govOS signup accessibility repair) as `d594627b`.
+- CHANGED: explicit-ref read-only continuity checker, malformed-input diagnostics, six isolated regression tests and hosted PR CI; repaired the two page landmarks, skip navigation, visible links and contrast, pruning only their resolved findings.
+- PRESERVED: local Git independence; the checker reads only the selected local repository and never changes refs, remotes or working files. Existing generated site output and local work were preserved.
+- VERIFY: both PRs passed hosted checks, including all four full-site accessibility shards, Python 3.11/3.12 tests, lint and secret scan. The six continuity tests passed locally. Local main-source rebuild completed 31 lanes with zero failures; instant publish promoted the Docker origin, WordPress sync updated 28 pages with zero failures, a fresh currency check passed, and both repaired `12sgi.com/king/` routes returned HTTP 200 with the expected landmarks. One System recorded the fix and rebuilt three local models.
+- NEXT: the system-wide self-healing goal remains open. Resume the split-card plan-pieces handoff against current Work Board state, then trace the 316-commit/359-file public checkout divergence by provenance; preserve dirty generated files and don't reset or bulk-stage them.
+- LOCAL-AI LEARNING: shared continuity checks must be testable locally against explicit refs, fail closed on unrelated histories, and report actionable reasons. Recheck the actual serving route after a build; a successful source build alone does not prove the public snapshot updated.
 
 
 ## Quad OS sales page — 2026-12-10
