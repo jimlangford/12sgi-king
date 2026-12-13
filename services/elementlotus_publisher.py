@@ -10,6 +10,7 @@ import json
 import os
 import sqlite3
 import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -31,14 +32,22 @@ TRANSIENT = {408, 425, 429, 500, 502, 503, 504}
 HELD_PAGES = {"/partner/"}
 
 
+@contextmanager
 def _db():
     PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
-    conn.execute("CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, status TEXT NOT NULL, started_at TEXT NOT NULL, updated_at TEXT NOT NULL, details TEXT NOT NULL)")
-    conn.execute("CREATE TABLE IF NOT EXISTS backups(run_id TEXT NOT NULL, slug TEXT NOT NULL, page_id INTEGER NOT NULL, before_json TEXT NOT NULL, before_hash TEXT NOT NULL, after_hash TEXT, status TEXT NOT NULL, PRIMARY KEY(run_id,slug))")
-    conn.commit()
-    return conn
+    try:
+        conn.execute("CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, status TEXT NOT NULL, started_at TEXT NOT NULL, updated_at TEXT NOT NULL, details TEXT NOT NULL)")
+        conn.execute("CREATE TABLE IF NOT EXISTS backups(run_id TEXT NOT NULL, slug TEXT NOT NULL, page_id INTEGER NOT NULL, before_json TEXT NOT NULL, before_hash TEXT NOT NULL, after_hash TEXT, status TEXT NOT NULL, PRIMARY KEY(run_id,slug))")
+        conn.commit()
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def _credentials():
@@ -94,7 +103,8 @@ def status():
     connector = get_token("wordpress")
     return {"service": "elementlotus-wordpress-publisher", "healthy": bool(connector and connector.get("access_token")),
             "connector_configured": bool(connector and connector.get("access_token")),
-            "last_run": dict(row) if row else None, "scope": sorted(ALLOWED)}
+            "last_run": dict(row) if row else None, "scope": sorted(ALLOWED - HELD_PAGES),
+            "held_scope": sorted(HELD_PAGES)}
 
 
 def preview():

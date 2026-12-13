@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## Element LOTUS publisher safeguard — 2026-12-13
+
+- REVIEWED: PR #555's existing owner-directed `/partner/` hold was applied in preview and publish, but its plan still contained all eight routes and status misleadingly described the held route as writable. SQLite connection contexts also committed without closing the connection, which can leave the journal locked on Windows.
+- CHANGED: added regression coverage proving `/partner/` is absent from preview and is never fetched or written during publish; publisher database contexts now commit or roll back and always close their connection.
+- VERIFY: focused Windows unittest passes (1 test); `git diff --check` passes. Hosted PR checks are pending the branch update. No WordPress write or production action occurred.
+- NEXT: let PR #555 hosted checks finish, then merge only when all required checks pass. The held partnership page remains owner-managed.
+- LOCAL-AI LEARNING: database context managers must close SQLite handles on Windows, and publisher preview and execution must honor the same explicit held-route list.
+
 ## Local-first continuity and public accessibility — 2026-12-13
 
 - MERGED: PR #531 (local-first continuity checker) as `a5b9cebcb`; PR #556 (Commentary Seat and govOS signup accessibility repair) as `d594627b`.
