@@ -56,14 +56,28 @@ class LocalValidationTests(unittest.TestCase):
         }
         with mock.patch.dict(os.environ, inherited, clear=True):
             env = validation.build_environment(self.run)
+        home = self.run / "empty-home"
         for name in validation.PROFILE_VARS:
-            self.assertEqual(env[name], str(self.run / "empty-home"))
+            self.assertTrue(Path(env[name]) == home or home in Path(env[name]).parents, name)
         self.assertEqual(env["PATH"], os.defpath)
         self.assertEqual(env["KA_SITE"], str(self.run / "a11y/site"))
         self.assertNotIn("PRIVATE_TOKEN", env)
         self.assertNotIn("PYTHONPATH", env)
         self.assertNotIn("KA_PROJECT", env)
-        self.assertEqual(list((self.run / "empty-home").iterdir()), [])
+        # Only the empty profile folders Windows programs expect: no files, nothing from the owner's profile.
+        self.assertEqual([p for p in home.rglob("*") if not p.is_dir()], [])
+
+    def test_private_home_has_the_windows_profile_layout_chrome_needs(self):
+        # Windows Chrome hangs at launch (puppeteer then misreports "browser is already running") when
+        # USERPROFILE has no AppData folders. The private home keeps that shape, still empty.
+        with mock.patch.dict(os.environ, {"PATH": os.defpath}, clear=True):
+            env = validation.build_environment(self.run)
+        home = self.run / "empty-home"
+        self.assertEqual(env["USERPROFILE"], str(home))
+        self.assertEqual(env["APPDATA"], str(home / "AppData" / "Roaming"))
+        self.assertEqual(env["LOCALAPPDATA"], str(home / "AppData" / "Local"))
+        self.assertTrue((home / "AppData" / "Roaming").is_dir())
+        self.assertTrue((home / "AppData" / "Local").is_dir())
 
     def test_accessibility_filters_and_proposals_cannot_bypass_gate(self):
         inherited = {
@@ -191,10 +205,23 @@ class LocalValidationTests(unittest.TestCase):
         self.assertIn("Missing locked accessibility dependencies", result["errors"][0])
         execute.assert_not_called()
 
+    @unittest.skipUnless(os.name == "nt", "Windows npm lookup")
+    def test_windows_npm_runs_its_js_entry_with_node_not_the_batch_file(self):
+        tools = self.workspace / "nodejs"
+        cli = tools / "node_modules" / "npm" / "bin" / "npm-cli.js"
+        cli.parent.mkdir(parents=True)
+        cli.write_text("")
+        found = {"npm": str(tools / "npm.cmd"), "node": str(tools / "node.exe")}
+        with mock.patch.object(validation.shutil, "which", side_effect=found.get):
+            self.assertEqual(validation.npm_command(), [found["node"], str(cli)])
+        cli.unlink()
+        with mock.patch.object(validation.shutil, "which", side_effect=found.get):
+            self.assertIsNone(validation.npm_command())
+
     def test_browser_scratch_failure_is_actionable_without_environment_details(self):
         for name in ("axe-core", "puppeteer-core"):
             (self.root / "tools/a11y/node_modules" / name).mkdir(parents=True)
-        with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"):
+        with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"), mock.patch.object(validation, "npm_command", return_value=["/tools/npm"]):
             with mock.patch.object(
                 validation, "browser_scratch_directory", side_effect=ValueError("private path")
             ):
@@ -217,7 +244,7 @@ class LocalValidationTests(unittest.TestCase):
             return {"exit_code": 0, "command": command}
 
         with mock.patch.object(validation, "execute", side_effect=execute):
-            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"):
+            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"), mock.patch.object(validation, "npm_command", return_value=["/tools/npm"]):
                 with mock.patch.object(validation, "browser_scratch_directory") as scratch:
                     scratch.return_value = self.workspace / "browser"
                     scratch.return_value.mkdir()
@@ -274,7 +301,7 @@ class LocalValidationTests(unittest.TestCase):
             return {"exit_code": 0}
 
         with mock.patch.object(validation, "execute", side_effect=execute):
-            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"):
+            with mock.patch.object(validation.shutil, "which", return_value="/tools/npm"), mock.patch.object(validation, "npm_command", return_value=["/tools/npm"]):
                 with mock.patch.object(validation, "browser_scratch_directory", return_value=scratch):
                     result = validation.stage("accessibility", self.run, None, True)
         self.assertEqual(result["exit_code"], 1)

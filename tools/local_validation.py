@@ -72,6 +72,10 @@ def build_environment(run):
     home = private_directory(run / "empty-home")
     scratch = private_directory(run / "scratch")
     env.update(dict.fromkeys(PROFILE_VARS, str(home)))
+    # Windows Chrome hangs at launch when USERPROFILE has no AppData folders (puppeteer then misreports it as
+    # "The browser is already running"). Give the private home that empty shape; nothing is copied into it.
+    env["APPDATA"] = str(private_directory(home / "AppData" / "Roaming"))
+    env["LOCALAPPDATA"] = str(private_directory(home / "AppData" / "Local"))
     env.update({
         "KA_SITE": str(run / "a11y" / "site"), "PYTHONUTF8": "1",
         "PYTHONNOUSERSITE": "1", "TMPDIR": str(scratch), "TEMP": str(scratch),
