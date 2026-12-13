@@ -8,7 +8,7 @@
    --mono:'JetBrains Mono',Consolas,monospace}
  *{box-sizing:border-box}
  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
- a{color:var(--accent2);text-decoration:none}
+ a{color:var(--accent2);text-decoration:underline;text-underline-offset:.15em}
  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
  .top{display:flex;align-items:center;gap:11px;padding:16px 0}
  .seal{width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
@@ -18,35 +18,38 @@
  h1{font-size:clamp(32px,6vw,56px);font-weight:800;letter-spacing:-1.5px;margin:0;line-height:1.05}
  .sub{font-size:clamp(15px,2.3vw,19px);color:var(--ink-dim);max-width:620px;margin:18px auto 0}
  .cta{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
- .btn{font-weight:650;font-size:15px;padding:13px 26px;border-radius:11px;display:inline-block}
+ .btn{font-weight:650;font-size:15px;padding:13px 26px;border-radius:11px;display:inline-block;text-decoration:none}
  .btn.p{background:var(--accent);color:#fff}.btn.s{background:#fff;color:var(--accent);border:1px solid var(--line)}
  .promise{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:34px auto;max-width:760px;text-align:center;font-size:14.5px;color:var(--ink-dim)}
+ .promise a{text-decoration:underline;text-underline-offset:.15em}
  .promise b{color:var(--ink)}
  .sect{font-family:var(--mono);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-faint);text-align:center;margin:46px 0 22px;font-weight:600}
  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
- .tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
+ .tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;text-decoration:none}
  .tier.feat{border-color:var(--accent);box-shadow:0 8px 30px rgba(0,53,107,.08)}
  .tn{font-size:16px;font-weight:750}.tp{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--accent);margin:6px 0 2px}.tp small{font-size:13px;color:var(--ink-faint);font-weight:600}
  .tier ul{list-style:none;padding:0;margin:12px 0 18px;font-size:13.5px;color:var(--ink-dim);flex:1}
  .tier li{padding:4px 0 4px 20px;position:relative}.tier li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
- .tbtn{text-align:center;font-weight:650;font-size:14px;padding:11px;border-radius:10px;background:var(--panel2);color:var(--accent);border:1px solid var(--line)}
+ .tbtn{text-align:center;font-weight:650;font-size:14px;padding:11px;border-radius:10px;background:var(--panel2);color:var(--accent);border:1px solid var(--line);text-decoration:none}
  .tier.feat .tbtn{background:var(--accent);color:#fff;border:0}
  .badge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);background:var(--panel);border-radius:8px;padding:2px 8px;margin-left:6px}
  .foot{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-align:center;border-top:1px solid var(--line);padding:26px 20px 40px;margin-top:48px;line-height:1.8}
+ .skip-link{position:absolute;left:-10000px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:100;background:#fff;color:#00356b;padding:10px 14px;border-radius:8px}
 </style><link rel="stylesheet" href="../govos.css">
 </head>
 <body>
-<div class="wrap top"><div class="seal">⚖</div><div><div class="brand">govOS</div><div class="brand"><span>by 12 Stones Global · transparent government, any jurisdiction</span></div></div></div>
+<header class="wrap top"><a class="skip-link" href="#main-content">Skip to main content</a><div class="seal">⚖</div><div><div class="brand">govOS</div><div class="brand"><span>by 12 Stones Global · transparent government, any jurisdiction</span></div></div></header>
 
-<header class="hero">
+<main id="main-content">
+<section class="hero" aria-labelledby="govos-title">
   <p class="kick">money × votes · agendas · the public record</p>
-  <h1>Your government, in the open.</h1>
+  <h1 id="govos-title">Your government, in the open.</h1>
   <p class="sub">govOS turns your county's own public records — campaign money, roll-call votes, contracts, agendas — into clear answers anyone can check. Free to read. Powerful tools when you're ready to dig.</p>
   <div class="cta">
     <a class="btn p" href="../site/jurisdictions.html">Start free</a>
     <a class="btn s" href="../site/reports.html">See the live dashboards →</a>
   </div>
-</header>
+</section>
 
 <div class="wrap">
   <div class="promise">🔓 <b>The public record is always free.</b> You only ever pay for private tools — AI, your own dashboards, building your systems — <b>never for access to your government's data.</b> Every figure is sourced and framed as a question, never a verdict, never fabricated.</div>
@@ -136,7 +139,7 @@
   <!-- free-first-offer:begin -->
   <p class="sect">Free first</p>
   <div class="promise">Reading, requesting and voting cost nothing, and public records are never behind a sign-in. The paid extras below are optional; their prices come straight from our store when this page is built, and the store checkout is the final word. Nothing auto-bills. <a href="https://elementlotus.com/pricing/">See every plan &rarr;</a></div>
-  <div class="tiers"><div class="tier"><div class="tn">Free</div><div class="tp">Free</div><ul><li>The public civic record &mdash; money, votes, permits and minutes &mdash; open to everyone, no account needed</li><li>A free account adds saved searches, record alerts when something you follow changes, and The Dispatch</li><li>Plain-language explainers of council and committee agendas &mdash; every explainer is free</li><li>Filing a public records request and tracking it &mdash; free with a free account</li></ul><a class="tbtn" href="../site/jurisdictions.html">Start free</a></div><div class="tier"><div class="tn">Council offices</div><div class="tp" style="font-size:18px">Free during the beta</div><ul><li>Office workspace + weekly sourced brief</li><li>Ask us to set one up</li></ul><a class="tbtn" href="../take_action.html">Talk to us</a></div><div class="tier"><div class="tn">Kahu Supporter — Monthly</div><div class="tp" style="font-size:20px">$5 per 30-day pass</div><a class="tbtn" href="https://elementlotus.com/product/kahu-supporter-monthly/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Grant Desk — Monthly</div><div class="tp" style="font-size:20px">$495 per 30-day pass</div><a class="tbtn" href="https://elementlotus.com/product/grant-writing-monthly/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Grant Writing — Hawaiʻi Nonprofit, Single Grant</div><div class="tp" style="font-size:20px">$750 one-time</div><a class="tbtn" href="https://elementlotus.com/product/grant-writing-single/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Multiplayer Circles Pass — Verified</div><div class="tp" style="font-size:20px">$4.99 one-time</div><a class="tbtn" href="https://elementlotus.com/product/circles-pass-verified/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Studio Org — Annual</div><div class="tp" style="font-size:20px"><span style="font-size:15px;opacity:.75">Coming soon</span></div></div><div class="tier"><div class="tn">Studio Org — Monthly</div><div class="tp" style="font-size:20px"><span style="font-size:15px;opacity:.75">Coming soon</span></div></div><div class="tier"><div class="tn">Grant Writing — Standard, Single Grant</div><div class="tp" style="font-size:20px"><span style="font-size:15px;opacity:.75">Coming soon</span></div></div><div class="tier"><div class="tn">Funding Scan</div><div class="tp" style="font-size:20px"><span style="font-size:15px;opacity:.75">Coming soon</span></div></div></div>
+  <div class="tiers"><div class="tier"><div class="tn">Free</div><div class="tp">Free</div><ul><li>The public civic record &mdash; money, votes, permits and minutes &mdash; open to everyone, no account needed</li><li>A free account adds saved searches, record alerts when something you follow changes, and The Dispatch</li><li>Plain-language explainers of council and committee agendas &mdash; every explainer is free</li><li>Filing a public records request and tracking it &mdash; free with a free account</li></ul><a class="tbtn" href="../site/jurisdictions.html">Start free</a></div><div class="tier"><div class="tn">Council offices</div><div class="tp" style="font-size:18px">Free during the beta</div><ul><li>Office workspace + weekly sourced brief</li><li>Ask us to set one up</li></ul><a class="tbtn" href="../take_action.html">Talk to us</a></div><div class="tier"><div class="tn">Kahu Supporter — Monthly</div><div class="tp" style="font-size:20px">$5 per 30-day pass</div><a class="tbtn" href="https://elementlotus.com/product/kahu-supporter-monthly/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Grant Desk — Monthly</div><div class="tp" style="font-size:20px">$495 per 30-day pass</div><a class="tbtn" href="https://elementlotus.com/product/grant-writing-monthly/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Grant Writing — Hawaiʻi Nonprofit, Single Grant</div><div class="tp" style="font-size:20px">$750 one-time</div><a class="tbtn" href="https://elementlotus.com/product/grant-writing-single/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Multiplayer Circles Pass — Verified</div><div class="tp" style="font-size:20px">$4.99 one-time</div><a class="tbtn" href="https://elementlotus.com/product/circles-pass-verified/" target="_blank" rel="noopener">Get it</a></div><div class="tier"><div class="tn">Studio Org — Annual</div><div class="tp" style="font-size:20px"><span style="font-size:15px;color:#00356b">Coming soon</span></div></div><div class="tier"><div class="tn">Studio Org — Monthly</div><div class="tp" style="font-size:20px"><span style="font-size:15px;color:#00356b">Coming soon</span></div></div><div class="tier"><div class="tn">Grant Writing — Standard, Single Grant</div><div class="tp" style="font-size:20px"><span style="font-size:15px;color:#00356b">Coming soon</span></div></div><div class="tier"><div class="tn">Funding Scan</div><div class="tp" style="font-size:20px"><span style="font-size:15px;color:#00356b">Coming soon</span></div></div></div>
   <!-- free-first-offer:end -->
   <p class="sect">See it before you sign up</p>
   <div class="tiers">
@@ -146,6 +149,7 @@
     <a class="tier" href="../testify.html"><div class="tn">🗣 Testify</div><div class="tp" style="font-size:14px">be heard</div><ul><li>Write testimony → your clerk + the public record</li></ul></a>
   </div>
 </div>
+</main>
 
 <footer class="foot">
   govOS · 12 Stones Global &nbsp;·&nbsp; christ-aloha, solution-side &nbsp;·&nbsp; the public record, free for the people<br>
