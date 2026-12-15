@@ -1,5 +1,11 @@
 # Active Agent Handoff
 
+## Legacy model helper compile repair — 2026-12-15
+
+- CHANGED: the model helper constructs its model path without an unterminated string and substitutes it literally. CI no longer exempts that syntax error.
+- VERIFY: the helper compiles without execution. CI check tests pass on Windows, and the strict linter checks the modified files.
+- NEXT: review hosted checks before merging. This source repair does not call for running the historical model refresh.
+
 ## Element LOTUS publisher merge and release status — 2026-12-13
 
 - MERGED: PR #555 as `177c7ea00`; every hosted check passed, including agent continuity, Python 3.11/3.12 tests, lint, secret scan, and all four accessibility shards.

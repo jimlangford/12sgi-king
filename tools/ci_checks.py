@@ -26,10 +26,9 @@ rules:
     ignore: |
       deploy/studio-assets/docker-compose.studio-assets.yml
 """
-# Nine existing diagnostics, not blanket file or rule exclusions.
+# Eight existing diagnostics, tracked by exact file and message.
 # Touched files also run the strict gate without these allowances.
 CORRECTNESS_BASELINE = {
-    ("_fix_failing.py", "invalid-syntax", "missing closing quote in string literal"): 1,
     ("services/king_bridge/app/_tree.py", "F821", "Undefined name `_neo_cypher`"): 1,
     ("services/studio_assets/app/main.py", "F821", "Undefined name `_sys`"): 5,
     ("watchers/moon_letter.py", "F821", "Undefined name `sourced_count`"): 1,
