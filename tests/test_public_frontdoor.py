@@ -54,6 +54,15 @@ class TestPublicFrontDoor(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("python tools/local_validation.py --stage build", workflow)
 
+    def test_curriculum_downloads_reference_public_pdfs(self):
+        parser = _HrefCollector()
+        parser.feed((ROOT / "education.html").read_text(encoding="utf-8"))
+        filenames = ("iao-water-curriculum.pdf", "lahaina-school-curriculum.pdf")
+        for name in filenames:
+            with self.subTest(file=name):
+                self.assertIn(f"site/assets/curriculum/{name}", parser.hrefs)
+                self.assertTrue((ROOT / "assets" / "curriculum" / name).read_bytes().startswith(b"%PDF-"))
+
     def test_civic_recolor_preserves_frontdoor_documents(self):
         source = (ROOT / "education.html").read_bytes()
         self.assertIn(b"standalone-aurora", source[:400])

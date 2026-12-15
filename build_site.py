@@ -1940,6 +1940,12 @@ Sources are linked on every page.</div>
             shutil.copy(_studio_root, os.path.join(SITE, "studio.html"))
             print("  + studio.html: former front-door shell, preserved at a stable URL")
         if os.path.isfile(_edu_root):
+            curriculum_dir = os.path.join("assets", "curriculum")
+            curriculum_source = os.path.join(os.path.dirname(_edu_root), curriculum_dir)
+            curriculum_output = os.path.join(SITE, curriculum_dir)
+            os.makedirs(curriculum_output, exist_ok=True)
+            for lesson in ("iao-water-curriculum.pdf", "lahaina-school-curriculum.pdf"):
+                shutil.copyfile(os.path.join(curriculum_source, lesson), os.path.join(curriculum_output, lesson))
             with open(_edu_root, encoding="utf-8") as _f:
                 _front = _f.read()
             for _a in ('href="site/', "href='site/", 'src="site/', "src='site/"):
