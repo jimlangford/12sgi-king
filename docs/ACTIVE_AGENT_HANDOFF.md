@@ -1,5 +1,11 @@
 # Active Agent Handoff
 
+## Water and energy curriculum for Molokaʻi and Lānaʻi — 2026-12-15
+
+- The Learn page links a printable SB 2579 replay for eight learning stages and three tiers. The worksheets include the assigned core games and preserve the first choice beside the choice after the next official record.
+- The official 2026 history ends at the Ways and Means referral. The handout points to the draft's blank appropriation amount and proposed Hawaiʻi State Energy Office spending role.
+- All nine PDF pages were rendered and inspected. The first page's eight source links and the assigned game on each age page passed PDF checks. After merge, verify the live card and PDF on the primary site and GitHub Pages.
+
 ## Public Wailuku River replay — 2026-12-15
 
 - The Learn page now lets students choose where to monitor as five dated USGS stage records appear. It keeps the prior choice visible and offers Kōnane, SAGE or Weiqi practice for each of eight learning stages.

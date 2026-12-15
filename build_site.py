@@ -1944,7 +1944,8 @@ Sources are linked on every page.</div>
             curriculum_source = os.path.join(os.path.dirname(_edu_root), curriculum_dir)
             curriculum_output = os.path.join(SITE, curriculum_dir)
             os.makedirs(curriculum_output, exist_ok=True)
-            for lesson in ("iao-water-curriculum.pdf", "lahaina-school-curriculum.pdf"):
+            for lesson in ("iao-water-curriculum.pdf", "lahaina-school-curriculum.pdf",
+                           "hawaii-water-energy-curriculum.pdf"):
                 shutil.copyfile(os.path.join(curriculum_source, lesson), os.path.join(curriculum_output, lesson))
             with open(_edu_root, encoding="utf-8") as _f:
                 _front = _f.read()
