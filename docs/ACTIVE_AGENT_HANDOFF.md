@@ -1,5 +1,11 @@
 # Active Agent Handoff
 
+## Public SB 2579 funding decisions replay — 2026-12-15
+
+- The Learn page links the printable workbook and an interactive replay for eight learning stages and three tiers. The same page continues to offer the Wailuku gauge replay.
+- The enacted funding question stays open at the verified Ways and Means referral. Students can record that question even after the classroom counters are spent.
+- Verified all 24 stage and tier choices, spending and revising decisions, the full river sequence, and both sets of records with JavaScript disabled. After merge, verify the two replays on the primary site and GitHub Pages.
+
 ## Water and energy curriculum for Molokaʻi and Lānaʻi — 2026-12-15
 
 - The Learn page links a printable SB 2579 replay for eight learning stages and three tiers. The worksheets include the assigned core games and preserve the first choice beside the choice after the next official record.
