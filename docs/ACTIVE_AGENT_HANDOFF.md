@@ -1132,3 +1132,11 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - VERIFY: Seven focused tests and Python compilation passed. The live schedule reports every 60s; supervisor logs confirm reload and a guard tick. GPU was 54C, ComfyUI was idle, and the thermal pause was clear.
 - STATE: No production render is active. The last 12 Stones attempt failed at the thermal gate; do not mark the episode complete.
 - NEXT: Continue remaining system recovery gates and preserve concurrent dirty worktrees.
+
+## Studio game API owner boundary and shared database location — 2026-12-14
+
+- SOURCE: Reconciled the unique two-file change from local King checkout commit `7139d898`; it had not reached GitHub main. It now lives on `fix/studio-game-owner-auth` as commit `5d9a9b53`, with regression coverage.
+- CODE: The game API uses a sibling `game.db` beside `STUDIO_ASSETS_DB_PATH` unless an explicit `STUDIO_GAME_DB_PATH` is configured. The mounted game router uses the shared Studio owner dependency, consistent with the other owner-only Studio APIs.
+- VERIFY: 107 tests passed across the new boundary tests, `tests/test_studio_assets_crosswalk.py`, and `tests/v2/test_media_phase22_studio.py`.
+- STATE: Hosted CI and live service verification are pending. No deployment or database migration ran.
+- NEXT: Run hosted CI, reconcile any findings, then make the reviewed engineering fix part of main and verify the running Studio Assets service.
