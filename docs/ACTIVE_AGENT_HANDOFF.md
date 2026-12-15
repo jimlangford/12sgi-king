@@ -1,5 +1,11 @@
 # Active Agent Handoff
 
+## Public Wailuku River replay — 2026-12-15
+
+- The Learn page now lets students choose where to monitor as five dated USGS stage records appear. It keeps the prior choice visible and offers Kōnane, SAGE or Weiqi practice for each of eight learning stages.
+- Front-door tests passed. WebKit and Chromium at phone width completed all five turns and checked all eight practice assignments. With JavaScript disabled, readers could access every source row. All five official URLs returned the displayed provisional readings.
+- PR #563 is ready for hosted checks. After merge, verify the replay and both classroom PDFs on 12sgi.com and GitHub Pages.
+
 ## Public Hawaiʻi curriculum downloads — 2026-12-15
 
 - CHANGED: the Learn section shows the ʻĪao gauge example and Lāhainā school appropriation, links the public records behind them, and offers one printable lesson for each case. Both lessons cover eight ages and three curriculum tiers with core-game practice.
