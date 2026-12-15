@@ -201,7 +201,7 @@
         <h3>Keeping school going in Lāhainā</h3>
         <p>Use school opening records to decide when a class can move. Follow the permanent school funding and choose which record would show the next step.</p>
         <p class="m">Act 123 appropriated up to $146 million for the school, conditional on at least $48 million in federal matching funds.</p>
-        <p><a href="site/assets/curriculum/lahaina-school-curriculum.pdf" download>Download the Lāhainā curriculum PDF</a></p>
+        <p><a href="site/assets/curriculum/lahaina-school-curriculum.pdf" download>Download the Lāhainā curriculum PDF</a> · <a href="#lahaina-replay">Play the school recovery decisions</a></p>
         <p><a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1223_.PDF#page=6">Act 123 appropriations</a> · <a href="https://www.hisfa.org/legislative-reports/">School Facilities Authority status reports</a></p>
       </article>
       <article class="card" id="water-energy-curriculum">
@@ -331,6 +331,95 @@
         <div class="cta-row">
           <button class="btn secondary" id="energy-previous" type="button">Previous record</button>
           <button class="btn primary" id="energy-next" type="button">Read the next record</button>
+        </div>
+      </form>
+    </div>
+    <div class="card civic-record-replay" id="lahaina-replay" aria-labelledby="lahaina-replay-heading" data-counters="5" data-show-current-record>
+      <h3 id="lahaina-replay-heading">Replay the Lāhainā school recovery</h3>
+      <p>Take five classroom counters. Decide where a reading group can meet, then follow the decisions about the permanent school. Keep your first choice in view as later records arrive. Each action costs zero, one, or two counters.</p>
+      <ol class="replay-records">
+        <li value="1" data-record="shared">
+          <h4><time datetime="2023-10-18">October 18, 2023</time> · <span data-record-title>Classes return on a shared campus</span></h4>
+          <p>After losing its Front Street campus, King Kamehameha III Elementary resumed in-person classes on the Princess Nāhiʻenaʻena campus. The two schools shared the site. <a href="https://hawaiipublicschools.org/2024-two-schools-one-community-king-kamehameha-iii-and-princess-nahienaena-elementary-reopen-on-shared-campus/">HIDOE shared-campus opening</a></p>
+        </li>
+        <li value="2" data-record="announcement">
+          <h4><time datetime="2024-03-25">March 25, 2024</time> · <span data-record-title>A temporary-campus opening is announced</span></h4>
+          <p>HIDOE announced April 1 as the student opening at Pulelehua. It reported an approximately $78 million temporary project, with FEMA funding and construction managed by the U.S. Army Corps of Engineers. <a href="https://hawaiipublicschools.org/2024-temporary-campus-for-fire-damaged-king-kamehameha-iii-elementary-ready-to-welcome-students/">HIDOE opening announcement</a></p>
+        </li>
+        <li value="3" data-record="temporary">
+          <h4><time datetime="2024-05-22">May 22, 2024</time> · <span data-record-title>Student attendance at Pulelehua is confirmed</span></h4>
+          <p>HIDOE confirmed students began attending Pulelehua on April 1. Its May outreach asked for feedback on three possible permanent sites. <a href="https://hawaiipublicschools.org/2024-hidoe-presents-three-possible-sites-to-rebuild-permanent-campus-for-king-kamehameha-iii-elementary/">HIDOE permanent-site outreach</a></p>
+        </li>
+        <li value="4" data-record="site">
+          <h4><time datetime="2025-10-01">October 1, 2025</time> · <span data-record-title>Kuʻia is selected for the permanent school</span></h4>
+          <p>State officials announced Kuʻia as the planned site and described a $162 million proposed project. The announcement called for cultural and environmental surveys and said the project still needed federal funding and legislative support. <a href="https://hawaiipublicschools.org/2025-gov-green-state-officials-announce-king-kamehameha-iii-elementary-school-rebuilding-site/">HIDOE site announcement</a></p>
+        </li>
+        <li value="5" data-record="act">
+          <h4><time datetime="2026-06-08">June 8, 2026</time> · <span data-record-title>Act 123 sets an appropriation and match condition</span></h4>
+          <p>The act provided up to $146 million for the school, subject to at least $48 million in federal matching funds. It named the School Facilities Authority to spend the school appropriation and a separate $30 million for offsite infrastructure. The Department of Transportation was named for a separate $12 million for school roadways. <a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1223_.PDF#page=6">Signed Act 123, sections 2–4</a></p>
+        </li>
+        <li value="6" data-record="permit">
+          <h4><time datetime="2026-10-30">October 30, 2026</time> · <span data-record-title>Building and funding reviews advance</span></h4>
+          <p>The School Facilities Authority reported that Building A had entered agency review and described a revised state allotment request. A classroom move would require evidence that the school is ready to open. <a href="https://drive.google.com/file/d/1jLEBModgGW6q19nr5tHIxb36g7rsI9js/view?usp=sharing">School Facilities Authority October status report</a></p>
+        </li>
+        <li value="7" data-record="transfer">
+          <h4><time datetime="2026-12-01">December 1, 2026</time> · <span data-record-title>A state transfer is approved while reviews remain open</span></h4>
+          <p>The Authority reported the Comptroller’s November 25 transfer approval and a journal voucher in process. It listed $53,985,078.97 obligated under federal Worksheet 16 Version 1. The Kuʻia version was still in federal environmental review, and the County building reviews listed in the report had yet to produce a permit approval. <a href="https://drive.google.com/file/d/1jGayhIG0b5aa334gfaeubDqMAM392c8j/view?usp=sharing">School Facilities Authority December status report</a></p>
+        </li>
+      </ol>
+      <form hidden>
+        <div class="replay-settings">
+          <label>Learning stage
+            <select id="lahaina-grade" name="lahainaGrade">
+              <option value="early">Pre-K with a caregiver</option>
+              <option value="k2">K–2</option>
+              <option value="g35">Grades 3–5</option>
+              <option value="g68" selected>Grades 6–8</option>
+              <option value="g912">Grades 9–12</option>
+              <option value="adult">Adult and workforce</option>
+              <option value="college">Certificate and college</option>
+              <option value="grad">Graduate and professional</option>
+            </select>
+          </label>
+          <label>Curriculum tier
+            <select id="lahaina-tier" name="lahainaTier">
+              <option value="read">Read the Record</option>
+              <option value="build">Build and Compare</option>
+              <option value="audit">Design and Audit</option>
+            </select>
+          </label>
+        </div>
+        <p>
+          <a data-core-game="konane" href="site/games/konane.html" target="_blank" rel="noopener">Open Kōnane practice</a>
+          <a data-core-game="sage" href="site/sage/" target="_blank" rel="noopener">Open SAGE practice</a>
+          <a data-core-game="weiqi" href="site/games/weiqi.html" target="_blank" rel="noopener">Open Weiqi practice</a>
+          <span id="lahaina-training"></span>
+        </p>
+        <label><input type="checkbox" name="lahainaPractice"> I played the assigned game and explained my move or strategy.</label>
+        <p id="lahaina-summary" tabindex="-1" aria-live="polite"></p>
+        <p id="lahaina-prior-choice" hidden></p>
+        <p id="lahaina-counters" aria-live="polite"></p>
+        <fieldset aria-describedby="lahaina-prompt">
+          <legend>What would you do next?</legend>
+          <p id="lahaina-prompt"></p>
+          <label><input type="radio" name="lahainaChoice" value="Mark what changed" data-cost="0" data-follow-up="Point to the dated source and name what you still need to find out."> Mark what changed (0 counters)</label>
+          <label><input type="radio" name="lahainaChoice" value="Set up a reading group at the shared school" data-turn="shared announcement" data-cost="1" data-follow-up="Keep the class at the shared campus while the temporary opening is announced."> Set up a reading group at the shared school (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Get the books ready for the move" data-turn="announcement" data-cost="1" data-follow-up="Put the announced April 1 date on the plan. Ask for a record that students actually started there."> Get the books ready for the move (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Move the reading group to the open temporary school" data-turn="temporary" data-cost="1" data-follow-up="The May record confirms April 1 attendance. Tell a caregiver what changed since the March announcement."> Move the reading group to the open temporary school (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Plan the next reading day at the temporary school" data-turn="site act permit transfer" data-cost="1" data-follow-up="Put the reading group at Pulelehua and leave Kuʻia on the planning card until a school-opening record appears."> Plan the next reading day at the temporary school (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Make a question card for families" data-turn="shared temporary site act permit transfer" data-grades="early k2 g35" data-cost="1" data-follow-up="Ask an adult to write down one thing families would need to know before another move."> Make a question card for families (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Compare the route to the proposed school" data-turn="site" data-cost="1" data-follow-up="Draw the temporary site and the proposed site. Keep a question about how students would reach the planned school."> Compare the route to the proposed school (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Follow the school appropriation" data-turn="act" data-grades="g68 g912 adult college grad" data-cost="1" data-follow-up="Name the School Facilities Authority and check what would show that the federal match condition was met."> Follow the school appropriation (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Separate school money from road and offsite money" data-turn="act" data-grades="g68 g912 adult college grad" data-cost="2" data-follow-up="List the three appropriations and name the agency responsible for each. Keep the federal match with the school line."> Separate school money from road and offsite money (2 counters)</label>
+          <label><input type="radio" name="lahainaChoice" value="Check for the County building permit" data-turn="permit transfer" data-grades="g68 g912 adult college grad" data-cost="1" data-follow-up="Find a dated County permit decision for the building. A review entry alone leaves the permit question open."> Check for the County building permit (1 counter)</label>
+          <label><input type="radio" name="lahainaChoice" value="Follow the approved transfer to a voucher" data-turn="transfer" data-grades="g68 g912 adult college grad" data-cost="0" data-follow-up="Look for the completed journal voucher and payment record. Keep the transfer approval and any completed payment as separate entries."> Follow the approved transfer to a voucher (0 counters)</label>
+          <label><input type="radio" name="lahainaChoice" value="Compare two federal worksheet versions" data-turn="transfer" data-grades="g68 g912 adult college grad" data-cost="2" data-follow-up="Use each worksheet&#x27;s version-specific decision. Keep the earlier obligation beside the separate Kuʻia review."> Compare two federal worksheet versions (2 counters)</label>
+        </fieldset>
+        <p id="lahaina-follow-up" aria-live="polite" hidden></p>
+        <p id="lahaina-revision" role="status" hidden></p>
+        <div class="cta-row">
+          <button class="btn secondary" id="lahaina-previous" type="button">Previous record</button>
+          <button class="btn primary" id="lahaina-next" type="button">Read the next record</button>
         </div>
       </form>
     </div>
@@ -514,16 +603,27 @@ const energyPrompts = {
   college: 'Compare options with a common baseline. Decide what evidence could warrant a different site choice.',
   grad: 'Choose a measure that might overturn your recommendation. Explain what evidence would establish spending authority.'
 };
+const lahainaActivities = {
+  early: {"decision": "With an adult, move a book token to the classroom shown as open. Leave the future school on the planning card.", "tiers": {"read": "Tell a partner where the class meets today in the story.", "build": "Make a shared classroom and a temporary classroom with blocks. Move one book between them when the record changes.", "audit": "Act out how a school helper tells a caregiver about the new classroom."}},
+  k2: {"decision": "Lay the three place cards in order. Choose where to put a reading group after each update.", "tiers": {"read": "Draw one way the class kept learning during a move.", "build": "Use picture cards to make two welcome signs for the same class. Check which site each notice goes with.", "audit": "Role-play a family asking the school office when it will get the next update."}},
+  g35: {"decision": "Move a pretend class as the records confirm a place to meet, then choose which update to ask for about Kuʻia.", "tiers": {"read": "Build a timeline from the shared campus to the selected permanent site.", "build": "Draw a check-in and a quiet learning space for the modeled temporary campus. Explain what details the family notice should give.", "audit": "Ask the school about classroom access and the School Facilities Authority about one named construction milestone."}},
+  g68: {"decision": "Compare the shared and temporary campus options. When Act 123 appears, trace the match condition and use the later report to choose what to check next.", "tiers": {"read": "Put the dollar amounts on a timeline. Label the temporary campus estimate, the permanent plan estimate, and the school appropriation.", "build": "Compare the required federal match with the federal share reported for Worksheet 16 Version 1. Explain why the Kuʻia version needs its own status check.", "audit": "Name which body can verify a transfer, a permit review and an opening. Draft one request that names a date and document."}},
+  g912: {"decision": "Allocate model attention to continued classroom service, funding or permits. Revise your priority after reading the December status report.", "tiers": {"read": "Annotate a timeline that distinguishes site selection, appropriations, allotment and physical opening.", "build": "Test delayed permit review against two classroom continuity plans. Name the independent measure needed to compare their effects on students.", "audit": "Prepare questions for the School Facilities Authority, the Comptroller and the County permit office, each tied to a missing record."}},
+  adult: {"decision": "Choose a family update that accurately describes the current turn. Decide whom to contact about school access, funding or a permit.", "tiers": {"read": "Prepare a brief notice a caregiver could read aloud. Name who issued the underlying school record.", "build": "Compare a printed notice and an online notice, and explain which families each could miss.", "audit": "Draft a dated question about either the temporary campus, the voucher or the County permit. Identify which office can answer it."}},
+  college: {"decision": "Choose a records strategy after site selection, after the appropriation and after the December update. Define what would support changing the timeline.", "tiers": {"read": "Reconstruct the milestone timeline using the dates on the official records.", "build": "Compare two continuity plans for a hypothetical delay. State your assumptions about service, transportation and participation.", "audit": "Specify identifiers needed to reconcile state transfers with federal worksheets, payments and permits for the correct site."}},
+  grad: {"decision": "Identify the binding dependency in each round and decide what additional evidence would justify a new implementation recommendation.", "tiers": {"read": "Audit the forecast against the dated milestone reports and distinguish version-specific federal claims.", "build": "Construct a delay scenario with a defined service outcome and a comparison that accounts for changes in enrollment and access.", "audit": "Design an oversight check spanning SFA, DAGS, FEMA and the County, and distinguish documents that establish obligation, disbursement and delivered work."}},
+};
 const tierPrompts = {
   read: 'Point to the part of this record that supports your choice.',
   build: 'Sketch two options and compare them with the same counters or units.',
   audit: 'Say who should have the next record and what it would need to show.'
 };
 
-function setupRecordReplay(panelId, prefix, casePrompts) {
+function setupRecordReplay(panelId, prefix, casePrompts, activities) {
   const panel = document.getElementById(panelId);
   const form = panel.querySelector('form');
   const records = [...panel.querySelectorAll('[data-record]')];
+  const showCurrent = panel.hasAttribute('data-show-current-record');
   const gameLinks = form.querySelectorAll('[data-core-game]');
   const field = suffix => document.getElementById(prefix + '-' + suffix);
   const grade = field('grade');
@@ -559,12 +659,15 @@ function setupRecordReplay(panelId, prefix, casePrompts) {
     field('training').textContent = practice;
     practiced.checked = run.practiced;
     for (const choice of choices) {
-      const offered = !choice.dataset.turn || choice.dataset.turn === record.dataset.record;
+      const offered = (!choice.dataset.turn || choice.dataset.turn.split(' ').includes(record.dataset.record)) &&
+        (!choice.dataset.grades || choice.dataset.grades.split(' ').includes(grade.value));
       choice.closest('label').hidden = !offered;
       choice.disabled = !offered || !run.practiced || cost(choice) > available;
       choice.checked = choice === chosen;
     }
-    for (const [index, row] of records.entries()) row.hidden = index > run.step;
+    for (const [index, row] of records.entries()) {
+      row.hidden = showCurrent ? index !== run.step : index > run.step;
+    }
     lastChoice.hidden = !before;
     lastChoice.textContent = before ? 'Your choice on the previous record was ' + before.value + '.' : '';
     if (counters) {
@@ -575,7 +678,12 @@ function setupRecordReplay(panelId, prefix, casePrompts) {
       followUp.hidden = !chosen;
       followUp.textContent = chosen?.dataset.followUp || '';
     }
-    field('prompt').textContent = tier ? casePrompts[grade.value] + ' ' + tierPrompts[tier.value] : riverPrompt;
+    const activity = activities?.[grade.value];
+    if (activity) {
+      field('prompt').textContent = activity.decision + ' ' + activity.tiers[tier.value];
+    } else {
+      field('prompt').textContent = tier ? casePrompts[grade.value] + ' ' + tierPrompts[tier.value] : riverPrompt;
+    }
     const final = run.step === records.length - 1;
     summary.textContent = 'Record ' + (run.step + 1) + ' of ' + records.length + '. ' +
       record.querySelector('[data-record-title]').textContent + (final && chosen ? '. Final choice recorded for this activity.' : '.');
@@ -612,6 +720,7 @@ function setupRecordReplay(panelId, prefix, casePrompts) {
 
 setupRecordReplay('wailuku-replay', 'river');
 setupRecordReplay('sb2579-replay', 'energy', energyPrompts);
+setupRecordReplay('lahaina-replay', 'lahaina', null, lahainaActivities);
 </script>
 
 </body>
