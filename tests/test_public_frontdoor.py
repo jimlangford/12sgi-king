@@ -67,8 +67,12 @@ class TestPublicFrontDoor(unittest.TestCase):
         source = (ROOT / "education.html").read_bytes()
         self.assertIn(b"standalone-aurora", source[:400])
         with TemporaryDirectory() as root:
-            for name in ("index.html", "education.html", "reports.html"):
+            for name in ("index.html", "education.html"):
                 (Path(root) / name).write_bytes(source)
+            (Path(root) / "reports.html").write_text(
+                "<!doctype html><html><head><title>Civic reports</title></head><body><h1>Civic reports</h1></body></html>",
+                encoding="utf-8",
+            )
             recolor_tree(root)
             for name in ("index.html", "education.html"):
                 self.assertEqual((Path(root) / name).read_bytes(), source)
