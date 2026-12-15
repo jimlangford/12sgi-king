@@ -67,17 +67,22 @@
     .hero{padding-top:28px}
     .hero h1{font-size:2rem}
   }
-  #wailuku-replay{margin-top:22px;scroll-margin-top:76px;color-scheme:dark}
-  #wailuku-replay [hidden]{display:none}
-  #wailuku-replay select,#wailuku-replay button{font:inherit;color:inherit;max-width:100%}
-  #wailuku-replay select{padding:.4rem;background:var(--bg);border:1px solid var(--accent);border-radius:5px}
-  #wailuku-replay button.secondary{background:var(--panel)}
-  #wailuku-replay button:disabled{opacity:.65}
-  #wailuku-replay fieldset{border:1px solid var(--line);min-width:0;padding:.6rem}
-  #wailuku-replay fieldset label{display:block}
-  #wailuku-replay table{width:100%;border-collapse:collapse;margin-top:1rem}
-  #wailuku-replay caption{text-align:left;color:var(--ink-dim)}
-  #wailuku-replay td,#wailuku-replay th{padding:.4rem;text-align:left;border-bottom:1px solid var(--line)}
+  .civic-record-replay{margin-top:22px;scroll-margin-top:76px;color-scheme:dark}
+  .civic-record-replay [hidden]{display:none}
+  .civic-record-replay select,.civic-record-replay button{font:inherit;color:inherit;max-width:100%}
+  .civic-record-replay select{padding:.4rem;background:var(--bg);border:1px solid var(--accent);border-radius:5px}
+  .civic-record-replay button.secondary{background:var(--panel)}
+  .civic-record-replay button:disabled{opacity:.65}
+  .civic-record-replay fieldset{border:1px solid var(--line);min-width:0;padding:.6rem}
+  .civic-record-replay fieldset label{display:block}
+  .civic-record-replay table{width:100%;border-collapse:collapse;margin-top:1rem}
+  .civic-record-replay caption{text-align:left;color:var(--ink-dim)}
+  .civic-record-replay td,.civic-record-replay th{padding:.4rem;text-align:left;border-bottom:1px solid var(--line)}
+  .civic-record-replay .replay-settings{display:flex;flex-wrap:wrap;gap:12px}
+  .civic-record-replay .replay-settings select{display:block}
+  .civic-record-replay .replay-records{padding-inline-start:1.4rem}
+  .civic-record-replay .replay-records h4{margin-bottom:.25rem}
+  .civic-record-replay .replay-records p{margin-top:.35rem}
 </style>
 </head>
 <body>
@@ -203,24 +208,24 @@
         <h3>Water and energy on Molokaʻi and Lānaʻi</h3>
         <p>Decide what to measure before investing in backup power for water pumps. Follow SB 2579 through the hearing, Senate amendment, and referral to Ways and Means.</p>
         <p class="m">The 2026 archive ends at the referral. Senate Draft 1 left the appropriation amount blank and named the Hawaiʻi State Energy Office to administer the proposed grant.</p>
-        <p><a href="site/assets/curriculum/hawaii-water-energy-curriculum.pdf" download>Download the water and energy curriculum PDF</a></p>
+        <p><a href="site/assets/curriculum/hawaii-water-energy-curriculum.pdf" download>Download the water and energy curriculum PDF</a> · <a href="#sb2579-replay">Play the funding decisions</a></p>
         <p><a href="https://jia.capitol.hawaii.gov/Session/Archives/measure_indiv_Archives.aspx?billnumber=2579&amp;billtype=SB&amp;year=2026">Official bill history</a> · <a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/SB2579_SD1_.PDF#page=7">Draft appropriation</a></p>
       </article>
     </div>
     <p>Each PDF includes core-game practice and activities from pre-K through graduate and professional learning, including adult learners, at all three curriculum tiers. <a href="site/datasets.html">Browse the govOS public data catalog</a>.</p>
 
-    <div class="card" id="wailuku-replay" aria-labelledby="river-replay-heading">
+    <div class="card civic-record-replay" id="wailuku-replay" aria-labelledby="river-replay-heading">
       <h3 id="river-replay-heading">Replay the Wailuku River records</h3>
       <p>Plan where to observe next. Revisit your plan after each new reading. Each gauge measures water height, called stage, from its own reference level. Compare readings within each gauge. <a href="https://www.usgs.gov/water-science-school/science/how-streamflow-measured">How USGS measures streamflow</a></p>
       <table>
         <caption>Provisional USGS stage in feet, Hawaiʻi Standard Time</caption>
         <thead><tr><th scope="col">Record</th><th scope="col">Kepaniwai Park</th><th scope="col">ʻĪao Valley Road</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T08%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 14, 10:05 p.m.</a></th><td>0.87</td><td>9.91</td></tr>
-          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T14%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 4:05 a.m.</a></th><td>0.90</td><td>9.93</td></tr>
-          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T19%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 9:05 a.m.</a></th><td>0.86</td><td>9.90</td></tr>
-          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T20%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 10:05 a.m.</a></th><td>0.86</td><td>9.89</td></tr>
-          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T21%3A50%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 11:50 a.m.</a></th><td>0.85</td><td>9.88</td></tr>
+          <tr data-record><th scope="row" data-record-title><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T08%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 14, 10:05 p.m.</a></th><td>0.87</td><td>9.91</td></tr>
+          <tr data-record><th scope="row" data-record-title><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T14%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 4:05 a.m.</a></th><td>0.90</td><td>9.93</td></tr>
+          <tr data-record><th scope="row" data-record-title><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T19%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 9:05 a.m.</a></th><td>0.86</td><td>9.90</td></tr>
+          <tr data-record><th scope="row" data-record-title><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T20%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 10:05 a.m.</a></th><td>0.86</td><td>9.89</td></tr>
+          <tr data-record><th scope="row" data-record-title><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T21%3A50%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 11:50 a.m.</a></th><td>0.85</td><td>9.88</td></tr>
         </tbody>
       </table>
       <form hidden>
@@ -254,6 +259,78 @@
         <div class="cta-row">
           <button class="btn secondary" id="river-previous" type="button">Previous record</button>
           <button class="btn primary" id="river-next" type="button">Read the next record</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card civic-record-replay" id="sb2579-replay" aria-labelledby="energy-replay-heading" data-counters="3">
+      <h3 id="energy-replay-heading">Replay the water and energy decisions</h3>
+      <p>Begin with three classroom counters. Decide what to check before investing in backup power for a water pump. Revisit your plan as the Senate records appear.</p>
+      <ol class="replay-records">
+        <li data-record="proposal">
+          <h4 data-record-title>January 23, 2026 · The proposal</h4>
+          <p>SB 2579 proposed a Maui County grant program for renewable microgrids at water pumping and irrigation sites. Molokaʻi and Lānaʻi are examples named in the bill. <a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/SB2579_.PDF#page=2">Read the introduced bill</a></p>
+        </li>
+        <li data-record="hearing">
+          <h4 data-record-title>February 3, 2026 · The hearing</h4>
+          <p>The Hawaiʻi State Energy Office recommended a site study first. The Attorney General’s department asked for standards governing grants. <a href="https://data.capitol.hawaii.gov/sessions/session2026/Testimony/SB2579_TESTIMONY_EIG_02-03-26_.PDF#page=5">Energy Office testimony</a> · <a href="https://data.capitol.hawaii.gov/sessions/session2026/Testimony/SB2579_TESTIMONY_EIG_02-03-26_.PDF#page=1">Attorney General testimony</a></p>
+        </li>
+        <li data-record="referral">
+          <h4 data-record-title>February 11, 2026 · The referral</h4>
+          <p>The Senate passed the amended bill on second reading and sent it to Ways and Means. The committee report puts site study before implementation. <a href="https://data.capitol.hawaii.gov/sessions/session2026/commreports/SB2579_SD1_SSCR2175_.HTM">Committee report</a> · <a href="https://jia.capitol.hawaii.gov/Session/Archives/measure_indiv_Archives.aspx?billnumber=2579&amp;billtype=SB&amp;year=2026">Official bill history</a></p>
+          <p>The draft named the Hawaiʻi State Energy Office to administer the proposed grant and spend any appropriation. The dollar amount is blank, and the archive lists no Act number. <a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/SB2579_SD1_.PDF#page=7">Draft appropriation</a></p>
+        </li>
+      </ol>
+      <form hidden>
+        <div class="replay-settings">
+          <label>Learning stage
+            <select id="energy-grade" name="energyGrade">
+              <option value="early">Pre-K with a caregiver</option>
+              <option value="k2">K–2</option>
+              <option value="g35">Grades 3–5</option>
+              <option value="g68" selected>Grades 6–8</option>
+              <option value="g912">Grades 9–12</option>
+              <option value="adult">Adult and workforce</option>
+              <option value="college">Certificate and college</option>
+              <option value="grad">Graduate and professional</option>
+            </select>
+          </label>
+          <label>Curriculum tier
+            <select id="energy-tier" name="energyTier">
+              <option value="read">Read the Record</option>
+              <option value="build">Build and Compare</option>
+              <option value="audit">Design and Audit</option>
+            </select>
+          </label>
+        </div>
+        <p>
+          <a data-core-game="konane" href="site/games/konane.html" target="_blank" rel="noopener">Open Kōnane practice</a>
+          <a data-core-game="sage" href="site/sage/" target="_blank" rel="noopener">Open SAGE practice</a>
+          <a data-core-game="weiqi" href="site/games/weiqi.html" target="_blank" rel="noopener">Open Weiqi practice</a>
+          <span id="energy-training"></span>
+        </p>
+        <label><input type="checkbox" name="energyPractice"> I played the assigned game and explained my move or strategy.</label>
+        <p id="energy-summary" tabindex="-1" aria-live="polite"></p>
+        <p id="energy-prior-choice" hidden></p>
+        <p id="energy-counters" aria-live="polite"></p>
+        <fieldset aria-describedby="energy-prompt">
+          <legend>Which action would you take?</legend>
+          <p id="energy-prompt"></p>
+          <label><input type="radio" name="energyChoice" value="Hear from one water user" data-follow-up="Ask the water user what service stopped and when." data-record="proposal" data-cost="1"> Hear from one water user (1 counter)</label>
+          <label><input type="radio" name="energyChoice" value="Compare two possible pump sites" data-follow-up="Build a two-site checklist for water users, operating schedules, and backup power." data-record="proposal" data-cost="2"> Compare two possible pump sites (2 counters)</label>
+          <label><input type="radio" name="energyChoice" value="Record a question about the proposal" data-follow-up="Keep the proposal on your timeline. Write one question the introduced bill leaves open." data-record="proposal" data-cost="0"> Record a question about the proposal (0 counters)</label>
+          <label><input type="radio" name="energyChoice" value="Compare what the two offices recommended" data-follow-up="Add two fields to your plan. The Energy Office describes what to study. The Attorney General describes what grant standards to check." data-record="hearing" data-cost="1"> Compare what the two offices recommended (1 counter)</label>
+          <label><input type="radio" name="energyChoice" value="Plan how to measure pump outage hours" data-follow-up="Ask pump operators for outage start and end times and whether the pump operated during each outage." data-record="hearing" data-cost="2"> Plan how to measure pump outage hours (2 counters)</label>
+          <label><input type="radio" name="energyChoice" value="Record what the testimony leaves open" data-follow-up="Choose one gap about site conditions or applicant qualifications." data-record="hearing" data-cost="0"> Record what the testimony leaves open (0 counters)</label>
+          <label><input type="radio" name="energyChoice" value="Ask what record would show funding passed" data-follow-up="Look for an enacted appropriation and its amount before reporting money as available." data-record="referral" data-cost="0"> Ask what record would show funding passed (0 counters)</label>
+          <label><input type="radio" name="energyChoice" value="Plan a site study with the proposed grant administrator" data-follow-up="Ask the Hawaiʻi State Energy Office what data it would need before considering a site." data-record="referral" data-cost="1"> Plan a site study with the proposed grant administrator (1 counter)</label>
+          <label><input type="radio" name="energyChoice" value="Compare two sites with the grant office and pump operators" data-follow-up="Request operating records in the same units and over the same period from both sites." data-record="referral" data-cost="2"> Compare two sites with the grant office and pump operators (2 counters)</label>
+        </fieldset>
+        <p id="energy-follow-up" aria-live="polite" hidden></p>
+        <p id="energy-revision" role="status" hidden></p>
+        <div class="cta-row">
+          <button class="btn secondary" id="energy-previous" type="button">Previous record</button>
+          <button class="btn primary" id="energy-next" type="button">Read the next record</button>
         </div>
       </form>
     </div>
@@ -416,18 +493,6 @@ gradeButtons.forEach(function(button) {
 selectGrade(gradeButtons[0]);
 gradeTabs.hidden = false;
 
-const river = document.getElementById('wailuku-replay');
-const form = river.querySelector('form');
-const rows = Array.from(river.querySelectorAll('tbody tr'));
-const practiceLinks = Array.from(form.querySelectorAll('[data-core-game]'));
-const grade = form.elements.riverGrade;
-const practiced = form.elements.riverPractice;
-const choices = form.elements.riverChoice;
-const previous = document.getElementById('river-previous');
-const next = document.getElementById('river-next');
-const prompt = document.getElementById('river-prompt');
-const summary = document.getElementById('river-summary');
-const lastChoice = document.getElementById('river-prior-choice');
 const profiles = {
   early: ['konane', 'Take turns with counters. Point to the player who goes next.', 'Point to one gauge and pick where you would look again.'],
   k2: ['konane', 'Show your partner the piece you plan to jump before moving.', 'Use a finger or arrow to show whether the water went up, went down or stayed the same at that gauge.'],
@@ -438,55 +503,115 @@ const profiles = {
   college: ['weiqi', 'Replay a move and compare its local gain with control elsewhere.', 'Specify a follow-up study that pairs measurements and addresses the different gauge reference levels.'],
   grad: ['sage', 'Replay a position and name a result that would disconfirm a modeled effect.', 'Describe a measurement that could overturn your monitoring recommendation and how you would check its quality.']
 };
-const runs = new Map();
 
-function riverRun() {
-  if (!runs.has(grade.value)) runs.set(grade.value, {step: 0, practiced: false, decisions: new Map()});
-  return runs.get(grade.value);
-}
+const energyPrompts = {
+  early: 'Point to a home or a farm. Tell an adult which water need you would ask about.',
+  k2: 'Draw the path from the pump to someone who needs water. Pick the next question together.',
+  g35: 'Pick a question for a water user, the committee, or the proposed grant office. Explain who would answer it.',
+  g68: 'Choose what to measure first. Explain which new detail could change the choice.',
+  g912: 'Choose a priority for the site study. Name the evidence that would justify moving toward installation.',
+  adult: 'Choose a question an operator could check. Identify who has the records for it.',
+  college: 'Compare options with a common baseline. Decide what evidence could warrant a different site choice.',
+  grad: 'Choose a measure that might overturn your recommendation. Explain what evidence would establish spending authority.'
+};
+const tierPrompts = {
+  read: 'Point to the part of this record that supports your choice.',
+  build: 'Sketch two options and compare them with the same counters or units.',
+  audit: 'Say who should have the next record and what it would need to show.'
+};
 
-function showRiverRound() {
-  const run = riverRun();
-  const [game, training, question] = profiles[grade.value];
-  for (const link of practiceLinks) link.hidden = link.dataset.coreGame !== game;
-  document.getElementById('river-training').textContent = training;
-  practiced.checked = run.practiced;
-  choices.forEach(choice => {
-    choice.disabled = !run.practiced;
-    choice.checked = choice.value === run.decisions.get(rows[run.step]);
+function setupRecordReplay(panelId, prefix, casePrompts) {
+  const panel = document.getElementById(panelId);
+  const form = panel.querySelector('form');
+  const records = [...panel.querySelectorAll('[data-record]:not(input)')];
+  const gameLinks = form.querySelectorAll('[data-core-game]');
+  const field = suffix => document.getElementById(prefix + '-' + suffix);
+  const grade = field('grade');
+  const tier = field('tier');
+  const budget = Number(panel.dataset.counters);
+  const counters = field('counters');
+  const revision = field('revision');
+  const followUp = field('follow-up');
+  const practiced = form.elements.namedItem(prefix + 'Practice');
+  const choices = [...form.querySelectorAll('input[type="radio"]')];
+  const summary = field('summary');
+  const previous = field('previous');
+  const next = field('next');
+  const lastChoice = field('prior-choice');
+  const runs = new Map();
+
+  function activeRun() {
+    const key = grade.value + '/' + (tier?.value || '');
+    if (!runs.has(key)) runs.set(key, {step: 0, practiced: false, decisions: []});
+    return runs.get(key);
+  }
+
+  const cost = choice => Number(choice?.dataset.cost || 0);
+
+  function showRound() {
+    const run = activeRun();
+    const [game, practice, riverPrompt] = profiles[grade.value];
+    const record = records[run.step];
+    const chosen = run.decisions[run.step];
+    const before = run.decisions[run.step - 1];
+    const available = budget - run.decisions.slice(0, run.step).reduce((sum, choice) => sum + cost(choice), 0);
+    for (const link of gameLinks) link.hidden = link.dataset.coreGame !== game;
+    field('training').textContent = practice;
+    practiced.checked = run.practiced;
+    for (const choice of choices) {
+      const offered = !choice.dataset.record || choice.dataset.record === record.dataset.record;
+      choice.closest('label').hidden = !offered;
+      choice.disabled = !offered || !run.practiced || (Number.isFinite(budget) && cost(choice) > available);
+      choice.checked = choice === chosen;
+    }
+    for (const [index, row] of records.entries()) row.hidden = index > run.step;
+    lastChoice.hidden = !before;
+    lastChoice.textContent = before ? 'Your choice on the previous record was ' + before.value + '.' : '';
+    if (counters) {
+      counters.textContent = 'You have ' + (available - cost(chosen)) + ' of ' + budget + ' classroom counters left.';
+      if (run.step > 1) lastChoice.textContent = 'Your first choice was ' + run.decisions[0].value + '. ' + lastChoice.textContent;
+    }
+    if (followUp) {
+      followUp.hidden = !chosen;
+      followUp.textContent = chosen?.dataset.followUp || '';
+    }
+    field('prompt').textContent = tier ? casePrompts[grade.value] + ' ' + tierPrompts[tier.value] : riverPrompt;
+    const final = run.step === records.length - 1;
+    summary.textContent = 'Record ' + (run.step + 1) + ' of ' + records.length + '. ' +
+      record.querySelector('[data-record-title]').textContent + (final && chosen ? '. Final choice recorded for this activity.' : '.');
+    previous.disabled = run.step === 0;
+    next.hidden = final;
+    next.disabled = !run.practiced || !chosen || final;
+  }
+
+  form.addEventListener('input', event => {
+    const run = activeRun();
+    if (revision) revision.hidden = true;
+    if (event.target === practiced) run.practiced = practiced.checked;
+    if (choices.includes(event.target)) {
+      if (counters && run.decisions.length > run.step + 1 && run.decisions[run.step] !== event.target) {
+        run.decisions.splice(run.step + 1);
+        revision.textContent = 'Your earlier choice changed. Make a fresh decision on each later record.';
+        revision.hidden = false;
+      }
+      run.decisions[run.step] = event.target;
+    }
+    showRound();
   });
-  for (const [index, row] of rows.entries()) row.hidden = index > run.step;
-  const before = run.decisions.get(rows[run.step - 1]);
-  lastChoice.hidden = !before;
-  lastChoice.textContent = before ? 'Your choice on the previous record was ' + before + '.' : '';
-  prompt.textContent = question;
-  const final = run.step === rows.length - 1;
-  const selected = run.decisions.has(rows[run.step]);
-  summary.textContent = 'Record ' + (run.step + 1) + ' of ' + rows.length + '. ' +
-    rows[run.step].querySelector('th').textContent + (final && selected ? '. Final choice recorded for this activity.' : '.');
-  previous.disabled = run.step === 0;
-  next.hidden = final;
-  next.disabled = !run.practiced || !selected || final;
+  for (const [button, direction] of [[previous, -1], [next, 1]]) {
+    button.addEventListener('click', () => {
+      if (revision) revision.hidden = true;
+      activeRun().step += direction;
+      showRound();
+      summary.focus();
+    });
+  }
+  showRound();
+  form.hidden = false;
 }
 
-form.addEventListener('input', event => {
-  const run = riverRun();
-  if (event.target === practiced) run.practiced = practiced.checked;
-  if (event.target.name === 'riverChoice') run.decisions.set(rows[run.step], event.target.value);
-  showRiverRound();
-});
-previous.addEventListener('click', () => {
-  riverRun().step -= 1;
-  showRiverRound();
-  summary.focus();
-});
-next.addEventListener('click', () => {
-  riverRun().step += 1;
-  showRiverRound();
-  summary.focus();
-});
-showRiverRound();
-form.hidden = false;
+setupRecordReplay('wailuku-replay', 'river');
+setupRecordReplay('sb2579-replay', 'energy', energyPrompts);
 </script>
 
 </body>
