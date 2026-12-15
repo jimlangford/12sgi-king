@@ -67,6 +67,17 @@
     .hero{padding-top:28px}
     .hero h1{font-size:2rem}
   }
+  #wailuku-replay{margin-top:22px;scroll-margin-top:76px;color-scheme:dark}
+  #wailuku-replay [hidden]{display:none}
+  #wailuku-replay select,#wailuku-replay button{font:inherit;color:inherit;max-width:100%}
+  #wailuku-replay select{padding:.4rem;background:var(--bg);border:1px solid var(--accent);border-radius:5px}
+  #wailuku-replay button.secondary{background:var(--panel)}
+  #wailuku-replay button:disabled{opacity:.65}
+  #wailuku-replay fieldset{border:1px solid var(--line);min-width:0;padding:.6rem}
+  #wailuku-replay fieldset label{display:block}
+  #wailuku-replay table{width:100%;border-collapse:collapse;margin-top:1rem}
+  #wailuku-replay caption{text-align:left;color:var(--ink-dim)}
+  #wailuku-replay td,#wailuku-replay th{padding:.4rem;text-align:left;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -178,7 +189,7 @@
         <h3>ʻĪao and the Wailuku River</h3>
         <p>Compare measurements from two USGS gauges, then choose where to observe again. Read the lower-river chemistry samples alongside the gauge readings.</p>
         <p class="m">On December 15, 2026, the provisional stage at Kepaniwai Park fell from 0.90 ft at 4:05 a.m. to 0.86 ft at 9:05 a.m. HST.</p>
-        <p><a href="site/assets/curriculum/iao-water-curriculum.pdf" download>Download the ʻĪao curriculum PDF</a></p>
+        <p><a href="site/assets/curriculum/iao-water-curriculum.pdf" download>Download the ʻĪao curriculum PDF</a> · <a href="#wailuku-replay">Play the river records</a></p>
         <p><a href="https://waterdata.usgs.gov/monitoring-location/USGS-16604500/">USGS Kepaniwai gauge</a> · <a href="https://files.hawaii.gov/dbedt/erp/Doc_Library/2021-12-08-MA-FEA-Iao-Stream-Levee-27-Repair.pdf#page=56">Levee 27 chemistry table</a></p>
       </article>
       <article class="card">
@@ -190,6 +201,55 @@
       </article>
     </div>
     <p>Each PDF includes core-game practice and activities from pre-K through graduate and professional learning, including adult learners, at all three curriculum tiers. <a href="site/datasets.html">Browse the govOS public data catalog</a>.</p>
+
+    <div class="card" id="wailuku-replay" aria-labelledby="river-replay-heading">
+      <h3 id="river-replay-heading">Replay the Wailuku River records</h3>
+      <p>Plan where to observe next. Revisit your plan after each new reading. Each gauge measures water height, called stage, from its own reference level. Compare readings within each gauge. <a href="https://www.usgs.gov/water-science-school/science/how-streamflow-measured">How USGS measures streamflow</a></p>
+      <table>
+        <caption>Provisional USGS stage in feet, Hawaiʻi Standard Time</caption>
+        <thead><tr><th scope="col">Record</th><th scope="col">Kepaniwai Park</th><th scope="col">ʻĪao Valley Road</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T08%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 14, 10:05 p.m.</a></th><td>0.87</td><td>9.91</td></tr>
+          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T14%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 4:05 a.m.</a></th><td>0.90</td><td>9.93</td></tr>
+          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T19%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 9:05 a.m.</a></th><td>0.86</td><td>9.90</td></tr>
+          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T20%3A05%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 10:05 a.m.</a></th><td>0.86</td><td>9.89</td></tr>
+          <tr><th scope="row"><a href="https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-16604500%2CUSGS-16605500&amp;parameter_code=00065&amp;datetime=2026-12-15T21%3A50%3A00Z&amp;limit=10&amp;f=json">Dec. 15, 11:50 a.m.</a></th><td>0.85</td><td>9.88</td></tr>
+        </tbody>
+      </table>
+      <form hidden>
+        <label for="river-grade">Learning stage</label>
+        <select id="river-grade" name="riverGrade">
+          <option value="early">Pre-K with a caregiver</option>
+          <option value="k2">K–2</option>
+          <option value="g35">Grades 3–5</option>
+          <option value="g68" selected>Grades 6–8</option>
+          <option value="g912">Grades 9–12</option>
+          <option value="adult">Adult and workforce</option>
+          <option value="college">Certificate and college</option>
+          <option value="grad">Graduate and professional</option>
+        </select>
+        <p>
+          <a data-core-game="konane" href="site/games/konane.html" target="_blank" rel="noopener">Open Kōnane practice</a>
+          <a data-core-game="sage" href="site/sage/" target="_blank" rel="noopener">Open SAGE practice</a>
+          <a data-core-game="weiqi" href="site/games/weiqi.html" target="_blank" rel="noopener">Open Weiqi practice</a>
+          <span id="river-training"></span>
+        </p>
+        <label><input type="checkbox" name="riverPractice"> I played the assigned game and explained my move or strategy.</label>
+        <p id="river-summary" tabindex="-1" aria-live="polite"></p>
+        <p id="river-prior-choice" hidden></p>
+        <fieldset aria-describedby="river-prompt">
+          <legend>What would you check next?</legend>
+          <p id="river-prompt"></p>
+          <label><input type="radio" name="riverChoice" value="Repeat at Kepaniwai Park"> Repeat at Kepaniwai Park</label>
+          <label><input type="radio" name="riverChoice" value="Repeat at ʻĪao Valley Road"> Repeat at ʻĪao Valley Road</label>
+          <label><input type="radio" name="riverChoice" value="Request a separate lower-reach observation"> Request a separate lower-reach observation</label>
+        </fieldset>
+        <div class="cta-row">
+          <button class="btn secondary" id="river-previous" type="button">Previous record</button>
+          <button class="btn primary" id="river-next" type="button">Read the next record</button>
+        </div>
+      </form>
+    </div>
     <div class="tabs" id="gradeTabs" role="group" aria-label="Learning stage" hidden>
       <button class="tab" data-panel="k2">K – 2</button>
       <button class="tab" data-panel="g35">Grades 3 – 5</button>
@@ -348,6 +408,78 @@ gradeButtons.forEach(function(button) {
 });
 selectGrade(gradeButtons[0]);
 gradeTabs.hidden = false;
+
+const river = document.getElementById('wailuku-replay');
+const form = river.querySelector('form');
+const rows = Array.from(river.querySelectorAll('tbody tr'));
+const practiceLinks = Array.from(form.querySelectorAll('[data-core-game]'));
+const grade = form.elements.riverGrade;
+const practiced = form.elements.riverPractice;
+const choices = form.elements.riverChoice;
+const previous = document.getElementById('river-previous');
+const next = document.getElementById('river-next');
+const prompt = document.getElementById('river-prompt');
+const summary = document.getElementById('river-summary');
+const lastChoice = document.getElementById('river-prior-choice');
+const profiles = {
+  early: ['konane', 'Take turns with counters. Point to the player who goes next.', 'Point to one gauge and pick where you would look again.'],
+  k2: ['konane', 'Show your partner the piece you plan to jump before moving.', 'Use a finger or arrow to show whether the water went up, went down or stayed the same at that gauge.'],
+  g35: ['konane', 'Compare two possible jumps and what each leaves your partner.', 'Compare the same gauge at two times. Explain why you picked your next observation.'],
+  g68: ['sage', 'Predict what one resource choice will do, then try it.', 'Calculate the change at each gauge. Explain what a lower-river observation could add.'],
+  g912: ['sage', 'Compare two resource plans with the same starting conditions.', 'Compare changes across the intervals. Explain what you would need to test a claim about streamflow.'],
+  adult: ['sage', 'Compare which needs two plans cover with the same resources.', 'Choose an observation to request. Explain who would use it and what it could answer.'],
+  college: ['weiqi', 'Replay a move and compare its local gain with control elsewhere.', 'Specify a follow-up study that pairs measurements and addresses the different gauge reference levels.'],
+  grad: ['sage', 'Replay a position and name a result that would disconfirm a modeled effect.', 'Describe a measurement that could overturn your monitoring recommendation and how you would check its quality.']
+};
+const runs = new Map();
+
+function riverRun() {
+  if (!runs.has(grade.value)) runs.set(grade.value, {step: 0, practiced: false, decisions: new Map()});
+  return runs.get(grade.value);
+}
+
+function showRiverRound() {
+  const run = riverRun();
+  const [game, training, question] = profiles[grade.value];
+  for (const link of practiceLinks) link.hidden = link.dataset.coreGame !== game;
+  document.getElementById('river-training').textContent = training;
+  practiced.checked = run.practiced;
+  choices.forEach(choice => {
+    choice.disabled = !run.practiced;
+    choice.checked = choice.value === run.decisions.get(rows[run.step]);
+  });
+  for (const [index, row] of rows.entries()) row.hidden = index > run.step;
+  const before = run.decisions.get(rows[run.step - 1]);
+  lastChoice.hidden = !before;
+  lastChoice.textContent = before ? 'Your choice on the previous record was ' + before + '.' : '';
+  prompt.textContent = question;
+  const final = run.step === rows.length - 1;
+  const selected = run.decisions.has(rows[run.step]);
+  summary.textContent = 'Record ' + (run.step + 1) + ' of ' + rows.length + '. ' +
+    rows[run.step].querySelector('th').textContent + (final && selected ? '. Final choice recorded for this activity.' : '.');
+  previous.disabled = run.step === 0;
+  next.hidden = final;
+  next.disabled = !run.practiced || !selected || final;
+}
+
+form.addEventListener('input', event => {
+  const run = riverRun();
+  if (event.target === practiced) run.practiced = practiced.checked;
+  if (event.target.name === 'riverChoice') run.decisions.set(rows[run.step], event.target.value);
+  showRiverRound();
+});
+previous.addEventListener('click', () => {
+  riverRun().step -= 1;
+  showRiverRound();
+  summary.focus();
+});
+next.addEventListener('click', () => {
+  riverRun().step += 1;
+  showRiverRound();
+  summary.focus();
+});
+showRiverRound();
+form.hidden = false;
 </script>
 
 </body>
