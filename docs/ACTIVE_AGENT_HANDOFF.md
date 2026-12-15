@@ -1,5 +1,12 @@
 # Active Agent Handoff
 
+## Public Hawaiʻi curriculum downloads — 2026-12-15
+
+- CHANGED: the Learn section shows the ʻĪao gauge example and Lāhainā school appropriation, links the public records behind them, and offers one printable lesson for each case. Both lessons cover eight ages and three curriculum tiers with core-game practice.
+- SOURCE: `docs/education/` holds the editable lessons. The public builder copies the two named PDFs from `assets/curriculum/`.
+- VERIFY: ten focused education and front-door tests passed. The isolated site build completed 31 lanes. The PDFs were checked for nine pages each, clickable public links and all age and tier activities.
+- NEXT: finish PR #562 checks and verify the public Learn page and both PDF downloads after the regular website delivery.
+
 ## Legacy model helper compile repair — 2026-12-15
 
 - CHANGED: the model helper constructs its model path without an unterminated string and substitutes it literally. CI no longer exempts that syntax error.
