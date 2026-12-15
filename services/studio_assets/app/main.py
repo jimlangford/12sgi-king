@@ -45,7 +45,7 @@ import urllib.error
 import urllib.request
 from contextlib import asynccontextmanager, contextmanager
 
-from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse
 
 from services.job_envelope import build_job_envelope
@@ -1065,7 +1065,7 @@ except Exception as _lg_err:
 
 try:
     from services.studio_assets.app.game_api import router as _game_router
-    app.include_router(_game_router)
+    app.include_router(_game_router, dependencies=[Depends(security.require_studio_owner)])
 except Exception as _gm_err:
     print(f"[studio-assets] game_api not loaded: {_gm_err}", file=sys.stderr)
 

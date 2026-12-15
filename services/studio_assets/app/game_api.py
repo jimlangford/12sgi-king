@@ -19,10 +19,12 @@ import os
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
+
 
 def _resolve_db_path(env_key: str, default: str) -> str:
     """Resolve the DB path from an environment variable and validate it is within
@@ -44,10 +46,10 @@ def _resolve_db_path(env_key: str, default: str) -> str:
         f"{env_key}: DB path {resolved!r} must be within the data or temp directory."
     )
 
-GAME_DB_PATH = _resolve_db_path(
-    "STUDIO_GAME_DB_PATH",
-    str(__import__("pathlib").Path(__file__).resolve().parents[3] / "data" / "game.db"),
-)
+_ASSET_DB = os.environ.get("STUDIO_ASSETS_DB_PATH")
+_GAME_DB_DEFAULT = (Path(_ASSET_DB).with_name("game.db") if _ASSET_DB else
+                    Path(__file__).resolve().parents[3] / "data" / "game.db")
+GAME_DB_PATH = _resolve_db_path("STUDIO_GAME_DB_PATH", str(_GAME_DB_DEFAULT))
 
 router = APIRouter(prefix="/api/v2/media/game", tags=["game"])
 
