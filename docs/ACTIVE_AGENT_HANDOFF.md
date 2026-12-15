@@ -1,5 +1,12 @@
 # Active Agent Handoff
 
+## Public Lāhainā school recovery replay — 2026-12-15
+
+- The Learn page links the Lāhainā workbook to a seven-record school recovery scenario. All eight learning stages and three tiers use the workbook prompts and assigned core-game practice.
+- The replay distinguishes the announced and confirmed Pulelehua opening. Kuʻia remains a planned campus through the last dated record. Act 123 links the school and offsite lines to the School Facilities Authority and the roadways line to the Department of Transportation. The December record gives students a voucher question even after they spend all five classroom counters.
+- Chromium and WebKit verified all 24 age and tier paths at phone width, prior choices, budget gates, and the existing Wailuku and water-energy replays. The seven public citations remain available without JavaScript.
+- After merge, verify both public hosts. A later official record can be added as a new dated card with its available decisions while keeping the earlier record order.
+
 ## Public SB 2579 funding decisions replay — 2026-12-15
 
 - The Learn page links the printable workbook and an interactive replay for eight learning stages and three tiers. The same page continues to offer the Wailuku gauge replay.
