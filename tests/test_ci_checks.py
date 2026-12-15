@@ -107,16 +107,17 @@ class CICheckTests(unittest.TestCase):
                 ci_checks.execute(["ruff"])
 
     def test_local_scope_includes_staged_unstaged_untracked_and_rename(self):
+        unusual_filename = "line break.py" if os.name == "nt" else "line\nbreak.py"
         names = [
             "staged.py", "unstaged.py", "new file.py", "renamed.py",
-            "line\nbreak.py", "unicode-aloha-ā.py",
+            unusual_filename, "unicode-aloha-ā.py",
         ]
         for name in names:
             self.write(name)
         self.write("legacy.py")
         status = (
             "M  staged.py\0 M unstaged.py\0?? new file.py\0"
-            "R  renamed.py\0old.py\0?? line\nbreak.py\0?? unicode-aloha-ā.py\0"
+            f"R  renamed.py\0old.py\0?? {unusual_filename}\0?? unicode-aloha-ā.py\0"
             " D deleted.py\0"
         )
         with mock.patch.object(
@@ -227,8 +228,8 @@ class CICheckTests(unittest.TestCase):
             self.assertFalse(ci_checks.permitted_path(".github/agents/never.py"))
             self.assertFalse(ci_checks.permitted_path(".git/config"))
 
-    def test_baseline_preserves_exact_nine_diagnostics(self):
-        self.assertEqual(sum(ci_checks.CORRECTNESS_BASELINE.values()), 9)
+    def test_baseline_preserves_exact_eight_diagnostics(self):
+        self.assertEqual(sum(ci_checks.CORRECTNESS_BASELINE.values()), 8)
         findings = []
         for (path, code, message), count in ci_checks.CORRECTNESS_BASELINE.items():
             findings.extend([{
