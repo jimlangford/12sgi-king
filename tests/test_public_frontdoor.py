@@ -57,7 +57,8 @@ class TestPublicFrontDoor(unittest.TestCase):
     def test_curriculum_downloads_reference_public_pdfs(self):
         parser = _HrefCollector()
         parser.feed((ROOT / "education.html").read_text(encoding="utf-8"))
-        filenames = ("iao-water-curriculum.pdf", "lahaina-school-curriculum.pdf")
+        filenames = ("iao-water-curriculum.pdf", "lahaina-school-curriculum.pdf",
+                     "hawaii-water-energy-curriculum.pdf")
         for name in filenames:
             with self.subTest(file=name):
                 self.assertIn(f"site/assets/curriculum/{name}", parser.hrefs)
