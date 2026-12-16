@@ -1,5 +1,15 @@
 # Active Agent Handoff
 
+## Dependabot Python dependency bump handoff evidence — 2026-12-15
+
+- PR: #559, `dependabot/pip/python-dependencies-0559797662`, based on `main`. Jim approved adding this handoff and feed evidence to the existing PR branch on 2026-12-15; the merge decision remains Jim's.
+- CHANGED BY DEPENDABOT: four requirements files — `requirements-ci.txt`, `requirements.txt`, `services/ai_gateway/requirements.txt`, and `services/gpu_router/requirements.txt`. Versions: fastapi 0.165.1→0.167.0, uvicorn 0.55.0→0.56.0, and pypdf >=7.2.0→>=7.3.1.
+- WHY THIS EVIDENCE: 12 of 13 hosted checks passed; only "Agent handoff evidence" failed because `tools/check_agent_continuity.py` requires a PR changing 2+ material files to update `docs/ACTIVE_AGENT_HANDOFF.md` and append `docs/AI_CHANGE_FEED.jsonl`. Dependabot supplied neither document.
+- SECURITY NOTE: pypdf 7.3.1 carries security fixes, per the Dependabot PR release notes.
+- PRESERVED: no dependency, workflow, or runtime changes in this evidence update; PR #559 is not merged by this change.
+- NEXT: confirm the hosted checks re-run green on PR #559, then Jim decides whether to merge, hold, or close it.
+- LOCAL-AI LEARNING: Dependabot multi-file bumps need shared handoff/feed evidence added by a human-directed agent before the continuity check can pass; the failing check does not by itself mean the dependency bump is broken.
+
 ## Element LOTUS publisher merge and release status — 2026-12-13
 
 - MERGED: PR #555 as `177c7ea00`; every hosted check passed, including agent continuity, Python 3.11/3.12 tests, lint, secret scan, and all four accessibility shards.
