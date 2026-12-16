@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## By-hand lessons lead both home pages — 2026-12-16
+
+- The owner is an educator. 12sgi.com home and education now open with the by-hand lesson method and the three free lessons; civic records follow. The elementLOTUS home package does the same.
+- `/studio.html` is the Studio page. The build no longer overwrites it with the elementLOTUS home page.
+- The withdrawn $4.99 Circles Pass reads coming soon on Commentary and govOS sign-up.
+- On WordPress, the `zoologist//front-page` template prints an old hard-coded home and hides page 2. It must print the page content before any home release shows. Draft #570 edits the same home lines and also removes the Join links.
+- After merge, verify 12sgi.com home, education and studio at desktop and phone width.
+
 ## ElementLOTUS public Contact release — 2026-12-15
 
 - WordPress serves the native Jetpack Name, Email and Message form at https://elementlotus.com/contact/. The static Contact page points straight to the public inquiry section.
