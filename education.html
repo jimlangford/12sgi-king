@@ -240,6 +240,12 @@
           <option value="college">Certificate and college</option>
           <option value="grad">Graduate and professional</option>
         </select>
+        <label for="river-tier">Curriculum tier</label>
+        <select id="river-tier" name="riverTier">
+          <option value="read">Read the Record</option>
+          <option value="build">Build and Compare</option>
+          <option value="audit">Design and Audit</option>
+        </select>
         <p>
           <a data-core-game="konane" href="site/games/konane.html" target="_blank" rel="noopener">Open Kōnane practice</a>
           <a data-core-game="sage" href="site/sage/" target="_blank" rel="noopener">Open SAGE practice</a>
@@ -249,6 +255,7 @@
         <label><input type="checkbox" name="riverPractice"> I played the assigned game and explained my move or strategy.</label>
         <p id="river-summary" tabindex="-1" aria-live="polite"></p>
         <p id="river-prior-choice" hidden></p>
+        <p id="river-revision" role="status" hidden></p>
         <fieldset aria-describedby="river-prompt">
           <legend>What would you check next?</legend>
           <p id="river-prompt"></p>
@@ -260,6 +267,11 @@
           <button class="btn secondary" id="river-previous" type="button">Previous record</button>
           <button class="btn primary" id="river-next" type="button">Read the next record</button>
         </div>
+        <details id="river-history" hidden>
+          <summary>Your observation plan by record</summary>
+          <p>Choices stay in this browser for this learning stage and tier.</p>
+          <ol id="river-decisions"></ol>
+        </details>
       </form>
     </div>
 
@@ -603,6 +615,48 @@ const energyPrompts = {
   college: 'Compare options with a common baseline. Decide what evidence could warrant a different site choice.',
   grad: 'Choose a measure that might overturn your recommendation. Explain what evidence would establish spending authority.'
 };
+const riverTierTasks = {
+  early: [
+    'With a caregiver, point to the place you would check next.',
+    'Put a token on each place card. Move one when you choose where to look next.',
+    'Ask a partner to point to the place they picked. Show which place you would visit together.'
+  ],
+  k2: [
+    'Use the same gauge both times. If the number stays the same, draw a level line.',
+    'Make two gauge strips with blocks or marks. Move a marker when a reading changes.',
+    'Ask a partner to check that your marks came from the same gauge.'
+  ],
+  g35: [
+    'Put two readings from the same gauge in time order and explain your choice.',
+    'Draw one number line per gauge. Compare the direction of change between the same two times.',
+    'Name the time and gauge a classmate should check to verify your claim.'
+  ],
+  g68: [
+    'For the gauge you picked, cite two dated values and the change in feet.',
+    'Compare changes across both gauges over the same interval. Sketch a separate check for the lower reach.',
+    'Specify a location, unit and schedule for your next reading. Say what result would change your plan.'
+  ],
+  g912: [
+    'Label which intervals had rising, falling or unchanged stage at each gauge.',
+    'Compare a repeat at one gauge with a lower-reach observation. Explain how each would test your interpretation.',
+    'Design a check that can separate a change in stage from a claim about discharge. Name the additional data you need.'
+  ],
+  adult: [
+    'Write a short public update that cites one gauge, two times and the units.',
+    'Compare what an upstream repeat and a separate lower-reach visit could tell a community group.',
+    'Draft one request for a station record or field observation, with the location, time and intended use.'
+  ],
+  college: [
+    'Build a paired timeline and explain why each gauge uses its own reference level.',
+    'Compare two monitoring schedules that use the same stations. State what each would miss between visits.',
+    'Specify how you would check units, time alignment, provisional readings and a correction to the record.'
+  ],
+  grad: [
+    'State the strongest inference supported by stage alone and the observation that could overturn it.',
+    'Compare two monitoring designs under the same sampling budget. Define the decision each design supports.',
+    'Specify a decision rule, the evidence needed to test it and when a corrected reading would reopen your decision.'
+  ]
+};
 const lahainaActivities = {
   early: {"decision": "With an adult, move a book token to the classroom shown as open. Leave the future school on the planning card.", "tiers": {"read": "Tell a partner where the class meets today in the story.", "build": "Make a shared classroom and a temporary classroom with blocks. Move one book between them when the record changes.", "audit": "Act out how a school helper tells a caregiver about the new classroom."}},
   k2: {"decision": "Lay the three place cards in order. Choose where to put a reading group after each update.", "tiers": {"read": "Draw one way the class kept learning during a move.", "build": "Use picture cards to make two welcome signs for the same class. Check which site each notice goes with.", "audit": "Role-play a family asking the school office when it will get the next update."}},
@@ -639,11 +693,66 @@ function setupRecordReplay(panelId, prefix, casePrompts, activities) {
   const next = field('next');
   const lastChoice = field('prior-choice');
   const runs = new Map();
+  const history = field('history');
+  const storageKey = '12sgi.wailuku-replay.v1';
+  const evidence = history ? records.map(row => [row.querySelector('a').href, ...Array.from(row.cells).slice(1)
+    .map(cell => cell.textContent.trim())].join('|')) : [];
+  let saved = {};
+  if (history) {
+    try {
+      const value = JSON.parse(localStorage.getItem(storageKey));
+      if (value && Array.isArray(value.evidence) && value.runs && Object.hasOwn(profiles, value.grade) &&
+          [...tier.options].some(option => option.value === value.tier)) {
+        saved = value;
+        grade.value = saved.grade;
+        tier.value = saved.tier;
+      }
+    } catch {
+      // The lesson also works where browser storage is unavailable.
+    }
+  }
+  const changedAt = evidence.findIndex((record, index) => record !== saved.evidence?.[index]);
+  const retained = changedAt === -1 ? evidence.length : changedAt;
+  if (history && saved.runs?.[grade.value + '/' + tier.value]?.decisions?.length > retained) {
+    revision.textContent = 'A reading changed since your last visit. Review the affected records again.';
+    revision.hidden = false;
+  }
 
   function activeRun() {
     const key = grade.value + '/' + (tier?.value || '');
-    if (!runs.has(key)) runs.set(key, {step: 0, practiced: false, decisions: []});
+    if (!runs.has(key)) {
+      const item = saved.runs?.[key];
+      const decisions = [];
+      if (Array.isArray(item?.decisions)) {
+        for (const value of item.decisions.slice(0, retained)) {
+          const choice = choices.find(option => option.value === value);
+          if (!choice) break;
+          decisions.push(choice);
+        }
+      }
+      runs.set(key, {
+        step: Number.isInteger(item?.step) ? Math.min(Math.max(0, item.step), decisions.length, records.length - 1) : 0,
+        practiced: item?.practiced === true,
+        decisions
+      });
+    }
     return runs.get(key);
+  }
+
+  function saveRuns() {
+    if (!history) return;
+    const snapshot = {};
+    for (const [key, item] of Object.entries(saved.runs || {})) {
+      if (Array.isArray(item?.decisions)) snapshot[key] = {...item, decisions: item.decisions.slice(0, retained)};
+    }
+    for (const [key, run] of runs) {
+      snapshot[key] = {step: run.step, practiced: run.practiced, decisions: run.decisions.map(choice => choice.value)};
+    }
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({grade: grade.value, tier: tier.value, evidence, runs: snapshot}));
+    } catch {
+      // The current run stays available in this tab.
+    }
   }
 
   const cost = choice => Number(choice?.dataset.cost || 0);
@@ -679,7 +788,18 @@ function setupRecordReplay(panelId, prefix, casePrompts, activities) {
       followUp.textContent = chosen?.dataset.followUp || '';
     }
     const activity = activities?.[grade.value];
-    if (activity) {
+    if (history) {
+      const log = field('decisions');
+      const dated = run.decisions.slice(0, run.step + 1).map((choice, index) => {
+        const entry = document.createElement('li');
+        const anchor = records[index].querySelector('a').cloneNode(true);
+        entry.append(anchor, ' · ' + choice.value);
+        return entry;
+      });
+      log.replaceChildren(...dated);
+      history.hidden = !dated.length;
+      field('prompt').textContent = riverPrompt + ' ' + riverTierTasks[grade.value][tier.selectedIndex];
+    } else if (activity) {
       field('prompt').textContent = activity.decision + ' ' + activity.tiers[tier.value];
     } else {
       field('prompt').textContent = tier ? casePrompts[grade.value] + ' ' + tierPrompts[tier.value] : riverPrompt;
@@ -697,19 +817,23 @@ function setupRecordReplay(panelId, prefix, casePrompts, activities) {
     if (revision) revision.hidden = true;
     if (event.target === practiced) run.practiced = practiced.checked;
     if (choices.includes(event.target)) {
-      if (counters && run.decisions.length > run.step + 1 && run.decisions[run.step] !== event.target) {
+      if ((counters || history) && run.decisions.length > run.step + 1 && run.decisions[run.step] !== event.target) {
         run.decisions.splice(run.step + 1);
-        revision.textContent = 'Your earlier choice changed. Make a fresh decision on each later record.';
-        revision.hidden = false;
+        if (revision) {
+          revision.textContent = 'Your earlier choice changed. Make a fresh decision on each later record.';
+          revision.hidden = false;
+        }
       }
       run.decisions[run.step] = event.target;
     }
+    saveRuns();
     showRound();
   });
   for (const [button, direction] of [[previous, -1], [next, 1]]) {
     button.addEventListener('click', () => {
       if (revision) revision.hidden = true;
       activeRun().step += direction;
+      saveRuns();
       showRound();
       summary.focus();
     });
