@@ -1,7 +1,6 @@
-<!-- wp:group {"tagName":"div","className":"element-lotus-shell-wrap"} -->
-<div class="element-lotus-shell-wrap">
-<!-- element_lotus_public/contact.html | slug: /contact/ | template: default -->
-<div class="element-lotus-shell" data-source="element_lotus_public/contact.html">
+<!-- wp:group {"className":"element-lotus-shell-wrap element-lotus-shell"} -->
+<div class="wp-block-group element-lotus-shell-wrap element-lotus-shell">
+<!-- wp:html -->
 <div class="shell">
 
   <div class="element-lotus-main" id="main-content">
@@ -15,10 +14,33 @@
         <article class="card"><div class="kicker">Creative and learning</div><h3>Workshops and studio</h3><p>Explore films, music, games, workshops, and learning experiences.</p><a href="/studio/">Browse the work <span aria-hidden="true">→</span></a></article>
       </div>
     </section>
-    <section class="section panel"><h2>Send a public inquiry</h2><!-- wp:jetpack/contact-form {"subject":"Element LOTUS public inquiry"} --><div class="wp-block-jetpack-contact-form"><!-- wp:jetpack/field-name {"required":true} /--><!-- wp:jetpack/field-email {"required":true} /--><!-- wp:jetpack/field-textarea {"label":"How can we help?","required":true} /--><!-- wp:jetpack/button --><button class="wp-block-button__link" type="submit">Send inquiry</button><!-- /wp:jetpack/button --></div><!-- /wp:jetpack/contact-form --></section>
+
   </div>
 
 </div>
-</div>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"public-inquiry"} -->
+<h2 class="wp-block-heading" id="public-inquiry">Send a public inquiry</h2>
+<!-- /wp:heading -->
+
+<!-- wp:jetpack/contact-form {"subject":"Element LOTUS public inquiry"} -->
+<div class="wp-block-jetpack-contact-form"><!-- wp:jetpack/field-name {"required":true,"label":"Name"} -->
+<div><!-- wp:jetpack/label {"label":"Name","requiredText":"(required)"} /-->
+<!-- wp:jetpack/input /--></div>
+<!-- /wp:jetpack/field-name -->
+
+<!-- wp:jetpack/field-email {"required":true,"label":"Email"} -->
+<div><!-- wp:jetpack/label {"label":"Email","requiredText":"(required)"} /-->
+<!-- wp:jetpack/input /--></div>
+<!-- /wp:jetpack/field-email -->
+
+<!-- wp:jetpack/field-textarea {"required":true,"label":"Message"} -->
+<div><!-- wp:jetpack/label {"label":"Message","requiredText":"(required)"} /-->
+<!-- wp:jetpack/input {"type":"textarea"} /--></div>
+<!-- /wp:jetpack/field-textarea -->
+
+<!-- wp:jetpack/button {"element":"button","text":"Send inquiry"} /--></div>
+<!-- /wp:jetpack/contact-form -->
 </div>
 <!-- /wp:group -->
