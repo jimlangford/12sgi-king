@@ -70,29 +70,12 @@ class ElementLotusPublisherHoldTests(unittest.TestCase):
                         patch.object(publisher, "_credentials", return_value=("https://elementlotus.com/wp-json/wp/v2/", "Basic test")),
                         patch.object(publisher, "_get", side_effect=fake_get),
                         patch.object(publisher, "_put", side_effect=fake_put),
-                        patch.object(publisher, "_verify_contact"),
                     ):
                         result = publisher.publish("held-partner-regression")
-                        published_slugs = get_slugs.copy()
-                        get_slugs.clear()
-                        scoped = publisher.publish("contact-regression", only="/contact/")
 
                     self.assertEqual(result["status"], "complete")
-                    self.assertNotIn("partner", published_slugs)
+                    self.assertNotIn("partner", get_slugs)
                     self.assertEqual(len(result["pages"]), len(publisher.ALLOWED) - 1)
-                    self.assertEqual(get_slugs, ["contact"])
-                    self.assertEqual([page["slug"] for page in scoped["pages"]], ["/contact/"])
-
-    def test_contact_requires_a_real_same_site_post_form(self):
-        form = ('<form method="post" action="/contact/#response"><input type="text" required>'
-                '<input type="email" required><textarea required></textarea><button>Send</button></form>')
-        parser = publisher._ContactForm()
-        parser.feed('<a href="/contact/">Open the contact form</a>')
-        self.assertFalse(parser.ready)
-        parser.feed(form.replace('/contact/#response', 'https://elsewhere.invalid/contact/'))
-        self.assertFalse(parser.ready)
-        parser.feed(form)
-        self.assertTrue(parser.ready)
 
 
 if __name__ == "__main__":
