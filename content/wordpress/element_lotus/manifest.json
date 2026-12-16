@@ -9,6 +9,10 @@
       "url": "/"
     },
     {
+      "label": "Learn",
+      "url": "/education/"
+    },
+    {
       "label": "Explore",
       "children": [
         {
@@ -61,10 +65,6 @@
           "url": "/membership/"
         },
         {
-          "label": "Join",
-          "url": "/join/"
-        },
-        {
           "label": "My account",
           "url": "/my-account/"
         },
@@ -88,6 +88,7 @@
     }
   ],
   "preserved_wordpress_routes": [
+    "/education/",
     "/",
     "/about/",
     "/contact/",
@@ -117,8 +118,8 @@
       "source": "index.html",
       "slug": "/",
       "template": "front-page",
-      "title": "elementLOTUS · creative work, learning, and community",
-      "description": "Explore elementLOTUS: games, film, music, learning, and the public civic work of 12 Stones Global.",
+      "title": "elementLOTUS · learn by hand, then with digital twins",
+      "description": "Free lessons from real Hawaiʻi public records, worked by hand first and then with digital twins. Plus games, films, and music from elementLOTUS on Maui.",
       "output": "front-page.html"
     },
     {
