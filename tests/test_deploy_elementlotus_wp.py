@@ -125,7 +125,11 @@ class TestDeployElementLotusWp(unittest.TestCase):
                 '<a href="about.html">About</a><a href="reports.html">Reports</a></div></body></html>'
             )
             for page in deploy_elementlotus_wp.PAGES:
-                (src / page['source']).write_text(sample, encoding='utf-8')
+                markup = sample
+                if page['slug'] == '/contact/':
+                    markup = sample.replace('</body>', '<section class="section panel"><h2>Send a public inquiry</h2>'
+                                            '<a href="/contact/#public-inquiry">Send an inquiry</a></section></body>')
+                (src / page['source']).write_text(markup, encoding='utf-8')
             manifest = deploy_elementlotus_wp.build(src_dir=src, out_dir=out)
             self.assertEqual(len(manifest['pages']), len(deploy_elementlotus_wp.PAGES))
             self.assertIn('/partner/', [page['slug'] for page in manifest['pages']])
@@ -134,6 +138,10 @@ class TestDeployElementLotusWp(unittest.TestCase):
             self.assertIn('https://12sgi.com/games/', fragment)
             self.assertIn('/about/', fragment)
             self.assertIn('https://12sgi.com/reports.html', fragment)
+            contact = (out / 'contact.html').read_text(encoding='utf-8')
+            self.assertLess(contact.index('<!-- /wp:html -->'), contact.index('<!-- wp:jetpack/contact-form'))
+            self.assertIn('<!-- wp:jetpack/input {"type":"textarea"} /-->', contact)
+            self.assertNotIn('href="/contact/#public-inquiry"', contact)
             self.assertFalse(any(line != line.rstrip() for line in fragment.splitlines()))
             css_out = (out / 'additional-css.css').read_text(encoding='utf-8')
             self.assertIn('.element-lotus-shell{--bg:#000}', css_out)
