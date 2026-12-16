@@ -61,10 +61,6 @@
           "url": "/membership/"
         },
         {
-          "label": "Join",
-          "url": "/join/"
-        },
-        {
           "label": "My account",
           "url": "/my-account/"
         },

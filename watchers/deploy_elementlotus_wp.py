@@ -84,7 +84,6 @@ PRIMARY_NAVIGATION = (
     {"label": "Civic", "url": "/civic/"},
     {"label": "Membership", "children": (
         {"label": "Membership options", "url": "/membership/"},
-        {"label": "Join", "url": "/join/"},
         {"label": "My account", "url": "/my-account/"},
         {"label": "Store", "url": "/store/"},
     )},

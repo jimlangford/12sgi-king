@@ -1,5 +1,12 @@
 # Active Agent Handoff
 
+## ElementLOTUS Contact membership links — 2026-12-15
+
+- [Draft PR #570](https://github.com/jimlangford/12sgi-king/pull/570) prepares working Membership and Sign in links for Contact. The current `/join/` page serves a review notice.
+- The candidate retains the native Jetpack inquiry form, and the generated menu sends membership traffic to the Membership page. The existing `/join/` route remains in the preserved route list.
+- The regenerated bundle passed 10 tests and 21 subtests. Chromium and WebKit verified keyboard navigation and the Membership link at 320 px and 1280 px on the local candidate.
+- The configured WordPress staging site answers and has no public Contact page. Verify the exact candidate in WordPress staging before the scoped Contact release. The live Aupuni homepage has its own release history.
+
 ## ElementLOTUS public Contact release — 2026-12-15
 
 - WordPress serves the native Jetpack Name, Email and Message form at https://elementlotus.com/contact/. The static Contact page points straight to the public inquiry section.

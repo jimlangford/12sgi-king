@@ -160,8 +160,14 @@ class TestDeployElementLotusWp(unittest.TestCase):
         self.assertIn('wp:jetpack/contact-form', fragment)
         self.assertIn('wp:jetpack/field-email', fragment)
         self.assertNotIn('Open the contact form', fragment)
+        self.assertIn('href="https://elementlotus.com/membership/"', fragment)
+        self.assertIn('href="/my-account/"', fragment)
+        self.assertNotIn('/join/', fragment)
         home = (ROOT / 'element_lotus_public' / 'index.html').read_text(encoding='utf-8')
         self.assertIn('Open SAGE learning', home)
+        self.assertNotIn('/join/', home)
+        self.assertNotIn('href="/join/"', deploy_elementlotus_wp.build_navigation_fragment())
+        self.assertIn('/join/', deploy_elementlotus_wp.LEGACY_WORDPRESS_ROUTES)
 
     def test_checked_in_bundle_matches_current_public_shell(self):
         tracked = ROOT / 'content' / 'wordpress' / 'element_lotus'
