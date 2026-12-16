@@ -70,6 +70,7 @@ INTERNAL_PAGE_REWRITES = {
 
 PRIMARY_NAVIGATION = (
     {"label": "Home", "url": "/"},
+    {"label": "Learn", "url": "/education/"},
     {"label": "Explore", "children": (
         {"label": "Studio", "url": "/studio/"},
         {"label": "Games", "url": "https://12sgi.com/games/"},
@@ -84,7 +85,6 @@ PRIMARY_NAVIGATION = (
     {"label": "Civic", "url": "/civic/"},
     {"label": "Membership", "children": (
         {"label": "Membership options", "url": "/membership/"},
-        {"label": "Join", "url": "/join/"},
         {"label": "My account", "url": "/my-account/"},
         {"label": "Store", "url": "/store/"},
     )},
@@ -94,6 +94,7 @@ PRIMARY_NAVIGATION = (
 )
 
 LEGACY_WORDPRESS_ROUTES = (
+    "/education/",
     "/", "/about/", "/contact/", "/films/", "/music/", "/partner/",
     "/studio/", "/civic/", "/games/", "/sage/", "/workshops/",
     "/audio-studio/", "/membership/", "/join/", "/my-account/",
