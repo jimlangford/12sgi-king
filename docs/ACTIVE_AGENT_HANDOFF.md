@@ -1,5 +1,12 @@
 # Active Agent Handoff
 
+## ElementLOTUS public Contact release — 2026-12-15
+
+- WordPress serves the native Jetpack Name, Email and Message form at https://elementlotus.com/contact/. The static Contact page points straight to the public inquiry section.
+- The publisher can release a single allowlisted page, verifies the signed-out Contact form, and retains its per-page journal. The owner-held partner page stays outside the release.
+- The scoped Contact release is live. At 390px in WebKit, required-field validation worked, the page fit the viewport, and the valid test submission reached the site’s Jetpack AJAX route through browser interception. The fixture never reached WordPress.
+- The private civic mirror skips Contact and Partner. For current proof, recheck the signed-out page and the original publisher journal before considering a new write.
+
 ## Public Lāhainā school recovery replay — 2026-12-15
 
 - The Learn page links the Lāhainā workbook to a seven-record school recovery scenario. All eight learning stages and three tiers use the workbook prompts and assigned core-game practice.
