@@ -1931,14 +1931,10 @@ Sources are linked on every page.</div>
     with _lane("public_front_door"):
         # [front door] 2026-07: the education page (Lux et Veritas PONO) is now the public front door
         # per owner request — it fronts the whole government watcher (daily briefing + yearly meeting
-        # calendars) through a civic-education lens. The former studio-first shell is preserved at
-        # /studio.html (not lost, just no longer the root), and /games/, /sage/, reports.html (civic
+        # calendars) through a civic-education lens. /studio.html is the Studio page itself, copied with the
+        # Element LOTUS shell above, and /games/, /sage/, reports.html (civic
         # hub), and the private launcher at /go.html are all still untouched.
         _edu_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "education.html")
-        _studio_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "element_lotus_public", "index.html")
-        if os.path.exists(_studio_root):
-            shutil.copy(_studio_root, os.path.join(SITE, "studio.html"))
-            print("  + studio.html: former front-door shell, preserved at a stable URL")
         if os.path.isfile(_edu_root):
             curriculum_dir = os.path.join("assets", "curriculum")
             curriculum_source = os.path.join(os.path.dirname(_edu_root), curriculum_dir)

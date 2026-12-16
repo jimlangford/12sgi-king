@@ -49,6 +49,26 @@ class TestPublicFrontDoor(unittest.TestCase):
             "site/contact.html",
         }.issubset(parser.hrefs))
 
+    def test_education_leads_the_front_door_by_hand_first(self):
+        source = (ROOT / "education.html").read_text(encoding="utf-8")
+        hero = source[source.index('<main id="main"'):source.index('id="learn"')]
+        self.assertIn("by hand", hero)
+        self.assertIn("digital twin", hero)
+        self.assertIn('href="#learn"', hero)
+        self.assertLess(source.index('id="curriculum-downloads"'), source.index("Start with the record"))
+
+    def test_elementlotus_home_leads_with_the_free_lessons(self):
+        source = (ROOT / "element_lotus_public" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("by hand", source)
+        self.assertLess(source.index("by hand"), source.index("<h3>Studio</h3>"))
+        for name in ("iao-water", "lahaina-school", "hawaii-water-energy"):
+            self.assertIn(f"https://12sgi.com/assets/curriculum/{name}-curriculum.pdf", source)
+        self.assertNotIn("elementlotus.com/join/", source)
+
+    def test_studio_link_opens_the_studio_page_not_the_home_page(self):
+        build = (ROOT / "build_site.py").read_text(encoding="utf-8")
+        self.assertNotIn('os.path.join(SITE, "studio.html")', build)
+
     def test_publish_workflow_runs_full_site_build(self):
         workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)
