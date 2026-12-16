@@ -101,6 +101,29 @@ LEGACY_WORDPRESS_ROUTES = (
     "/journal/", "/civic-transparency/", "/hina/",
 )
 
+CONTACT_FORM = """<!-- wp:heading {"anchor":"public-inquiry"} -->
+<h2 class="wp-block-heading" id="public-inquiry">Send a public inquiry</h2>
+<!-- /wp:heading -->
+
+<!-- wp:jetpack/contact-form {"subject":"Element LOTUS public inquiry"} -->
+<div class="wp-block-jetpack-contact-form"><!-- wp:jetpack/field-name {"required":true,"label":"Name"} -->
+<div><!-- wp:jetpack/label {"label":"Name","requiredText":"(required)"} /-->
+<!-- wp:jetpack/input /--></div>
+<!-- /wp:jetpack/field-name -->
+
+<!-- wp:jetpack/field-email {"required":true,"label":"Email"} -->
+<div><!-- wp:jetpack/label {"label":"Email","requiredText":"(required)"} /-->
+<!-- wp:jetpack/input /--></div>
+<!-- /wp:jetpack/field-email -->
+
+<!-- wp:jetpack/field-textarea {"required":true,"label":"Message"} -->
+<div><!-- wp:jetpack/label {"label":"Message","requiredText":"(required)"} /-->
+<!-- wp:jetpack/input {"type":"textarea"} /--></div>
+<!-- /wp:jetpack/field-textarea -->
+
+<!-- wp:jetpack/button {"element":"button","text":"Send inquiry"} /--></div>
+<!-- /wp:jetpack/contact-form -->"""
+
 
 def _extract(pattern: str, text: str, label: str) -> str:
     match = re.search(pattern, text, re.I | re.S)
@@ -250,20 +273,12 @@ def build_page_fragment(source_name: str, slug: str, template: str, html_text: s
     )
     body = re.sub(r"</main\s*>", "</div>", body, flags=re.I)
     if source_name == "contact.html":
-        body = re.sub(
+        body, removed = re.subn(
             r'<section class="section panel"><h2>Send a public inquiry</h2>.*?</section>',
-            '<section class="section panel"><h2>Send a public inquiry</h2>'
-            '<!-- wp:jetpack/contact-form {"subject":"Element LOTUS public inquiry"} -->'
-            '<div class="wp-block-jetpack-contact-form">'
-            '<!-- wp:jetpack/field-name {"required":true} /-->'
-            '<!-- wp:jetpack/field-email {"required":true} /-->'
-            '<!-- wp:jetpack/field-textarea {"label":"How can we help?","required":true} /-->'
-            '<!-- wp:jetpack/button -->'
-            '<button class="wp-block-button__link" type="submit">Send inquiry</button>'
-            '<!-- /wp:jetpack/button -->'
-            '</div><!-- /wp:jetpack/contact-form --></section>',
-            body, flags=re.I | re.S,
+            "", body, flags=re.I | re.S,
         )
+        if removed != 1:
+            raise ValueError("Contact requires exactly one static inquiry section to replace")
     body = "\n".join(line.rstrip() for line in rewrite_links(body).splitlines())
     fragment = (
         f"<!-- wp:group {{\"tagName\":\"div\",\"className\":\"element-lotus-shell-wrap\"}} -->\n"
@@ -275,6 +290,13 @@ def build_page_fragment(source_name: str, slug: str, template: str, html_text: s
         f"</div>\n"
         f"<!-- /wp:group -->\n"
     )
+    if source_name == "contact.html":
+        fragment = (
+            '<!-- wp:group {"className":"element-lotus-shell-wrap element-lotus-shell"} -->\n'
+            '<div class="wp-block-group element-lotus-shell-wrap element-lotus-shell">\n'
+            f'<!-- wp:html -->\n{body}\n<!-- /wp:html -->\n\n'
+            f'{CONTACT_FORM}\n</div>\n<!-- /wp:group -->\n'
+        )
     return {
         "title": parts["title"],
         "description": parts["description"],

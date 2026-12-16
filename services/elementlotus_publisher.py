@@ -12,6 +12,7 @@ import sqlite3
 import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -30,6 +31,43 @@ ALLOWED = {"/", "/about/", "/contact/", "/films/", "/music/", "/partner/", "/stu
 TRANSIENT = {408, 425, 429, 500, 502, 503, 504}
 # Owner 2026-12-12: "leave /partner as is". The package still carries it; publish never writes it.
 HELD_PAGES = {"/partner/"}
+CONTACT_URL = "https://elementlotus.com/contact/"
+
+
+class _ContactForm(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.fields = None
+        self.ready = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "form":
+            target = urlparse(urljoin(CONTACT_URL, attrs.get("action") or ""))
+            self.fields = set() if (attrs.get("method", "").lower() == "post" and target.scheme == "https"
+                                    and target.hostname in {"elementlotus.com", "www.elementlotus.com"}
+                                    and target.path.rstrip("/") == "/contact") else None
+        elif self.fields is not None and tag in {"input", "textarea"} and "required" in attrs:
+            self.fields.add(attrs.get("type") or tag)
+        elif self.fields is not None and tag == "button" and attrs.get("type", "submit") == "submit":
+            self.fields.add("submit")
+
+    def handle_endtag(self, tag):
+        if tag == "form" and self.fields is not None:
+            self.ready |= {"text", "email", "textarea", "submit"} <= self.fields
+            self.fields = None
+
+
+def _verify_contact():
+    for attempt in range(3):
+        parser = _ContactForm()
+        response = _get(CONTACT_URL, {"Cache-Control": "no-cache"}, {"contact_check": str(time.time_ns())})
+        parser.feed(response.text)
+        if parser.ready:
+            return
+        if attempt < 2:
+            time.sleep(attempt + 1)
+    raise RuntimeError("The saved Contact page did not render a usable form for signed-out visitors")
 
 
 @contextmanager
@@ -107,20 +145,25 @@ def status():
             "held_scope": sorted(HELD_PAGES)}
 
 
-def preview():
-    pages = plan()
-    live = [page for page in pages if page["slug"] not in HELD_PAGES]
+def _release_pages(only=None):
+    if only is not None and only not in ALLOWED - HELD_PAGES:
+        raise ValueError("The requested WordPress page is outside the editable release scope")
+    return [p for p in plan() if p["slug"] not in HELD_PAGES and only in (None, p["slug"])]
+
+
+def preview(only=None):
+    live = _release_pages(only)
     return {"site": "ElementLOTUS.com", "count": len(live), "held": sorted(HELD_PAGES), "pages": [
         {"slug": page["slug"], "title": page["title"], "sha256": page["sha256"]}
         for page in live
     ]}
 
 
-def publish(run_id: str):
-    """Apply the checked-in eight page package, preserving live backups per page."""
+def publish(run_id: str, only=None):
+    """Apply the checked-in package or one approved page, preserving live backups per page."""
+    pages = _release_pages(only)
     base, auth = _credentials()
     headers = {"Authorization": auth, "Content-Type": "application/json"}
-    pages = [page for page in plan() if page["slug"] not in HELD_PAGES]
     now = datetime.now(timezone.utc).isoformat()
     with _db() as conn:
         existing = conn.execute("SELECT status FROM runs WHERE id=?", (run_id,)).fetchone()
@@ -150,6 +193,8 @@ def publish(run_id: str):
                 with _db() as conn:
                     conn.execute("UPDATE backups SET status='already_current' WHERE run_id=? AND slug=?", (run_id, slug))
                     conn.commit()
+                if slug == "/contact/":
+                    _verify_contact()
                 outcomes.append({"slug": slug, "status": "already_current", "page_id": current["id"]})
                 continue
             updated = _put(urljoin(base, f"pages/{current['id']}"), headers, {"title": page["title"], "content": page["content"]}).json()
@@ -157,6 +202,8 @@ def publish(run_id: str):
             after_hash = hashlib.sha256(remote_content.encode()).hexdigest()
             if updated.get("slug") != current.get("slug") or after_hash != page["sha256"]:
                 raise RuntimeError(f"Post-write verification failed for {slug}")
+            if slug == "/contact/":
+                _verify_contact()
             with _db() as conn:
                 conn.execute("UPDATE backups SET status='verified' WHERE run_id=? AND slug=?", (run_id, slug))
                 conn.commit()
@@ -205,11 +252,24 @@ def recover(run_id: str):
     return {"run_id": run_id, "status": "recovered" if not skipped else "recovery_partial", "restored": restored, "skipped_remote_changed": skipped}
 
 
-if __name__ == "__main__":   # python services/elementlotus_publisher.py status|preview|publish RUN_ID|recover RUN_ID
-    import sys
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
-    if cmd in ("publish", "recover") and len(sys.argv) < 3:
-        raise SystemExit("usage: elementlotus_publisher.py %s RUN_ID" % cmd)
-    out = {"status": status, "preview": preview}.get(cmd, lambda: None)() if cmd in ("status", "preview") else \
-        (publish if cmd == "publish" else recover)(sys.argv[2])
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", nargs="?", default="status", choices=("status", "preview", "publish", "recover"))
+    parser.add_argument("run_id", nargs="?")
+    parser.add_argument("--only", choices=sorted(ALLOWED - HELD_PAGES))
+    args = parser.parse_args()
+    if args.command in {"publish", "recover"} and not args.run_id:
+        parser.error(f"{args.command} requires a run ID")
+    if args.only is not None and args.command not in {"preview", "publish"}:
+        parser.error("--only applies to preview and publish")
+    if args.command == "publish":
+        out = publish(args.run_id, only=args.only)
+    elif args.command == "preview":
+        out = preview(only=args.only)
+    elif args.command == "recover":
+        out = recover(args.run_id)
+    else:
+        out = status()
     print(json.dumps(out, indent=1, default=str))
