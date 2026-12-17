@@ -1,5 +1,12 @@
 # Active Agent Handoff
 
+## elementLOTUS studio leads with education and civic games — 2026-12-17
+
+- The owner changed the studio's focus: elementLOTUS now offers learning and civic-awareness games. The Studio page leads with the free SAGE ʻĪao–Wailuku pilot (grades 6 to 8), the three free lessons, the Agenda Explainer, "Who paid for the vote?" and the games hub.
+- Film and music-video production is not offered as a service for now (owner's decision). Films and music appear only as the founder's own work.
+- These changes are already live on elementlotus.com (studio page 65 and the front page Studio card), applied Dec 17 with the owner's yes. This repo copy keeps a later bundle apply from restoring the old text.
+- `/agenda-explainer/` and `/who-paid-the-vote/` are now preserved WordPress routes in `watchers/deploy_elementlotus_wp.py`.
+
 ## By-hand lessons lead both home pages — 2026-12-16
 
 - The owner is an educator. 12sgi.com home and education now open with the by-hand lesson method and the three free lessons; civic records follow. The elementLOTUS home package does the same.
