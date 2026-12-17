@@ -5,6 +5,8 @@
   const get = id => document.getElementById(id);
   const select = get('start-offer');
   const controls = new Map();
+  const earlier = node('p', 'Ordered earlier? ', 'muted');
+  const earlierSetup = node('a');
   let offers = [];
 
   function node(tag, text, className) {
@@ -35,12 +37,17 @@
   function validate(data) {
     if (data.schema !== 'client-offerings-v1' || !Array.isArray(data.offers)) throw new Error('Invalid catalog');
     for (const offer of data.offers) {
-      if (!/^[a-z][a-z-]*$/.test(offer.id) || !offer.plans?.length || !Array.isArray(offer.modules)) throw new Error('Invalid offer');
+      if (!/^[a-z][a-z-]*$/.test(offer.id) || !Array.isArray(offer.plans) || !Array.isArray(offer.modules)) throw new Error('Invalid offer');
+      if (!offer.free && !offer.plans.length) throw new Error('Paid offer without a plan');
+      if (offer.free && (!offer.free.label || !offer.free.price || httpsURL(offer.free.href).origin !== STORE)) throw new Error('Invalid free offer');
       httpsURL(offer.demo.href);
       if (!offer.guides?.length || offer.guides.some(guide => !/^[a-z][a-z-]*$/.test(guide.key))) throw new Error('Missing module guide');
       for (const plan of offer.plans) {
+        if (!Number.isInteger(plan.id)) throw new Error('Invalid store product');
+        // A free offer keeps its old product ids so earlier orders still match. They are never shown or linked.
+        if (offer.free) continue;
         const url = httpsURL(plan.url);
-        if (url.origin !== STORE || !url.pathname.startsWith('/product/') || !Number.isInteger(plan.id)) throw new Error('Invalid store product');
+        if (url.origin !== STORE || !url.pathname.startsWith('/product/')) throw new Error('Invalid store product');
       }
     }
     return data.offers;
@@ -50,9 +57,15 @@
     const offer = offers.find(item => item.id === select.value);
     const first = get('first-task');
     const action = get('start-workspace');
+    const setup = offer ? KING + '/king/start-client?offer=' + encodeURIComponent(offer.id) : KING + '/king/account';
+    const setupLabel = offer ? 'Open ' + offer.title + ' setup' : 'Open account sign-in';
     first.textContent = offer ? offer.first_task : 'Choose your offering to see the first task.';
-    action.href = offer ? KING + '/king/start-client?offer=' + encodeURIComponent(offer.id) : KING + '/king/account';
-    action.textContent = offer ? 'Open ' + offer.title + ' setup' : 'Open account sign-in';
+    // The setup page asks for a matching order, so a new person starts at the free link instead.
+    action.href = offer?.free ? offer.free.href : setup;
+    action.textContent = offer?.free ? offer.free.label : setupLabel;
+    earlierSetup.href = setup;
+    earlierSetup.textContent = setupLabel;
+    earlier.hidden = !offer?.free;
   }
 
   function changePlan(control, live) {
@@ -76,6 +89,17 @@
       guideLinks.append(item);
     }
     guides.append(node('summary', 'Module walkthroughs'), guideLinks);
+    const started = node('a', 'Setup guide');
+    started.href = '#start';
+    started.addEventListener('click', () => { select.value = offer.id; updateStart(); });
+    const actions = node('div', undefined, 'actions');
+    article.append(node('p', offer.category, 'group'), node('h3', offer.title), node('p', offer.summary, 'muted'), modules,
+      anchor(offer.demo.label, offer.demo.href), guides);
+    if (offer.free) {
+      actions.append(anchor(offer.free.label, offer.free.href, 'button primary'), started);
+      article.append(node('p', offer.free.price, 'price'), actions);
+      return article;
+    }
     const plan = node('select', undefined, 'plan');
     plan.id = 'plan-' + offer.id;
     const label = node('label', 'Pass or package');
@@ -84,13 +108,8 @@
     const price = node('p', undefined, 'price');
     price.setAttribute('aria-live', 'polite');
     const buy = anchor('View product and buy', offer.plans[0].url, 'button primary');
-    const started = node('a', 'Setup guide');
-    started.href = '#start';
-    started.addEventListener('click', () => { select.value = offer.id; updateStart(); });
-    const actions = node('div', undefined, 'actions');
     actions.append(buy, started);
-    article.append(node('p', offer.category, 'group'), node('h3', offer.title), node('p', offer.summary, 'muted'), modules,
-      anchor(offer.demo.label, offer.demo.href), guides, label, plan, price, actions);
+    article.append(label, plan, price, actions);
     const control = {offer, select:plan, price, buy};
     controls.set(offer.id, control);
     plan.addEventListener('change', () => changePlan(control, live));
@@ -119,6 +138,9 @@
     updateStart();
   }
 
+  earlier.append(earlierSetup);
+  earlier.hidden = true;
+  get('start-workspace').after(earlier);
   select.addEventListener('change', updateStart);
   const products = new Map();
   const status = get('catalog-status');
@@ -137,7 +159,7 @@
       }
     }
     for (const control of controls.values()) changePlan(control, products);
-    if (offers.every(offer => offer.plans.every(plan => products.get(plan.id)?.price))) {
+    if (offers.every(offer => offer.free || offer.plans.every(plan => products.get(plan.id)?.price))) {
       const date = new Date(checked).toLocaleDateString(undefined, {dateStyle: 'medium'});
       status.textContent = 'Store prices checked ' + date + '. Confirm the total in the store.';
     }
