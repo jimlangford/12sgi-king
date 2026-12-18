@@ -1,5 +1,111 @@
 # Active Agent Handoff
 
+## elementLOTUS studio leads with education and civic games — 2026-12-17
+
+- The owner changed the studio's focus: elementLOTUS now offers learning and civic-awareness games. The Studio page leads with the free SAGE ʻĪao–Wailuku pilot (grades 6 to 8), the three free lessons, the Agenda Explainer, "Who paid for the vote?" and the games hub.
+- Film and music-video production is not offered as a service for now (owner's decision). Films and music appear only as the founder's own work.
+- These changes are already live on elementlotus.com (studio page 65 and the front page Studio card), applied Dec 17 with the owner's yes. This repo copy keeps a later bundle apply from restoring the old text.
+- `/agenda-explainer/` and `/who-paid-the-vote/` are now preserved WordPress routes in `watchers/deploy_elementlotus_wp.py`.
+
+## By-hand lessons lead both home pages — 2026-12-16
+
+- The owner is an educator. 12sgi.com home and education now open with the by-hand lesson method and the three free lessons; civic records follow. The elementLOTUS home package does the same.
+- `/studio.html` is the Studio page. The build no longer overwrites it with the elementLOTUS home page.
+- The withdrawn $4.99 Circles Pass reads coming soon on Commentary and govOS sign-up.
+- On WordPress, the `zoologist//front-page` template prints an old hard-coded home and hides page 2. It must print the page content before any home release shows. Draft #570 edits the same home lines and also removes the Join links.
+- After merge, verify 12sgi.com home, education and studio at desktop and phone width.
+
+## ElementLOTUS public Contact release — 2026-12-15
+
+- WordPress serves the native Jetpack Name, Email and Message form at https://elementlotus.com/contact/. The static Contact page points straight to the public inquiry section.
+- The publisher can release a single allowlisted page, verifies the signed-out Contact form, and retains its per-page journal. The owner-held partner page stays outside the release.
+- The scoped Contact release is live. At 390px in WebKit, required-field validation worked, the page fit the viewport, and the valid test submission reached the site’s Jetpack AJAX route through browser interception. The fixture never reached WordPress.
+- The private civic mirror skips Contact and Partner. For current proof, recheck the signed-out page and the original publisher journal before considering a new write.
+
+## Public Lāhainā school recovery replay — 2026-12-15
+
+- The Learn page links the Lāhainā workbook to a seven-record school recovery scenario. All eight learning stages and three tiers use the workbook prompts and assigned core-game practice.
+- The replay distinguishes the announced and confirmed Pulelehua opening. Kuʻia remains a planned campus through the last dated record. Act 123 links the school and offsite lines to the School Facilities Authority and the roadways line to the Department of Transportation. The December record gives students a voucher question even after they spend all five classroom counters.
+- Chromium and WebKit verified all 24 age and tier paths at phone width, prior choices, budget gates, and the existing Wailuku and water-energy replays. The seven public citations remain available without JavaScript.
+- After merge, verify both public hosts. A later official record can be added as a new dated card with its available decisions while keeping the earlier record order.
+
+## Public SB 2579 funding decisions replay — 2026-12-15
+
+- The Learn page links the printable workbook and an interactive replay for eight learning stages and three tiers. The same page continues to offer the Wailuku gauge replay.
+- The enacted funding question stays open at the verified Ways and Means referral. Students can record that question even after the classroom counters are spent.
+- Verified all 24 stage and tier choices, spending and revising decisions, the full river sequence, and both sets of records with JavaScript disabled. After merge, verify the two replays on the primary site and GitHub Pages.
+
+## Water and energy curriculum for Molokaʻi and Lānaʻi — 2026-12-15
+
+- The Learn page links a printable SB 2579 replay for eight learning stages and three tiers. The worksheets include the assigned core games and preserve the first choice beside the choice after the next official record.
+- The official 2026 history ends at the Ways and Means referral. The handout points to the draft's blank appropriation amount and proposed Hawaiʻi State Energy Office spending role.
+- All nine PDF pages were rendered and inspected. The first page's eight source links and the assigned game on each age page passed PDF checks. After merge, verify the live card and PDF on the primary site and GitHub Pages.
+
+## Public Wailuku River replay — 2026-12-15
+
+- The Learn page now lets students choose where to monitor as five dated USGS stage records appear. It keeps the prior choice visible and offers Kōnane, SAGE or Weiqi practice for each of eight learning stages.
+- Front-door tests passed. WebKit and Chromium at phone width completed all five turns and checked all eight practice assignments. With JavaScript disabled, readers could access every source row. All five official URLs returned the displayed provisional readings.
+- PR #563 is ready for hosted checks. After merge, verify the replay and both classroom PDFs on 12sgi.com and GitHub Pages.
+
+## Public Hawaiʻi curriculum downloads — 2026-12-15
+
+- CHANGED: the Learn section shows the ʻĪao gauge example and Lāhainā school appropriation, links the public records behind them, and offers one printable lesson for each case. Both lessons cover eight ages and three curriculum tiers with core-game practice.
+- SOURCE: `docs/education/` holds the editable lessons. The public builder copies the two named PDFs from `assets/curriculum/`.
+- VERIFY: ten focused education and front-door tests passed. The isolated site build completed 31 lanes. The PDFs were checked for nine pages each, clickable public links and all age and tier activities.
+- NEXT: finish PR #562 checks and verify the public Learn page and both PDF downloads after the regular website delivery.
+
+## Legacy model helper compile repair — 2026-12-15
+
+- CHANGED: the model helper constructs its model path without an unterminated string and substitutes it literally. CI no longer exempts that syntax error.
+- VERIFY: the helper compiles without execution. CI check tests pass on Windows, and the strict linter checks the modified files.
+- NEXT: review hosted checks before merging. This source repair does not call for running the historical model refresh.
+
+## Element LOTUS publisher merge and release status — 2026-12-13
+
+- MERGED: PR #555 as `177c7ea00`; every hosted check passed, including agent continuity, Python 3.11/3.12 tests, lint, secret scan, and all four accessibility shards.
+- DEPLOYED: the private V2 deployment run `49114535583` completed with service readiness checks passing. This confirms the backend deploy, not a WordPress page write.
+- PREVIEW: the merged package is seven writable routes; `/partner/` is clearly held out. The Contact page includes the Jetpack contact form block. The publisher regression test proves the held route is not fetched or written, and SQLite handles close after each transaction.
+- PUBLISH STATUS: the WordPress page write is still pending. The local publisher connector is unconfigured and the owner publisher route has not been verified through its serving path. Do not report these pages as published.
+- NEXT: make the owner-authenticated publisher reachable with the existing connector, publish the seven previewed routes, and verify their live HTML while preserving `/partner/`.
+- LOCAL-AI LEARNING: backend readiness and public page delivery are separate facts; report each from its own live receipt.
+
+## Element LOTUS publisher safeguard — 2026-12-13
+
+- REVIEWED: PR #555's existing owner-directed `/partner/` hold was applied in preview and publish, but its plan still contained all eight routes and status misleadingly described the held route as writable. SQLite connection contexts also committed without closing the connection, which can leave the journal locked on Windows.
+- CHANGED: added regression coverage proving `/partner/` is absent from preview and is never fetched or written during publish; publisher database contexts now commit or roll back and always close their connection.
+- VERIFY: focused Windows unittest passes (1 test); `git diff --check` passes. Hosted PR checks are pending the branch update. No WordPress write or production action occurred.
+- NEXT: let PR #555 hosted checks finish, then merge only when all required checks pass. The held partnership page remains owner-managed.
+- LOCAL-AI LEARNING: database context managers must close SQLite handles on Windows, and publisher preview and execution must honor the same explicit held-route list.
+
+## Local-first continuity and public accessibility — 2026-12-13
+
+- MERGED: PR #531 (local-first continuity checker) as `a5b9cebcb`; PR #556 (Commentary Seat and govOS signup accessibility repair) as `d594627b`.
+- CHANGED: explicit-ref read-only continuity checker, malformed-input diagnostics, six isolated regression tests and hosted PR CI; repaired the two page landmarks, skip navigation, visible links and contrast, pruning only their resolved findings.
+- PRESERVED: local Git independence; the checker reads only the selected local repository and never changes refs, remotes or working files. Existing generated site output and local work were preserved.
+- VERIFY: both PRs passed hosted checks, including all four full-site accessibility shards, Python 3.11/3.12 tests, lint and secret scan. The six continuity tests passed locally. Local main-source rebuild completed 31 lanes with zero failures; instant publish promoted the Docker origin, WordPress sync updated 28 pages with zero failures, a fresh currency check passed, and both repaired `12sgi.com/king/` routes returned HTTP 200 with the expected landmarks. One System recorded the fix and rebuilt three local models.
+- NEXT: the system-wide self-healing goal remains open. Resume the split-card plan-pieces handoff against current Work Board state, then trace the 316-commit/359-file public checkout divergence by provenance; preserve dirty generated files and don't reset or bulk-stage them.
+- LOCAL-AI LEARNING: shared continuity checks must be testable locally against explicit refs, fail closed on unrelated histories, and report actionable reasons. Recheck the actual serving route after a build; a successful source build alone does not prove the public snapshot updated.
+
+
+## Quad OS sales page — 2026-12-10
+
+- BRANCH: `feat/quad-os-sales-page`, based on `main` at `1584c70a`.
+- OWNER: James approved publishing this page on 12sgi.com on 2026-12-10.
+- CHANGED: new source `sales_pages/quad_os.html` (self-contained, carries the `standalone-aurora` marker so the recolor pass leaves its palette and nav alone); `build_site.py` lane `quad_os_sales` copies it to `site/quad_os.html`; `platform.html` footer links to it.
+- PRESERVED: no billing, no license terms, no county figures; quote buttons go to the existing elementlotus.com contact form and the public email already on the site.
+- VERIFY: isolated `KA_SITE` build completed 31 lanes, 0 failed; the built page is byte-identical to the source. The three failing tests in `test_king_go_wrapper_parity.py` and `test_public_frontdoor.py` fail the same way on `main` without this change.
+- NEXT: after merge, let the local website pipeline build and promote, then confirm `https://12sgi.com/quad_os.html` returns the page at 320px and desktop.
+- LOCAL-AI LEARNING: add a self-styled public page as a source file plus a copy lane; never edit `site/` directly.
+
+## Kōnane and Weiqi board art moved into source — 2026-12-09
+
+- BRANCH: `fix/game-boards-source`, based on `main` at `7981e570`.
+- INSPECTED: the 2.5D board redesign (`40a6b68d`, `1dbff553`) edited only `site/games/`. `build_site.py` replaces that folder from `game_studio/` on every build, so the redesign was lost and the public pages showed the older boards.
+- CHANGED: `game_studio/konane.html` and `game_studio/weiqi.html` now carry the redesign together with the phone-fit fixes from #528 and #529. `blog_posts_seed.json` gains the 2026-12-08 development digest that existed only on the serving branch.
+- VERIFY: isolated `build_site.py` completed 30 lanes with 0 failed. Both built pages passed Chromium at 320, 390, 768 and 1280px with no overflow or JavaScript errors, and legal moves registered at each width. 33 focused tests passed.
+- NEXT: after merge, let the local website pipeline build, then verify both public routes. Do not push the serving branch to `main`; its committed game pages are older.
+- LOCAL-AI LEARNING: edit games in `game_studio/`, never in `site/games/`, because the build overwrites `site/games/`.
+
 # Weiqi mobile canvas fit — 2026-12-09
 
 - BRANCH: `codex/weiqi-320-mobile-fix`, based on current `main` at `1573e8e2`.
@@ -1086,3 +1192,11 @@ the environment-gated paired-aspect episode canary before declaring the complete
 - VERIFY: Seven focused tests and Python compilation passed. The live schedule reports every 60s; supervisor logs confirm reload and a guard tick. GPU was 54C, ComfyUI was idle, and the thermal pause was clear.
 - STATE: No production render is active. The last 12 Stones attempt failed at the thermal gate; do not mark the episode complete.
 - NEXT: Continue remaining system recovery gates and preserve concurrent dirty worktrees.
+
+## Studio game API owner boundary and shared database location — 2026-12-14
+
+- SOURCE: Reconciled the unique two-file change from local King checkout commit `7139d898`; it had not reached GitHub main. It now lives on `fix/studio-game-owner-auth` as commit `5d9a9b53`, with regression coverage.
+- CODE: The game API uses a sibling `game.db` beside `STUDIO_ASSETS_DB_PATH` unless an explicit `STUDIO_GAME_DB_PATH` is configured. The mounted game router uses the shared Studio owner dependency, consistent with the other owner-only Studio APIs.
+- VERIFY: 107 tests passed across the new boundary tests, `tests/test_studio_assets_crosswalk.py`, and `tests/v2/test_media_phase22_studio.py`.
+- STATE: Hosted CI and live service verification are pending. No deployment or database migration ran.
+- NEXT: Run hosted CI, reconcile any findings, then make the reviewed engineering fix part of main and verify the running Studio Assets service.
