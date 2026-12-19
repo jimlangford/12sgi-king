@@ -33,15 +33,13 @@ Data flow:
         ↓ workflow can proceed (e.g., merge PR)
 """
 
-import json
 import sqlite3
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
-from typing import Optional, List
-
-from contextlib import contextmanager
+from typing import List, Optional
 
 
 class JobStatus(Enum):
@@ -94,11 +92,11 @@ class JobStep:
 
 class OwnerJobTracker:
     """Track autonomous jobs for owner visibility + approval."""
-    
+
     def __init__(self, db_path: Path = Path("/data/db/owner_jobs.db")):
         self.db_path = db_path
         self._init_db()
-    
+
     @contextmanager
     def _db(self):
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,7 +106,7 @@ class OwnerJobTracker:
             yield conn
         finally:
             conn.close()
-    
+
     def _init_db(self):
         """Create schema if not exists."""
         with self._db() as conn:
@@ -155,7 +153,7 @@ class OwnerJobTracker:
                 )
             """)
             conn.commit()
-    
+
     def start_job(self, job_id: str, archetype: str, action: str, autonomy_score: int) -> OwnerJob:
         """Record that an autonomous job is starting."""
         now = datetime.now(timezone.utc).isoformat()
@@ -168,7 +166,7 @@ class OwnerJobTracker:
             started_at=now,
             created_at=now,
         )
-        
+
         with self._db() as conn:
             conn.execute("""
                 INSERT INTO owner_jobs
@@ -179,9 +177,9 @@ class OwnerJobTracker:
                 job.status.value, job.started_at, job.created_at
             ))
             conn.commit()
-        
+
         return job
-    
+
     def complete_job(
         self,
         job_id: str,
@@ -191,25 +189,25 @@ class OwnerJobTracker:
     ) -> bool:
         """Mark job as complete."""
         now = datetime.now(timezone.utc).isoformat()
-        
+
         with self._db() as conn:
             row = conn.execute("SELECT started_at FROM owner_jobs WHERE job_id = ?", (job_id,)).fetchone()
             if not row:
                 return False
-            
+
             started = datetime.fromisoformat(row["started_at"])
             completed = datetime.fromisoformat(now)
             duration_ms = int((completed - started).total_seconds() * 1000)
-            
+
             conn.execute("""
                 UPDATE owner_jobs
                 SET status = ?, completed_at = ?, duration_ms = ?, result_summary = ?, error_message = ?
                 WHERE job_id = ?
             """, (status.value, now, duration_ms, result_summary, error_message, job_id))
             conn.commit()
-        
+
         return True
-    
+
     def add_step(
         self,
         job_id: str,
@@ -221,7 +219,7 @@ class OwnerJobTracker:
         """Log a step within the job."""
         now = datetime.now(timezone.utc).isoformat()
         status = JobStatus.FAILED if error_message else JobStatus.COMPLETED
-        
+
         with self._db() as conn:
             conn.execute("""
                 INSERT INTO owner_job_steps
@@ -229,9 +227,9 @@ class OwnerJobTracker:
                 VALUES (?, ?, ?, ?, ?, ?, ?)
             """, (job_id, step_num, step_name, status.value, output, error_message, now))
             conn.commit()
-        
+
         return True
-    
+
     def approve_job(self, job_id: str, approver: str, note: str = "") -> bool:
         """Owner approves a completed autonomous job."""
         now = datetime.now(timezone.utc).isoformat()
@@ -293,7 +291,7 @@ class OwnerJobTracker:
             if row:
                 return dict(row)
         return None
-    
+
     def list_jobs(self, limit: int = 50, status: Optional[str] = None) -> List[dict]:
         """Fetch recent jobs, optionally filtered by status."""
         with self._db() as conn:
@@ -305,18 +303,18 @@ class OwnerJobTracker:
                 rows = conn.execute("""
                     SELECT * FROM owner_jobs ORDER BY started_at DESC LIMIT ?
                 """, (limit,)).fetchall()
-            
+
             return [dict(row) for row in rows]
-    
+
     def get_job_steps(self, job_id: str) -> List[dict]:
         """Fetch all steps for a job."""
         with self._db() as conn:
             rows = conn.execute("""
                 SELECT * FROM owner_job_steps WHERE job_id = ? ORDER BY step_num ASC
             """, (job_id,)).fetchall()
-            
+
             return [dict(row) for row in rows]
-    
+
     def get_stats(self) -> dict:
         """Get aggregate statistics."""
         with self._db() as conn:
@@ -328,11 +326,11 @@ class OwnerJobTracker:
                 SELECT archetype, COUNT(*) as cnt, AVG(duration_ms) as avg_duration_ms
                 FROM owner_jobs WHERE completed_at IS NOT NULL GROUP BY archetype
             """).fetchall()
-            
+
             avg_autonomy = conn.execute("""
                 SELECT AVG(autonomy_score) as avg FROM owner_jobs
             """).fetchone()["avg"]
-            
+
             return {
                 "total_jobs": total,
                 "by_status": {row["status"]: row["cnt"] for row in by_status},

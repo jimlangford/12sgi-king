@@ -10,8 +10,8 @@ from fastapi.testclient import TestClient
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tests.v2._test_helpers import load_module  # noqa: E402
 from services.owner_job_tracker import OwnerJobTracker  # noqa: E402
+from tests.v2._test_helpers import load_module  # noqa: E402
 
 
 class TestKingBridgeOwnerAuth(unittest.TestCase):
