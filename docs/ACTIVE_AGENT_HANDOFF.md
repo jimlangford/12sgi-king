@@ -1,5 +1,13 @@
 # Active Agent Handoff
 
+## King bridge owner sign-in, Join page free plans, Membership links — 2026-12-19
+
+- King bridge: jobs, tree, models and workboard pulse now need the owner's sign-in. Internal routes return 503 when `INTERNAL_SERVICE_TOKEN` is missing; the live container has it. `/owner_jobs.html` itself still loads (it holds no data and signs in with its stored owner token), so the deploy workflow's 200 check holds.
+- Owner can override a job with a required reason; approve, reject and override return 404 for an unknown job.
+- Public pages link to Membership and Sign in, not the Join page under review. The Join page shows Civic Member and Council Pro as free with a sign-up link, never a price or checkout.
+- Merging changes no live page by itself: 12sgi.com needs its normal build and publish, and the WordPress Contact page keeps its Join link until it is released. The King bridge container picks up the code on its next restart.
+- Open: `tests/test_client_storefront.cjs` does not run in CI yet. Draft #570 overlaps the Contact change and conflicts with main.
+
 ## elementLOTUS studio leads with education and civic games — 2026-12-17
 
 - The owner changed the studio's focus: elementLOTUS now offers learning and civic-awareness games. The Studio page leads with the free SAGE ʻĪao–Wailuku pilot (grades 6 to 8), the three free lessons, the Agenda Explainer, "Who paid for the vote?" and the games hub.

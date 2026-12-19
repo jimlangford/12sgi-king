@@ -9,7 +9,7 @@
       "modules": [
         "Saved searches",
         "Record alerts",
-        "The Dispatch, paid edition"
+        "The Dispatch"
       ],
       "guides": [
         {
@@ -36,6 +36,11 @@
         "dispatch_paid"
       ],
       "first_task": "Save a search on an issue you follow and set a record alert.",
+      "free": {
+        "price": "Free with an account",
+        "label": "Start free",
+        "href": "https://elementlotus.com/members/"
+      },
       "plans": [
         {
           "id": 477,
@@ -73,7 +78,12 @@
       "features": [
         "data_exports"
       ],
-      "first_task": "Add up to four colleagues' emails in your order note, then choose a jurisdiction and find the source behind a representative's record.",
+      "first_task": "Tell us who in your office needs access, up to five people. Then choose a jurisdiction and find the source behind a representative's record.",
+      "free": {
+        "price": "Free for council offices during the beta",
+        "label": "Ask for access",
+        "href": "https://elementlotus.com/contact/"
+      },
       "plans": [
         {
           "id": 481,
