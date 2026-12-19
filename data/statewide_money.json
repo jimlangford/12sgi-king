@@ -1,0 +1,459 @@
+{
+ "asOf": "2026-12-19 08:19 HST",
+ "by_office": [
+  {
+   "office": "House",
+   "total": 18943453.65,
+   "n": 39700
+  },
+  {
+   "office": "Governor",
+   "total": 18348791.87,
+   "n": 18654
+  },
+  {
+   "office": "Mayor",
+   "total": 16865181.58,
+   "n": 17749
+  },
+  {
+   "office": "Senate",
+   "total": 14199211.16,
+   "n": 25984
+  },
+  {
+   "office": "Lt. Governor",
+   "total": 9912941.59,
+   "n": 10022
+  },
+  {
+   "office": "Honolulu Council",
+   "total": 8866879.23,
+   "n": 10517
+  },
+  {
+   "office": "Maui Council",
+   "total": 4509171.95,
+   "n": 7823
+  },
+  {
+   "office": "Hawaii Council",
+   "total": 1552624.64,
+   "n": 3008
+  },
+  {
+   "office": "OHA",
+   "total": 1363084.74,
+   "n": 1875
+  },
+  {
+   "office": "Prosecuting Attorney",
+   "total": 1249103.96,
+   "n": 2536
+  },
+  {
+   "office": "Kauai Council",
+   "total": 1234898.58,
+   "n": 3059
+  }
+ ],
+ "top_donors": [
+  {
+   "name": "Local Union 1186 IBEW PAC Fund",
+   "total": 345900.0,
+   "cands": 97,
+   "gifts": 212
+  },
+  {
+   "name": "Hawaii Laborers Political Action Committee",
+   "total": 298950.0,
+   "cands": 83,
+   "gifts": 184
+  },
+  {
+   "name": "Hawaii Operating Engineers Industry Stabilization",
+   "total": 261500.0,
+   "cands": 73,
+   "gifts": 170
+  },
+  {
+   "name": "Hawaii Regional Council of Carpenters",
+   "total": 241800.0,
+   "cands": 80,
+   "gifts": 152
+  },
+  {
+   "name": "HGEA Political Contribution Account",
+   "total": 232833.19,
+   "cands": 82,
+   "gifts": 205
+  },
+  {
+   "name": "Hawaii Laborers PAC",
+   "total": 229275.0,
+   "cands": 56,
+   "gifts": 130
+  },
+  {
+   "name": "ARDA ROC-PAC",
+   "total": 226350.0,
+   "cands": 78,
+   "gifts": 264
+  },
+  {
+   "name": "United Public Workers PAC",
+   "total": 222800.0,
+   "cands": 72,
+   "gifts": 175
+  },
+  {
+   "name": "Island Insurance PAC",
+   "total": 221562.66,
+   "cands": 98,
+   "gifts": 329
+  },
+  {
+   "name": "Local Union 293 State Legislature Fund",
+   "total": 218000.0,
+   "cands": 55,
+   "gifts": 90
+  },
+  {
+   "name": "Josh Green for Hawaii",
+   "total": 216920.46,
+   "cands": 3,
+   "gifts": 23
+  },
+  {
+   "name": "ILWU Local 142",
+   "total": 195900.0,
+   "cands": 63,
+   "gifts": 165
+  },
+  {
+   "name": "Hawaii Realtors Political Action Committee",
+   "total": 189000.0,
+   "cands": 67,
+   "gifts": 165
+  },
+  {
+   "name": "MK Advocacy Group LLC",
+   "total": 186899.1,
+   "cands": 76,
+   "gifts": 228
+  },
+  {
+   "name": "Hawaii Realtors PAC",
+   "total": 185400.0,
+   "cands": 49,
+   "gifts": 159
+  },
+  {
+   "name": "Kobayashi, Patrick",
+   "total": 177000.0,
+   "cands": 53,
+   "gifts": 119
+  },
+  {
+   "name": "United Public Workers Political Action Committee",
+   "total": 165500.0,
+   "cands": 59,
+   "gifts": 134
+  },
+  {
+   "name": "Coppa, Bruce",
+   "total": 158618.12,
+   "cands": 91,
+   "gifts": 432
+  },
+  {
+   "name": "Park Hotels and Resorts",
+   "total": 152000.0,
+   "cands": 24,
+   "gifts": 49
+  },
+  {
+   "name": "Oshiro, Blake",
+   "total": 150167.84,
+   "cands": 96,
+   "gifts": 358
+  },
+  {
+   "name": "Altria Client Services LLC",
+   "total": 149250.0,
+   "cands": 39,
+   "gifts": 181
+  },
+  {
+   "name": "Nareit Hawaii",
+   "total": 149250.0,
+   "cands": 71,
+   "gifts": 282
+  },
+  {
+   "name": "University of Hawaii Professional Assembly",
+   "total": 144000.0,
+   "cands": 42,
+   "gifts": 90
+  },
+  {
+   "name": "HEMEP Political Fund",
+   "total": 139000.0,
+   "cands": 38,
+   "gifts": 55
+  },
+  {
+   "name": "Ironworkers for Better Government",
+   "total": 136475.0,
+   "cands": 41,
+   "gifts": 134
+  },
+  {
+   "name": "Kobayashi, Bert A.",
+   "total": 131400.0,
+   "cands": 60,
+   "gifts": 168
+  },
+  {
+   "name": "Imanaka, Mitchell A.",
+   "total": 130623.07,
+   "cands": 51,
+   "gifts": 164
+  },
+  {
+   "name": "Camp, Christine",
+   "total": 129590.81,
+   "cands": 44,
+   "gifts": 101
+  },
+  {
+   "name": "American Beverage Association",
+   "total": 129550.0,
+   "cands": 79,
+   "gifts": 360
+  },
+  {
+   "name": "Hawaii State Teachers Association",
+   "total": 126900.0,
+   "cands": 60,
+   "gifts": 202
+  },
+  {
+   "name": "Hawaii Carpenters Political Action Fund",
+   "total": 126271.0,
+   "cands": 39,
+   "gifts": 75
+  },
+  {
+   "name": "Sabas, Jennifer",
+   "total": 126008.28,
+   "cands": 80,
+   "gifts": 284
+  },
+  {
+   "name": "Patsy T. Mink PAC",
+   "total": 125500.0,
+   "cands": 26,
+   "gifts": 53
+  },
+  {
+   "name": "General Contractors Association of Hawaii PAC",
+   "total": 124757.0,
+   "cands": 63,
+   "gifts": 189
+  },
+  {
+   "name": "Kuriyama, Stanley",
+   "total": 122513.56,
+   "cands": 64,
+   "gifts": 185
+  },
+  {
+   "name": "ILWU Local 142 PAC",
+   "total": 121750.0,
+   "cands": 26,
+   "gifts": 97
+  },
+  {
+   "name": "Plumbers & Pipefitters Political Action Committee",
+   "total": 121250.0,
+   "cands": 44,
+   "gifts": 96
+  },
+  {
+   "name": "Kosasa, Thomas",
+   "total": 120896.65,
+   "cands": 23,
+   "gifts": 34
+  },
+  {
+   "name": "Buck, Chad",
+   "total": 119340.75,
+   "cands": 35,
+   "gifts": 48
+  },
+  {
+   "name": "Plumbers & Pipefitters PAC Fund",
+   "total": 119150.0,
+   "cands": 43,
+   "gifts": 91
+  }
+ ],
+ "by_year": [
+  {
+   "yr": "2008",
+   "total": 24000.0,
+   "n": 43
+  },
+  {
+   "yr": "2009",
+   "total": 213353.51,
+   "n": 253
+  },
+  {
+   "yr": "2010",
+   "total": 889289.16,
+   "n": 1073
+  },
+  {
+   "yr": "2011",
+   "total": 332903.35,
+   "n": 364
+  },
+  {
+   "yr": "2012",
+   "total": 482528.25,
+   "n": 992
+  },
+  {
+   "yr": "2013",
+   "total": 564796.12,
+   "n": 609
+  },
+  {
+   "yr": "2014",
+   "total": 2307663.68,
+   "n": 3253
+  },
+  {
+   "yr": "2015",
+   "total": 2933282.41,
+   "n": 5518
+  },
+  {
+   "yr": "2016",
+   "total": 8427090.31,
+   "n": 16428
+  },
+  {
+   "yr": "2017",
+   "total": 5715631.46,
+   "n": 8085
+  },
+  {
+   "yr": "2018",
+   "total": 11984198.2,
+   "n": 19215
+  },
+  {
+   "yr": "2019",
+   "total": 4983691.96,
+   "n": 7171
+  },
+  {
+   "yr": "2020",
+   "total": 11930959.66,
+   "n": 16224
+  },
+  {
+   "yr": "2021",
+   "total": 5481107.62,
+   "n": 4739
+  },
+  {
+   "yr": "2022",
+   "total": 14156042.75,
+   "n": 19200
+  },
+  {
+   "yr": "2023",
+   "total": 4524055.25,
+   "n": 5671
+  },
+  {
+   "yr": "2024",
+   "total": 8134123.26,
+   "n": 11400
+  },
+  {
+   "yr": "2025",
+   "total": 4179819.97,
+   "n": 6800
+  },
+  {
+   "yr": "2026",
+   "total": 9780806.03,
+   "n": 13889
+  }
+ ],
+ "realestate_by_office": [
+  {
+   "office": "Mayor",
+   "total": 1545744.41,
+   "n": 1118
+  },
+  {
+   "office": "Governor",
+   "total": 1446226.51,
+   "n": 902
+  },
+  {
+   "office": "House",
+   "total": 1141634.79,
+   "n": 2015
+  },
+  {
+   "office": "Senate",
+   "total": 936195.53,
+   "n": 1252
+  },
+  {
+   "office": "Honolulu Council",
+   "total": 845136.26,
+   "n": 801
+  },
+  {
+   "office": "Maui Council",
+   "total": 599124.94,
+   "n": 685
+  },
+  {
+   "office": "Lt. Governor",
+   "total": 598761.83,
+   "n": 452
+  },
+  {
+   "office": "Hawaii Council",
+   "total": 122998.4,
+   "n": 204
+  },
+  {
+   "office": "Kauai Council",
+   "total": 75024.89,
+   "n": 111
+  },
+  {
+   "office": "OHA",
+   "total": 70877.46,
+   "n": 84
+  },
+  {
+   "office": "Prosecuting Attorney",
+   "total": 51656.67,
+   "n": 81
+  }
+ ],
+ "realestate_method": "donor rule",
+ "grand_total": 97045342.94999999,
+ "realestate_total": 7433381.6899999995
+}

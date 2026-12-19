@@ -1,0 +1,104 @@
+{
+  "edition": "2026-12-14",
+  "housing": {
+    "application_opens": "2026-12-15",
+    "application_deadline": "2027-01-15T16:00:00-10:00",
+    "program_caps_usd": {
+      "ʻOhana Assistance": 100000,
+      "Kupaʻa Deeds": 200000,
+      "Halemua First-Time Homebuyers": 200000
+    },
+    "award_limit_per_resident": 1,
+    "ohana_restriction_years": 10,
+    "ohana_installments": 4,
+    "announcement_url": "https://www.mauicounty.gov/m/NewsFlash/Home/Detail/19866",
+    "guidelines_url": "https://www.mauicounty.gov/DocumentCenter/View/166460/261203-Ohana-Assistance-Program-Guidelines-Posted",
+    "application_url": "https://www.mauicounty.gov/3062/Programs"
+  },
+  "policy_sources_checked_at": "2026-12-19T08:43:56.316502-10:00",
+  "verified_records": [
+    {
+      "record_id": "hi-maui:C8989",
+      "title": "Kīhei 6 pump station modifications",
+      "decision": "awarded",
+      "summary": null,
+      "source_url": "https://hands.ehawaii.gov/hands/awards/award-details/184535",
+      "source_sha256": "c746905a1cb5532e82436be4d6309e20e8272ed56a9a8eb268815609bc5245c4",
+      "revision": 22,
+      "funding": {
+        "awarded": 99961400
+      }
+    },
+    {
+      "record_id": "hi-maui:C8947",
+      "title": "Land management system and support",
+      "decision": "awarded",
+      "summary": null,
+      "source_url": "https://hands.ehawaii.gov/hands/awards/award-details/184160",
+      "source_sha256": "f83c31dadf226550f01c0aebbea476fa292aae1b1ebac56397112fcbbd9ada51",
+      "revision": 23,
+      "funding": {
+        "awarded": 5000000
+      }
+    },
+    {
+      "record_id": "hi-maui:release:19117",
+      "title": "Hoʻokumu Hou homeowner application period extension",
+      "decision": "application_deadline_announced",
+      "summary": "Both homeowner applications are due June 30, 2027. The County announced assistance caps of $1.2 million for reconstruction and $400,000 for reimbursement, subject to program requirements.",
+      "source_url": "https://hookumuhou.mauicounty.gov/m/newsflash/home/detail/51",
+      "source_sha256": "7937483f5e80e6cc134453ee8faf76178a2cd6d9bc68efdbd5d464c62dab7833",
+      "revision": 24,
+      "deadline_date": "2027-06-30"
+    },
+    {
+      "record_id": "hi-maui:recovery:amendment-4:public-comment",
+      "title": "CDBG-DR Action Plan Amendment 4 public comment",
+      "decision": "proposal_public_comment",
+      "summary": "The County announced December 31, 2026 as the end of the public comment period on the proposed amendment.",
+      "source_url": "https://hookumuhou.mauicounty.gov/m/newsflash/home/detail/51",
+      "source_sha256": "7937483f5e80e6cc134453ee8faf76178a2cd6d9bc68efdbd5d464c62dab7833",
+      "revision": 13,
+      "deadline_date": "2026-12-31"
+    },
+    {
+      "record_id": "hi-maui:committee:2026-12-16:hlu",
+      "title": "Housing and Land Use Committee on December 16",
+      "decision": "committee_agenda_posted",
+      "summary": "The December 16 agenda at 9 a.m. HST lists Kaiāulu o Lānaʻi and Kaiāulu o Nāpili 153 under HLU-3(7), and the ʻOhana Assistance Program under HLU-3(8).",
+      "source_url": "https://mauicounty.legistar1.com/mauicounty/meetings/2026/12/4974_A_Housing_and_Land_Use_Committee_%282025-2027%29_26-12-16_Committee_Agenda.pdf#page=1",
+      "source_sha256": "ab68935d90103d74bee7e7e7679eb3c29135b617d6eaed28030a599d99d12b91",
+      "revision": 25,
+      "meeting_at": "2026-12-16T09:00:00-10:00"
+    },
+    {
+      "record_id": "hi-maui:committee:2026-12-17:kaa",
+      "title": "Kōmike Aloha ʻĀina on December 17",
+      "decision": "committee_agenda_posted",
+      "summary": "The December 17 agenda at 9 a.m. HST lists Maui film economy under KAʻĀ-1(16) and Department of ʻŌiwi Resources updates under KAʻĀ-1(1).",
+      "source_url": "https://mauicounty.legistar1.com/mauicounty/meetings/2026/12/4980_A_K%C5%8Dmike_Aloha_%CA%BB%C4%80ina_%282025-2027%29_26-12-17_Committee_Agenda.pdf#page=1",
+      "source_sha256": "10de9bcc9cf07028b637dd60406f2f5eca144ef6a47cecd72ba125757bf0672b",
+      "revision": 26,
+      "meeting_at": "2026-12-17T09:00:00-10:00"
+    },
+    {
+      "record_id": "hi-maui:recovery:homeowner:reimbursement-expense-cutoff",
+      "title": "Hoʻokumu Hou reimbursement expense cutoff",
+      "decision": "eligible_expense_cutoff_announced",
+      "summary": "The County says only eligible reimbursement expenses incurred before January 21, 2027 qualify. Homeowners must complete rebuilding before applying.",
+      "source_url": "https://hookumuhou.mauicounty.gov/m/newsflash/home/detail/51",
+      "source_sha256": "7937483f5e80e6cc134453ee8faf76178a2cd6d9bc68efdbd5d464c62dab7833",
+      "revision": 28,
+      "deadline_date": "2027-01-21"
+    },
+    {
+      "record_id": "hi-maui:recovery:amendment-4:ami-proposal",
+      "title": "Hoʻokumu Hou income eligibility proposal",
+      "decision": "eligibility_change_proposed",
+      "summary": "The County's release states a 140% AMI ceiling. Amendment 4 proposes 165% AMI and awaits verification of HUD approval.",
+      "source_url": "https://hookumuhou.mauicounty.gov/m/newsflash/home/detail/51",
+      "source_sha256": "7937483f5e80e6cc134453ee8faf76178a2cd6d9bc68efdbd5d464c62dab7833",
+      "revision": 29
+    }
+  ]
+}

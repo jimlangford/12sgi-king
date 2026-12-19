@@ -1,0 +1,5013 @@
+{
+ "schema_version": 1,
+ "tenant": "hi-maui",
+ "generated_at": "2026-12-18T21:20:24-10:00",
+ "record_count": 500,
+ "source_revision": "64945dc576eb5d8f4df785063b0f7554fa47588bb6d15892922098f3f86d046e",
+ "money_source": "Hawaiʻi Campaign Spending Commission",
+ "money_source_url": "https://hicscdata.hawaii.gov/resource/jexd-xbcg.json",
+ "vote_source": "Maui County Council meeting minutes",
+ "records": [
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Sugimura, Takashi",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 35010.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 11750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Carpenters PAC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 10310.33,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Local Union 1186 IBEW PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 9000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8750.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "NO",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "NO",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kahn, Gregory",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Erdman, Sumner",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii LECET PAC Fund",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Yuki Lei Sugimura",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Lanai Resorts LLC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Goodfellow, Tamar C.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "MTP dba Maui Tropical Plantation",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Cumming, Donald",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 8000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Operating Engineers Local Union No. 3 District 17",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 7000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Gomes, Terrance",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6200.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Maui Pono Network PAC",
+   "official": "Tamara Paltin",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6136.11,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Regional Council of Carpenters",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 153",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 141",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 100",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-33",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 152",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 131",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 180",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 157",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 161",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 89",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Iwamoto, Kim Coco",
+   "official": "Gabe Johnson",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 116",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 177",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Kenly, Margot",
+   "official": "Keani Rawlins-Fernandez",
+   "vote": "NO",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Ledcor Development LP",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 155",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-32",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Dowling, Evertt R.",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Hawaii Realtors PAC",
+   "official": "Tom Cook",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "CC 26-31",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  },
+  {
+   "contributor": "Chotzen Goodfellow, Tamar",
+   "official": "Alice L. Lee",
+   "vote": "AYE",
+   "result": "PASSED",
+   "date": "2026-11-25",
+   "measure": "BILL 178",
+   "campaign_total": 6000.0,
+   "minutes_url": "https://mauicounty.portal.civicclerk.com/event/1397/files/minutes/5966"
+  }
+ ],
+ "disclaimer": "Campaign totals and recorded votes are separate public records displayed together; their appearance does not show that a contribution affected a vote or that a contributor benefited."
+}
