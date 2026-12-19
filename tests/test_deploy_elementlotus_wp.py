@@ -160,8 +160,24 @@ class TestDeployElementLotusWp(unittest.TestCase):
         self.assertIn('wp:jetpack/contact-form', fragment)
         self.assertIn('wp:jetpack/field-email', fragment)
         self.assertNotIn('Open the contact form', fragment)
+        self.assertIn('href="https://elementlotus.com/membership/"', fragment)
+        self.assertIn('href="/my-account/"', fragment)
+        self.assertNotIn('/join/', fragment)
         home = (ROOT / 'element_lotus_public' / 'index.html').read_text(encoding='utf-8')
         self.assertIn('Open SAGE learning', home)
+        self.assertNotIn('/join/', home)
+        self.assertNotIn('href="/join/"', deploy_elementlotus_wp.build_navigation_fragment())
+        self.assertIn('/join/', deploy_elementlotus_wp.LEGACY_WORDPRESS_ROUTES)
+
+    def test_public_pages_send_visitors_to_membership_and_sign_in(self):
+        """The Join page on elementlotus.com is under review, so no public page links to it."""
+        for name in ('about', 'civic', 'contact', 'films', 'index', 'login', 'music', 'partner', 'studio'):
+            with self.subTest(page=name):
+                page = (ROOT / 'element_lotus_public' / f'{name}.html').read_text(encoding='utf-8')
+                nav = page.split('aria-label="Primary"', 1)[1].split('</nav>', 1)[0]
+                self.assertNotIn('/join/', page)
+                self.assertIn('href="https://elementlotus.com/membership/"', nav)
+                self.assertIn('href="login.html"', nav)
 
     def test_checked_in_bundle_matches_current_public_shell(self):
         tracked = ROOT / 'content' / 'wordpress' / 'element_lotus'
