@@ -51,6 +51,7 @@ class JobStatus(Enum):
     FAILED = "failed"
     APPROVED = "approved"
     REJECTED = "rejected"
+    OVERRIDDEN = "overridden"
     ARCHIVED = "archived"
 
 
@@ -58,6 +59,7 @@ class ApprovalType(Enum):
     AUTO_APPROVED = "auto-approved"
     OWNER_APPROVED = "owner-approved"
     OWNER_REJECTED = "owner-rejected"
+    OWNER_OVERRIDDEN = "owner-overridden"
 
 
 @dataclass
@@ -233,43 +235,55 @@ class OwnerJobTracker:
     def approve_job(self, job_id: str, approver: str, note: str = "") -> bool:
         """Owner approves a completed autonomous job."""
         now = datetime.now(timezone.utc).isoformat()
-        
         with self._db() as conn:
-            # Update job status
-            conn.execute("""
+            updated = conn.execute("""
                 UPDATE owner_jobs SET status = ?, approved_by = ? WHERE job_id = ?
-            """, (JobStatus.APPROVED.value, approver, job_id))
-            
-            # Record approval
+            """, (JobStatus.APPROVED.value, approver, job_id)).rowcount
+            if not updated:
+                return False
             conn.execute("""
                 INSERT INTO owner_job_approvals
                   (job_id, approval_type, approved_by, approval_timestamp, note)
                 VALUES (?, ?, ?, ?, ?)
             """, (job_id, ApprovalType.OWNER_APPROVED.value, approver, now, note))
-            
             conn.commit()
-        
         return True
-    
+
     def reject_job(self, job_id: str, rejector: str, reason: str) -> bool:
         """Owner rejects a completed autonomous job."""
         with self._db() as conn:
-            conn.execute("""
+            updated = conn.execute("""
                 UPDATE owner_jobs SET status = ?, rejected_by = ?, rejection_reason = ?
                 WHERE job_id = ?
-            """, (JobStatus.REJECTED.value, rejector, reason, job_id))
-            
+            """, (JobStatus.REJECTED.value, rejector, reason, job_id)).rowcount
+            if not updated:
+                return False
             conn.execute("""
                 INSERT INTO owner_job_approvals
                   (job_id, approval_type, approved_by, approval_timestamp, note)
                 VALUES (?, ?, ?, ?, ?)
             """, (job_id, ApprovalType.OWNER_REJECTED.value, rejector,
                   datetime.now(timezone.utc).isoformat(), reason))
-            
             conn.commit()
-        
         return True
-    
+
+    def override_job(self, job_id: str, approver: str, reason: str) -> bool:
+        """Record an owner-authorized, per-job blocker override and audit reason."""
+        now = datetime.now(timezone.utc).isoformat()
+        with self._db() as conn:
+            updated = conn.execute("""
+                UPDATE owner_jobs SET status = ?, approved_by = ? WHERE job_id = ?
+            """, (JobStatus.OVERRIDDEN.value, approver, job_id)).rowcount
+            if not updated:
+                return False
+            conn.execute("""
+                INSERT INTO owner_job_approvals
+                  (job_id, approval_type, approved_by, approval_timestamp, note)
+                VALUES (?, ?, ?, ?, ?)
+            """, (job_id, ApprovalType.OWNER_OVERRIDDEN.value, approver, now, reason))
+            conn.commit()
+        return True
+
     def get_job(self, job_id: str) -> Optional[dict]:
         """Fetch a single job."""
         with self._db() as conn:
