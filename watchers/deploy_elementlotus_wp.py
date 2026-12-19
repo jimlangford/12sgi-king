@@ -100,6 +100,7 @@ LEGACY_WORDPRESS_ROUTES = (
     "/audio-studio/", "/membership/", "/join/", "/my-account/",
     "/store/", "/shop/", "/pricing/", "/lab-preview/", "/aupuni/",
     "/journal/", "/civic-transparency/", "/hina/",
+    "/agenda-explainer/", "/who-paid-the-vote/",
 )
 
 CONTACT_FORM = """<!-- wp:heading {"anchor":"public-inquiry"} -->
