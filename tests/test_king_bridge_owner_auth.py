@@ -44,12 +44,16 @@ class TestKingBridgeOwnerAuth(unittest.TestCase):
             ("GET", "/api/v2/bridge/tree"),
             ("GET", "/api/v2/bridge/models"),
             ("GET", "/api/v2/bridge/pulse"),
-            ("GET", "/owner_jobs.html"),
         ]
         for method, path in endpoints:
             with self.subTest(method=method, path=path):
                 response = self.client.request(method, path, json={"decision": "approve"})
                 self.assertEqual(response.status_code, 401)
+
+    def test_the_owner_job_page_itself_opens_in_a_browser(self):
+        response = self.client.get("/owner_jobs.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("king.ownerToken", response.text)
 
     def test_internal_operations_fail_closed_if_service_token_is_unconfigured(self):
         configured, token = self.module._TOKEN_CONFIGURED, self.module.INTERNAL_TOKEN

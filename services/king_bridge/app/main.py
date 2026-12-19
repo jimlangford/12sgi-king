@@ -485,8 +485,9 @@ def _serve_html(filename: str) -> FileResponse:
 
 
 @app.get("/owner_jobs.html")
-def serve_owner_jobs(authorization: str | None = Header(default=None)):
-    _require_owner_claims(authorization)
+def serve_owner_jobs():
+    # The page holds no data and a browser visit sends no Authorization header: it signs in with the owner token it
+    # keeps, and every data and decision call it makes is owner-checked.
     return _serve_html("owner_jobs.html")
 
 
